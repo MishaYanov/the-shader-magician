@@ -32,7 +32,7 @@ During a cutscene, one fresh E press skips the sequence. Consume the release and
 
 - Let the player walk, strafe or crouch while casting. Starting a sprint ends a held spell. If sprint and cast start together, sprint wins.
 - Ignore cast presses during a sprint. Spend no mana, consume no paint sample and queue no spell. Releasing Shift makes a fresh cast available immediately, even while the hands are still coming up. A button held through the release must be pressed again.
-- A sprint jump keeps the casting restriction while sprint is active. Keep the [cavern crystal state](#velora-on-shift) independent of attempts to cast.
+- A sprint jump keeps momentum. A fresh cast is possible in the air after sprint ends. Keep the [cavern crystal state](#velora-on-shift) independent of attempts to cast.
 - Treat the proposed [stair ascent](areas/08-heart-of-creation.md#the-three-lane-ascent) and the mirror's automatic forward movement as scripted running. Their casts are available because the player has not entered a Shift sprint.
 
 ## Journal mode
@@ -59,7 +59,7 @@ After recovering Velora, hold Shift to sprint just above the ground. Footsteps a
 
 **Working hover.** Try an 8 cm lift over 0.12 seconds. In first person, raise the viewpoint gently where there is headroom and let the hands settle. In the [other views](third-person-views.md), lift the robe and feet slightly and leave the shadow on the floor. Keep normal collision, jump height and gravity. A gap still requires a jump. A grate still requires a jump or a safe interval. Suppress the cosmetic lift under a low ceiling.
 
-Apply the [crystal rules](areas/05-crystal-caverns.md#two-movement-states) immediately when sprint changes, even while the pose is blending. Once support disappears, fall immediately. Keep Shift held to land on purple and resume hovering. The changing pose must never delay the drop or move the contact point. Decide whether the lack of footsteps affects enemy detection during the creature design pass.
+Apply the [crystal rules](areas/05-crystal-caverns.md#two-movement-states) immediately when sprint changes, even while the pose is blending. Once support disappears, fall immediately. Keep Shift held to land on purple and resume hovering. The changing pose must never delay the drop or move the contact point. Velora is silent. Opening the journal preserves the support mode through reading and closing until fresh movement input. Gravity and threats still apply. Prevent switching inside a wall from trapping the player.
 
 ## Crystal Caverns camera
 
@@ -142,10 +142,10 @@ Apply motion only to the presentation. Keep movement, collision, aim direction, 
 3. Try starting a sprint while holding Textura, holding a cast through the end of sprint and pressing both buttons during a Velora drop. Check for stuck spells, lost samples and unintended casts.
 4. Test the bull decoy after sprinting and both magicians' paired actions. Repeat the precision puzzles with camera motion reduced.
 
-## Open decisions
+## Edge cases to verify
 
-- Can the magician cast during an ordinary jump? Try allowing it whenever sprint is inactive.
-- How far can the magician fall safely? Try harmless short drops and a full [level retry](world.md#saves-and-checkpoints) for bottomless falls. Decide how to handle intermediate heights.
-- Should sprinting alert nearby creatures sooner? Test the difference between crouching and sprinting near the garden deer.
-- Decide whether sprint or the spell wheel interrupting a channel spends mana. Test the journal and wheel while standing on a crystal that changes solidity.
-- Tune step height, maximum slope, air control, camera sensitivity and field of view. Consider crouch and sprint toggles and input remapping. Test the proposed F prompt beside the yellow bucket at the [artist’s bench](interaction.md#first-contact).
+- Test ordinary and airborne casts, including a fresh cast after sprint release. Hold Textura during an attack. Lumina and Specula block simultaneous attacks.
+- Cancel healing on damage, sprint, book or wheel without a mana debit. Esc cancels the wheel and a centered release preserves both slots.
+- Test Q above purple, inside blue and during the forced drop. Preserve support through the first two cases until a new movement input. Keep gravity during the drop.
+- Recover puzzle falls safely without HP loss. Fatal chase and runner failures use the entrance. In free exploration return to safe ground without damage.
+- Offer hold and toggle modes for crouch and sprint. The mirror slide always uses a deliberate C action.

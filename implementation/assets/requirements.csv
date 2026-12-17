@@ -1,0 +1,77 @@
+first_use,role_id,kind,needed,check,plan
+M0,valley.bucket,model,One bucket and separate paint surface,"Reuse gold, blue and red with distinct patterns. Sample the exposed surface only.",unreviewed
+M0,valley.seal,model,"One seal base with crown, cloak and flower faces",Aiming past the rim never hits through a wall. Faces accept paint independently.,unreviewed
+M0,shared.block,environment,"Reusable wall, floor, doorway and ramp pieces",Measure scale against the controller. Test sightlines and collision in two rooms.,unreviewed
+M0,valley.deer,character,"Deer rig, living pose and movement clip","Keep one identity through corruption, clearance, death and revival. Test feet and pivot.",unreviewed
+M0,shared.sprite,vfx,Transparent mist or brush sprite,Check edges in gray and restored scenes. Reuse for sample and Null tests.,unreviewed
+M0,valley.stamp,sfx,Dry hoof impact,Trigger twice with clear spacing under cast sounds. Preserve mono position.,unreviewed
+M1,player.staff,model,Wooden staff with separate shaft and crystal,"Right grip, cast origin, adjustable crystal and aura. Wall clearance.",unreviewed
+M1,player.book,model,Closed and open Grimoire with page surfaces,"Five ribbons, unfolding material details and a floating view. Keep sigil visible.",unreviewed
+M1,player.sleeves,character,"Hands, sleeves and robe hem","Keep skin and fabric gray until reunion. Test walls and reduced motion.",unreviewed
+M1,player.sigil,ui,Health and mana arcs with distinct icons,Vary both independently. Check grayscale and all camera modes.,unreviewed
+M1,valley.road,environment,"Ruined sanctuary, path, low beam and jump ledge","Teach walk, sprint, jump and crouch without magic.",unreviewed
+M1,shared.steps,sfx,"Stone, soil, wood, leaves and landing",Drive by travel and surface. Silence while hovering.,unreviewed
+M1,shared.book_audio,sfx,"Page, cover, wheel and back cues","No loop remains after Q, focus loss or travel.",unreviewed
+M2,valley.square,environment,"Angled fronts, workshop, garden bed and gate","Frame statue, keep garden stealth lane and walkable circuit.",unreviewed
+M2,valley.statue,model,"Crown, cloak and flower with separate accents","Gold, blue and red details remain readable from bench in gray scene.",unreviewed
+M2,valley.canvas,model,"Artist bench, unfinished painting, repeated star mark and brush",F targets painting separately from yellow bucket. Keep after acquisition.,unreviewed
+M2,valley.deer_motion,animation,"Idle, graze, walk, warn, charge, recover, collapse and fallen pose",Time two stamps. Body stays reachable. Reuse rig for all outcomes.,unreviewed
+M2,shared.null,vfx,"Mist, fragmented silhouette and collapse",Preserve animal outline. Reveal ordinary animal or body at clearance.,unreviewed
+M2,shared.limbo,character,"Mouse, swallow, bird and bat in suspended poses",No collision or prompt. Release environmental motion at reunion.,unreviewed
+M2,shared.potions,model,Two bottles and inventory symbols,Distinct shapes. Validate reachable pickup slots and full bag feedback.,unreviewed
+M2,shared.glyphs,ui,Eight spell glyphs and page designs,"Chroma first. Attack, defense and passive cues remain distinct.",unreviewed
+M2,shared.aim,ui,"Aim shapes, interaction label and rejected action",Check in grayscale and without sound.,unreviewed
+M2,valley.chroma,vfx,"Page lift, sample drop, impact, painted seal and color restoration wave","Test sample, miss, wrong set, success and first frame on revisit.",unreviewed
+M2,valley.audio,sfx,"Sample, transfer, bolt, wrong set, open gate and restoration",Pair each sound with its state change. No repeated reward.,unreviewed
+M2,shared.ambient,sfx,"Regional beds, live threats and restored ambience",Layer per region. Freeze environmental cues independently of threats.,unreviewed
+M2,shared.themes,music,"Exploration, danger and reunion",Test loop seams and silence before the first returning sounds. Check rights for each theme.,unreviewed
+M2,valley.memory,prop,Wooden horse with crooked flower wheel,Repeat flower motif on final spare wheel.,unreviewed
+M2,forest.entry,environment,Forest path and arrival landmark,Continue the village lane across loading. Check initial gray bark with color restored.,unreviewed
+M3,shared.combat,sfx,"Damage, heal, revival, warnings and potion use",No charge cue for rejected actions. Cancel held sounds.,unreviewed
+M3,shared.casts,vfx,"Cast origins, channels, hits, shields and recovery",Reuse across spells. Clear pooled effects and target references.,unreviewed
+M3,shared.wheel,ui,Attack and defense groups with passive indicators,"Check nine active pairs, selection feedback and low mana.",unreviewed
+M3,shared.palette,ui,"Patterned swatches, two-color mixing and painted material masks",Protect clues and test a temporary tint on an allowed surface.,unreviewed
+M4,forest.maze,environment,"Cabin, repeatable trunks and ancient tree",Hide trail marks at rest. Preserve readable routes around the horse.,unreviewed
+M4,forest.textura,vfx,"Cabin carving, page glyph, reveal marks and bark detail",Exactly one match at the tree. Reveal while held. Armor effect separate.,unreviewed
+M4,forest.horse,character,"Horse rig, ear and head warning, bolt, graze and fall",Allow bypass and reachable revival. Reuse Null presentation.,unreviewed
+M4,forest.audio,sfx,"Carving reveal, rustle, horse warning and hooves",Check hold cancellation and distinguish the warning.,unreviewed
+M4,forest.memory,prop,Wooden whistle,Place on windowsill away from the relief.,unreviewed
+M4,mountains.path,environment,"Giant, heart, quarry, cave, cliff, mine, banks and gate",Keep both routes open. Show crossing heights at overlook.,unreviewed
+M4,mountains.column,model,Repeatable column with moving collision top,"Validate rise, lower and safe reset of a three-column group.",unreviewed
+M4,mountains.terra,vfx,"Selection, projected height and relief",Show both directions and rejected changes. Surface detail preserves footing.,unreviewed
+M4,mountains.goat,character,"Goat rig, scrape, headbutt, rest and fall",Limit contact to accessible shelf. Leave mine bypass.,unreviewed
+M4,mountains.audio,sfx,"Stone slide, settle, refusal and hoof scrape",Stop movement sound on rollback.,unreviewed
+M4,mountains.memory,prop,Discarded stone ear,Inspect from the cave shelf.,unreviewed
+M4,kingdom.chapel,environment,"Hill, chapel door, seal and kneeling priest statue",Keep both cupped hands and uphill connections visible.,unreviewed
+M4,kingdom.rod,model,Reusable rod with visible endpoints,Instance across the hill. Show available links and active node.,unreviewed
+M4,kingdom.lumina,vfx,"Six rays, fade, lit seal, self heal and revival",Light routing stays distinct from healing. Restore lighting on solve.,unreviewed
+M4,kingdom.audio,sfx,"Ray transfer, exhausted light, seal and healing",Separate rod rejection from a held heal.,unreviewed
+M4,kingdom.memory,prop,Chapel chisel,Place by the threshold. Repeat the chipped star.,unreviewed
+M5,player.body,character,"Robe, full magician rig and staff attachment",Keep body gray and equipment independent until reunion. Reuse rig for both mirror runners.,unreviewed
+M5,player.motion,animation,"Walk, run, hover, jump, fall, land, crouch, slide and cast gestures",Check continuous stride during upper-body actions and curved run.,unreviewed
+M5,caverns.route,environment,"Geode, gemcutter stone, basalt, striped blue and diamond purple platforms",Show both floors during the drop. Check collision against visual edge.,unreviewed
+M5,caverns.beasts,character,"Giant, ceiling climber and tunneler","Separate silhouettes, arrival and attack motions. Form a stair, arch and passage on clearance.",unreviewed
+M5,caverns.velora,vfx,"Hover, support change, cracks, ceiling warning and translucency",Check side view at running speed and safe landing visibility.,unreviewed
+M5,caverns.audio,sfx,"Three pursuer warnings, drop, hover and capture",Stagger cues and clear all pursuit layers on capture.,unreviewed
+M5,caverns.memory,prop,Sandglass with suspended grain,Readable from either side of the safe ledge.,unreviewed
+M5,lake.shore,environment,"Moon, fisherman hut, pier, island, broken pillar and causeway",Pillar blocks light and bolts. Separate each span and collision.,unreviewed
+M5,lake.bell,model,One reflected bell and three placements,No direct duplicate. Check reflected visibility and beam target.,unreviewed
+M5,lake.specula,vfx,"Reflected page, mirror, beam, bell response and solid spans","Test occlusion, reset and restored water.",unreviewed
+M5,lake.echo,character,"Pure Null Echo cloud, wind-up, bolt and dispersal",Reuse on the stairs and as stationary city sentries. Keep separate from animal outcomes.,unreviewed
+M5,lake.audio,sfx,"Bell directions, incoming bolt, reflection and dispersal",Third bell draws attention back to shore.,unreviewed
+M5,lake.memory,prop,Fishing float,Inspect from quiet bank.,unreviewed
+M5,city.market,environment,"Two statues, lantern, fountain, stalls, iron sign, workshops and tower","Preserve overhead lanes, cover and bull diversion.",unreviewed
+M5,city.bull,character,"Bull rig, horns, turn, charge, recovery and calm stance",Read aim overhead. Survives clearance.,unreviewed
+M5,city.ignis,vfx,"Six workshop symbols, two fire slots, grate seams, bursts and lit windows",Order visible without hue. Moving hazard distinct from still flame.,unreviewed
+M5,city.audio,sfx,"Hiss, flame, ringing sign, bull warning and ignition",Warning precedes burst. Sign diversion leaves fire order intact.,unreviewed
+M5,city.memory,prop,Duty book and stool,Separate inspection from the lantern.,unreviewed
+M6,heart.stairs,environment,"Three lanes, steps, gaps, suspended leaf and dark mirror",Keep a no-shot route around reused Echoes.,unreviewed
+M6,heart.run,environment,"Curved tracks, arch, gap, prism, barrier and Heart","Both paths readable during jump, slide and slowdown.",unreviewed
+M6,heart.runners,animation,"Null variant, paired stride, point, erase and reaching poses","Same rig, distinct silhouettes. Both can jump and slide.",unreviewed
+M6,heart.aeternum,vfx,"Reunion, falling leaf, landing swallow and moving water",Reuse ancient tree. Motion persists through travel.,unreviewed
+M6,heart.painting,ui,"Canvas, tinted flower, animal layers and illustrated journey page",Preserve a mixed color in both endings and on the page. Reuse beside sanctuary and menu.,unreviewed
+M6,heart.audio,sfx,"Ascent, mirror, synchronized actions, reunion and first moving ambience",Preserve handoff timing. Prevent duplicate beds.,unreviewed
+M6,heart.memory,prop,Spare toy wheel,Match horse axle carving. Place before the stairs.,unreviewed
+M7,shared.menus,ui,"Evolving ancient tree, menu text, focus, settings, page turns and accessible icons","Verify keyboard, brightness and reduced motion. Keep Credits empty.",unreviewed
+M7,shared.atlas,ui,"Eight area sketches, completion marks, animal state and return ribbon",Check availability before and after the ending.,unreviewed
+M7,shared.menu_audio,sfx,"Focus, confirm, reject, travel and return",Respect volume and mute across restart.,unreviewed

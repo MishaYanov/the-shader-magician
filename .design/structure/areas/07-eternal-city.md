@@ -35,8 +35,10 @@ Bursts of flame erupt from street grates. Try a flicker before each burst, a qui
 
 **Working layout.** Test a single grate in the western alley and two alternating grates in the eastern arcade. Leave a stone landing between the two bursts. Let the player clear a jet with Space or wait out a burst. The broken fountain blocks a charge. Keep a way around it open even when the grates fire. The bull survives all hazards.
 
+Give the older fire a sputter and falling embers. Keep the new one steady and inactive furnaces dark. Repeat the age order on the Grimoire. Place stationary Echoes away from the hardest charges. Stagger shots to preserve a safe path. Offer designated Terra cover, Ignis, reflection and a peaceful bypass. Allow Specula to deflect directional bursts. Place two potions in safe candidate spots.
+
 ## Restoration
 
 When the tower lights, the bull becomes an ordinary living animal. The way to the Heart of Creation opens.
 
-**Working reveal.** Light the streetlamps and distant windows. Shut down the flame grates. Let the player notice that the new flames hold their shape and the tower clock still reads one minute to midnight.
+**Restored state.** Light the streetlamps and distant windows. Shut down the flame grates. Let the player notice that the new flames hold their shape and the tower clock still reads one minute to midnight.

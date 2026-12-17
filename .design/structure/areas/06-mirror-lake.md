@@ -22,6 +22,8 @@ Hold RMB to raise a magical mirror. Move the mouse to angle it. The bells appear
 2. **On the island**, the broken pillar intercepts the beam to the second bell. Walk to the island's northern tip and aim again. The far span becomes solid.
 3. **On the far span**, a chime sounds behind the magician. Turn toward the starting shore. The third bell hangs beneath the reflection of the original pier. Light it to restore the last link to the Eternal City.
 
+If the last bell is visible early, let geometry prevent the correct reflection angle until the far span. On a fall return the player to safety before resetting spans and bells. No damage. Avoid duplicate Echoes. The permanent causeway opens on success.
+
 ## One reflection too many
 
 **Working encounter.** Give the player time to aim moonlight and ring the first bell in safety. As the first span forms, a second raised hand appears beside the magician's reflection. When the player looks up, an [Echo](../nullborn.md#pure-null-creatures) hangs over the water. The figure who offered the missing page remains a separate mystery.

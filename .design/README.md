@@ -8,9 +8,9 @@ The game uses first person by default. The [Crystal Caverns](structure/controls.
 
 ## Start here
 
-Read [the story](structure/story.md) and [the world and progression rules](structure/world.md). Pick a region below for its brief. The [next design passes](next-steps.md) cover open details and playtests. The story, final area and ending notes contain spoilers.
+**[Scope 1.0 is frozen](scope-freeze.md)** as of 17 December 2026. Read [the story](structure/story.md) and [progression rules](structure/world.md). Spoilers follow in the story and ending briefs. Use the [production sequence](next-steps.md) for priorities and [milestone board](../implementation/progress/README.md) for progress.
 
-These pages describe the intended game. **Working ideas** are candidates for playtesting. **Open questions** still need a decision. Nothing here assumes an engine feature has already shipped.
+The approved design governs play. Working numbers, layouts, animation timing and implementation methods need playtesting. Reference images remain studies. The project currently targets Windows.
 
 ## The eight recoveries
 
@@ -47,6 +47,8 @@ Follow the path out of each level, cross a loading screen and arrive at the far 
 | Where are the animals, threats and safe paths? | [Encounter placement](structure/encounters.md) |
 | What happens to each creature when I clear an area? | [Nullborn and animals](structure/nullborn.md) |
 | What happens at the dark mirror? | [The finale and endings](structure/finale.md) |
+| What can the engine do and what should we delegate? | [Capability audit and builder assignments](structure/engine-audit.md) |
+| Where can we find free sounds for each cue? | [SFX sources and license checks](structure/sfx-sources.md) |
 | What hardware should we target and test? | [Player requirements and performance](structure/performance.md) |
 | What do we need to model, animate, render and record? | [Art, audio and assets](structure/assets.md) |
 

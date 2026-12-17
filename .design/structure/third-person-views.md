@@ -47,9 +47,11 @@ Approach the [dark mirror](areas/08-heart-of-creation.md) in first person. As th
 
 **Continuous runner.** Both paths carry the magicians forward from the mirror to the reunion. Space jumps and C triggers a [forward slide](controls.md#dark-mirror-camera). Keep the camera moving with their shared progress, steady through the height change. Casting and reaching never break stride.
 
-**Working controls.** Shift is unnecessary here. Scripted running leaves casting available. During a paired action, try giving LMB one obvious target, indicated by the staff turning toward it. A click acts on that target without mouse aiming. Restore normal attack input after the sequence. Erasure is a story action for Null and takes no spell slot. Keep the required sequence possible with empty mana.
+**Working controls.** Shift is unnecessary here. Scripted running leaves casting available. During opposition let the player choose by timing which target to erase. Use the gesture and inward ring to indicate the current target. Rebuilding a wrongly erased span demonstrates the rule. Restore normal attack input after the sequence. Erasure is a story action for Null and takes no spell slot. Keep the required sequence possible with empty mana.
 
 ## The mirror sequence
+
+Reuse one skeleton for the gray, bent-hat player and the full-color original. Keep a scripted partner timeline. Include the [seven shader demonstrations and opposition beat](areas/08-heart-of-creation.md#working-obstacle-sequence) among the following animation tests.
 
 | Moment | Original on the upper path | Player on the lower path |
 | --- | --- | --- |

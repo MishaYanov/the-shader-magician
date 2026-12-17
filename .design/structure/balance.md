@@ -27,15 +27,15 @@ Use the [recovery table](resources.md#working-balance-values). Start with 100 HP
 
 **Aim and costs.** Identify a valid puzzle target under the crosshair before charging for a combat cast. Allow puzzle interactions at zero mana. A launched combat projectile costs mana even if it misses. A blocked input spends nothing. Keep the [sprint restriction](controls.md#sprinting-and-casting) for every active cast.
 
-- **Chroma.** Keep the sampled color through a miss or spell swap. A bucket replaces the sample. A seal accepts the color and clears the sample. Try repainting before the third seal triggers the [whole puzzle check](world.md#failure-and-retry). A stray shot can wound the deer, so use a fresh press for each bolt.
-- **Textura and Specula.** Without enough mana for the hit, the player takes the normal hit. Markings and reflected moonlight remain available. Armor covers ordinary physical attacks. Fire grates, falls and captures by the bull or cavern beasts bypass it.
+- **Chroma.** Keep the sampled color through a miss or spell swap. A bucket replaces the sample. A seal accepts the color and clears the sample. Try repainting before the third seal triggers the [whole puzzle check](world.md#failure-and-retry). An intercepted puzzle or cosmetic shot never damages the deer. Require a fresh, deliberately targeted press for each combat bolt.
+- **Textura and Specula.** Without enough mana for the hit, the player takes the normal hit. Markings and reflected moonlight remain available. Armor covers ordinary physical attacks. Textura cannot stop fire, falls or captures. Specula can deflect a directional burst for the same proposed 10 mana as a bolt.
 - **Terra.** Only push across safe, walkable ground. Stop short of hazards and ledges. A free column cast cannot double as a combat eruption. The bull and cavern beasts ignore knockback.
-- **Lumina.** Aimed chapel rods take priority, then a valid corpse, then self-healing. Give an invalid rod feedback without healing by accident. Interrupt a channel on damage, sprint, journal or wheel use. Charge only for a completed heal. Ignore a self-heal at full HP.
+- **Lumina.** Aimed chapel rods take priority, then a valid corpse, then self-healing. Give an invalid rod feedback without healing by accident. Interrupt a channel on damage, sprint, journal or wheel use. Charge only for a completed heal. At full HP keep free illumination without charging a heal.
 - **Late combat.** Try the [Echo encounters](#pure-null-encounters) for Specula and Ignis. Free sign and workshop casts deal no splash damage. A workshop cast still alerts the bull to the casting position. An iron sign leaves the two workshop fires unchanged.
 
 ## Ordinary Nullborn
 
-Use the [shared behavior](nullborn.md#proposed-behavior-and-locomotion). The horse and goat are candidates pending the farm pack check. Use the HP values internally. Show the damage on the creature.
+Use the [shared behavior](nullborn.md#proposed-behavior-and-locomotion). Check the horse and goat rigs against the farm pack. Use the HP values internally. Show the damage on the creature.
 
 | Encounter | HP | Chroma hits | Damage | With Textura | Warning | Attack travel | Recovery |
 | --- | ---: | ---: | ---: | ---: | ---: | --- | ---: |
@@ -49,12 +49,13 @@ Use the [shared behavior](nullborn.md#proposed-behavior-and-locomotion). The hor
 
 ## Pure Null encounters
 
-**Proposed values.** Use the same [Echo](nullborn.md#pure-null-creatures) with 30 HP in both scenes. Three Chroma hits, one accurate return of its own bolt or one Ignis hit will disperse it. Keep the player's health and mana visible on the book. Echoes have no animal outcome.
+**Proposed values.** Use the same [Echo](nullborn.md#pure-null-creatures) with 30 HP at the lake, in the city and on the stairs. Three Chroma hits, one accurate return of its own bolt or one Ignis hit will disperse it. Keep the player's health and mana visible on the book. Echoes have no animal outcome.
 
 | Encounter | Warning and attack | Player response |
 | --- | --- | --- |
 | Mirror Lake | 1.2 s wind-up. Fire from about 8 m away at 6 m/s. A hit costs 15 HP. | A frontal Specula catch costs 10 mana. Within 15 degrees of the sender, guide the return through its ring. Elsewhere use the aimed reflection direction. An incoming miss costs nothing. |
-| Proposed Heart stairs | Give at least 1.5 s to see a rushing Echo. Contact costs 15 HP once and the Echo passes. | A free scripted Ignis shot deals 30 damage to the first Echo in the chosen lane. Try a 0.4 s interval. A lateral jump takes 0.35 s. |
+| City | Use stationary Echoes in side streets. Delay shots during a charge if no safe route remains. | Ignis, Specula, designated Terra cover or a quiet bypass. |
+| Heart stairs | Give at least 1.5 s to see a rushing Echo. Contact costs 15 HP once and the Echo passes. | A free scripted Ignis shot deals 30 damage to the first Echo in the chosen lane. Try a 0.4 s interval. A lateral jump takes 0.35 s. |
 
 At the lake, keep the sender still for at least 3 seconds after launch or until the returned bolt passes, whichever comes later. At the proposed distance a round trip takes about 2.67 seconds. Stagger the pair's launches by at least 3.5 seconds. Keep shots clear of the bell aiming areas and give each bolt a visible path past the player at walking speed. At zero mana the player can sidestep or take cover. The first reflection becomes affordable after about 2.22 seconds of uninterrupted regeneration at the lake.
 
@@ -67,7 +68,7 @@ On the stairs, keep the free shot specific to this sequence. It spends no mana, 
 | Cavern giant | Start 8 m back. Pace mandatory walking stretches at 3.2 m/s and sprint stretches at 6.8 m/s. | Keep a lead by choosing the right movement state. Set the pace by route section. Check the size of the lead after long sprints so the giant stays in view. |
 | Ceiling climber | Mark a fixed spot 1.4 s before striking. | Walk out of the marked area. |
 | Tunneler | Warn for 1.2 s before breaching. | Leave the cracked strip. Keep the required landing clear. |
-| City bull | Test a direct catch as fatal. Wind up for 1.5 s, charge at 9 m/s and recover for 2.5 s. | Ring a sign before launch or get behind cover. Allow one redirect per wind-up without extending the timer. |
+| City bull | A direct catch is fatal. Wind up for 1.5 s, charge at 9 m/s and recover for 2.5 s. | Ring a sign before launch or get behind cover. Allow one redirect per wind-up without extending the timer. |
 | Flame grate | 20 damage. Warn for 0.8 s, burn for 0.6 s, then stay safe for 2 s. | Wait or jump across. Hover alone provides no protection. |
 | Dark mirror | 0.25× speed and 1.5 real seconds per paired action. No mana payment. | Read the partner's hands, clear the clamp, then erase the barrier. A missed cast can come around again while both keep running. |
 

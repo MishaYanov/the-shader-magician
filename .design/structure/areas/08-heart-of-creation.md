@@ -2,7 +2,7 @@
 
 [Design index](../../README.md) · [World map](../world.md#working-map) · [Aeternum](../spells.md#aeternum)
 
-**Aeternum** · Passive · environmental time · Working visit budget of 15 minutes
+**Aeternum** · Passive · environmental time · Working visit budget of 20 minutes including the ending
 
 ## Approach
 
@@ -10,7 +10,7 @@ The tower opens the path out of the Eternal City. After loading, arrive at the f
 
 ## The three-lane ascent
 
-**Working idea · 24 seconds.** After the [last chance to revisit earlier levels](../finale.md#working-ending-check), cross the first step to begin an automatic first-person run. Keep the dark mirror centered above three parallel flights of stairs. The magician has all seven earlier shaders. Aeternum still belongs to the reunion.
+**Target · 24 seconds.** After the [last chance to revisit earlier levels](../finale.md#working-ending-check), press F at the first step to begin an automatic first-person run. Keep the dark mirror centered above three parallel flights of stairs. The magician has all seven earlier shaders. Aeternum still belongs to the reunion.
 
 | Time | What the player sees and does |
 | --- | --- |
@@ -47,6 +47,12 @@ At the mirror, switch to a [continuous 2.5D runner](../controls.md#dark-mirror-c
 
 ## Working obstacle sequence
 
+Target two to three minutes for a successful mirror run. Use the same character rig and a scripted partner. After synchronization and divergence, enter opposition. Erasing the original's bridge makes him rebuild it. Players must recognize their ability and erase what blocks him instead.
+
+Show all seven earlier shaders within these phases. Chroma paints the shared mark, Textura reveals a hidden obstruction, Terra raises the prism, Lumina lights the route, Velora glides across crystal, Specula turns the light and Ignis opens the passage. These are suggested beats, timed to the partner's gestures. Keep the player's actions to jump, slide, contextual erasure and the shared reach.
+
+Use a shader glyph at the original's staff, the familiar fracture on a removable obstacle and an inward particle ring for timing. No input banners. Give distinct targets to the erase actions.
+
 Try slowing the run to 0.25× for the handoff. The original raises a prism with Terra while Null clears the obstruction in its path. Once the prism is aligned, the original casts Ignis. Null must erase the barrier before the fireball hits it. Show the fireball and the barrier in the same view so the player can judge when to act.
 
 This slowdown gives the player time to react. The world's environmental motion remains frozen. Both runners keep moving throughout the casts, even at quarter speed.
@@ -57,8 +63,6 @@ See the [mirror sequence](../third-person-views.md#the-mirror-sequence) for a pr
 
 The paths converge. Both magicians reach for the Heart together in mid-stride. Their [reunion](../finale.md#the-reunion) unlocks Aeternum automatically. Water, plants and flames begin moving. This is the climax. Leave the player free to take in the result. Both endings share this moment. Try showing the wind through the [ancient tree](../finale.md#the-ancient-tree) before the [playable epilogue](../finale.md#one-last-cast) at the artist’s bench.
 
-## Open playtest questions
+## Recovery checks
 
-- Can players follow their own runner as the paths curve and recognize the other magician's independent action?
-- Which obstacles best communicate when to wait, when to act and when both must act together? Test the slowdown, gesture, timing window and need for dialogue.
-- Which missed actions can the pair recover from while running, and which end the attempt? Can the player recognize the [proposed last chance for revival](../finale.md#working-ending-check) before crossing into the run?
+Missed spell timing returns on another rotation without stopping. Fatal errors return to the stairs and reopen travel. Verify a no-shot ascent, an incorrect erasure and recognition of the lower runner without labels. Save at reunion even when the next shot is skipped. Resume the flower directly after quitting.

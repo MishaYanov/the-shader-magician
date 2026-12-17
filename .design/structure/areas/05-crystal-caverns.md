@@ -49,10 +49,12 @@ Cracks spread across a marked stretch of road before the tunneler breaks through
 - Stagger the ceiling strike and ground breach. Keep required landings and the final drop clear. Test that a player at walking speed can escape each warning without the giant cutting off the only route.
 - On retry, check that earlier progress and animal outcomes survive without an ending penalty.
 - Give the player wide basalt landings and a view of the shelf below. Test the drop at different speeds. It should need no precise jump or midair switch.
-- Test the [proposed free sprint](../balance.md#spells) with empty mana and no potions. Check that a state change inside a wall cannot trap the magician.
+- Test the [free hover](../balance.md#spells) with empty mana and no potions. Check that a state change inside a wall cannot trap the magician.
 - For an unintended fall, test a lower basalt landing the player can reach while still being chased. Keep the deliberate drop distinct from a missed bridge. A full restart always returns to the entrance.
 - Try parallel stripes on blue crystal and diamonds on purple. Test the route in grayscale. Telegraph pursuit through sound and visible movement.
 
-## Open questions
+## Pace and return route
 
-Time the longer route with and without a retry against the 15-minute visit budget. How much lead does the player need for the walking segments? What do the beasts look like, and what changes on a return visit?
+Target a successful three-minute chase, roughly 45, 60 and 75 seconds across the sections. Allow the rest of the visit for safe practice, exploration and retries. Opening Q keeps the current crystal support until fresh movement input. The pursuit continues.
+
+As translucency returns the giant settles into boulder stairs out of the lower shelf, the climber becomes a natural arch and the tunneler leaves an underground passage. Verify traversal in both directions without a chase.

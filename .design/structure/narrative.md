@@ -30,7 +30,7 @@ This is the magician's interpretation of a memory cut short. Keep the sleeve vis
 
 ### Forgotten Forest
 
-**7 seconds.** Drift above a fork just far enough to see three paths disappear into identical smooth trunks. Settle at the woodcarver's cabin. Two nearly identical figures stand side by side on the doorpost. One has a little line beside his eye. Give control back facing the relief that holds Textura. Keep the route markings hidden until the player casts.
+**7 seconds.** Drift above a fork just far enough to see three paths disappear into identical smooth trunks. Settle at the woodcarver's cabin. Two carved figures share the same crooked star. Give control back facing the relief that holds Textura. Keep the route markings hidden until the player casts.
 
 ### Hollow Mountains
 
@@ -38,7 +38,7 @@ This is the magician's interpretation of a memory cut short. Keep the sleeve vis
 
 ### Sunless Kingdom
 
-**7 seconds.** Begin at the sealed chapel high on the hill. Sweep down across the scattered rods, keeping several branches visible together. At the foot of the hill, the light in the kneeling priest's cupped hands illuminates his face. His gaze goes straight to the magician's hands. End at a respectful distance. Let the player approach for Lumina.
+**7 seconds.** Begin at the sealed chapel high on the hill. Sweep down across the scattered rods, keeping several branches visible together. At the foot of the hill, the light in a kneeling stone priest's hands catches the carved face. The same little star is cut into its plinth. End at a respectful distance. Let the player approach for Lumina.
 
 ### Crystal Caverns
 
@@ -58,29 +58,27 @@ This is the magician's interpretation of a memory cut short. Keep the sleeve vis
 
 ## Memories under the spells
 
-Put each entry below the spell's practical instructions when its page becomes readable. The headings below identify the pages. The text under them belongs to the magician. Leave Textura's reference carving visible beside its instructions. Let the player choose when to read with Q.
+Put one short handwritten observation beneath each spell's practical diagram. Keep the page optional and the tone curious. Use the same handwriting on workshop notes and map annotations.
 
 ### Chroma
 
-> The artist complained that the deer would never stand still long enough to paint.
->
-> I remember finding that amusing.
+> I painted the deer a hundred times. It never stood still. I could have made it stand still. I'm glad I didn't.
 
 ### Textura
 
-> Every winter the woodcarver added a line beside my eye. Last winter I asked him to take one away.
+> I tried to carve the same tree twice. Even the trees could tell which one I did first.
 
 ### Terra
 
-> I sealed the hollow in the giant's chest while the sculptor slept. In the morning she handed me a chisel. We spent the whole day putting it back.
+> I originally made these mountains considerably taller. The view was excellent. Getting there was rather inconvenient.
 
 ### Lumina
 
-> The priest was delighted that I'd given his old hound another summer. All I could think about was autumn.
+> I carved the hands first. It took me all afternoon to make the light sit still in them.
 
 ### Velora
 
-> I learned to cross the cavern between two strokes of the chapel bell. Then I tried to stay between them.
+> My boots finally stopped squeaking. Admittedly, they haven't touched the floor in some time.
 
 ### Specula
 
@@ -88,38 +86,30 @@ Put each entry below the spell's practical instructions when its page becomes re
 
 ### Ignis
 
-> I promised the lamplighter a flame that would burn forever. He wanted to know what he was supposed to do tomorrow.
+> Six workshops, two fires. If I build another town, I'm starting with a bigger stove.
 
 ### Aeternum
 
-*Reveal only after the reunion, before the return to the artist's bench.*
+*Reveal only after reunion.*
 
-> I remember both sides of the glass now.
->
-> I wrote Null to spare us the grief of losing what we love. When the spell began to erase me, I split myself in two.
->
-> The magician stayed behind the glass. I was Null, the one who woke among the ruins.
-
-*The memory also restores the [missing moment](#the-missing-moment) inside the front cover.*
+> Now I remember both sides of the glass. I was Null. And I seem to have left the clock running.
 
 ## Eight ordinary things
 
-**Design decision.** Place one optional object in each region. [Inspect it with F](interaction.md#inspecting-objects) for one sentence in the magician's voice. The objects and lines below are drafts. The story still works if the player walks past all eight.
+One optional F inspection per region. Let the player walk away or inspect again. No rewards, counter or objective. Reuse nearby props and place each away from required actions.
 
-| Region | Object and placement | The magician's thought |
+| Region | Object and placement | Handwritten thought |
 | --- | --- | --- |
-| Colorless Valley | A wooden horse on wheels beside a cottage door on the way into the courtyard | *I offered to fix the wobble, but she said that was how he galloped.* |
-| Forgotten Forest | A wooden whistle on the woodcarver's windowsill, around the corner from the relief | *The boy I carved this for has a longer beard than I do now.* |
-| Hollow Mountains | A discarded stone ear on a shelf just inside the Sculptor's Cave | *She kept this one because it was the first that looked like it was listening.* |
-| Sunless Kingdom | A dented dog bowl on the chapel threshold, away from the light rods | *He could barely climb the hill by then, until he heard this bowl touch the ground.* |
-| Crystal Caverns | A sandglass on the last safe basalt ledge before the chase, with one grain suspended in its neck | *I wish I could tell you how proud I was the day I got it to stop.* |
-| Mirror Lake | A cork fishing float hanging from a hook outside the fisherman's hut, on the quiet shore | *I remember watching this little red float from underneath.* |
-| Eternal City | The lamplighter's duty book on a stool inside the safe gate alcove, clear of the ember | *In my handwriting, across tomorrow's rounds, someone has written “You can sleep in.”* |
-| Heart of Creation | A perfectly round wooden toy wheel on the low wall beside the stairs, away from the first step | *I made her a new wheel anyway.* |
+| Valley | Wooden horse beside a cottage | I carved the wheels by eye. You can tell. |
+| Forest | Whistle on the cabin sill | A fine whistle. The horse disagrees. |
+| Mountains | Stone ear on the cave shelf | A spare, in case the giant mishears me. |
+| Kingdom | Chisel beside the chapel threshold | I chipped the last point of the star. Again. |
+| Caverns | Sandglass on the safe ledge | One grain to go. |
+| Lake | Fishing float by the hut | I made this one much too attractive to the ducks. |
+| City | Duty book on a stool | My own handwriting. Apparently I have tomorrow off. |
+| Heart | Spare wheel near the stairs | Perfectly round. I rather like the wobble now. |
 
-**The wheel.** Give the horse's crooked wheel and the spare the same little flower carved around the axle hole. Make the spare small enough to belong to a toy. The child loved the very thing the magician wanted to fix. Let that thought sit with the player as they approach the mirror. Leave the horse wobbling in the child's memory on both ending routes.
-
-Keep the bowl separate from any animal outcome. The hound belongs to the magician's past. Keep the sandglass, float and duty book legible through the inspection line alone, including in the side and overhead views. No additional cutscene is needed.
+Match the flower around the axle of the toy and spare wheel. Keep the sandglass and book readable in side and overhead views.
 
 ## The missing moment
 
@@ -135,7 +125,7 @@ After the player finishes [the painting](finale.md#one-last-cast), append the ap
 
 ## Playback and first playtest
 
-- Try one short in-engine camera move per arrival, with a cut to the entrance when needed. The proposed first-visit sequences total about 70 seconds. No spoken narration is required.
+- Try one short in-engine camera move per arrival, with a cut to the entrance when needed. The proposed first-visit sequences total about 70 seconds. Use no voice acting. During each regional recovery, let the glyph travel to its page and the equipment respond in about two seconds in the current view. Keep arrivals short, transitions skippable and discovery spots safe.
 - Show each arrival once on first entry. Press E to skip a cutscene. Go straight to the same safe starting view on death, Reset Level, Continue or teleport. A skip grants no spell, solves no puzzle and triggers no chase. Preserve the [entrance checkpoint](world.md#saves-and-checkpoints).
 - With reduced camera motion, use fixed views and cuts. Test each arrival without sound. The player should be able to point out the first landmark and still have a puzzle to solve.
 - Test one run with the book closed except for required clues. Can the player connect the hand at the Heart to the moment in the sanctuary? On a reading run, ask when the player first suspected who wrote Null.

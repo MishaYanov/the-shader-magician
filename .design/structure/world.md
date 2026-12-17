@@ -29,22 +29,18 @@ For example, beyond the village gate the lane narrows between the trees. After l
 
 Teleport to previously visited maps for exploration and [animal revival](nullborn.md#rules-for-restoration). Teleportation cannot unlock a new level or bypass a puzzle.
 
-**Working idea.** Use the [Grimoire map](interaction.md#the-grimoire-map) from a restored region or the foot of the Heart's stairs before the ascent. Arrive at a restored region's entrance. A ribbon offers a direct return to the furthest entrance reached on foot.
+Use the [Grimoire map](interaction.md#the-grimoire-map) from a restored region or the foot of the Heart's stairs before the ascent. Arrive at a restored region's entrance. A ribbon offers a direct return to the furthest entrance reached on foot.
 
 ## Saves and checkpoints
 
-Each level has one checkpoint at its entrance. Death, a full retry and [Continue](menu.md#main-menu) start at a level entrance. There are no mid-level checkpoints. Picking up a shader, solving a puzzle, joining a new chase section or reaching the dark mirror never moves the restart point.
+One physical restart point per region, at its entrance. A **save** changes which facts survive. It never moves the entrance to the place the player is standing.
 
-**Death teleports the magician straight to the level entrance.** Skip the arrival cutscene and give control back immediately in the level’s usual view. Restore the entrance checkpoint. HP, mana, potion inventory and available pickups return to their saved values. Reset unfinished puzzles and return enemies to their checkpoint positions and health. Spells found since entry must be rediscovered. Preserve previously completed levels and the animal outcomes recorded at entry. There are no manual saves, limited lives or additional death penalties.
-
-- Start the valley at the ruined sanctuary. If the magician dies in the garden, find Chroma again at the bench. The deer is alive again for this attempt.
-- A puzzle can reset in place during a live attempt. Running the chapel light dry returns it to the first rod and leaves the player on the hill.
-- The [cavern chase](areas/05-crystal-caverns.md#the-chase) has one exception. Once the player has found Velora, a chase restart grants Velora and full mana at the same cavern entrance. The giant starts alone again.
-- A full retry at the Heart starts at the foot of the stairs, including after the camera has changed.
-
-**Working save policy.** Save the campaign on entering a level. During the campaign, keep the furthest unlocked entrance as the Continue destination during optional visits. After the final painting, try the [restored world](finale.md#after-the-credits) with Continue at the sanctuary first and the most recently visited entrance thereafter. Carry forward learned spells, cleared levels, opened shortcuts and each animal's location and life state. Record revivals on the next map transition. Test leaving the game during a visit and explain any progress that would be lost.
-
-**Working retry rule.** Keep teleportation locked during unfinished puzzles. Quitting discards changes since the last entrance save. Test [quitting before and after a revival trip](interaction.md#save-and-retry-checks) and the [last chance to return](finale.md#working-ending-check).
+- Save on every successful arrival, region restoration, animal revival, reunion and final painting. Commit learned abilities, outcomes, locations, shortcuts, resources, equipment, inventory and pickup placements and collection flags together. Refill HP and mana only on a region's first arrival. Keep the bag intact.
+- Discovering a pigment permanently records its swatch. Preserve this independently of the retry state. Painting ordinary scenery or animals never changes the underlying puzzle or saved materials. Discard cosmetic paint on departure.
+- Death and Reset Level restore the latest saved facts at this visit's entrance. Skip the intro and give control back in the usual view, aiming for under two seconds with a brief Null dissolve. Before the first Valley clear, dying loses Chroma. After clearance, color, Chroma and the deer's outcome survive.
+- After Velora is found, chase capture restarts the caverns with Velora and full mana, the giant alone and no additional checkpoint.
+- Campaign Continue starts at the furthest entrance reached on foot, using all committed changes from detours. Lock teleportation during unfinished puzzles and active runs. Death on a detour retries its local entrance. Neither retry nor Continue replays an intro.
+- At reunion, permanently lock animal outcomes, restore motion and save the pending painting. Resume the safe canvas sequence until the flower is saved. [Post-game travel](finale.md#the-restored-world) begins at the sanctuary. No manual saves or limited lives.
 
 ## Failure and retry
 
@@ -52,7 +48,7 @@ A failed puzzle resets locally. Keep the shader, inventory, enemy state and anim
 
 | Encounter | What resets |
 | --- | --- |
-| Valley colors | Reset the seal puzzle. Try checking the set when all three are painted, then clear a failed set and the held sample. A missed shot alone is harmless to puzzle progress. |
+| Valley colors | Reset the seal puzzle. Check the set when all three are painted, then clear a failed set and the held sample. A missed shot alone is harmless to puzzle progress. |
 | Forest tree | Clear the incorrect choice at the trunk. Keep the reference in the book and let the player try again at the tree. |
 | Mountain bridge | Restore the starting heights of the current crossing. Put the player on the safe bank before moving any supporting stone. Reversible casts remain available. |
 | Chapel | Return the light to A with six rays when the budget runs out. Leave the magician on the hill. |
@@ -60,7 +56,7 @@ A failed puzzle resets locally. Keep the shader, inventory, enemy state and anim
 | Cavern chase and city bull | Being caught means death. Return to the entrance. Keep the cavern exception above. A rejected workshop cast is recoverable while the bull is still pursuing. |
 | Stair run and mirror fight | A failed run resets to the foot of the stairs, the Heart's sole checkpoint. Clear both sequences and return to first person. There is no death scene. A miss the player can still recover from in motion can stay in play. |
 
-**Working details.** Test the specific failure triggers separately from the reset locations. Try a fall into the lake or off the puzzle bridge as a local reset. An unrelated lethal attack still uses the death rule. Try a direct charge catching the player as fatal even through Textura. Keep flame bursts as ordinary damage.
+Use F at an applicable physical reset object. Puzzle falls reset locally on safe ground without damage. A bull catch is fatal even through Textura. Flame jets deal ordinary damage unless avoided or deflected. A failed cast during the mirror run can repeat in motion. After a fatal failure the Atlas reopens at the foot.
 
 ## Regional progress
 
@@ -69,15 +65,15 @@ A failed puzzle resets locally. Keep the shader, inventory, enemy state and anim
 | A new region opens | Increase mana recovery once. Retries and teleports grant no extra increase. |
 | The player recovers its shader | Add one book entry and grant one active ability or passive change. |
 | The player solves the regional puzzle | Restore the area, reveal animal outcomes and open the path to the next level or the ending. |
-| The player revisits a cleared region | Preserve its restoration, shortcuts and animal outcomes. Lumina can revive dead animals here. |
+| The player revisits a cleared region before reunion | Preserve its restoration, shortcuts and animal outcomes. Lumina can revive dead animals here before reunion. |
 
-**Working idea.** Count the first arrival at each level entrance for mana recovery. The starting valley counts as the first region in the [working balance table](resources.md).
+Count the first arrival at each level entrance for mana recovery. The starting valley counts as the first region in the [working balance table](resources.md).
 
 ## What changes where?
 
 **One world feature per shader.** Start each feature disabled. Finding the shader gives the player its ability. Success in the region switches its feature on across the world. Apply all earned features together on arrival, including on a visit to an earlier region. Derive them from the completed regions in the active campaign. The local puzzle, shortcuts and animal outcomes still belong to their own region.
 
-**Proposed visual assignments**
+**Global visual assignments**
 
 | Success | Global change | At the ancient tree |
 | --- | --- | --- |
@@ -96,14 +92,14 @@ Keep puzzle cues, movement, combat, living creatures and hazards functional thro
 
 | Stretch | Minutes |
 | --- | ---: |
-| Sanctuary and valley | 15 |
-| Forest and mountains | 30 |
+| Sanctuary and Valley | 15 |
+| Forest | 10 |
+| Mountains | 15 |
 | Kingdom | 20 |
-| Caverns and lake | 35 |
-| City and heart | 30 |
-| Mirror encounter and ending | 15 |
-| Main route | **145** |
+| Caverns | 15 |
+| Lake | 20 |
+| City | 15 |
+| Heart including mirror and painting | 20 |
+| Main journey | **130** |
 
-Budget another 30–45 minutes for optional exploration and resurrection. The long end reaches 190 minutes. To fit a completion run into three hours, aim for 35 minutes or less of extra travel and activities.
-
-Include path walks, loading screens and likely retries when timing the route. Test a run that avoids all kills and a return trip to revive earlier victims. The working scope excludes experience levels, loot grinding and crafting.
+Count paths, page turns during loading and typical retries. Optional exploration and revival add 30–45 minutes, for 160–175 minutes total. Peaceful post-game has no time limit. Keep a safe pause in the route near each discovery and restoration without forcing a wait.

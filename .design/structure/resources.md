@@ -4,7 +4,7 @@
 
 ## Progression rules
 
-Mana returns slowly from the start. Each newly opened region increases the recovery rate once. Revisits, retries and repeated gate interactions must never stack the increase.
+First arrival at each new region fills HP and mana. Carry the bag forward. Never refill on a return trip. Mana returns slowly from the start. Each newly opened region increases the recovery rate once. Revisits, retries and repeated gate interactions must never stack the increase.
 
 Health starts without passive regeneration. Recovering Lumina grants slow health regeneration, once. Further regions only improve mana recovery. Lumina's active healing and animal revival remain separate from this passive benefit.
 
@@ -16,15 +16,15 @@ Scatter health and mana potions randomly around levels that contain killable mon
 | --- | --- |
 | Colorless Valley | Eligible because of the deer in the garden. |
 | Crystal Caverns | No potions. All pursuers are unkillable. Test the entire escape with empty inventory. |
-| Eternal City | No potions while the invulnerable bull is the only enemy. |
+| Eternal City | Eligible because stationary Echoes can be dispersed. Choose quiet spots reachable without a kill. |
 | Mirror Lake | Eligible because the Echoes can be destroyed. Choose reachable spots on the shore or island away from the firing lanes. |
-| Heart of Creation | If the Echo ascent is adopted, use the safe area at the foot of the stairs for any pickups. Keep the lane run clear. |
-| Forgotten Forest and Hollow Mountains | Eligible with the proposed horse and goat. Test [pickup spots](encounters.md#potion-candidates) on the peaceful routes. |
+| Heart of Creation | Use the safe area at the foot of the stairs for any pickups. Keep the lane run clear. |
+| Forgotten Forest and Hollow Mountains | Eligible with the horse and goat. Test [pickup spots](encounters.md#potion-candidates) on the peaceful routes. |
 | Sunless Kingdom | No pickups on the quiet chapel hill. Small animals in limbo never qualify a region. |
 
-The rule governs pickups. Whether a potion carried in from a previous level can be used is still open.
+The rule governs placement. Use carried potions with 1 and 2 when gameplay owns the shortcuts. No required action depends on carrying one.
 
-**Working idea.** Randomly choose from reachable spots when the level is first entered. Keep that selection stable for the run. Check that a teleport cannot duplicate a pickup and a peaceful route can reach it. Decide how many of each type to place. On death, [restore the checkpoint](world.md#saves-and-checkpoints) for both inventory and collected pickups. Test picking up one potion, drinking another and dying. Both the bag and the ground should match level entry.
+Randomly choose from reachable spots when the level is first entered. Keep that selection stable for the run. Check that a teleport cannot duplicate a pickup and a peaceful route can reach it. Decide how many of each type to place. On death, [restore the checkpoint](world.md#saves-and-checkpoints) for both inventory and collected pickups. Test picking up one potion, drinking another and dying. Both the bag and ground match the last permanent save. Repeat after a clear and after revival to exclude refunds.
 
 ## Working balance values
 

@@ -13,27 +13,34 @@ The magician holds a wooden staff in his **right hand**. The staff shows both [e
 | Attack | LMB | The color of the crystal at the tip identifies the attack. |
 | Defense | RMB | An aura around the wooden shaft identifies the defense. |
 
-The shaft stays bare until the player equips a first defense. Use the E wheel to change either spell independently. Changing the attack updates only the crystal. Changing the defense updates only the aura.
+The shaft stays bare until the first defense. Use E to change either slot independently. The crystal's outer facets identify the attack. Its center displays sampled paint, with the matching brush pattern independent of hue. [Spell shapes](assets.md#equipment-and-glyphs) distinguish equipment in grayscale.
 
 ## Q · Magic book
 
-In every camera view, press Q to open the Grimoire and enter [journal mode](controls.md#journal-mode). All controls now belong to the book. Find a quiet moment to read. The world continues at normal speed, including enemies and hazards. Press Q again to close the book immediately.
+Q opens a live journal in every view. It takes exclusive input while threats advance and scripted slowdowns keep their intended rate. Q or Esc closes it. Reopen on the last page. A folded corner marks new content. Discovery restores one spell page in about two seconds without forcing it open. Restoration changes the whole book.
 
-The pages start scrambled. Each unlocked spell has its own readable page.
-
-Lead with what the spell does, how to use it and what it changes in the world. Under that guidance, give the magician a short memory in his own voice, written in the first person. Read the [draft memories](narrative.md#memories-under-the-spells) and the [front-cover inscription](narrative.md#opening-in-the-ruined-sanctuary). Keep the entries available for later reading. Unlocking a spell never forces the book open.
-
-**Working page layout.** Try reopening to the last page so players can pick up where they left off.
-
-| Page | What the player can learn |
+| Ribbon | Contents |
 | --- | --- |
-| Grimoire | Recovered shader, casting input, passive effect and environmental use |
-| Inventory | Potion counts and what each potion restores |
-| Map | Current and cleared levels, local shortcuts and a proposed [illustrated travel map with a return ribbon](interaction.md#the-grimoire-map) |
-| Clues | Discovered inscriptions and puzzle clues |
-| Progress | Mana recovery, Lumina's healing unlock and animal recovery by region |
+| Spells | Input, ability, environmental use and a [short memory](narrative.md#memories-under-the-spells) |
+| Palette | Permanent pigment swatches and a small two-color mixing area |
+| Sketches | Automatic tracings of discovered inscriptions for comparison |
+| Atlas | Area sketches, shortcuts, travel, return ribbon and animal recovery |
+| Inventory | Potion counts, effects, mana recovery and passive healing |
 
-Let the illustrations gain color, texture and motion as the world does.
+| Success | Change to the same book |
+| --- | --- |
+| Chroma | Color the illustrations. |
+| Textura | Reveal leather grain and paper fibers. |
+| Terra | Raise the embossed ornament. |
+| Lumina | Illuminate the inscriptions. |
+| Velora | Make the gems translucent. |
+| Specula | Add mirrored metal corners. |
+| Ignis | Light the runes along the spine. |
+| Aeternum | Set the illustrations moving. |
+
+## Final page
+
+On completion draw the journey map with eight restored glyphs, the animals that survived, the exact chosen flower and the journey duration. Keep the time fixed while exploring after the ending. No ranking, kill count or collectible total.
 
 ## Discovering the rules
 
@@ -62,20 +69,14 @@ Acquiring Textura automatically copies the original carving from the woodcarver'
 
 ## Hold E · Spell wheel
 
-Slow game time to one quarter while the player chooses a spell. Put Chroma, Terra and Ignis on the attack side. Put Textura, Lumina and Specula on the defense side. Releasing E changes only the selected side. Show Velora and Aeternum as passive unlocks outside the selectable wedges.
+Hold E for a magical circle projected from the staff at quarter speed. Three attack glyphs on the right, three defenses on the left, active pair lit. Keep undiscovered glyphs scrambled. Velora and Aeternum decorate the circle outside the wedges. On release change only the selected slot. Releasing at center or pressing Esc keeps the existing pair.
 
 ## Working HUD
 
-**Sigil study.** Try a red left semicircle with a heart for health and a blue right semicircle with a crystal for mana. As each resource falls, its fill drains down its own arc. Keep both icons visible even when empty and check the levels in grayscale. Keep potion counts on the inventory page and the equipped spells on the staff.
+Keep the closed cover readable in hand and floating at lower left in the other views. Test that it never hides a landing, charge, grate or runner. Use one center sigil, left red heart and right blue mana crystal. Keep symbols visible at zero. Below 25% HP the heart beats visibly. Damage briefly fractures the ring. Low mana dims the staff and an unaffordable cast sparks weakly. Avoid flashing screens and permanent vignettes.
 
-**Floating placement to test.** Try the closed book near the lower left, with the cover facing the camera. Keep the next cavern landing, the bull's charge, flame warnings and both runners' paths clear.
+Two miniature bottles on the spine show stock by fill. Briefly show a count on pickup or use. Overhead in the city, mirror the two fires on the cover. Oldest on the left sputters, newest on the right burns steadily.
 
-Check that the cover and both staff cues stay readable in each camera view. Keep enemy health bars and damage numbers off the screen. Let players read [damage on the creature itself](nullborn.md#damage-cues). Give targets clear feedback when a cast can restore a surface or revive an animal. Use distinct shapes alongside color.
+## Aim feedback
 
-For the [Eternal City](areas/07-eternal-city.md), try two small furnace symbols in the same order as the active fires. The left symbol is the oldest. When a third furnace lights, the right symbol slides left and the new symbol appears on the right. Keep the middle of the view clear for jumps and the bull's charge.
-
-## Open questions
-
-- How does the player cancel a wheel choice?
-- When should animal counts appear? Early counts could spoil the first reveal. Consider revealing them with Lumina.
-- How does someone find the last corpse without searching the entire map?
+Use a tiny white dot that becomes four points over a hostile creature, a droplet over a pigment, a brush over a paintable part, a blooming flower over a valid revival or a hand with F for a physical action. A rejected cast briefly breaks the circle. Show no enemy bars or damage numbers. Check every cue without color or sound. Show the first recovery markers in the Atlas after Lumina, keeping the garden reveal intact.

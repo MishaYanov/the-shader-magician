@@ -2,7 +2,7 @@
 
 [Design index](../README.md) · [Creature behavior](nullborn.md) · [Potions](resources.md#potion-placement) · [Balance](balance.md)
 
-**Working proposal.** Use four large animal encounters across eight regions. Give each a distinct way to pass peacefully. Leave room between encounters to examine clues and read the Grimoire.
+Use four large animal encounters across eight regions. Give each a distinct way to pass peacefully. Leave room between encounters to examine clues and read the Grimoire.
 
 ## Animals in limbo
 
@@ -22,7 +22,7 @@ Large animals touched by Null can move while the world is still. Clearing the re
 | [Sunless Kingdom](areas/04-sunless-kingdom.md#chapel-of-light) | A quiet hill from the priest to the chapel. Give the player time to trace light paths, read about Lumina and consider a return trip. | Two birds just lifting off the chapel steps, below the line of sight to the seal. |
 | [Crystal Caverns](areas/05-crystal-caverns.md#the-chase) | A safe practice ledge, then three unkillable pursuers. Start with the giant, add the ceiling climber in section two and the tunneler in section three. Stagger their strikes. Keep the last drop clear. | A bat in mid-flight high over the practice ledge. Keep the chase silhouettes clear. |
 | [Mirror Lake](areas/06-mirror-lake.md#one-reflection-too-many) | Three Echoes. One fires down the first span after the first bell. Two alternate from opposite sides of the far span. Dodge or reflect. Use the pillar as cover and keep the aiming spots safe. | A bird with its beak just above the water by the hut, well clear of the reflected bells. |
-| [Eternal City](areas/07-eternal-city.md#street-hazards) | One unkillable bull patrols the market around the broken fountain. Draw it down a side street with an iron sign, then cross behind cover. Keep the arrival gate safe and leave a route around active grates. | A pair of pigeons suspended over a market stall, outside the running lanes. |
+| [Eternal City](areas/07-eternal-city.md#street-hazards) | One unkillable bull patrols the market around the broken fountain. Place stationary Echoes away from the hardest charges. Draw the bull down a side street with an iron sign, then cross behind cover. Keep the arrival gate safe and leave a route around active grates. | A pair of pigeons suspended over a market stall, outside the running lanes. |
 | [Heart of Creation](areas/08-heart-of-creation.md#the-three-lane-ascent) | Keep the foot of the stairs quiet. The example layout uses three single Echoes and four pairs. Every row has a reachable gap. End the waves before the glass. Only the two magicians run beyond it. | Leave the steps empty except for the suspended red leaf. Save the swallow's landing for the [return to the tree](finale.md#the-ancient-tree). |
 
 ## Return visits
@@ -41,6 +41,7 @@ Try one health and one mana potion per eligible map. Choose two distinct reachab
 | Forest | Cabin side wall, first fork, sheltered bend on the loop |
 | Mountains | Cave mouth, mine entrance, puzzle overlook |
 | Lake | Hut wall, shore beside the pier, sheltered side of the island pillar |
+| City | Inside the gate, behind a quiet stall or beside the fountain outside charge and firing lines |
 | Heart | Either side of the approach or the landing before the first step, away from the wheel and ascent prompt |
 
-The chapel, caverns and city have no eligible enemies. Keep their routes free of potion pickups. If an encounter is cut, recheck eligibility.
+Only the chapel and caverns have no potion pickups. Recheck candidate safety after every route change.

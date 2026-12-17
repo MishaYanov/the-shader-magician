@@ -51,8 +51,8 @@ At the Mine Entrance, the first cast gives `[0,1,1,1]`. The second brings the la
 
 The first pair cancels at B and C, moving the deficit from A to D. The second pair cancels at E and F, moving that deficit to G where the extra step absorbs it. All 24 orders of these four casts solve the bridge.
 
-## Traversal and open decisions
+## Traversal and reset
 
-Keep visible stone tops and walkable collision together through movement and reset. Let players preview, reverse and reset from safe ground. Test a fall, an accidental change underfoot and the return crossing.
+Use three legal heights, −1, 0 and +1. Reject an entire cast if any column would exceed the limit or cannot move safely. Update the tops and collision together. Place an F reset stone on each bank. Return a fallen player to safe ground before resetting the crossing without damage.
 
-Confirm the route and decide how reset and fall recovery work. A goat or bear Nullborn, a return shortcut and a visible change to the surrounding mountains on restoration are working ideas. Choose what changes when the bridge is level.
+Keep the goat on the broad cliff trail. Allow skillful jumps, but only a level final bridge locks into place, opens the Summit Gate and restores surface relief.

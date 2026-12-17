@@ -2,7 +2,7 @@
 
 [Design index](../../README.md) · [World map](../world.md#working-map) · [Textura](../spells.md#textura)
 
-**Textura** · Defense · RMB · Working visit budget of 15 minutes
+**Textura** · Defense · RMB · Working visit budget of 10 minutes
 
 ## The maze
 
@@ -22,8 +22,8 @@ After Chroma, the forest has color but the low-poly trunks still look smooth. Tr
 
 1. Place the woodcarver's cabin at the southern entrance. Show the original carving on a relief where the player picks up Textura.
 2. Make the first of three marked forks safe. A brief hold of RMB reveals the example carving on a trunk in clear view. The tip of the branch leans toward the correct trail. Its shape carries the clue even without color.
-3. Repeat the same glyph at the next two forks. Side trails loop back, giving players another chance to read a mark. Aim for a short pulse of mana at each decision so the player can release the armor between forks.
-4. Reach an ancient tree at the northern end. A shortcut could open on completion for the return trip.
+3. Repeat the same glyph at the next two forks. Side trails loop back, giving players another chance to read a mark. Reveals are free. A player can paint the bark beside a mark to recognize a visited fork.
+4. Reach an ancient tree at the northern end. On completion the roots withdraw to open a direct return path.
 
 ## The ancient tree
 
@@ -35,10 +35,6 @@ Hold RMB to reveal scrambled markings across the ancient tree's trunk. Open the 
 
 **Working motif.** A branching tree grows above an open diamond root. Its uneven twigs distinguish the original from the other carvings.
 
-## Open questions
+## Confirm the match
 
-- What mana drain, reveal distance and protection make short inspections practical?
-- Would wolves or thorns help teach the armor? If included, how can a player avoid them?
-- How does the player confirm a match using the existing controls? Which paths change after restoration?
-
-Continue with the [area design pass](../../next-steps.md) and [forest asset list](../assets.md#forgotten-forest).
+Keep the original and discovered tracings in the book. While Textura is active, aim at a revealed candidate and press F. Briefly reject a mismatch and allow immediate retry. Protect the carvings from paint. Keep three forks and a few short loops. Put the horse at the second crossing, away from the quiet tree.

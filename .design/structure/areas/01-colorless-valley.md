@@ -63,11 +63,8 @@ After recovering Chroma, the player meets the first hostile Nullborn, a deer-sha
 
 Return after restoration to see the living deer if it survived, or its bloody corpse where it fell.
 
-## Open layout and puzzle questions
+## Village acceptance
 
-- Which obstacles teach each movement on the road? When should the player learn Q and E?
-- What alerts the deer, and how can the player tell when it is safe to sample the red paint?
-- Which cues help players match paint without relying on hue?
-- How much mana does each shot cost, and what happens on a miss, a wrong color or a reset?
+Mark gold with diagonal strokes, blue with waves and red with dots. Repeat them on paint, statue details and the crystal drop. Keep pigments distinct before global color. Evaluate only the full set. A wrong set drips off together. Intercepted paint is harmless and a miss preserves the sample.
 
-Continue with the [area design pass](../../next-steps.md).
+When the last seal matches, send color out from the gate, unfold the road, reveal the deer outcome and save immediately. Color the book and equipment while the magician's sleeves stay gray. Enable [free painting](../spells.md#painting-the-world) and allow a quiet visit to the restored garden. The final visit uses the player's chosen flower color.

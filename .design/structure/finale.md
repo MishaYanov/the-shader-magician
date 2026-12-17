@@ -14,36 +14,34 @@ At the top of the steps, the giant dark mirror frames what looks like a duel. Th
 
 Then the routes diverge. The original jumps a gap while Null slides under an arch. A few strides later, Null jumps the next gap while the original slides. Both keep running. Seeing the lower figure respond to both C and Space helps the player recognize that they control Null. Give the player time to make that connection before asking them to help the other magician.
 
-Slow the action for a sequence that needs both magicians. Each can open a path the other cannot reach. Their earlier contest becomes a shared effort to reach the Heart. Both act in the same run.
+In opposition, erasing a bridge makes the original rebuild it. During cooperation, Null must erase the obstruction instead. Use all seven earlier shaders in the [runner choreography](areas/08-heart-of-creation.md#working-obstacle-sequence), returning missed magical actions on the next rotation.
 
 ## The reunion
 
-Still running, the magicians reach for the Heart together as their paths converge. The moment they touch it, they reunite and the run ends. The proposed [last instant of the opening](narrative.md#the-missing-moment) shows why the other magician raised his hand. At the reunion, passive Aeternum awakens. The river moves, leaves stir and fire flickers. Give the player space to experience that first second. The encounter is over, and the restored world is the ending.
+Still running, the magicians reach for the Heart together as their paths converge. The moment they touch it, they reunite and the run ends. The [last instant of the opening](narrative.md#the-missing-moment) shows why the other magician raised his hand. At reunion, Aeternum awakens and both halves form one full-color magician. The river moves, leaves stir and fire flickers. Give the player space to experience that first second. The encounter is over, and the restored world is the ending.
 
 **Working direction.** Try a moment before the run when the player stops and the reflection takes one more step. Test whether the reveal reads without dialogue. The exact gestures, words and timing remain open.
 
 ## Working ending check
 
-**Two endings, one mirror encounter.** Both halves reunite and Aeternum restores environmental time in either ending. The following check, scenes and lines are a proposal.
+**The outcome locks when the hands meet.** At the foot of the stairs the Atlas marks affected regions. Display the warning even if the player skipped the introduction.
 
-**Last chance to return.** At the foot of the steps, before starting the proposed [three-lane ascent](areas/08-heart-of-creation.md#the-three-lane-ascent), let the player use the Grimoire to revisit earlier maps. If any animals remain dead, mark the affected regions on the book's Progress page. Give a clear warning before the player crosses the threshold.
+> Once time begins again, Lumina can no longer bring animals back.
 
-> Once you start the climb, you cannot return before the ending. Lumina can still help in the marked regions.
+Leave the player free to travel or press **F · Begin ascent**. Travel closes during the attempt. Failure, Reset Level or quitting before reunion returns the player to the foot with the Atlas available. Revivals save immediately, including during a detour.
 
-Let the player turn back or enter. On a return trip, record revivals when leaving the earlier level, then refresh the [entrance checkpoint](world.md#saves-and-checkpoints) on re-entering the Heart. Walking up to the mirror creates no new save.
-
-**When the hands meet**, check each tracked [animal's current life state](nullborn.md#rules-for-restoration) once. A spared animal and a revived animal count equally. Ignore [small animals in limbo](encounters.md#animals-in-limbo), damage history, failed attempts, [pure Null creatures](nullborn.md#pure-null-creatures), cavern pursuers and scripted characters.
-
-| Animals at the reunion | Proposed ending |
+| State at reunion | Ending |
 | --- | --- |
-| Every tracked animal alive | Out of the Frame |
+| Deer, horse and goat all alive, including revivals | Out of the Frame |
 | At least one still dead | Still Life |
+
+Ignore injury history, failed attempts, wildlife in limbo, the bull, pursuers and Echoes. Save the animal snapshot, ending and Aeternum together. Continue or Reset after this point returns to the safe painting sequence if unfinished. No replay or further revival.
 
 ## The ancient tree
 
-**Proposed first view of restored time.** Return to first person at the Heart. The magician raises a hand and the reflection finally moves with him. Cut to the same angle the player used to study the ancient tree in the Forgotten Forest. Keep the camera still. The carving is just as the player remembers it.
+**First view of restored time.** Return to first person at the Heart. The magician raises a hand and the reflection finally moves with him. Cut to the same angle the player used to study the ancient tree in the Forgotten Forest. Keep the camera still. The carving is just as the player remembers it.
 
-The swallow that hung beside the carving on the first visit finally finishes its wingbeat and lands. Let the shadow of a branch slide across the carving. A single red leaf breaks free. The whole canopy takes up the wind. Follow the leaf to a puddle between the roots. The first ripple breaks the perfect reflection of the tree. Hold for a breath before returning to the artist's bench.
+Silence the music. Let the wingbeat, branches, wind, leaf, ripple, river and finally birdsong become audible in order. The swallow that hung beside the carving on the first visit finally finishes its wingbeat and lands. Let the shadow of a branch slide across the carving. A single red leaf breaks free. The whole canopy takes up the wind. Follow the leaf to a puddle between the roots. The first ripple breaks the perfect reflection of the tree. Hold for a breath before returning to the artist's bench.
 
 Use the same shot for both endings. It shows what the player restored. The painting shows who survived. This reuses the forest without another playable level, checkpoint or travel unlock. E skips the shot and lands at the playable painting with the animal outcome intact.
 
@@ -51,7 +49,7 @@ Use the same shot for both endings. It shows what the player restored. The paint
 
 Back in the [village courtyard](areas/01-colorless-valley.md#village-courtyard), the artist's unfinished canvas now shows a path through the places the player restored. Small studies of the animals line the path. One flower in the foreground is still a pencil outline. The same flower appears on the statue.
 
-Let the player finish the picture with the first spell they learned. Sample red from the garden bucket with Chroma and paint the flower on the canvas. Keep the walk safe. Allow another shot after a miss. This is a closing gesture. The ending was decided at the Heart.
+Let the player finish with the first spell. Offer Chroma and the permanent palette, including a simple mix, or sample an available pigment in the safe courtyard. Any chosen color works. A miss is free to retry. Save the exact resolved flower color upon successful application, even for a temporary mix. The ending was decided at the Heart.
 
 ### Out of the Frame
 
@@ -71,18 +69,12 @@ If the deer died, the flower remains untouched and the garden is quiet. If the d
 
 > I stayed until the paint dried.
 
-## After the credits
+## The restored world
 
-**Credits placeholder.** The project reserves [an empty scene](../../assets/scenes/credits.json) for credits. Presentation and content are undecided. Leave the scene disconnected until it has content and a way out. For the proposed game flow, finish the painting, save the completed journey and return to the menu. When credits are ready, insert them after that save. Finishing or skipping them with E should lead to the same menu.
+Keep [Credits](../../assets/scenes/credits.json) empty and disconnected. Finishing the flower commits the completed journey, illustrates the [final page](spellbook.md#final-page) and returns to the menu. If interrupted before that save, resume at the painting with the reunion intact.
 
-**Post-game proposal.** Under Continue, show *The restored world*. On the first return, wake at the existing ruined sanctuary entrance without replaying the opening. The red leaf lies on the floor where the Grimoire used to be. A breeze nudges it through the arch. The player is free to follow it or open the Atlas.
+Continue first opens at the sanctuary, then at the latest post-game entrance visited. The flower grows beside the sanctuary and appears in the ancient-tree menu. Its color also stays on the canvas and journey page. A bite in the ending animation leaves the saved color intact.
 
-- Travel freely among all eight entrances using Q. Walk the original paths too. Keep all shaders, including Aeternum, active. Leave puzzle solutions and shortcuts intact. Keep the area's usual camera. The city is peaceful, the caves are quiet and the Heart waits at the foot of the stairs without starting a run.
-- Keep the optional objects readable. Let the player find the mouse on the other crate, the swallow on its branch and the lamplighter's flames moving. Leave exploration unscored.
-- Preserve the animal outcomes from the reunion. Lumina can still bring back a lost animal. A later revival changes the living world while the painting and the final line in the book remember the ending earned.
-- After completion, Continue uses the last entrance visited. Carry revivals forward on the next map transition. Keep the same entrance-only reset rules. Never save the credits scene as a destination.
-- To try for a different ending, offer **F · Replay ascent** at the Heart. Only a deliberate replay starts the stair and mirror runs. Use the current animal states for the next reunion. Keep the completed exploration save safe until the next painting is finished. A failed run returns to the foot of the steps.
+Explore all eight entrances by road or Atlas. Keep solved paths, all shader abilities except revival, the region cameras, memories and playful painting. Animals that lived roam. Fallen animals remain dead. Environmental time flows. No hostile encounters, damage, repeated puzzles or boss replay. Return an out-of-bounds player to safe ground. A different ending requires a new journey.
 
-**Checks for the proposal.** Finish each ending, quit at the menu and Continue. Travel to a second area, leave it and reload. Verify the last entrance, flowing time, peaceful visits and animal states. After Still Life, revive the last animal, travel to the Heart and verify that only finishing a replay earns the other ending.
-
-**Playtest.** A peaceful run and a run with every victim revived should yield the same ending. Also test a dead deer, a living deer with a different animal left dead, and a failed mirror attempt after a revival. Check that players can tell who is missing from the painting without a score screen.
+Test both outcomes, including a living deer with a missing horse. Quit before and after reunion, before and after painting, and after a post-game trip. Verify the animal set and flower across every presentation.

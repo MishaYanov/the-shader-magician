@@ -17,7 +17,7 @@ Each animal affected by Null has one persistent life value, **alive** or **dead*
 
 ## Damage cues
 
-Track health internally during encounters. Show damage through gaps in the creature's silhouette and fragments breaking away. Keep its animal outline legible. If the creature survives until restoration, it returns as a living animal even if the magician hit it earlier.
+As hits reveal the animal, let it hesitate or retreat briefly. Never add a persistent wound state. Track health internally during encounters. Show damage through gaps in the creature's silhouette and fragments breaking away. Keep its animal outline legible. If the creature survives until restoration, it returns as a living animal even if the magician hit it earlier.
 
 Check the [nonlethal spells](spells.md#combat-rules) near hazards. Test Terra near ledges and Specula against incoming magic so a player choosing a peaceful route can rely on both spells.
 
@@ -27,8 +27,8 @@ Keep combat simple. Leave out critical hits, weapon upgrades, damage scaling and
 
 1. The puzzle clears the region regardless of how many creatures survive.
 2. On clearance, keep each creature's identity and life value. Show the appropriate animal form.
-3. Lumina can revive a dead animal in a cleared region. The same animal becomes alive. A second cast cannot revive it again while alive.
-4. Lumina cannot heal or revive any Nullborn. A kill carries no permanent ending penalty. The [working ending check](finale.md) uses the resulting animal population.
+3. Before reunion, Lumina can revive a dead animal in a cleared region. Save the revival immediately. A living animal is ineligible.
+4. Lumina cannot heal a Nullborn. At reunion, [lock the outcome](finale.md#working-ending-check). After that, fallen animals remain dead.
 5. Revisiting the area should preserve the outcome. Save design must account for location, life and regional clearance.
 
 ## The first deer
@@ -52,7 +52,7 @@ Use the [balance proposal](balance.md#pure-null-encounters) for values. The same
 
 The [Crystal Caverns chase](areas/05-crystal-caverns.md#the-chase) begins with one giant Null creature. A new beast joins every subsequent section while all previous beasts keep chasing. None can be killed. Any capture restarts the encounter at the cavern entrance with Velora and full mana.
 
-**Working roles.** The giant pressures from behind, a climber strikes the magician's last position from above, and a tunneler breaches the road from below. Separate their attack windows so a safe path always remains. Keep these threats separate from the animal life rules. Their origins and fate are open.
+**Working roles.** The giant pressures from behind, a climber strikes the magician's last position from above, and a tunneler breaches the road from below. Separate their attack windows so a safe path always remains. Keep these threats separate from the animal life rules. These are pure Null. After clearance the giant becomes boulder steps, the climber becomes a stone arch and the tunneler leaves a passage.
 
 ## Eternal City bull
 
@@ -60,7 +60,7 @@ A huge, nearly blind bull-shaped Nullborn made of iron, roof tiles, smoke and ch
 
 ## Working creature families
 
-**Proposal for the first playtest.** Keep the garden deer and the city bull. Try two more silhouettes from the low-poly farm pack if suitable models are available. The exact species and available animations still need checking. A loose farm animal on a forest trail gives the player a hint that something escaped the village.
+Use one configurable behavior model for the four large animals. Validate available animations before adapting rigs.
 
 | Encounter | Movement and warning | Peaceful solution |
 | --- | --- | --- |
@@ -78,7 +78,7 @@ Use the [placement plan](encounters.md#first-visit) to test each safe route and 
 Give ordinary Nullborn one simple routine. Keep these reactions local to the encounter. Only life and restoration determine which animal the player sees on a return visit.
 
 1. **Roam.** Walk between two or three points, stop for a familiar animal habit and turn the head before turning the body. This creates a predictable opening to pass.
-2. **Investigate.** A sound makes the animal face its source and approach the last place it heard the player. Crouching is quiet, walking carries a short distance and ordinary sprinting carries farther. Velora has silent footfalls. A clear view still exposes the magician. Solid cover breaks sight.
+2. **Investigate.** A sound makes the animal face its source and approach the last place it heard the player. Crouching is quiet, walking carries a short distance and ordinary sprinting carries farther. Velora has silent footfalls. A clear view still exposes the magician. Solid cover breaks sight. Investigate magical impact sounds at the hit point. A harmless splash can distract a patrol. Follow the bull's specific Ignis and sign rules in the city.
 3. **Warn.** On spotting the player, close to attack range inside the animal's territory. Show the warning through posture as well as sound. Lock the attack direction during the final part of the warning to leave time for a sidestep.
 4. **Attack and recover.** Move along the chosen line. Stop at cover, the edge of the territory or the end of the attack. A single attack can hit once. Give the player time to move past while the creature regains its footing.
 5. **Search and return.** After losing sight, check the last known position once. If the player stays hidden, return to the patrol. Never follow through a loading path or into a protected reading spot.
@@ -87,8 +87,10 @@ Give ordinary Nullborn one simple routine. Keep these reactions local to the enc
 
 **Movement reuse.** Try idle, walk, fast movement and one species-specific warning. Use the fast movement for both approach and attack, with a short head or shoulder movement at contact. Match stride to ground speed. Keep the creature's feet and warning pose readable through its shifting outline. Reuse each animal's own motion after restoration. Check animation availability before committing to any shared rig.
 
-**Restoration.** Cancel attacks and contact damage the moment the puzzle clears, even in mid-charge. A surviving deer returns to the same flower bed. It stamps twice, then lowers its head to eat. A dead deer remains where it fell until Lumina revives it. Keep animal paths on reachable ground, outside gates and moving puzzle pieces. Let living animals breathe and move before Aeternum while the surrounding world remains still.
+**Restoration.** Cancel attacks and contact damage the moment the puzzle clears, even in mid-charge. A surviving deer returns to the same flower bed. It stamps twice, then lowers its head to eat. Keep a fallen deer at its death site unless revived before reunion. Keep animal paths on reachable ground, outside gates and moving puzzle pieces. Let living animals breathe and move before Aeternum while the surrounding world remains still.
 
-## Next AI pass
+## Restored behavior
 
-Use the [proposed encounter values](balance.md#ordinary-nullborn) for the animals and the [timing checks](balance.md#special-encounters) for the chase, bull and mirror. Test the deer first. Can the player recognize its warning, pass quietly, dodge after being spotted and return to the same animal after restoration? Check that the corpse is reachable for Lumina after a kill. Then choose the farm species, tune sight and hearing ranges, attack damage and recovery, and test the other encounters with both a peaceful and a fighting route.
+Let the deer approach to sniff the staff, the horse trot alongside, the goat watch from a rock and the bull rest beside the fountain. Reuse a small reaction when painted. Disable damage to restored animals and prevent them blocking the path.
+
+Use stationary Echoes in the city and rushing ones on the stairs. When attacks overlap, delay an incoming shot if it would close the only escape. Keep flame timing predictable. Test peaceful and fighting routes, recovery from one hit and return access to each fallen animal.

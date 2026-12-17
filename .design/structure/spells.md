@@ -2,9 +2,11 @@
 
 [Design index](../README.md) · [Controls](controls.md) · [Resources](resources.md)
 
-Equip one attack on LMB and one defense on RMB. The [staff crystal and aura](spellbook.md#grimoire-and-staff) identify the two selections. Unlocking all six active spells gives nine pairs. The two passive shaders change existing behavior and take no slot. A place grants only its own shader. The first attack must work before either defensive magic or healing is available.
+Each new active spell auto-equips in its own slot. Equip one attack on LMB and one defense on RMB. The [staff crystal and aura](spellbook.md#grimoire-and-staff) identify the two selections. Unlocking all six active spells gives nine pairs. The two passive shaders change existing behavior and take no slot. A place grants only its own shader. The first attack must work before either defensive magic or healing is available.
 
 [Sprinting blocks all active casts](controls.md#sprinting-and-casting), including puzzle interactions and held defenses. The rule applies before and after Velora unlocks.
+
+Hold Textura while attacking. Lumina and Specula require concentration and block LMB until released. Puzzle, cosmetic and designated environmental actions, animal revival and passive effects work at zero mana. Use the [balance table](balance.md#spells) for paid combat, damage protection and healing.
 
 ## Combat rules
 
@@ -20,23 +22,40 @@ Launch a precise, low-damage bolt. The same attack works as a color picker in th
 
 **Working visual.** Try a white opal crystal with red, green and blue facets for Chroma. Suspend a small drop of the sampled paint beside the crystal. The crystal keeps its Chroma appearance, so picking up red paint cannot be mistaken for switching to Ignis.
 
-The tutorial needs no defensive magic. The first hostile creature can be bypassed. Additional accessibility cues, missed shots, reset rules and mana costs remain open.
+A puzzle or cosmetic cast stays harmless if an animal intercepts it. Keep the sample on a miss or interruption. A combat bolt requires a hostile target at launch and a fresh press. A harmless impact can still draw attention.
+
+## Painting the world
+
+Before the gate opens, only the three magical pigments and seals participate. After clearance allow sampling from restored color sources and painting selected parts anywhere, including a tree on the first forest visit. Use authored surface colors, with a separate visible sample in the crystal. Keep the interaction independent of display brightness.
+
+| LMB target | Outcome |
+| --- | --- |
+| Pigment source | Replace the held pigment and permanently add its swatch if new. |
+| Empty or painted seal | Apply a held pigment once and clear the drop. Evaluate after the third seal. |
+| Paintable part | Tap to recolor the selected part. Hold on a painted part to restore its original finish. Resolve tap and hold once each, with no tap before a hold. |
+| Living restored animal | Recolor temporarily and play its small reaction. |
+| Hostile creature | Fire a paid bolt when eligible. |
+| Invalid paint target | Harmless splash. No cost, attack or loss of pigment. |
+
+Reserve the markings that teach puzzles, crystal support cues and mechanical surfaces. Exclude corpses and hostile creatures from painting. Assign distinct source and destination roles to avoid ambiguity. Separate paintable bark from the carved clue, shutters from roofs and a movable stone's cosmetic face from its controls. Keep tints local to the visit.
+
+The [Palette](spellbook.md#q--magic-book) lets the player select a discovered swatch or mix two using a small predefined table. A mix is temporary. Save the final flower's resolved color even when it was mixed. No color collection goal.
 
 ## Textura
 
 **Defense · Forgotten Forest.** Hold RMB to wear protective armor and reveal markings on tree trunks in the [forest maze](areas/02-forgotten-forest.md#the-maze). Release RMB to lower the armor and hide the markings. A brief look at each fork should be enough to choose a trail.
 
-On acquisition, the original cabin carving appears on Textura's Grimoire page. At the [ancient tree](areas/02-forgotten-forest.md#the-ancient-tree), use RMB to reveal the scrambled carvings and Q to check the original. Find the exact match to restore the forest. Mana drain, reveal distance and protection remain open.
+On acquisition, the original cabin carving appears on Textura's Grimoire page. At the [ancient tree](areas/02-forgotten-forest.md#the-ancient-tree), use RMB to reveal the scrambled carvings and Q to check the original. Find the exact match to restore the forest. Revealing nearby surface detail is free. Protecting against a physical hit spends mana. Look for cracks, artwork and the machinery beneath city grates. At the tree, press F while aiming at a revealed carving.
 
 ## Terra
 
-**Attack · Hollow Mountains.** An eruption knocks enemies back without dealing damage. On a [stone crossing](areas/03-hollow-mountains.md#level-the-crossing), aim at the middle of exactly three adjacent columns. Scroll up for raise or down for lower. A ghost preview shows the result. Click LMB to move all three by one equal step. Environmental casts are free.
+**Attack · Hollow Mountains.** An eruption knocks enemies back without dealing damage. On a [stone crossing](areas/03-hollow-mountains.md#level-the-crossing), aim at the middle of exactly three adjacent columns. Scroll up for raise or down for lower. A ghost preview shows the result. Click LMB to move all three by one equal step. Environmental casts are free. Selected stones elsewhere can provide optional cover, a shortcut or a viewpoint. Keep each regional shader necessary.
 
 ## Lumina
 
 **Defense · Sunless Kingdom.** Heal the magician or revive a dead animal in a cleared region. Learning Lumina also grants one permanent level of passive health recovery. Living animals and all Nullborn are ineligible. Keep the regional puzzle solvable on a peaceful run. At the [Chapel of Light](areas/04-sunless-kingdom.md), guide light along linked rods on the hillside.
 
-**Open question.** How does RMB distinguish a cast on yourself from a revival? One option is a clear target indicator over a valid corpse and a longer channel to revive. Decide how interruptions affect the cost.
+Aim at a linked rod first, then a reachable eligible body in a cleared region before reunion. Show a blooming flower for revival. Invalid rods reject the cast. Otherwise holding RMB creates a free light and channels a paid self-heal if injured. A full health bar leaves only illumination. Damage, sprint, wheel or journal interrupt without charging an unfinished channel. Commit revival immediately.
 
 ## Velora
 
@@ -44,7 +63,7 @@ On acquisition, the original cabin carving appears on Textura's Grimoire page. A
 
 ## Specula
 
-**Defense · Mirror Lake.** Hold RMB to raise a magical mirror that reflects incoming magic. Move the mouse to angle it. At [the three bells](areas/06-mirror-lake.md#the-three-bells), redirect moonlight to restore the causeway. Face an [Echo](areas/06-mirror-lake.md#one-reflection-too-many) to send its bolt back through its open ring. Holding the mirror and aiming moonlight are free. Test a cost of 10 mana for each bolt reflected.
+**Defense · Mirror Lake.** Hold RMB to raise a magical mirror that reflects incoming magic. Move the mouse to angle it. At [the three bells](areas/06-mirror-lake.md#the-three-bells), redirect moonlight to restore the causeway. Face an [Echo](areas/06-mirror-lake.md#one-reflection-too-many) to send its bolt back through its open ring. Holding the mirror and aiming moonlight are free. Also deflect a directional flame burst in the city. Test a 10 mana cost per protected hit. The bull still catches the player.
 
 ## Ignis
 
@@ -54,25 +73,6 @@ On acquisition, the original cabin carving appears on Textura's Grimoire page. A
 
 **Passive · Heart of Creation.** The [reunion at the Heart](finale.md#the-reunion) restores environmental motion automatically. Rivers flow, leaves stir and flames flicker. The magician can move and cast before and after the change. Keep the spell wheel's temporary slowdown independent of this story event.
 
-## Optional uses to test
+## Integration checks
 
-Chroma could leave trail marks, Terra could raise temporary cover, and Ignis could distract other creatures. Test these only where an existing puzzle or encounter benefits. No route depends on them.
-
-## Next spell pass
-
-Test the [proposed values](balance.md) in [level order](world.md#working-map). For each cast, test valid targets, range, timing, mana spent on a hit or miss, and how the player cancels or retries. Keep shared regeneration rules on the [resources page](resources.md).
-
-| Spell | Questions for the first playtest |
-| --- | --- |
-| Chroma | Does a miss or a spell swap lose the sample? Can a wrong seal be repainted immediately? Set paint cost, bolt cost, firing rate and hits to defeat the deer. |
-| Textura | Set armor protection, mana drain and reveal distance. How does the player confirm a carving after opening Q interrupts RMB? |
-| Terra | Set knockback distance, combat cost and recovery time. How do ledges and hazards respect the nonlethal rule? Moving three puzzle columns stays free. |
-| Lumina | How does RMB choose a rod, a corpse or self-healing? Set healing amount, costs, revival time and what an interruption consumes. |
-| Velora | Can the player cross the blue wall and fall onto the purple landing with an empty mana bar? A full chase must work without potions. |
-| Specula | Which attacks can be reflected and what happens on a return hit? Set hold duration, drain and aiming tolerance for the bells. Can the player return an Echo bolt with the same aiming gesture used for moonlight? |
-| Ignis | Set ignition range, blast radius, casting interval and how often the bull can be redirected. Check that one fireball clears a rushing Echo on the proposed final stairs. |
-| Aeternum | The reunion triggers it automatically, with no cast input. Can the player explore earlier maps with time restored after the ending? |
-
-**Working recommendation.** Try free interactions with puzzle targets and free Velora movement in every level. Keep mana pressure on combat, protection and healing. Test every required puzzle with an empty potion inventory.
-
-**Late combat check.** Use Specula to reflect a bolt at the lake, then try the [three-lane ascent](areas/08-heart-of-creation.md#the-three-lane-ascent) with Ignis. The same creature that once made the player wait for an opening can now be cleared with a single shot.
+Try all nine attack and defense pairs at full and empty mana. Hold Textura while casting, then repeat with a blocking defense and verify no unintended bolt. Confirm each primary puzzle remains solvable with its own shader. Compare a missed free shot with a launched combat miss. Test sign and workshop casts near an Echo to exclude splash damage. Verify that sprint cancels active casts, an airborne release enables a fresh one and no paid action is required for progress.
