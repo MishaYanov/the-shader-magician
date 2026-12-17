@@ -1,0 +1,265 @@
+{
+  "schema_version": 1,
+  "assets": [
+    {
+      "id": "e7cfe3ce-dd96-4de8-bc13-1b91eb6dcacd",
+      "path": "world-dd9be6e73d45fd0984b6d0a7c4f470a1d9bc71673f83ea2cb4a32eecd7ab89f2.png",
+      "kind": "texture",
+      "revision": 1,
+      "fingerprint": "dd9be6e73d45fd0984b6d0a7c4f470a1d9bc71673f83ea2cb4a32eecd7ab89f2",
+      "bytes": 8966
+    },
+    {
+      "id": "0a33d7f5-2ce3-4c30-be90-9df27e6590df",
+      "path": "world-659120338cdbe9aec399448ce3a7b206a2502aebf0cc7c94ca79386ef483a4d0.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "659120338cdbe9aec399448ce3a7b206a2502aebf0cc7c94ca79386ef483a4d0",
+      "bytes": 3620,
+      "meshes": [
+        {
+          "index": 0,
+          "name": "boulder",
+          "primitives": 1,
+          "identity": {
+            "id": "1134fb8c-eeea-4f71-948b-916e7722dabd",
+            "geometry_sha256": "669d5b5c9352115832be86438a9237d8a6eec6c546437cb368fcbd0511728a68"
+          }
+        }
+      ]
+    },
+    {
+      "id": "11dbacfe-8629-4271-8e96-f83b86dddb1e",
+      "path": "world-ccac2c18fb1f9d0df126e4282dc7c77d405ebc4f851ba21f775d8e292ec2d590.png",
+      "kind": "texture",
+      "revision": 1,
+      "fingerprint": "ccac2c18fb1f9d0df126e4282dc7c77d405ebc4f851ba21f775d8e292ec2d590",
+      "bytes": 8970
+    },
+    {
+      "id": "9a681daf-caa2-4ae4-8514-9a1533e7cf0c",
+      "path": "world-1656ed8ff0932679c3eebccd7654e75c927c1df4b256acfe5859f77ff7844d7b.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "1656ed8ff0932679c3eebccd7654e75c927c1df4b256acfe5859f77ff7844d7b",
+      "bytes": 21848,
+      "meshes": [
+        {
+          "index": 0,
+          "name": "wall",
+          "primitives": 3,
+          "identity": {
+            "id": "37644c80-803f-4b2e-b67d-ee4a6bc05222",
+            "geometry_sha256": "6c4ae174a3808190def5a6dd3c60b1b05cf53f93d4007d32b2289ef157e49a64"
+          }
+        }
+      ]
+    },
+    {
+      "id": "5bc68b37-89fd-4311-a48e-985e5fbc97b9",
+      "path": "world-f3c900a3c4d2c8a87e2eb4e4e5c43e53b99cf02c89963c75f917878c335d418b.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "f3c900a3c4d2c8a87e2eb4e4e5c43e53b99cf02c89963c75f917878c335d418b",
+      "bytes": 7984,
+      "meshes": [
+        {
+          "index": 0,
+          "name": "gate",
+          "primitives": 3,
+          "identity": {
+            "id": "0b6c95ee-2c15-4fbb-9952-f50badc0551b",
+            "geometry_sha256": "0d284c15323a47e163025343eb2ce4c29b028a92d26a726b2d72114263d81dc4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "77931b0f-6332-4de0-b88d-84c2b3d9869f",
+      "path": "world-8b8b1cbe2ed09fcadccf3994a6d044a509da3d6215cf23b32273d8dccd89141f.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "8b8b1cbe2ed09fcadccf3994a6d044a509da3d6215cf23b32273d8dccd89141f",
+      "bytes": 2024,
+      "meshes": [
+        {
+          "index": 0,
+          "name": "post",
+          "primitives": 1,
+          "identity": {
+            "id": "30c2dd7d-566b-4189-aece-1402342e4d65",
+            "geometry_sha256": "286a9b2158db9d31a704078a3828da28fedc628b4376296f2dd9b2e947b7e4df"
+          }
+        }
+      ]
+    },
+    {
+      "id": "871bb0f9-9563-4b83-82d5-f6a14a301e9e",
+      "path": "world-9c197bd9002e469d2aa6dcecbb7645381065bc8007c266954eb947122bd17a2b.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "9c197bd9002e469d2aa6dcecbb7645381065bc8007c266954eb947122bd17a2b",
+      "bytes": 5024,
+      "meshes": [
+        {
+          "index": 0,
+          "name": "fence",
+          "primitives": 2,
+          "identity": {
+            "id": "8be6259b-8986-4ab5-a4cf-dbd3983363ef",
+            "geometry_sha256": "37921c9098dfe933e73698de34974d74611e2f258fe84ea9b4a54096dfd53531"
+          }
+        }
+      ]
+    },
+    {
+      "id": "c50971f2-0a54-4e19-ac54-902e5e527a8f",
+      "path": "world-40a154d646b1cc8430a75828fdebd44aa6f0cc5829659b25c32c465e62e20827.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "40a154d646b1cc8430a75828fdebd44aa6f0cc5829659b25c32c465e62e20827",
+      "bytes": 16092,
+      "meshes": [
+        {
+          "index": 0,
+          "name": "oak",
+          "primitives": 3,
+          "identity": {
+            "id": "333a6c06-38d0-4a2b-a337-87d218d6ec04",
+            "geometry_sha256": "151b470e665992bc4ea958a759d403dbd1c926a645871679e047a320c38eb53c"
+          }
+        }
+      ]
+    },
+    {
+      "id": "5ac5d9b7-f599-43d6-b8f5-c44775ad51ad",
+      "path": "world-c20eca53af56c044ed5689b5bdb43baf55474b4d79397099fbd44fa9a9b7e071.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "c20eca53af56c044ed5689b5bdb43baf55474b4d79397099fbd44fa9a9b7e071",
+      "bytes": 16008,
+      "meshes": [
+        {
+          "index": 0,
+          "name": "pine",
+          "primitives": 4,
+          "identity": {
+            "id": "a5e0eae3-d108-4d33-a2b2-64c7328a9795",
+            "geometry_sha256": "3582fa79cbc0a32337e96b174375c07751012a00a00c354bb7405171ce5f0959"
+          }
+        }
+      ]
+    },
+    {
+      "id": "489349ef-a625-4ab3-b4b2-6f327a477400",
+      "path": "world-2d6ce3ad57ddc240a68985eb4f93807a41dea990972d7025b05eab5b7731a573.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "2d6ce3ad57ddc240a68985eb4f93807a41dea990972d7025b05eab5b7731a573",
+      "bytes": 3620,
+      "meshes": [
+        {
+          "index": 0,
+          "name": "rock",
+          "primitives": 1,
+          "identity": {
+            "id": "dd078618-9883-4c23-9fcb-1faa4a664845",
+            "geometry_sha256": "37415f227768ad569e3a868e52ef3c7399c6f35e8acb2ebbac3edd2eb9bf084f"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b29165fd-db65-4a54-9bd7-cb69858e8239",
+      "path": "world-c6c0ecef342a08fcc4ce316518642bb9876ab94c8d7f127b89985fceb53353be.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "c6c0ecef342a08fcc4ce316518642bb9876ab94c8d7f127b89985fceb53353be",
+      "bytes": 7664,
+      "meshes": [
+        {
+          "index": 0,
+          "name": "grass",
+          "primitives": 2,
+          "identity": {
+            "id": "52e46ec0-4341-4ba4-be68-edb6bcc29c6e",
+            "geometry_sha256": "80681a942dbc6e7dcfea512c4760162c3494b729679c88cdc35ee742b3262a89"
+          }
+        }
+      ]
+    },
+    {
+      "id": "eede20e7-f0e5-4d4f-9f98-e6396a546d66",
+      "path": "world-c9bd9a55f75ae218f7f519560916bd43e5d46ffc3a732f652690f204ba528e15.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "c9bd9a55f75ae218f7f519560916bd43e5d46ffc3a732f652690f204ba528e15",
+      "bytes": 19100,
+      "meshes": [
+        {
+          "index": 0,
+          "name": "flowers",
+          "primitives": 3,
+          "identity": {
+            "id": "3b14466d-10b6-4cc7-b128-277e6077b0b6",
+            "geometry_sha256": "4de292be6ff74fc76df90f50a09054c46db8cb15e3b2af59f9ee15a1d03077a5"
+          }
+        }
+      ]
+    },
+    {
+      "id": "c5cbb97c-8e3c-44d1-898a-ced54ed83115",
+      "path": "world-01103255b2e5c5874e121ff5dda6ba214d89395e6780f9f87f933d0c1e941736.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "01103255b2e5c5874e121ff5dda6ba214d89395e6780f9f87f933d0c1e941736",
+      "bytes": 4972,
+      "meshes": [
+        {
+          "index": 0,
+          "name": "crate",
+          "primitives": 2,
+          "identity": {
+            "id": "b2f0fbb1-14c0-477b-a2a9-f962466694fb",
+            "geometry_sha256": "2098c22e6d7041f0597327309bd635abd95dc5ceb93350bf553bdabbe207280f"
+          }
+        }
+      ]
+    },
+    {
+      "id": "a840ef02-f93d-425a-ba0d-d7a8e479c798",
+      "path": "terrain-a840ef02-f93d-425a-ba0d-d7a8e479c798.terrain-tile",
+      "kind": "terrain_tile",
+      "revision": 1,
+      "fingerprint": "02c2da3add0d637fb7d868a231bd86635be27219bd33ae7c0d011a20e3c8a748",
+      "bytes": 2635
+    },
+    {
+      "id": "4577d8c3-d6d1-490c-b3a6-99a9f949668d",
+      "path": "terrain-4577d8c3-d6d1-490c-b3a6-99a9f949668d.terrain-tile",
+      "kind": "terrain_tile",
+      "revision": 1,
+      "fingerprint": "8cb6162793520afdc442b974fd667e570ea53670d1c703c97bdd68a9dee5e581",
+      "bytes": 2635
+    },
+    {
+      "id": "21610fe0-8b88-49ec-a998-d643c62043fc",
+      "path": "models/primitives/v1/cube.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "ca694b6cea9cc7a8ee3b8a2bc70aec2fa644365003ba908a4f197c6ae1e0386a",
+      "bytes": 1852,
+      "meshes": [
+        {
+          "index": 0,
+          "name": "Cube",
+          "primitives": 1,
+          "identity": {
+            "id": "93a428c4-e24b-4858-b929-86eab94db7d6",
+            "geometry_sha256": "587f26643c3ff50034c6d61d638c3e50355f8a37285c48025c7b32de90196ea1"
+          }
+        }
+      ]
+    }
+  ]
+}

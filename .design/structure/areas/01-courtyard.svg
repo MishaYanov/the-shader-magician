@@ -1,0 +1,231 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1500 1080" width="1500" height="1080" role="img" aria-labelledby="title desc">
+<title id="title">The Shader Magician — The Artist’s Courtyard</title>
+<desc id="desc">The approach from the ruined sanctuary teaches movement. Enter the irregular village square from the lower right. Find Chroma in an unfinished painting on the artist’s bench in front of the central statue. The gold paint is beside the painting. Blue paint is at the workshop to the left and red paint is in the garden to the right. Paint the matching seals on the gate across the square.</desc>
+<defs>
+ <pattern id="dots" patternUnits="userSpaceOnUse" width="21" height="21"><circle cx="2" cy="2" r="1.1" fill="#d8d3c4"/></pattern>
+ <pattern id="stone" patternUnits="userSpaceOnUse" width="68" height="42" patternTransform="rotate(-7)">
+  <path d="M0 0H68M0 21H68M0 42H68M13 0V21M48 0V21M31 21V42M64 21V42" stroke="#c7bba6" stroke-width="1" fill="none"/>
+ </pattern>
+ <pattern id="roof" patternUnits="userSpaceOnUse" width="20" height="20">
+  <path d="M0 1H20M0 11H20M2 1V11M12 11V21" fill="none" stroke="#393d3b" opacity=".33" stroke-width="1.4"/>
+ </pattern>
+ <pattern id="wood" patternUnits="userSpaceOnUse" width="13" height="13">
+  <rect width="13" height="13" fill="#b7a287"/><path d="M1 0V13M6 2V8" stroke="#7b6c56" opacity=".6" stroke-width="1.5"/>
+ </pattern>
+ <g id="home" stroke="#313c3d" stroke-width="3" stroke-linejoin="round">
+  <rect x="-99" y="-59" width="198" height="118" fill="#344441" stroke="none" opacity=".23" transform="translate(5 10)"/>
+  <rect x="-89" y="-56" width="178" height="113" fill="#d4c9b1"/>
+  <rect x="-100" y="-60" width="200" height="120" fill="#a6aea9"/>
+  <path d="M-100 60L-49 0H49L100 60Z" fill="#6c7979"/>
+  <path d="M-100 60V-60L-49 0Z" fill="#8c9690"/>
+  <path d="M100 60V-60L49 0Z" fill="#778485"/>
+  <rect x="-100" y="-60" width="200" height="120" fill="url(#roof)" stroke="none"/>
+  <path d="M-49 -3H49V3H-49Z" fill="#c2c6b7" stroke-width="2"/>
+  <rect x="25" y="-37" width="19" height="19" fill="#d4c9b1" stroke-width="2.2"/>
+  <rect x="29" y="-33" width="11" height="11" fill="#474e4a" stroke="none"/>
+  <path d="M-91 -54L-47 -5H47" fill="none" stroke="#f9f7de" opacity=".6" stroke-width="2"/>
+ </g>
+ <g id="tree" stroke="#536357" stroke-linejoin="round" stroke-width="2">
+  <path d="M-32 12L-30 -12L-8 -31L13 -34L34 -9L31 11L11 33L-17 27Z" fill="#324b3d" opacity=".21" stroke="none" transform="translate(4 6)"/>
+  <path d="M-32 12L-30 -12L-8 -31L13 -34L34 -9L31 11L11 33L-17 27Z" fill="#9aa894"/>
+  <path d="M-32 12L-30 -12L-8 -31L13 -34L1 -8Z" fill="#cbd0ae" stroke="none"/>
+  <path d="M-32 12L1 -8L31 11L11 33L-17 27Z" fill="#778c79" stroke="none"/>
+  <path d="M1 -8L-6 11L-32 12M-6 11L11 33M1 -8L13 -34" fill="none" opacity=".55"/>
+  <path d="M-32 12L-30 -12L-8 -31L13 -34L34 -9L31 11L11 33L-17 27Z" fill="none"/>
+ </g>
+ <g id="crate" stroke="#5e584b" stroke-width="2">
+  <rect x="-15" y="-15" width="30" height="30" fill="url(#wood)"/>
+  <path d="M-13 -13L13 13M13 -13L-13 13" stroke="#50483d" stroke-width="5"/><path d="M-13 -13L13 13M13 -13L-13 13" stroke="#d2b891" stroke-width="2"/>
+ </g>
+ <g id="crown">
+  <path d="M-21 -12L-11 -4L0 -17L11 -4L21 -12L16 9H-16Z M-16 12H16V16H-16Z"/>
+ </g>
+ <g id="cloak">
+  <path fill-rule="evenodd" d="M-9 -10Q-8 -20 0 -20Q8 -20 9 -10L19 15Q0 22 -19 15ZM0 -15Q-4 -15 -5 -9H5Q4 -15 0 -15ZM0 -3L-4 16H4Z"/>
+ </g>
+ <g id="flower">
+  <path fill-rule="evenodd" d="M-6 -10C-7 -23 7 -23 6 -10C19 -16 23 -3 12 1C26 8 15 20 6 12C7 24 -7 24 -6 12C-15 20 -26 8 -12 1C-23 -3 -19 -16 -6 -10ZM-5 1A5 5 0 1 0 5 1A5 5 0 1 0 -5 1"/>
+ </g>
+ <g id="pail">
+  <circle cx="3" cy="6" r="26" fill="#393936" opacity=".23"/>
+  <circle r="25" fill="#fff9ed" stroke="#263638" stroke-width="3"/>
+  <circle r="19" fill="currentColor" stroke="#3f4644" stroke-width="1.5"/>
+  <path d="M-13 -5Q-9 -15 2 -14" fill="none" stroke="#fff" opacity=".76" stroke-width="3" stroke-linecap="round"/>
+  <path d="M-25 0C-28 38 28 38 25 0" fill="none" stroke="#253638" stroke-width="2"/>
+ </g>
+ <g id="seal" stroke="#354341" stroke-width="2.5">
+  <circle r="29" fill="#f1ebd8"/><circle r="24" fill="#e2d9bf" stroke-width="1.5"/>
+ </g>
+ <g id="corner" fill="none" stroke="#6b6857" stroke-width="1.5"><path d="M-2 27V-2H27M5 15V5H15"/></g>
+</defs>
+<rect width="1500" height="1080" fill="#f7f4e9"/>
+<rect x="24" y="24" width="1017" height="1032" fill="url(#dots)"/>
+<path fill="#e4d9bd" stroke="#968970" stroke-width="2" d="M135 179L510 118L747 148L935 222L955 668L913 922L695 944L704 1041H563L554 924L147 921L95 807L92 432Z"/>
+<path fill="#f4ecd6" d="M168 288L358 158L612 178L839 224L912 346L907 652L863 681L862 868L644 925L562 888L285 879L153 795L126 445L181 402Z"/>
+<path d="M176 275L367 153L633 178L867 253L901 341L916 650L878 690L861 869L681 930L695 1037H573L564 915L305 901L142 825L142 621L182 432Z" fill="url(#stone)" opacity=".58"/>
+<!-- Offset strips of dressed stone follow the village frontages. -->
+<g stroke="#b4a484" stroke-width="2" fill="none" opacity=".56">
+ <path d="M239 390L246 270L389 212L390 241H652V268L822 282L857 323V411M806 667V827L695 848M405 824L270 810L201 771V667"/>
+ <path d="M227 391L234 263L377 205L379 253H640V280L816 293L846 329V410M795 667V816L693 837M404 813L274 799L212 764V666"/>
+</g>
+<!-- A small rectangular paved apron leaves a walkable loop around the plinth. -->
+<g transform="rotate(-4 531 515)" stroke="#cdbf9e" stroke-width="2">
+ <path d="M390 374H671V654H390Z" fill="#eee5cf"/>
+ <path d="M400 384H661V644H400Z" fill="url(#stone)"/>
+ <path d="M411 395H650V633H411Z" fill="none"/>
+</g>
+<g id="houses">
+<use xlink:href="#home" transform="translate(292 131) rotate(-6) scale(1.1 1.08)"/>
+<use xlink:href="#home" transform="translate(167 182) rotate(-32) scale(0.97 1.11)"/>
+<use xlink:href="#home" transform="translate(152 319) rotate(-87) scale(1.05 1.17)"/>
+<use xlink:href="#home" transform="translate(104 523) rotate(-89) scale(1.12 0.88)"/>
+<use xlink:href="#home" transform="translate(114 734) rotate(-95) scale(1.09 1.02)"/>
+<use xlink:href="#home" transform="translate(165 872) rotate(-153) scale(0.98 1.02)"/>
+<use xlink:href="#home" transform="translate(305 913) rotate(-174) scale(0.93 1.03)"/>
+<use xlink:href="#home" transform="translate(477 913) rotate(175) scale(0.86 1.02)"/>
+<use xlink:href="#home" transform="translate(791 928) rotate(-176) scale(1.02 1.03)"/>
+<use xlink:href="#home" transform="translate(922 903) rotate(153) scale(0.75 0.97)"/>
+<use xlink:href="#home" transform="translate(893 762) rotate(89) scale(1.03 1.13)"/>
+<use xlink:href="#home" transform="translate(938 557) rotate(91) scale(1.1 1.02)"/>
+<use xlink:href="#home" transform="translate(933 355) rotate(85) scale(1.03 1.04)"/>
+<use xlink:href="#home" transform="translate(890 213) rotate(32) scale(0.98 1.15)"/>
+<use xlink:href="#home" transform="translate(747 183) rotate(4) scale(0.95 1.03)"/><use xlink:href="#home" transform="translate(524 119) scale(1.36 1.05)"/>
+</g>
+<!-- The gate and its three blank seals -->
+<g transform="translate(530 185)">
+ <rect x="-114" y="-40" width="228" height="82" rx="3" fill="#675f50" stroke="#313b37" stroke-width="4"/>
+ <rect x="-109" y="-35" width="218" height="72" fill="url(#wood)" stroke="#343c36" stroke-width="2"/>
+ <path d="M-110 -3H110M0 -36V36" stroke="#484b43" stroke-width="6"/>
+ <g fill="#374744">
+  <use xlink:href="#seal" x="-73"/><use xlink:href="#crown" x="-73"/>
+  <use xlink:href="#seal"/><use xlink:href="#cloak"/>
+  <use xlink:href="#seal" x="73"/><use xlink:href="#flower" x="73"/>
+ </g>
+</g>
+<!-- Courtyard greenery -->
+<g id="planting">
+<use xlink:href="#tree" transform="translate(264 260) rotate(12) scale(1.25)"/>
+<use xlink:href="#tree" transform="translate(310 245) rotate(25) scale(0.55)"/>
+<use xlink:href="#tree" transform="translate(266 309) rotate(0) scale(0.59)"/>
+<use xlink:href="#tree" transform="translate(212 412) rotate(0) scale(0.65)"/>
+<use xlink:href="#tree" transform="translate(673 273) rotate(0) scale(0.56)"/>
+<use xlink:href="#tree" transform="translate(727 291) rotate(23) scale(0.94)"/>
+<use xlink:href="#tree" transform="translate(811 310) rotate(0) scale(0.63)"/>
+<use xlink:href="#tree" transform="translate(849 359) rotate(0) scale(1.1)"/>
+<use xlink:href="#tree" transform="translate(858 400) rotate(0) scale(0.49)"/>
+<use xlink:href="#tree" transform="translate(788 690) rotate(0) scale(0.8)"/>
+<use xlink:href="#tree" transform="translate(782 797) rotate(0) scale(1.02)"/>
+<use xlink:href="#tree" transform="translate(750 824) rotate(0) scale(0.61)"/>
+<use xlink:href="#tree" transform="translate(793 847) rotate(0) scale(0.48)"/>
+<use xlink:href="#tree" transform="translate(237 789) rotate(0) scale(1.12)"/>
+<use xlink:href="#tree" transform="translate(192 761) rotate(0) scale(0.54)"/>
+<use xlink:href="#tree" transform="translate(266 817) rotate(0) scale(0.57)"/>
+<use xlink:href="#tree" transform="translate(388 827) rotate(0) scale(0.61)"/>
+</g>
+<!-- The open workshop faces east -->
+<g transform="translate(210 539) rotate(-1)" stroke="#4d4d43" stroke-width="2">
+ <path d="M-61 -92H54V101H-61Z" fill="url(#wood)"/>
+ <path d="M58 -92H-61V101H58" stroke-width="9" fill="none"/>
+ <path d="M-40 -20H-8V51H-40Z" fill="#e3d1a6"/>
+ <path d="M-39 -10L-11 5L-27 36L-47 25Z" fill="#fff9e8"/>
+ <path d="M-35 3L-19 17M-38 7L-22 21" stroke-width="3.5"/>
+ <use xlink:href="#crate" transform="translate(30 72)"/>
+ <use xlink:href="#crate" transform="translate(-9 76) rotate(8)"/>
+ <use xlink:href="#pail" x="40" y="2" color="#2676d6"/>
+</g>
+<!-- Garden with beds and a well of red pigment -->
+<g transform="translate(814 539) rotate(2)">
+ <path d="M-58 -86H71V97H-58Z" fill="#c1c8a8" stroke="#626d57" stroke-width="3"/>
+ <path d="M-55 -61H47V-22H-55ZM-55 45H46V85H-55ZM15 -20H47V46H15Z" fill="#968772" stroke="#605e4d" stroke-width="3"/>
+<use xlink:href="#tree" transform="translate(-35 -40) scale(.46)"/>
+<use xlink:href="#tree" transform="translate(-6 -40) scale(.46)"/>
+<use xlink:href="#tree" transform="translate(25 -38) scale(.46)"/>
+<use xlink:href="#tree" transform="translate(31 -11) scale(.46)"/>
+<use xlink:href="#tree" transform="translate(31 18) scale(.46)"/>
+<use xlink:href="#tree" transform="translate(31 47) scale(.46)"/>
+<use xlink:href="#tree" transform="translate(26 70) scale(.46)"/>
+<use xlink:href="#tree" transform="translate(-3 65) scale(.46)"/>
+<use xlink:href="#tree" transform="translate(-36 65) scale(.46)"/>
+ <use xlink:href="#pail" x="-33" y="9" color="#cf443a"/>
+</g>
+<!-- Statue seen from the southern arrival -->
+<g transform="translate(531 511)" stroke="#354542" stroke-linejoin="round">
+ <ellipse cx="6" cy="26" rx="80" ry="78" fill="#36423c" opacity=".19" stroke="none"/>
+ <circle cy="14" r="77" fill="#c1bba6" stroke-width="3"/>
+ <circle cy="14" r="66" fill="#ede7d3" stroke-width="2"/>
+ <path d="M-52 38H52L58 51V61H-58V51Z" fill="#9b9d8d" stroke-width="3"/>
+ <path d="M-52 38H52L58 51H-58Z" fill="#d9dacb" stroke-width="2"/>
+ <path d="M-17 -39L-37 -27L-47 38Q0 57 47 38L31 -26L16 -39Z" fill="#427ecd" stroke-width="3"/>
+ <path d="M-14 -29L-37 35L-25 40L-5 -24M22 -24L39 36L25 40" fill="#2453a0" stroke="none"/>
+ <path d="M-11 -36L-23 42H22L10 -36Z" fill="#c6c8b5" stroke-width="2"/>
+ <path d="M-4 -38L-13 38H-2L5 -36Z" fill="#eeedde" stroke="none"/>
+ <path d="M-29 -22L-18 -27L3 1L-7 9L-33 -8ZM22 -24L31 -16L15 7L1 0Z" fill="#d2d1c0" stroke-width="2"/>
+ <path d="M-15 -65L-18 -46L-5 -29L8 -29L18 -43L15 -65Z" fill="#efe8d2" stroke-width="2.5"/>
+ <path d="M4 -58L16 -56L14 -43L5 -32Z" fill="#abae9d" stroke="none"/>
+ <use xlink:href="#crown" transform="translate(0 -69) scale(1.18)" fill="#efbd3f" stroke-width="2"/>
+ <path d="M3 7L19 -17" stroke-width="3"/>
+ <use xlink:href="#flower" transform="translate(22 -18) scale(.77)" fill="#d74436" stroke="#792e2b" stroke-width="2"/>
+ <circle cx="22" cy="-18" r="4" fill="#ede3bd" stroke="none"/>
+</g>
+<!-- A small canvas rests on the same bench as the gold paint. -->
+<g transform="translate(529 733)" stroke="#484537" stroke-width="2.5">
+ <rect x="-102" y="-30" width="220" height="76" fill="#3a403b" opacity=".2" stroke="none"/>
+ <path d="M-96 -44H-80V43H-96ZM80 -44H96V43H80Z" fill="#796a57"/>
+ <rect x="-110" y="-36" width="220" height="72" rx="2" fill="#c1a67b" stroke-width="3"/>
+ <path d="M-109 -12H109M-109 12H109" stroke="#736444" stroke-width="1.5"/>
+ <g transform="translate(-44 -2) rotate(-7)" stroke-width="1.7">
+  <rect x="-42" y="-34" width="84" height="68" fill="#76644a"/>
+  <rect x="-37" y="-29" width="74" height="58" fill="#fff9e3"/>
+  <path d="M-28 21L-22 2L-13 -3L-18 -14L-6 -16L-2 -4L10 2L16 21Z" fill="none" stroke="#a49574" stroke-dasharray="3 2"/>
+  <path d="M-24 16L-21 5L-12 -2L-10 23L-17 18Z" fill="#3278c9" stroke="none"/>
+  <use xlink:href="#crown" transform="translate(-10 -15) scale(.49)" fill="#e8b129" stroke-width="2.5"/>
+  <path d="M17 -14L21 -3L31 0L21 3L17 14L14 3L4 0L14 -3Z" fill="#f8d464" stroke="#91631d"/>
+ </g>
+ <path d="M4 23L18 -22M13 23L26 -22" stroke-width="3.5"/>
+ <use xlink:href="#pail" x="60" color="#f8c22d"/>
+</g>
+<!-- Movement tutorial ends at the village. -->
+<g fill="#243f3d">
+ <path d="M628 962C628 898 626 874 601 848" fill="none" stroke="#243f3d" stroke-width="8" stroke-linecap="round"/>
+ <path d="M580 830L616 839L595 861Z"/>
+</g>
+<g font-family="Segoe UI, Arial, sans-serif" font-weight="600" text-anchor="middle" font-size="22">
+<g transform="translate(530 96)"><rect x="-88" y="-21" width="176" height="42" rx="5" fill="#263e3c" stroke="#f7f2de" stroke-width="2"/><text y="7.5" fill="#fffcec">Sealed gate</text></g>
+<g transform="translate(220 445)"><rect x="-79.5" y="-21" width="159" height="42" rx="5" fill="#263e3c" stroke="#f7f2de" stroke-width="2"/><text y="7.5" fill="#fffcec">Workshop</text></g>
+<g transform="translate(816 445)"><rect x="-65" y="-21" width="130" height="42" rx="5" fill="#263e3c" stroke="#f7f2de" stroke-width="2"/><text y="7.5" fill="#fffcec">Garden</text></g>
+<g transform="translate(531 630)"><rect x="-57" y="-21" width="114" height="42" rx="5" fill="#263e3c" stroke="#f7f2de" stroke-width="2"/><text y="7.5" fill="#fffcec">Statue</text></g>
+<g transform="translate(530 803)"><rect x="-97.5" y="-21" width="195" height="42" rx="5" fill="#263e3c" stroke="#f7f2de" stroke-width="2"/><text y="7.5" fill="#fffcec">Artist’s bench</text></g>
+<g transform="translate(628 1004)"><rect x="-158" y="-21" width="316" height="42" rx="5" fill="#263e3c" stroke="#f7f2de" stroke-width="2"/><text y="7.5" fill="#fffcec">From the ruined sanctuary</text></g>
+</g>
+<!-- Puzzle reference -->
+<rect x="1041" y="24" width="434" height="1032" fill="#efecde"/>
+<path d="M1041 24V1056" fill="none" stroke="#b9b5a2" stroke-width="1.5"/>
+<g font-family="Segoe UI, Arial, sans-serif" fill="#263f3d">
+ <g font-weight="700" font-size="16" letter-spacing="2">
+  <text x="1086" y="91">01   /   COLORLESS VALLEY</text>
+  <text x="1086" y="436">THE THREE SEALS</text>
+  <text x="1086" y="800">CAST WITH LMB</text>
+ </g>
+ <g font-family="Georgia, DejaVu Serif, serif" font-size="55">
+  <text x="1083" y="179">The Artist’s</text>
+  <text x="1083" y="244">Courtyard</text>
+ </g>
+ <path d="M1086 287H1429M1086 749H1429M1086 952H1429" stroke="#a6a993" stroke-width="1.4"/>
+<g transform="translate(1121 500)"><circle r="34" fill="#f4be33" stroke="#324342" stroke-width="2"/><use xlink:href="#crown" fill="#503d1a"/><text x="59" y="-3" font-family="Georgia, DejaVu Serif, serif" font-size="27">Gold crown</text><text x="59" y="26" font-size="21" fill="#4e615b">Artist’s bench</text></g>
+<g transform="translate(1121 587)"><circle r="34" fill="#3575c4" stroke="#324342" stroke-width="2"/><use xlink:href="#cloak" fill="#ffffff"/><text x="59" y="-3" font-family="Georgia, DejaVu Serif, serif" font-size="27">Blue cloak</text><text x="59" y="26" font-size="21" fill="#4e615b">Workshop</text></g>
+<g transform="translate(1121 674)"><circle r="34" fill="#c9493e" stroke="#324342" stroke-width="2"/><use xlink:href="#flower" fill="#ffffff"/><text x="59" y="-3" font-family="Georgia, DejaVu Serif, serif" font-size="27">Red flower</text><text x="59" y="26" font-size="21" fill="#4e615b">Garden</text></g>
+ <g font-family="Segoe UI, Arial, sans-serif" font-size="21">
+   <text x="1086" y="334">Find Chroma in the unfinished</text>
+   <text x="1086" y="364">painting on the artist’s bench.</text>
+   <text x="1086" y="846">Shoot a bucket to sample</text>
+   <text x="1086" y="875">its paint. Shoot the matching</text>
+   <text x="1086" y="904">seal to apply the color.</text>
+ </g>
+ <text x="1086" y="1005" font-size="15" font-weight="600" letter-spacing="1.8">THE SHADER MAGICIAN</text>
+</g>
+<rect x="23" y="23" width="1454" height="1034" stroke="#9b9987" fill="none" stroke-width="1.4"/>
+<use xlink:href="#corner" transform="translate(23 23)"/>
+<use xlink:href="#corner" transform="translate(1477 23) rotate(90)"/>
+<use xlink:href="#corner" transform="translate(23 1057) rotate(-90)"/>
+<use xlink:href="#corner" transform="translate(1477 1057) rotate(180)"/>
+</svg>

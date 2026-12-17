@@ -1,0 +1,192 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1500 1080" width="1500" height="1080" role="img" aria-labelledby="title desc"><defs>
+ <g id="corner" fill="none" stroke="#6b6857" stroke-width="1.5"><path d="M-2 27V-2H27M5 15V5H15"/></g>
+ <clipPath id="panel"><rect x="24" y="24" width="1017" height="1032"/></clipPath>
+ <g id="plate"><path d="M-42 0L-33 -9H40L32 0Z" fill="#fff0cc"/><path d="M32 0L40 -9V31L32 40Z" fill="#745033"/><path d="M-42 0H32V40H-42Z"/></g>
+ <g id="up"><path d="M-5 17V-1H-15L0 -18L15 -1H5V17Z"/></g>
+</defs>
+<rect width="1500" height="1080" fill="#f7f4e9"/>
+<rect x="1041" y="24" width="434" height="1032" fill="#efecde"/>
+<path d="M1041 24V1056" fill="none" stroke="#b9b5a2" stroke-width="1.5"/><title id="title">Hollow Mountains — route study</title>
+<desc id="desc">Enter from the Colorless Valley in the south. Find Terra in the Sculptor’s Cave. Cross three stones at the quarry and four by the mine. Choose the cliffside trail or the mine passage to the Puzzle Overlook. Cross the seven pillars of the Broken Bridge to reach the Summit Gate.</desc>
+<defs>
+ <linearGradient id="gulf" x1="0" y1="0" x2="0" y2="1">
+  <stop stop-color="#405d62"/><stop offset=".6" stop-color="#1e3e46"/><stop offset="1" stop-color="#102e38"/>
+ </linearGradient>
+ <g id="crag" stroke="#4a5855" stroke-linejoin="round" stroke-width="2">
+  <path d="M-76 38L-48 -10L-7 -78L25 -43L65 27L79 48L-8 65Z" fill="#7f837a"/>
+  <path d="M-76 38L-7 -78L3 -5L-22 38Z" fill="#c7c6ad"/>
+  <path d="M-22 38L3 -5L-7 -78L25 -43L46 31L-6 63Z" fill="#667876"/>
+  <path d="M25 -43L65 27L78 48L46 31Z" fill="#455c60"/>
+  <path d="M-35 -31L-7 -78L17 -52L38 -18L18 -28L12 -17L-9 -38L-25 -24L-20 -39Z" fill="#f6f1d9" stroke-width="1.4"/>
+  <path d="M-10 -74L-9 -38L12 -17L17 -33L36 -22L15 -52Z" fill="#c5d5cc" stroke="none"/>
+ </g>
+ <g id="boulder" stroke="#4a514c" stroke-width="1.7">
+  <path d="M-32 13L-30 -11L-11 -26L16 -24L37 0L19 24L-13 27Z" fill="#aa9f87"/>
+  <path d="M-30 -11L-11 -26L16 -24L12 -2L-8 6Z" fill="#e2d4b1"/>
+  <path d="M-8 6L12 -2L37 0L19 24L-13 27Z" fill="#706f62"/>
+ </g>
+ <g id="pine" stroke="#395245" stroke-width="2">
+  <path d="M0 -42L-22 0L-13 1L-32 25L-4 33V42H4V32L28 25L14 3L21 0Z" fill="#799367"/>
+  <path d="M0 -38L0 31L26 24L12 1L19 -2Z" fill="#3f6553" stroke="none"/>
+ </g>
+ <g id="pit" stroke="#3a443d" stroke-width="2.6" stroke-linejoin="round">
+  <path d="M-45 20L-38 -21L-15 -45L18 -47L41 -22L47 22L22 29H-33Z" fill="#958a76"/>
+  <path d="M-35 25L-30 -19L-8 -32L26 -18L33 26Z" fill="#1e3438"/>
+  <path d="M-35 28L-32 -26L-20 -26L-23 28ZM21 27L19 -29H31L35 28Z" fill="#a07351"/>
+  <path d="M-38 -32L36 -34L37 -19L-37 -18Z" fill="#c89862"/>
+ </g>
+ <g id="giant" stroke="#4d4e44" stroke-width="2.6" stroke-linejoin="round">
+  <path d="M-110 33L-88 -36L-63 -79L10 -103L72 -70L104 -9L110 38Z" fill="#6e7168"/>
+  <path d="M-89 36L-64 -32L-12 -80L54 -52L89 36Z" fill="#263838"/>
+  <path d="M-62 40L-53 -10L-18 -25H24L52 -8L62 40Z" fill="#9c9883"/>
+  <path d="M-33 -15L-29 -54L-9 -72L20 -68L32 -48L24 -12L7 3L-15 -4Z" fill="#dad1b8"/>
+  <path d="M5 -57L27 -51L23 -15L7 0L2 -14L11 -17Z" fill="#787e71" stroke="none"/>
+  <path d="M-32 -42L0 -39L-4 -30L-28 -33M5 -38L27 -44M-6 -34L-13 -17H1" fill="none"/>
+  <path d="M-61 40L-52 -7L-30 -18L-23 35M62 40L51 -8L28 -19L18 38" fill="#c5bda5"/>
+  <path d="M0 7L14 18L0 37L-14 18Z" fill="#ffbf51" stroke="#8c461e" stroke-width="3"/>
+  <path d="M0 10L5 18L0 33L-6 17Z" fill="#fff1b5" stroke="none"/>
+ </g>
+ <g id="gate" stroke="#354541" stroke-width="3" stroke-linejoin="round">
+  <path d="M-57 25L-55 -48L-8 -68L52 -47L59 25Z" fill="#7c8378"/>
+  <path d="M-25 26V-14L0 -39L24 -15V26" fill="#263e40"/>
+  <path d="M-18 25V-12L0 -30L16 -13V25Z" fill="#dbc67e"/>
+  <path d="M-60 26L-63 -55H-36L-32 26ZM31 26L35 -55H62L59 26Z" fill="#c5c7ac"/>
+  <path d="M-68 -56V-69H-32V-56ZM32 -56V-69H66V-56Z" fill="#e4dabc"/>
+ </g>
+ <path id="road" d="M525 1062Q454 998 514 936C534 906 453 883 389 880Q241 868 254 791Q260 738 334 738H611C761 738 779 600 631 600H331C233 600 94 515 155 427Q216 339 334 392C285 348 249 277 342 268H729Q817 268 809 178"/>
+ <path id="tunnel" d="M333 600Q339 523 435 507C548 496 554 420 469 405L334 392"/>
+</defs><g clip-path="url(#panel)">
+ <rect x="24" y="24" width="1017" height="1032" fill="#959488"/>
+ <path d="M21 20H1040V376L850 335L710 419L477 320L196 277L100 443L255 521L433 421L655 503L887 484L1045 725V1056H20V569L84 364Z" fill="#7e8276"/>
+ <path d="M9 72L198 163L235 288L177 357L39 378Z" fill="#a3a38f"/>
+ <path d="M295 186L160 292L109 459L46 478L25 668L69 690L51 925L315 1050L603 1089L994 919L1017 544L725 471L462 424L341 376Z" fill="#b0a285"/>
+ <path d="M79 869L172 707L433 807L832 743L1020 842L978 1039H127Z" fill="#8b9075"/>
+ <path d="M389 13L379 144L422 185L364 304L427 359L638 454L753 465L880 552L1015 528L1064 601V217L908 316L841 211L712 168L646 25Z" fill="#5c6562"/>
+ <path d="M416 5L395 138L448 182L383 292L453 344L653 434L780 432L890 526L1031 496L1070 527V339L903 387L815 303L690 266L706 169L620 11Z" fill="url(#gulf)" stroke="#384d51" stroke-width="4"/>
+ <path d="M443 8L448 128L484 199L464 267L524 335L635 378L559 321L574 226L514 164L536 27Z" fill="#51686b"/>
+ <path d="M666 122L656 259L783 316L793 378L912 434L1051 392V312L919 355L834 257L733 229Z" fill="#6c7e7c"/>
+ <path d="M711 125L690 251L803 281L939 311L1048 287V0H696Z" fill="#bea987"/>
+ <path d="M48 655L213 585L355 591L540 531L787 553L879 626L824 735L770 814L527 853L465 784L157 764Z" fill="#938872"/>
+ <path d="M148 664L292 638L446 640L682 653L785 696L606 750L283 729Z" fill="#605e55"/>
+ <path d="M151 667L266 672L367 661L521 663L675 659L749 691L597 691L478 712L320 699Z" fill="#434d48"/>
+ <path d="M157 695L351 719L438 705L523 720L756 702L675 771L368 811L185 767Z" fill="#cbbb99"/>
+ <use xlink:href="#crag" transform="translate(72 126) scale(1.66)"/>
+<use xlink:href="#crag" transform="translate(254 97) scale(1.19)"/>
+<use xlink:href="#crag" transform="translate(365 65) scale(0.85)"/>
+<use xlink:href="#crag" transform="translate(169 200) scale(1.38)"/>
+<use xlink:href="#crag" transform="translate(322 194) scale(0.78)"/>
+<use xlink:href="#crag" transform="translate(69 303) scale(0.98)"/>
+<use xlink:href="#crag" transform="translate(641 87) scale(1.14)"/>
+<use xlink:href="#crag" transform="translate(948 108) scale(1.55)"/>
+<use xlink:href="#crag" transform="translate(1020 239) scale(1.32)"/>
+<use xlink:href="#crag" transform="translate(936 278) scale(0.68)"/>
+<use xlink:href="#crag" transform="translate(67 535) scale(0.8)"/>
+<use xlink:href="#crag" transform="translate(196 476) scale(0.48)"/>
+<use xlink:href="#crag" transform="translate(315 496) scale(0.6)"/>
+<use xlink:href="#crag" transform="translate(577 485) scale(1.07)"/>
+<use xlink:href="#crag" transform="translate(687 527) scale(0.77)"/>
+<use xlink:href="#crag" transform="translate(898 625) scale(1.35)"/>
+<use xlink:href="#crag" transform="translate(999 575) scale(1.26)"/>
+<use xlink:href="#crag" transform="translate(988 724) scale(1.02)"/>
+<use xlink:href="#crag" transform="translate(815 797) scale(1.15)"/>
+<use xlink:href="#crag" transform="translate(962 862) scale(1.27)"/>
+<use xlink:href="#crag" transform="translate(797 966) scale(0.92)"/>
+<use xlink:href="#crag" transform="translate(117 774) scale(1.33)"/>
+<use xlink:href="#crag" transform="translate(52 900) scale(1.24)"/>
+<use xlink:href="#crag" transform="translate(223 950) scale(1.06)"/>
+<use xlink:href="#boulder" transform="translate(238 304) scale(0.92)"/>
+<use xlink:href="#boulder" transform="translate(262 329) scale(0.62)"/>
+<use xlink:href="#boulder" transform="translate(72 420) scale(1)"/>
+<use xlink:href="#boulder" transform="translate(958 362) scale(1.13)"/>
+<use xlink:href="#boulder" transform="translate(508 523) scale(0.71)"/>
+<use xlink:href="#boulder" transform="translate(548 559) scale(0.52)"/>
+<use xlink:href="#boulder" transform="translate(278 559) scale(0.7)"/>
+<use xlink:href="#boulder" transform="translate(605 663) scale(0.81)"/>
+<use xlink:href="#boulder" transform="translate(183 659) scale(0.61)"/>
+<use xlink:href="#boulder" transform="translate(231 688) scale(0.82)"/>
+<use xlink:href="#boulder" transform="translate(207 840) scale(0.75)"/>
+<use xlink:href="#boulder" transform="translate(355 920) scale(1.12)"/>
+<use xlink:href="#boulder" transform="translate(418 834) scale(0.61)"/>
+<use xlink:href="#boulder" transform="translate(384 811) scale(0.44)"/>
+<use xlink:href="#boulder" transform="translate(746 888) scale(1.14)"/>
+<use xlink:href="#boulder" transform="translate(779 705) scale(0.87)"/>
+<use xlink:href="#boulder" transform="translate(896 948) scale(1.2)"/>
+<use xlink:href="#boulder" transform="translate(903 739) scale(0.7)"/>
+<use xlink:href="#boulder" transform="translate(590 996) scale(1.04)"/>
+<use xlink:href="#pine" transform="translate(98 613) scale(1.16)"/>
+<use xlink:href="#pine" transform="translate(127 630) scale(0.8)"/>
+<use xlink:href="#pine" transform="translate(812 614) scale(1.2)"/>
+<use xlink:href="#pine" transform="translate(851 685) scale(0.63)"/>
+<use xlink:href="#pine" transform="translate(64 976) scale(1.2)"/>
+<use xlink:href="#pine" transform="translate(124 963) scale(1)"/>
+<use xlink:href="#pine" transform="translate(181 1034) scale(1.23)"/>
+<use xlink:href="#pine" transform="translate(119 1010) scale(0.85)"/>
+<use xlink:href="#pine" transform="translate(377 1010) scale(1.14)"/>
+<use xlink:href="#pine" transform="translate(334 992) scale(0.91)"/>
+<use xlink:href="#pine" transform="translate(977 968) scale(1.6)"/>
+<use xlink:href="#pine" transform="translate(937 1010) scale(1.08)"/>
+<use xlink:href="#pine" transform="translate(730 1022) scale(0.95)"/>
+ <g stroke-linecap="round" fill="none" stroke-linejoin="round">
+  <use xlink:href="#road" stroke="#635e4d" stroke-width="69"/>
+  <use xlink:href="#road" stroke="#c8ae80" stroke-width="61"/>
+  <use xlink:href="#road" stroke="#eedaba" stroke-width="47"/>
+  <use xlink:href="#road" stroke="#624e33" stroke-dasharray="7 15" stroke-width="5"/>
+  <use xlink:href="#tunnel" stroke="#493a30" stroke-width="32"/>
+  <use xlink:href="#tunnel" stroke="#eac284" stroke-dasharray="7 13" stroke-width="6"/>
+ </g>
+ <!-- Cliff rim and safe observation platform -->
+ <path d="M298 393L307 350L369 342L412 361L402 408L337 423Z" fill="#edd7af" stroke="#605244" stroke-width="3"/>
+ <path d="M320 352L369 345L402 361" fill="none" stroke="#fef3cc" stroke-width="5"/>
+ <path d="M372 348L357 311L647 311L407 369Z" fill="#eec673" opacity=".25"/>
+ <path d="M372 348L357 311M407 369L647 311" fill="none" stroke="#f9e09d" stroke-width="2" stroke-dasharray="6 5"/>
+ <use xlink:href="#gate" x="809" y="143"/>
+ <use xlink:href="#giant" x="603" y="877"/>
+ <use xlink:href="#pit" transform="translate(394 520) scale(.85)"/>
+ <use xlink:href="#pit" transform="translate(468 408) scale(.76)"/>
+ <g transform="translate(386.5 738)"><g transform="translate(0 7)" stroke="#423e30" stroke-width="2.25" stroke-linejoin="round"><path d="M0 17H38V29H0Z" fill="#755d41"/><rect x="0" y="-30" width="38" height="49" fill="#dfb878"/><path d="M1 -29H37L27 -16H8L1 18Z" fill="#ffe3a6" stroke="none"/><path d="M10 2H28" stroke="#9c7443"/></g>
+<g transform="translate(41 7)" stroke="#423e30" stroke-width="2.25" stroke-linejoin="round"><path d="M0 17H38V29H0Z" fill="#755d41"/><rect x="0" y="-30" width="38" height="49" fill="#dfb878"/><path d="M1 -29H37L27 -16H8L1 18Z" fill="#ffe3a6" stroke="none"/><path d="M10 2H28" stroke="#9c7443"/></g>
+<g transform="translate(82 7)" stroke="#423e30" stroke-width="2.25" stroke-linejoin="round"><path d="M0 17H38V29H0Z" fill="#755d41"/><rect x="0" y="-30" width="38" height="49" fill="#dfb878"/><path d="M1 -29H37L27 -16H8L1 18Z" fill="#ffe3a6" stroke="none"/><path d="M10 2H28" stroke="#9c7443"/></g></g>
+<g transform="translate(448 600)"><g transform="translate(0 7)" stroke="#423e30" stroke-width="2.25" stroke-linejoin="round"><path d="M0 17H35V29H0Z" fill="#755d41"/><rect x="0" y="-30" width="35" height="49" fill="#dfb878"/><path d="M1 -29H34L24 -16H8L1 18Z" fill="#ffe3a6" stroke="none"/><path d="M10 2H25" stroke="#9c7443"/></g>
+<g transform="translate(38 0)" stroke="#423e30" stroke-width="2.25" stroke-linejoin="round"><path d="M0 17H35V36H0Z" fill="#755d41"/><rect x="0" y="-30" width="35" height="49" fill="#dfb878"/><path d="M1 -29H34L24 -16H8L1 18Z" fill="#ffe3a6" stroke="none"/><path d="M10 2H25" stroke="#9c7443"/></g>
+<g transform="translate(76 0)" stroke="#423e30" stroke-width="2.25" stroke-linejoin="round"><path d="M0 17H35V36H0Z" fill="#755d41"/><rect x="0" y="-30" width="35" height="49" fill="#dfb878"/><path d="M1 -29H34L24 -16H8L1 18Z" fill="#ffe3a6" stroke="none"/><path d="M10 2H25" stroke="#9c7443"/></g>
+<g transform="translate(114 -7)" stroke="#423e30" stroke-width="2.25" stroke-linejoin="round"><path d="M0 17H35V43H0Z" fill="#755d41"/><rect x="0" y="-30" width="35" height="49" fill="#dfb878"/><path d="M1 -29H34L24 -16H8L1 18Z" fill="#ffe3a6" stroke="none"/><path d="M10 2H25" stroke="#9c7443"/></g></g>
+<g transform="translate(335.5 268)"><g transform="translate(0 7)" stroke="#423e30" stroke-width="2.25" stroke-linejoin="round"><path d="M0 17H52V29H0Z" fill="#755d41"/><rect x="0" y="-30" width="52" height="49" fill="#dfb878"/><path d="M1 -29H51L41 -16H8L1 18Z" fill="#ffe3a6" stroke="none"/><path d="M10 2H42" stroke="#9c7443"/></g>
+<g transform="translate(55 0)" stroke="#423e30" stroke-width="2.25" stroke-linejoin="round"><path d="M0 17H52V36H0Z" fill="#755d41"/><rect x="0" y="-30" width="52" height="49" fill="#dfb878"/><path d="M1 -29H51L41 -16H8L1 18Z" fill="#ffe3a6" stroke="none"/><path d="M10 2H42" stroke="#9c7443"/></g>
+<g transform="translate(110 0)" stroke="#423e30" stroke-width="2.25" stroke-linejoin="round"><path d="M0 17H52V36H0Z" fill="#755d41"/><rect x="0" y="-30" width="52" height="49" fill="#dfb878"/><path d="M1 -29H51L41 -16H8L1 18Z" fill="#ffe3a6" stroke="none"/><path d="M10 2H42" stroke="#9c7443"/></g>
+<g transform="translate(165 0)" stroke="#423e30" stroke-width="2.25" stroke-linejoin="round"><path d="M0 17H52V36H0Z" fill="#755d41"/><rect x="0" y="-30" width="52" height="49" fill="#dfb878"/><path d="M1 -29H51L41 -16H8L1 18Z" fill="#ffe3a6" stroke="none"/><path d="M10 2H42" stroke="#9c7443"/></g>
+<g transform="translate(220 0)" stroke="#423e30" stroke-width="2.25" stroke-linejoin="round"><path d="M0 17H52V36H0Z" fill="#755d41"/><rect x="0" y="-30" width="52" height="49" fill="#dfb878"/><path d="M1 -29H51L41 -16H8L1 18Z" fill="#ffe3a6" stroke="none"/><path d="M10 2H42" stroke="#9c7443"/></g>
+<g transform="translate(275 0)" stroke="#423e30" stroke-width="2.25" stroke-linejoin="round"><path d="M0 17H52V36H0Z" fill="#755d41"/><rect x="0" y="-30" width="52" height="49" fill="#dfb878"/><path d="M1 -29H51L41 -16H8L1 18Z" fill="#ffe3a6" stroke="none"/><path d="M10 2H42" stroke="#9c7443"/></g>
+<g transform="translate(330 -7)" stroke="#423e30" stroke-width="2.25" stroke-linejoin="round"><path d="M0 17H52V43H0Z" fill="#755d41"/><rect x="0" y="-30" width="52" height="49" fill="#dfb878"/><path d="M1 -29H51L41 -16H8L1 18Z" fill="#ffe3a6" stroke="none"/><path d="M10 2H42" stroke="#9c7443"/></g></g>
+ <g font-family="Segoe UI, Arial, sans-serif" font-weight="600" text-anchor="middle" font-size="21"><g transform="translate(513 1022)"><rect x="-98.5" y="-21" width="197" height="42" rx="5" fill="#233b39" stroke="#f7f2de" stroke-width="2"/><text y="7" fill="#fffcec">From the valley</text></g>
+<g transform="translate(605 952)"><rect x="-97.5" y="-21" width="195" height="42" rx="5" fill="#233b39" stroke="#f7f2de" stroke-width="2"/><text y="7" fill="#fffcec">Sculptor’s Cave</text></g>
+<g transform="translate(448 807)"><rect x="-97" y="-21" width="194" height="42" rx="5" fill="#233b39" stroke="#f7f2de" stroke-width="2"/><text y="7" fill="#fffcec">Ancient Quarry</text></g><g transform="translate(324 807)"><circle r="21" stroke="#ffe9be" stroke-width="2" fill="#974d26"/><text y="7" text-anchor="middle" font-weight="700" fill="#fff8e3" font-size="22">1</text></g>
+<g transform="translate(526 659)"><rect x="-91" y="-21" width="182" height="42" rx="5" fill="#233b39" stroke="#f7f2de" stroke-width="2"/><text y="7" fill="#fffcec">Mine Entrance</text></g><g transform="translate(408 659)"><circle r="21" stroke="#ffe9be" stroke-width="2" fill="#974d26"/><text y="7" text-anchor="middle" font-weight="700" fill="#fff8e3" font-size="22">2</text></g>
+<g transform="translate(152 327)"><rect x="-80" y="-21" width="160" height="42" rx="5" fill="#233b39" stroke="#f7f2de" stroke-width="2"/><text y="7" fill="#fffcec">Cliffside trail</text></g>
+<g transform="translate(668 469)"><rect x="-87" y="-21" width="174" height="42" rx="5" fill="#233b39" stroke="#f7f2de" stroke-width="2"/><text y="7" fill="#fffcec">Mine passage</text></g>
+<g transform="translate(311 453)"><rect x="-95.5" y="-21" width="191" height="42" rx="5" fill="#233b39" stroke="#f7f2de" stroke-width="2"/><text y="7" fill="#fffcec">Puzzle Overlook</text></g>
+<g transform="translate(519 180)"><rect x="-93.5" y="-21" width="187" height="42" rx="5" fill="#233b39" stroke="#f7f2de" stroke-width="2"/><text y="7" fill="#fffcec">Broken Bridge</text></g><g transform="translate(398.5 180)"><circle r="21" stroke="#ffe9be" stroke-width="2" fill="#974d26"/><text y="7" text-anchor="middle" font-weight="700" fill="#fff8e3" font-size="22">3</text></g>
+<g transform="translate(808 62)"><rect x="-82" y="-21" width="164" height="42" rx="5" fill="#233b39" stroke="#f7f2de" stroke-width="2"/><text y="7" fill="#fffcec">Summit Gate</text></g></g>
+</g><g font-family="Segoe UI, Arial, sans-serif" fill="#263f3d">
+ <g font-weight="700" font-size="16" letter-spacing="2">
+  <text x="1086" y="91">03   /   ROUTE STUDY</text>
+  <text x="1086" y="347">TERRA</text>
+ </g>
+ <g font-family="Georgia, DejaVu Serif, serif" font-size="53">
+  <text x="1083" y="179">Hollow</text>
+  <text x="1083" y="242">Mountains</text>
+ </g>
+ <path d="M1086 291H1429M1086 950H1429" stroke="#a6a993" stroke-width="1.4"/>
+ <g font-size="21">
+  <text x="1086" y="392">Find Terra in the heart of</text>
+  <text x="1086" y="422">the unfinished stone giant.</text>
+ </g>
+ <g transform="translate(1087 501)"><g transform="translate(21 0)"><circle r="21" stroke="#ffe9be" stroke-width="2" fill="#974d26"/><text y="7" text-anchor="middle" font-weight="700" fill="#fff8e3" font-size="22">1</text></g><text x="59" y="8" font-family="Georgia, DejaVu Serif, serif" font-size="28">Ancient Quarry</text><text font-size="21" x="0" y="54">Move three pillars with</text><text font-size="21" x="0" y="83">a single cast.</text></g>
+<g transform="translate(1087 656)"><g transform="translate(21 0)"><circle r="21" stroke="#ffe9be" stroke-width="2" fill="#974d26"/><text y="7" text-anchor="middle" font-weight="700" fill="#fff8e3" font-size="22">2</text></g><text x="59" y="8" font-family="Georgia, DejaVu Serif, serif" font-size="28">Mine Entrance</text><text font-size="21" x="0" y="54">Overlap two casts to level</text><text font-size="21" x="0" y="83">a four-pillar crossing.</text></g>
+<g transform="translate(1087 811)"><g transform="translate(21 0)"><circle r="21" stroke="#ffe9be" stroke-width="2" fill="#974d26"/><text y="7" text-anchor="middle" font-weight="700" fill="#fff8e3" font-size="22">3</text></g><text x="59" y="8" font-family="Georgia, DejaVu Serif, serif" font-size="28">Broken Bridge</text><text font-size="21" x="0" y="54">Use the overlook to align</text><text font-size="21" x="0" y="83">all seven pillars.</text></g>
+ <text x="1086" y="1005" font-size="15" font-weight="600" letter-spacing="1.8">THE SHADER MAGICIAN</text>
+</g><rect x="23" y="23" width="1454" height="1034" stroke="#9b9987" fill="none" stroke-width="1.4"/>
+<use xlink:href="#corner" transform="translate(23 23)"/>
+<use xlink:href="#corner" transform="translate(1477 23) rotate(90)"/>
+<use xlink:href="#corner" transform="translate(23 1057) rotate(-90)"/>
+<use xlink:href="#corner" transform="translate(1477 1057) rotate(180)"/>
+</svg>

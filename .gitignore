@@ -1,0 +1,16 @@
+# Editor recovery and locks
+/.engine-draft-recovery.json
+/assets/.engine-asset-catalog.lock
+
+# Local IDE and operating system files
+/.idea/
+.vs/
+.DS_Store
+Thumbs.db
+
+# Local builds, exports and Python caches
+/build/
+/exports/
+/target/
+__pycache__/
+*.py[cod]

@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "bindings": {},
+  "entities": [
+    {
+      "key": "cf79c113-ad26-4d20-bd73-e39d9a25704b",
+      "name": "Camera",
+      "transform": {
+        "position": [
+          0.0,
+          0.0,
+          3.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "components": [
+        {
+          "id": "camera",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "camera",
+            "settings": {
+              "lens": {
+                "vertical_fov": 1.0471976,
+                "near": 0.1,
+                "far": 100.0
+              },
+              "rig": {
+                "mode": "fixed"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "default_game_camera": "cf79c113-ad26-4d20-bd73-e39d9a25704b",
+  "lights": [
+    {
+      "key": "directional-light",
+      "name": "Directional Light",
+      "kind": "directional",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "direction": [
+        0.4,
+        -0.8,
+        -0.6
+      ],
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "intensity": 0.75,
+      "range": 10.0
+    }
+  ]
+}

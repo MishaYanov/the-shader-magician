@@ -1,0 +1,54 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I -B \"$(git rev-parse --show-toplevel)/.agents/hooks/project_hooks.py\"",
+            "commandWindows": "python -I -B -c \"import runpy,subprocess; runpy.run_path(subprocess.check_output(['git','rev-parse','--show-toplevel']).decode().strip()+'/.agents/hooks/project_hooks.py',run_name='__main__')\"",
+            "timeout": 20
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "^(apply_patch|Bash)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I -B \"$(git rev-parse --show-toplevel)/.agents/hooks/project_hooks.py\"",
+            "commandWindows": "python -I -B -c \"import runpy,subprocess; runpy.run_path(subprocess.check_output(['git','rev-parse','--show-toplevel']).decode().strip()+'/.agents/hooks/project_hooks.py',run_name='__main__')\"",
+            "timeout": 20
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "^(apply_patch|Bash)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I -B \"$(git rev-parse --show-toplevel)/.agents/hooks/project_hooks.py\"",
+            "commandWindows": "python -I -B -c \"import runpy,subprocess; runpy.run_path(subprocess.check_output(['git','rev-parse','--show-toplevel']).decode().strip()+'/.agents/hooks/project_hooks.py',run_name='__main__')\"",
+            "timeout": 20
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I -B \"$(git rev-parse --show-toplevel)/.agents/hooks/project_hooks.py\"",
+            "commandWindows": "python -I -B -c \"import runpy,subprocess; runpy.run_path(subprocess.check_output(['git','rev-parse','--show-toplevel']).decode().strip()+'/.agents/hooks/project_hooks.py',run_name='__main__')\"",
+            "timeout": 20
+          }
+        ]
+      }
+    ]
+  }
+}

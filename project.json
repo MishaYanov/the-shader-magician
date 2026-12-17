@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "name": "The Shader Magician",
+  "scenes": [
+    {
+      "id": "78aee571-0b86-4963-b969-450ab0307b69",
+      "asset_path": "scenes/main.json"
+    },
+    {
+      "id": "4f433da0-7264-4cd4-9889-47636ca8b62c",
+      "asset_path": "scenes/credits.json"
+    }
+  ],
+  "startup_scene_id": "78aee571-0b86-4963-b969-450ab0307b69",
+  "fixed_hz": 60,
+  "max_catchup_steps": 8,
+  "behaviors": [],
+  "behavior_definitions": []
+}

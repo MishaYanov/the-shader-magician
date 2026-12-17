@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1500 1080" width="1500" height="1080" role="img" aria-labelledby="title desc">
+<title id="title">Textura — The Woodcarver’s Mark</title>
+<desc id="desc">The open spellbook shows the branching mark recorded when the magician found Textura. Seven carvings appear on the ancient tree. Compare the height and shape of the branches and the hollow diamond at the root.</desc>
+<defs>
+ <g id="corner" fill="none" stroke="#6b6857" stroke-width="1.5"><path d="M-2 27V-2H27M5 15V5H15"/></g>
+ <clipPath id="view"><rect width="665" height="620" rx="5"/></clipPath>
+ <linearGradient id="paper" x1="0" x2="1">
+  <stop stop-color="#ab8e5d"/><stop offset=".08" stop-color="#e7d3a1"/><stop offset=".45" stop-color="#faf1d6"/><stop offset="1" stop-color="#eddfb6"/>
+ </linearGradient>
+ <linearGradient id="woods" x1="0" x2="0" y1="0" y2="1">
+  <stop stop-color="#315548"/><stop offset=".5" stop-color="#a9c0a1"/><stop offset="1" stop-color="#536e50"/>
+ </linearGradient>
+ <g id="twig" fill="none" stroke-width="2" stroke="#506048" stroke-linecap="round">
+  <path d="M0 0Q10 -40 67 -71"/>
+  <path d="M12 -26Q-8 -29 0 -57Q15 -44 12 -26M28 -42Q17 -68 25 -74Q40 -57 28 -42M45 -55Q46 -80 53 -86Q64 -67 45 -55M16 -29Q29 -38 51 -22Q25 -14 16 -29M37 -49Q62 -59 70 -44Q49 -35 37 -49M55 -64Q73 -91 95 -85Q81 -63 55 -64Z" fill="#7b9569"/>
+ </g>
+ <g id="spark" fill="#e7b665"><path d="M0 -12L3 -3L11 0L3 3L0 12L-3 3L-11 0L-3 -3Z"/></g>
+ <g id="ring" fill="none" stroke-width="1.7">
+  <path d="M0 -123L87 -87L123 0L87 87L0 123L-87 87L-123 0L-87 -87Z"/>
+  <circle r="111"/><circle r="106" stroke-dasharray="2 7"/>
+  <path d="M0 -135V-106M0 135V106M-135 0H-106M135 0H106"/>
+ </g>
+ <!-- A single reference keeps the silhouette identical in the book and the hidden match. -->
+ <path id="root" d="M0 13L-14 28L0 44L14 28Z"/>
+ <path id="boughs" d="M0 13V-44M0 -7L-22 -27V-43M-22 -27H-39M0 7L22 -13H36L42 -19M22 -13V-28L31 -37"/>
+ <g id="original"><use xlink:href="#boughs"/><use xlink:href="#root"/></g>
+ <g id="tip"><use xlink:href="#boughs"/><path d="M0 13L-15 40H15Z"/></g>
+ <g id="twins"><use xlink:href="#root"/><path d="M0 13V-44M0 -6L22 -27V-42M22 -27H39M0 -6L-22 -27V-42M-22 -27H-39"/></g>
+ <g id="fork"><use xlink:href="#root"/><path d="M0 13V-22L-14 -42M0 -22L14 -42M0 5L-29 -21V-33M-29 -21H-42M0 5L29 -21V-33M29 -21H42"/></g>
+ <g id="crook"><use xlink:href="#root"/><path d="M0 13V-44M0 -7L-22 -27V-43M-22 -27H-39M0 7L22 -13V-37M22 -13L40 -32"/></g>
+ <g id="stem"><use xlink:href="#boughs"/><path d="M0 13V44M0 19L-18 37M0 19L18 37"/></g>
+</defs>
+<rect width="1500" height="1080" fill="#f7f4e9"/>
+<g fill="#263f3d">
+ <g font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="17" letter-spacing="2.3">
+  <text x="68" y="78">02   /   FORGOTTEN FOREST</text>
+  <text x="1431" y="78" text-anchor="end">THE SHADER MAGICIAN</text>
+ </g>
+ <text x="65" y="154" font-family="Georgia, DejaVu Serif, serif" font-size="58">The Woodcarver’s Mark</text>
+</g>
+<!-- The recovered grimoire entry -->
+<g transform="translate(68 197)" clip-path="url(#view)">
+ <rect width="665" height="620" fill="#344b40"/>
+ <path d="M0 0H311L665 480V620H0Z" fill="#2d4138"/>
+ <path d="M0 240L190 620H0Z" fill="#233830"/>
+ <path d="M502 0H665V120Z" fill="#446255"/>
+ <use xlink:href="#twig" transform="translate(472 133) rotate(-8) scale(1.8)"/>
+ <use xlink:href="#twig" transform="translate(564 185) rotate(16) scale(1.4)"/>
+ <g transform="rotate(-3 338 320)" stroke-linejoin="round">
+  <path d="M-29 58Q140 17 193 66Q336 2 597 70L614 585Q390 537 208 603L-34 571Z" fill="#0e201b" opacity=".6" transform="translate(8 15)"/>
+  <path d="M-29 54Q140 17 193 66Q336 2 597 70L614 578Q390 537 208 596L-34 565Z" fill="#653f2b" stroke="#241d17" stroke-width="6"/>
+  <path d="M-32 63Q141 30 193 77Q336 15 588 79L605 565Q391 525 208 580L-34 553Z" fill="#9b7047" stroke="#cca35b" stroke-width="2"/>
+  <path d="M-34 88Q82 28 194 86Q304 22 578 79L589 552Q354 501 206 568Q106 513 -34 548Z" fill="#d9be84" stroke="#6b4d2f" stroke-width="3"/>
+  <path d="M-28 522Q86 499 207 552Q384 490 587 538M-29 531Q82 507 207 560Q380 496 587 546" stroke="#99703b" fill="none" stroke-width="2"/>
+  <path d="M-35 60Q88 25 195 81L204 547Q70 485 -32 517Z" fill="#dfce9d" stroke="#92774a" stroke-width="2"/>
+  <path d="M194 81Q323 20 574 63L582 528Q357 479 204 547Z" fill="url(#paper)" stroke="#9d7e49" stroke-width="2"/>
+  <path d="M194 81L204 547" stroke="#694124" stroke-width="3"/>
+  <path d="M227 91Q337 49 551 79L559 499Q370 464 234 511Z" fill="none" stroke="#a9854b" stroke-width="2"/>
+  <path d="M235 96L254 91L247 109ZM542 88L523 85L532 104ZM247 495L262 477L272 487ZM546 487L531 469L524 482Z" fill="#9f7943"/>
+  <path d="M91 509L124 516L128 642L107 614L89 640Z" fill="#994339" stroke="#582e29" stroke-width="2"/>
+  <path d="M-25 86Q95 61 164 96L169 498Q76 463 -15 481" fill="none" stroke="#a08855" stroke-width="2"/>
+  <g stroke="#786a48" stroke-width="2.4" fill="none" opacity=".73">
+   <path d="M-8 126Q79 106 133 133M-8 138Q46 127 58 130M-8 172Q65 158 135 179M-8 184Q65 171 136 191M-8 196Q65 184 110 199M-8 357Q67 336 134 362M-8 369Q63 347 105 367M-8 409Q78 394 137 411M-8 422Q69 405 124 423"/>
+   <path d="M42 322L48 280L33 236L69 267L88 223L79 270L107 249L74 299L81 325L62 315Z"/>
+   <path d="M59 303L74 280M48 268L57 281M68 265L65 285"/>
+  </g>
+  <g transform="translate(395 288)">
+   <text text-anchor="middle" fill="#284c42" font-family="Georgia, DejaVu Serif, serif" font-size="47" y="-140">Textura</text>
+   <use xlink:href="#ring" stroke="#bd9556" stroke-width="1.5"/>
+   <g transform="rotate(3) scale(1.81)" stroke="#244a3c" stroke-width="5.3" stroke-linejoin="miter" stroke-linecap="square" fill="none"><use xlink:href="#original"/></g>
+   <g stroke="#b18b4b" stroke-width="1.5" fill="none"><path d="M-73 156H-17L0 144L17 156H73M-17 156L0 168L17 156"/></g>
+  </g>
+  <path d="M575 465L582 528L528 517Z" fill="#c5a96b" stroke="#9c824e" stroke-width="1.4"/>
+  <path d="M575 465L526 513L534 474Z" fill="#fff0c3" stroke="#a38a51" stroke-width="1.4"/>
+ </g>
+ <use xlink:href="#twig" transform="translate(620 696) rotate(-40) scale(1.93)"/>
+</g>
+<!-- Tree close-up with Textura active -->
+<g transform="translate(767 197)" clip-path="url(#view)">
+ <rect width="665" height="620" fill="url(#woods)"/>
+ <g fill="#37574a">
+  <path d="M19 0L30 146L1 103V153L31 179L24 400L4 556H76L43 380L45 155L94 108V83L46 128L53 0Z"/>
+  <path d="M610 0L621 118L665 69V94L630 136L660 453L601 490L615 242L548 146L604 183L588 0Z"/>
+ </g>
+ <path d="M0 0H665V53L620 79L548 55L100 112L23 71L0 73Z" fill="#214836"/>
+ <path d="M0 330L93 398L60 450L20 398L0 408ZM665 373L623 324L568 391L625 463L665 464Z" fill="#77936c"/>
+ <path d="M0 385L198 459L524 479L665 391V620H0Z" fill="#425f45"/>
+ <path d="M119 -35L109 133L78 286L75 383L53 456L-10 503V611L114 556L193 568L318 612L449 565L568 536L677 617V520L593 404L584 221L550 121L539 -30Z" fill="#664736" stroke="#382a22" stroke-width="6"/>
+ <path d="M121 -20L109 134L82 277L106 428L0 541V587L135 481L145 353L127 201L168 0Z" fill="#49372a"/>
+ <path d="M163 0L132 207L156 331L148 461L89 566L163 538L200 439L171 258L225 0Z" fill="#835d43"/>
+ <path d="M215 -10L198 165L226 249L211 353L224 459L175 558L291 610L302 471L276 335L300 208L262 52L270 0Z" fill="#75543d"/>
+ <path d="M307 -4L276 139L300 233L268 333L293 461L280 603L334 615L368 456L338 303L345 187L386 -5Z" fill="#52392d"/>
+ <path d="M357 -10L316 124L350 247L322 381L347 502L310 620L411 582L439 411L394 251L448 32L431 0Z" fill="#855e42"/>
+ <path d="M447 -10L415 172L472 292L433 455L459 511L423 586L531 536L494 423L532 207L499 135L499 0Z" fill="#795741"/>
+ <path d="M506 0L563 172L578 223L569 383L666 532V571L523 464L503 381L521 225L486 135Z" fill="#49362b"/>
+ <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+ <path d="M145 -10l-12 108 -1 105 10 92 12 83 3 85 -10 96" stroke="#c18f5a" stroke-width="2" opacity="0.53"/>
+<path d="M166 -10l2 99 -10 108 -12 104 -3 92 9 83 13 85" stroke="#392a24" stroke-width="4" opacity="0.34"/>
+<path d="M187 -10l10 87 12 99 3 108 -9 104 -13 92 -4 83" stroke="#392a24" stroke-width="4" opacity="0.53"/>
+<path d="M208 -10l-12 82 -3 87 9 99 13 108 4 104 -8 92" stroke="#c18f5a" stroke-width="2" opacity="0.34"/>
+<path d="M229 -10l3 89 -9 82 -13 87 -5 100 8 108 13 104" stroke="#392a24" stroke-width="4" opacity="0.53"/>
+<path d="M250 -10l9 102 13 89 5 82 -8 87 -13 100 -6 108" stroke="#392a24" stroke-width="4" opacity="0.34"/>
+<path d="M271 -10l-13 108 -5 102 8 89 13 82 6 87 -7 100" stroke="#c18f5a" stroke-width="2" opacity="0.53"/>
+<path d="M292 -10l5 102 -7 108 -13 101 -6 89 6 82 13 88" stroke="#392a24" stroke-width="4" opacity="0.34"/>
+<path d="M313 -10l7 90 13 102 6 108 -6 101 -13 89 -7 82" stroke="#392a24" stroke-width="4" opacity="0.53"/>
+<path d="M334 -10l-13 82 -7 90 6 103 13 108 8 101 -5 88" stroke="#c18f5a" stroke-width="2" opacity="0.34"/>
+<path d="M355 -10l7 86 -6 82 -13 90 -8 103 5 108 13 101" stroke="#392a24" stroke-width="4" opacity="0.53"/>
+<path d="M376 -10l6 99 13 86 8 82 -5 90 -13 103 -9 108" stroke="#392a24" stroke-width="4" opacity="0.34"/>
+<path d="M397 -10l-13 107 -8 98 4 86 13 82 9 91 -3 103" stroke="#c18f5a" stroke-width="2" opacity="0.53"/>
+<path d="M418 -10l8 105 -4 107 -13 98 -9 86 3 82 12 91" stroke="#392a24" stroke-width="4" opacity="0.34"/>
+<path d="M439 -10l4 93 13 105 9 107 -3 98 -12 86 -10 82" stroke="#392a24" stroke-width="4" opacity="0.53"/>
+<path d="M460 -10l-13 83 -9 94 3 105 12 107 10 98 -1 86" stroke="#c18f5a" stroke-width="2" opacity="0.34"/>
+<path d="M481 -10l10 84 -2 83 -12 94 -10 105 1 107 12 97" stroke="#392a24" stroke-width="4" opacity="0.53"/>
+<path d="M502 -10l2 95 12 84 10 83 -1 94 -12 105 -11 107" stroke="#392a24" stroke-width="4" opacity="0.34"/>
+ </g>
+ <path d="M0 557L35 493L89 507L129 540L158 517L201 556L250 620H0ZM442 620L486 567L569 524L604 526L656 551L665 545V620Z" fill="#345341"/>
+ <path d="M0 527L29 477L69 486L95 520L165 506L205 570L148 537L72 557L32 528ZM452 612L489 555L574 509L611 523L644 546L575 537L551 561L508 564Z" fill="#62815a"/>
+ <path d="M161 620L208 558L301 585L366 576L493 552L479 620Z" fill="#534131"/>
+ <g transform="translate(210 116) scale(1.18 1.18)" stroke-linecap="square" stroke-linejoin="miter" fill="none"><use xlink:href="#twins" stroke="#372520" stroke-width="9.5"/><use xlink:href="#twins" stroke="#ffdd86" stroke-width="5.3"/></g>
+<g transform="translate(444 110) scale(1.18 1.18)" stroke-linecap="square" stroke-linejoin="miter" fill="none"><use xlink:href="#stem" stroke="#372520" stroke-width="9.5"/><use xlink:href="#stem" stroke="#ffdd86" stroke-width="5.3"/></g>
+<g transform="translate(164 299) scale(-1.18 1.18)" stroke-linecap="square" stroke-linejoin="miter" fill="none"><use xlink:href="#original" stroke="#372520" stroke-width="9.5"/><use xlink:href="#original" stroke="#ffdd86" stroke-width="5.3"/></g>
+<g transform="translate(330 240) scale(1.18 1.18)" stroke-linecap="square" stroke-linejoin="miter" fill="none"><use xlink:href="#tip" stroke="#372520" stroke-width="9.5"/><use xlink:href="#tip" stroke="#ffdd86" stroke-width="5.3"/></g>
+<g transform="translate(504 282) scale(1.18 1.18)" stroke-linecap="square" stroke-linejoin="miter" fill="none"><use xlink:href="#crook" stroke="#372520" stroke-width="9.5"/><use xlink:href="#crook" stroke="#ffdd86" stroke-width="5.3"/></g>
+<g transform="translate(255 457) scale(1.18 1.18)" stroke-linecap="square" stroke-linejoin="miter" fill="none"><use xlink:href="#original" stroke="#372520" stroke-width="9.5"/><use xlink:href="#original" stroke="#ffdd86" stroke-width="5.3"/></g>
+<g transform="translate(436 445) scale(1.18 1.18)" stroke-linecap="square" stroke-linejoin="miter" fill="none"><use xlink:href="#fork" stroke="#372520" stroke-width="9.5"/><use xlink:href="#fork" stroke="#ffdd86" stroke-width="5.3"/></g>
+ <use xlink:href="#twig" transform="translate(80 647) rotate(-36) scale(1.42)"/>
+ <use xlink:href="#twig" transform="translate(569 647) rotate(9) scale(1.71)"/>
+ <use xlink:href="#twig" transform="translate(78 22) rotate(153) scale(1.25)"/>
+ <use xlink:href="#twig" transform="translate(584 -8) rotate(104) scale(1.2)"/>
+</g>
+<g fill="none" stroke="#4d584a" stroke-width="2">
+ <rect x="68" y="197" width="665" height="620" rx="5"/>
+ <rect x="767" y="197" width="665" height="620" rx="5"/>
+</g>
+<g fill="#263f3d" font-family="Segoe UI, Arial, sans-serif">
+ <rect x="68" y="861" width="54" height="43" rx="6"/>
+ <rect x="767" y="861" width="87" height="43" rx="6"/>
+ <g fill="#fff8de" font-size="22" font-weight="600" text-anchor="middle">
+  <text x="95" y="890">Q</text><text x="810" y="890">RMB</text>
+ </g>
+ <g font-family="Georgia, DejaVu Serif, serif" font-size="34">
+  <text x="143" y="895">The spellbook</text><text x="874" y="895">The ancient tree</text>
+ </g>
+ <g font-size="23">
+  <text x="68" y="954">When you learn Textura, the original carving</text>
+  <text x="68" y="989">appears on its page. Open the book to check it.</text>
+  <text x="767" y="954">Hold RMB to reveal the carvings. Find the one</text>
+  <text x="767" y="989">that matches the mark in your book.</text>
+ </g>
+</g>
+<rect x="23" y="23" width="1454" height="1034" stroke="#9b9987" fill="none" stroke-width="1.4"/>
+<use xlink:href="#corner" transform="translate(23 23)"/>
+<use xlink:href="#corner" transform="translate(1477 23) rotate(90)"/>
+<use xlink:href="#corner" transform="translate(23 1057) rotate(-90)"/>
+<use xlink:href="#corner" transform="translate(1477 1057) rotate(180)"/>
+</svg>

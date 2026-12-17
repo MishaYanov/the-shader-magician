@@ -1,0 +1,235 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1500 1080" width="1500" height="1080" role="img" aria-labelledby="title desc">
+<title id="title">The Shader Magician — Garden encounter</title>
+<desc id="desc">First encounter after the painting. Choose the open path to fight the deer-shaped Nullborn, or crouch behind the planted bed on the southern route to the red bucket. Either path lets you sample the paint for the flower seal. Suggested layout.</desc>
+<defs>
+ <pattern id="dots" patternUnits="userSpaceOnUse" width="21" height="21"><circle cx="2" cy="2" r="1.1" fill="#d8d3c4"/></pattern>
+ <pattern id="stone" patternUnits="userSpaceOnUse" width="68" height="42" patternTransform="rotate(-7)">
+  <path d="M0 0H68M0 21H68M0 42H68M13 0V21M48 0V21M31 21V42M64 21V42" stroke="#c7bba6" stroke-width="1" fill="none"/>
+ </pattern>
+ <pattern id="roof" patternUnits="userSpaceOnUse" width="20" height="20">
+  <path d="M0 1H20M0 11H20M2 1V11M12 11V21" fill="none" stroke="#393d3b" opacity=".33" stroke-width="1.4"/>
+ </pattern>
+ <pattern id="wood" patternUnits="userSpaceOnUse" width="13" height="13">
+  <rect width="13" height="13" fill="#b7a287"/><path d="M1 0V13M6 2V8" stroke="#7b6c56" opacity=".6" stroke-width="1.5"/>
+ </pattern>
+ <g id="home" stroke="#313c3d" stroke-width="3" stroke-linejoin="round">
+  <rect x="-99" y="-59" width="198" height="118" fill="#344441" stroke="none" opacity=".23" transform="translate(5 10)"/>
+  <rect x="-89" y="-56" width="178" height="113" fill="#d4c9b1"/>
+  <rect x="-100" y="-60" width="200" height="120" fill="#a6aea9"/>
+  <path d="M-100 60L-49 0H49L100 60Z" fill="#6c7979"/>
+  <path d="M-100 60V-60L-49 0Z" fill="#8c9690"/>
+  <path d="M100 60V-60L49 0Z" fill="#778485"/>
+  <rect x="-100" y="-60" width="200" height="120" fill="url(#roof)" stroke="none"/>
+  <path d="M-49 -3H49V3H-49Z" fill="#c2c6b7" stroke-width="2"/>
+  <rect x="25" y="-37" width="19" height="19" fill="#d4c9b1" stroke-width="2.2"/>
+  <rect x="29" y="-33" width="11" height="11" fill="#474e4a" stroke="none"/>
+  <path d="M-91 -54L-47 -5H47" fill="none" stroke="#f9f7de" opacity=".6" stroke-width="2"/>
+ </g>
+ <g id="tree" stroke="#536357" stroke-linejoin="round" stroke-width="2">
+  <path d="M-32 12L-30 -12L-8 -31L13 -34L34 -9L31 11L11 33L-17 27Z" fill="#324b3d" opacity=".21" stroke="none" transform="translate(4 6)"/>
+  <path d="M-32 12L-30 -12L-8 -31L13 -34L34 -9L31 11L11 33L-17 27Z" fill="#9aa894"/>
+  <path d="M-32 12L-30 -12L-8 -31L13 -34L1 -8Z" fill="#cbd0ae" stroke="none"/>
+  <path d="M-32 12L1 -8L31 11L11 33L-17 27Z" fill="#778c79" stroke="none"/>
+  <path d="M1 -8L-6 11L-32 12M-6 11L11 33M1 -8L13 -34" fill="none" opacity=".55"/>
+  <path d="M-32 12L-30 -12L-8 -31L13 -34L34 -9L31 11L11 33L-17 27Z" fill="none"/>
+ </g>
+ <g id="crate" stroke="#5e584b" stroke-width="2">
+  <rect x="-15" y="-15" width="30" height="30" fill="url(#wood)"/>
+  <path d="M-13 -13L13 13M13 -13L-13 13" stroke="#50483d" stroke-width="5"/><path d="M-13 -13L13 13M13 -13L-13 13" stroke="#d2b891" stroke-width="2"/>
+ </g>
+ <g id="crown">
+  <path d="M-21 -12L-11 -4L0 -17L11 -4L21 -12L16 9H-16Z M-16 12H16V16H-16Z"/>
+ </g>
+ <g id="cloak">
+  <path fill-rule="evenodd" d="M-9 -10Q-8 -20 0 -20Q8 -20 9 -10L19 15Q0 22 -19 15ZM0 -15Q-4 -15 -5 -9H5Q4 -15 0 -15ZM0 -3L-4 16H4Z"/>
+ </g>
+ <g id="flower">
+  <path fill-rule="evenodd" d="M-6 -10C-7 -23 7 -23 6 -10C19 -16 23 -3 12 1C26 8 15 20 6 12C7 24 -7 24 -6 12C-15 20 -26 8 -12 1C-23 -3 -19 -16 -6 -10ZM-5 1A5 5 0 1 0 5 1A5 5 0 1 0 -5 1"/>
+ </g>
+ <g id="pail">
+  <circle cx="3" cy="6" r="26" fill="#393936" opacity=".23"/>
+  <circle r="25" fill="#fff9ed" stroke="#263638" stroke-width="3"/>
+  <circle r="19" fill="currentColor" stroke="#3f4644" stroke-width="1.5"/>
+  <path d="M-13 -5Q-9 -15 2 -14" fill="none" stroke="#fff" opacity=".76" stroke-width="3" stroke-linecap="round"/>
+  <path d="M-25 0C-28 38 28 38 25 0" fill="none" stroke="#253638" stroke-width="2"/>
+ </g>
+ <g id="seal" stroke="#354341" stroke-width="2.5">
+  <circle r="29" fill="#f1ebd8"/><circle r="24" fill="#e2d9bf" stroke-width="1.5"/>
+ </g>
+ <g id="corner" fill="none" stroke="#6b6857" stroke-width="1.5"><path d="M-2 27V-2H27M5 15V5H15"/></g>
+<!-- A broken silhouette. The open spaces between fragments are part of the creature. -->
+<g id="nullborn" stroke-linecap="round" stroke-linejoin="round">
+  <ellipse cx="11" cy="65" rx="122" ry="18" fill="#2a2437" opacity=".16"/>
+  <path d="M-96 38Q-144 -7 -94 -25Q-52 -90 -10 -39Q13 -71 65 -36Q111 -40 109 9Q130 44 67 42Q40 76 9 39Q-42 67 -96 38" fill="#423554" opacity=".19"/>
+  <path d="M-103 12Q-108 -22 -78 -27Q-46 -76 -4 -31Q55 -54 71 -25Q107 -38 103 6Q89 50 48 26Q22 56 -17 31Q-83 62 -103 12" fill="#6e5e7e" opacity=".43"/>
+  <g stroke="#352744" fill="none">
+   <path d="M-68 -58L-94 -72L-105 -96L-101 -114M-96 -80L-115 -83L-123 -98M-100 -91L-87 -103M-57 -53L-37 -81L-36 -103L-49 -123M-36 -99L-19 -113L-20 -121M-40 -76L-15 -90L-4 -108" stroke-width="5.8"/>
+   <path d="M-53 -62L-57 -97L-71 -110M-57 -91L-49 -103M-106 -92L-124 -111" stroke-width="3.3"/>
+  </g>
+  <path d="M-69 -58L-100 -64L-87 -49L-68 -46M-54 -54L-24 -64L-38 -46Z" fill="#41304a" stroke="#211d31" stroke-width="2"/>
+  <path d="M-57 -60L-33 -24L-1 -12L-17 27L-40 14L-54 -9L-66 -25L-84 -23L-97 -31L-74 -60Z" fill="#262035"/>
+  <path d="M-59 -47L-38 -27L-30 -7L-45 -17L-54 -24Z" fill="#514362"/>
+  <path d="M-30 -18L24 -17L60 -24L83 -9L79 19L54 32L37 12L-12 18L-36 13Z" fill="#211d30"/>
+  <path d="M-22 14L-25 33L-40 46L-35 71H-46L-54 42L-35 22L-36 7ZM-6 8L7 27L-10 60L-6 72H-19L-17 54L-9 29L-23 10Z" fill="#271d36"/>
+  <path d="M36 8L49 20L34 44L50 68L45 73L33 67L23 42L30 18ZM58 14L74 8L71 28L94 47L90 61L97 70L81 70L82 49L54 32Z" fill="#271f36"/>
+  <path d="M74 -9L100 -31L93 -9L79 3Z" fill="#34283b"/>
+  <path d="M-30 -5L-4 -13L8 5L-13 10ZM51 -18L70 -10L59 9L28 2ZM-82 -50L-65 -58L-71 -44Z" fill="#463954"/>
+  <path d="M-76 -44L-65 -47L-70 -41Z" fill="#fff5d7"/>
+  <g fill="#ece2cc">
+    <path d="M-14 -23L-2 -14L-13 -10ZM22 -3L43 -10L37 2L26 8ZM45 26L63 19L52 34Z"/>
+    <path d="M-58 -17L-40 -22L-49 -13ZM-58 46L-27 37L-39 43ZM78 49L94 43L77 54Z"/>
+  </g>
+  <g fill="#493d5a">
+    <path d="M-117 -16L-102 -12L-112 0ZM-73 17L-53 13L-62 33ZM-19 -38L-4 -49L2 -33L-13 -27ZM65 -52L81 -44L68 -33ZM119 23L110 1L132 14ZM11 50L3 40L17 34Z"/>
+    <rect x="10" y="-42" width="13" height="13" transform="rotate(17 15 -35)"/><rect x="56" y="43" width="8" height="8" transform="rotate(40 60 47)"/>
+  </g>
+</g>
+</defs>
+<rect width="1500" height="1080" fill="#f7f4e9"/>
+<rect x="24" y="24" width="1017" height="1032" fill="#eae0c9"/>
+<rect x="24" y="24" width="1017" height="1032" fill="url(#stone)" opacity=".53"/>
+<path d="M349 24H1041V1056H363Z" fill="#c6cbaa" stroke="none"/>
+<path d="M349 24V1056" fill="none" stroke="#9d9c82" stroke-width="5" stroke-dasharray="151 288"/>
+<path fill="#f1e6d0" d="M349 183L831 196L855 588L758 757L698 856L503 920L349 890V755L538 730L584 616L604 375L348 393Z"/>
+<path d="M823 291L735 541L633 605L560 787L419 834" stroke="#e7d8bc" opacity=".65" fill="none" stroke-width="64" stroke-linejoin="round"/>
+<!-- Garden edges -->
+<path d="M350 27H981V145H351ZM912 152H1038V1054H910Z" fill="#9e9678" stroke="#645e4d" stroke-width="4"/>
+<path d="M330 177H991M879 167V1049" fill="none" stroke="#7a795f" stroke-width="5"/>
+<path d="M346 159H1017M894 162V1052" fill="none" stroke="#f3e8cd" stroke-width="12" stroke-dasharray="42 4"/>
+<path d="M382 470H535V713H382Z" fill="#a99d7b" stroke="#675e48" stroke-width="5"/>
+<path d="M393 481H524V702H393Z" fill="#6c674f" stroke="#e1c28b" stroke-width="3"/>
+<path d="M757 473H861V692H789V572H757Z" fill="#928368" stroke="#5f6045" stroke-width="4"/>
+<path d="M398 926L714 882L817 726L869 777L797 1046H398Z" fill="#aeae87" stroke="#7a7f5c" stroke-width="3"/>
+<use xlink:href="#tree" transform="translate(398 68) rotate(0) scale(1.29)"/>
+<use xlink:href="#tree" transform="translate(468 91) rotate(47) scale(1.12)"/>
+<use xlink:href="#tree" transform="translate(538 79) rotate(94) scale(1.52)"/>
+<use xlink:href="#tree" transform="translate(608 102) rotate(141) scale(1.1)"/>
+<use xlink:href="#tree" transform="translate(678 90) rotate(188) scale(1.32)"/>
+<use xlink:href="#tree" transform="translate(748 78) rotate(235) scale(1.04)"/>
+<use xlink:href="#tree" transform="translate(818 101) rotate(282) scale(1.52)"/>
+<use xlink:href="#tree" transform="translate(888 89) rotate(329) scale(1.15)"/>
+<use xlink:href="#tree" transform="translate(958 77) rotate(16) scale(1.3)"/>
+<use xlink:href="#tree" transform="translate(978 200) rotate(0) scale(1.10)"/>
+<use xlink:href="#tree" transform="translate(964 272) rotate(47) scale(1.23)"/>
+<use xlink:href="#tree" transform="translate(978 344) rotate(94) scale(1.36)"/>
+<use xlink:href="#tree" transform="translate(964 416) rotate(141) scale(1.10)"/>
+<use xlink:href="#tree" transform="translate(978 488) rotate(188) scale(1.23)"/>
+<use xlink:href="#tree" transform="translate(964 560) rotate(235) scale(1.36)"/>
+<use xlink:href="#tree" transform="translate(978 632) rotate(282) scale(1.10)"/>
+<use xlink:href="#tree" transform="translate(964 704) rotate(329) scale(1.23)"/>
+<use xlink:href="#tree" transform="translate(978 776) rotate(16) scale(1.36)"/>
+<use xlink:href="#tree" transform="translate(964 848) rotate(63) scale(1.10)"/>
+<use xlink:href="#tree" transform="translate(978 920) rotate(110) scale(1.23)"/>
+<use xlink:href="#tree" transform="translate(964 992) rotate(157) scale(1.36)"/>
+<use xlink:href="#tree" transform="translate(429 513) rotate(0) scale(0.95)"/>
+<use xlink:href="#tree" transform="translate(490 523) rotate(47) scale(1.01)"/>
+<use xlink:href="#tree" transform="translate(429 564) rotate(47) scale(0.95)"/>
+<use xlink:href="#tree" transform="translate(490 572) rotate(94) scale(1.01)"/>
+<use xlink:href="#tree" transform="translate(429 615) rotate(94) scale(0.95)"/>
+<use xlink:href="#tree" transform="translate(490 621) rotate(141) scale(1.01)"/>
+<use xlink:href="#tree" transform="translate(429 666) rotate(141) scale(0.95)"/>
+<use xlink:href="#tree" transform="translate(490 670) rotate(188) scale(1.01)"/>
+<use xlink:href="#tree" transform="translate(795 514) rotate(0) scale(0.78)"/>
+<use xlink:href="#tree" transform="translate(839 519) rotate(47) scale(0.78)"/>
+<use xlink:href="#tree" transform="translate(824 577) rotate(94) scale(0.78)"/>
+<use xlink:href="#tree" transform="translate(826 638) rotate(141) scale(0.78)"/>
+<use xlink:href="#tree" transform="translate(832 777) rotate(188) scale(1.15)"/>
+<use xlink:href="#tree" transform="translate(802 824) rotate(235) scale(1.15)"/>
+<use xlink:href="#tree" transform="translate(770 877) rotate(282) scale(1.15)"/>
+<use xlink:href="#tree" transform="translate(745 926) rotate(329) scale(1.15)"/>
+<use xlink:href="#tree" transform="translate(677 926) rotate(16) scale(1.15)"/>
+<use xlink:href="#tree" transform="translate(607 948) rotate(63) scale(1.15)"/>
+<use xlink:href="#tree" transform="translate(539 951) rotate(110) scale(1.15)"/>
+<use xlink:href="#tree" transform="translate(471 966) rotate(157) scale(1.15)"/>
+<use xlink:href="#tree" transform="translate(421 987) rotate(204) scale(1.15)"/>
+<use xlink:href="#tree" transform="translate(787 986) rotate(251) scale(1.15)"/>
+<use xlink:href="#tree" transform="translate(710 1008) rotate(298) scale(1.15)"/>
+<use xlink:href="#tree" transform="translate(587 1008) rotate(345) scale(1.15)"/>
+<use xlink:href="#tree" transform="translate(640 995) rotate(32) scale(1.15)"/>
+<use xlink:href="#tree" transform="translate(498 1010) rotate(79) scale(1.15)"/>
+<g transform="translate(191 90)" fill="#344541">
+ <path d="M-22 1L-32 -32L0 -22L-11 -12L6 6L-3 15L-20 -4Z"/>
+</g>
+<!-- The red pail lies between two beds, screened from the village square. -->
+<g transform="translate(686 567)">
+  <use xlink:href="#pail" color="#cf443a" transform="scale(1.53)"/>
+</g>
+<use xlink:href="#nullborn" transform="translate(649 323) scale(1.08)"/>
+<!-- Two choices from the same approach -->
+<g fill="none" stroke-linecap="round">
+ <path d="M264 837Q301 758 282 643T279 404Q291 296 447 298L461 298" stroke="#f7f2de" stroke-width="17"/>
+ <path d="M264 837Q301 758 282 643T279 404Q291 296 447 298L461 298" stroke="#5a425e" stroke-width="8"/>
+ <path d="M491 298L455 282V314Z" fill="#5a425e"/>
+ <path d="M264 837Q336 800 468 799Q601 798 598 668" stroke="#fbf7e9" stroke-width="18"/>
+ <path d="M264 837Q336 800 468 799Q601 798 598 668" stroke="#08796a" stroke-width="8" stroke-dasharray="15 15"/>
+ <path d="M598 633L582 669H614Z" fill="#08796a"/>
+ <path d="M254 907L264 846" stroke="#263e3c" stroke-width="7"/>
+ <circle cx="264" cy="837" r="14" stroke="#263e3c" stroke-width="5" fill="#fff9e9"/>
+</g>
+
+<g transform="translate(137 500) scale(.89)" stroke="#354542" stroke-linejoin="round">
+ <ellipse cx="6" cy="26" rx="80" ry="78" fill="#36423c" opacity=".19" stroke="none"/>
+ <circle cy="14" r="77" fill="#c1bba6" stroke-width="3"/>
+ <circle cy="14" r="66" fill="#ede7d3" stroke-width="2"/>
+ <path d="M-52 38H52L58 51V61H-58V51Z" fill="#9b9d8d" stroke-width="3"/>
+ <path d="M-52 38H52L58 51H-58Z" fill="#d9dacb" stroke-width="2"/>
+ <path d="M-17 -39L-37 -27L-47 38Q0 57 47 38L31 -26L16 -39Z" fill="#427ecd" stroke-width="3"/>
+ <path d="M-14 -29L-37 35L-25 40L-5 -24M22 -24L39 36L25 40" fill="#2453a0" stroke="none"/>
+ <path d="M-11 -36L-23 42H22L10 -36Z" fill="#c6c8b5" stroke-width="2"/>
+ <path d="M-4 -38L-13 38H-2L5 -36Z" fill="#eeedde" stroke="none"/>
+ <path d="M-29 -22L-18 -27L3 1L-7 9L-33 -8ZM22 -24L31 -16L15 7L1 0Z" fill="#d2d1c0" stroke-width="2"/>
+ <path d="M-15 -65L-18 -46L-5 -29L8 -29L18 -43L15 -65Z" fill="#efe8d2" stroke-width="2.5"/>
+ <path d="M4 -58L16 -56L14 -43L5 -32Z" fill="#abae9d" stroke="none"/>
+ <use xlink:href="#crown" transform="translate(0 -69) scale(1.18)" fill="#efbd3f" stroke-width="2"/>
+ <path d="M3 7L19 -17" stroke-width="3"/>
+ <use xlink:href="#flower" transform="translate(22 -18) scale(.77)" fill="#d74436" stroke="#792e2b" stroke-width="2"/>
+ <circle cx="22" cy="-18" r="4" fill="#ede3bd" stroke="none"/>
+</g>
+
+<g font-family="Segoe UI, Arial, sans-serif" font-weight="600" text-anchor="middle" font-size="22">
+<g transform="translate(146 144)"><rect x="-82.5" y="-21" width="165" height="42" rx="5" fill="#263e3c" stroke="#f7f2de" stroke-width="2"/><text y="7.5" fill="#fffcec">To the gate</text></g>
+<g transform="translate(137 606)"><rect x="-55" y="-21" width="110" height="42" rx="5" fill="#263e3c" stroke="#f7f2de" stroke-width="2"/><text y="7.5" fill="#fffcec">Statue</text></g>
+<g transform="translate(221 938)"><rect x="-143.5" y="-21" width="287" height="42" rx="5" fill="#263e3c" stroke="#f7f2de" stroke-width="2"/><text y="7.5" fill="#fffcec">From the artist’s bench</text></g>
+<g transform="translate(653 146)"><rect x="-71.5" y="-21" width="143" height="42" rx="5" fill="#263e3c" stroke="#f7f2de" stroke-width="2"/><text y="7.5" fill="#fffcec">Garden</text></g>
+<g transform="translate(653 429)"><rect x="-96.5" y="-21" width="193" height="42" rx="5" fill="#263e3c" stroke="#f7f2de" stroke-width="2"/><text y="7.5" fill="#fffcec">Deer Nullborn</text></g>
+<g transform="translate(697 644)"><rect x="-70" y="-21" width="140" height="42" rx="5" fill="#263e3c" stroke="#f7f2de" stroke-width="2"/><text y="7.5" fill="#fffcec">Red paint</text></g>
+<g transform="translate(458 592)"><rect x="-53.5" y="-21" width="107" height="42" rx="5" fill="#263e3c" stroke="#f7f2de" stroke-width="2"/><text y="7.5" fill="#fffcec">Cover</text></g>
+</g>
+<rect x="1041" y="24" width="434" height="1032" fill="#efecde"/>
+<path d="M1041 24V1056" fill="none" stroke="#b9b5a2" stroke-width="1.5"/>
+<g font-family="Segoe UI, Arial, sans-serif" fill="#263f3d">
+ <g font-weight="700" font-size="16" letter-spacing="2">
+  <text x="1086" y="91">01   /   COLORLESS VALLEY</text>
+  <text x="1086" y="786">THE FLOWER SEAL</text>
+ </g>
+ <g font-family="Georgia, DejaVu Serif, serif" font-size="55">
+  <text x="1083" y="179">The First</text>
+  <text x="1083" y="244">Nullborn</text>
+ </g>
+ <path d="M1086 291H1429M1086 738H1429M1086 950H1429" stroke="#a6a993" stroke-width="1.4"/>
+ <path d="M1086 461H1149" stroke="#5a425e" stroke-width="7"/>
+ <path d="M1086 607H1150" stroke="#08796a" stroke-width="7" stroke-dasharray="13 10"/>
+ <g font-family="Georgia, DejaVu Serif, serif" font-size="29">
+   <text x="1172" y="470">Fight</text>
+   <text x="1172" y="616">Sneak past</text>
+ </g>
+ <g font-size="21">
+   <text x="1086" y="334">After you find Chroma, a</text>
+   <text x="1086" y="364">deer-shaped Nullborn guards</text>
+   <text x="1086" y="394">the red paint in the garden.</text>
+   <text x="1086" y="518">Take the open path and</text>
+   <text x="1086" y="548">cast Chroma with LMB.</text>
+   <text x="1086" y="664">Crouch with C and use the</text>
+   <text x="1086" y="694">planted bed for cover.</text>
+   <text x="1086" y="835">Sample the red paint. Step</text>
+   <text x="1086" y="865">beside the statue to shoot</text>
+   <text x="1086" y="895">the flower seal on the gate.</text>
+ </g>
+ <text x="1086" y="1005" font-size="15" font-weight="600" letter-spacing="1.8">THE SHADER MAGICIAN</text>
+</g>
+<rect x="23" y="23" width="1454" height="1034" stroke="#9b9987" fill="none" stroke-width="1.4"/>
+<use xlink:href="#corner" transform="translate(23 23)"/>
+<use xlink:href="#corner" transform="translate(1477 23) rotate(90)"/>
+<use xlink:href="#corner" transform="translate(23 1057) rotate(-90)"/>
+<use xlink:href="#corner" transform="translate(1477 1057) rotate(180)"/>
+</svg>

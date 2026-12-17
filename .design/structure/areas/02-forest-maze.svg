@@ -1,0 +1,221 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1500 1080" width="1500" height="1080" role="img" aria-labelledby="title desc">
+<title id="title">The Shader Magician — The Forgotten Forest</title>
+<desc id="desc">Working maze layout. From the woodcarver’s cabin in the south, use Textura at three forks. The carved branch points left, then right, then left to the ancient tree. Unmarked trails loop back. The dashed solution is only a guide for level design.</desc>
+<defs>
+<g id="corner" fill="none" stroke="#6b6857" stroke-width="1.5"><path d="M-2 27V-2H27M5 15V5H15"/></g>
+<clipPath id="map"><path d="M25 25H1041V1055H25Z"/></clipPath>
+<!-- Small crowns tile together to form the canopy. -->
+<g id="fir" stroke="#264b41" stroke-width="1.7" stroke-linejoin="round">
+ <path d="M-36 4L-20 -21L1 -37L26 -26L41 5L20 34L-8 41L-32 24Z" fill="#132f2b" opacity=".55" transform="translate(3 6)" stroke="none"/>
+ <path d="M-36 4L-20 -21L1 -37L26 -26L37 5L20 34L-8 38L-32 24Z" fill="#3d6657"/>
+ <path d="M-35 4L-19 -20L1 -36L8 -3L-13 12Z" fill="#78937a" stroke="none"/>
+ <path d="M1 -36L26 -25L36 5L8 -3Z" fill="#587d67" stroke="none"/>
+ <path d="M-31 23L-13 12L8 -3L19 33L-8 37Z" fill="#32594c" stroke="none"/>
+ <path d="M-35 4L-13 12L8 -3L1 -36M-13 12L-8 36M8 -3L36 5" stroke="#253f37" stroke-width="1" opacity=".54" fill="none"/>
+</g>
+<g id="oak" stroke-linejoin="round" stroke="#284939" stroke-width="1.7">
+ <path d="M-35 12L-27 -14L-4 -28L19 -27L35 -10L38 18L12 38L-17 33Z" fill="#193b36" transform="translate(4 5)" opacity=".6"/>
+ <path d="M-35 9L-28 -15L-5 -32L18 -29L34 -10L35 15L11 33L-18 28Z" fill="#78936a"/>
+ <path d="M-34 8L-27 -14L-5 -31L18 -28L5 -9L-13 4Z" fill="#a1b383" stroke="none"/>
+ <path d="M-34 9L-13 4L16 10L34 14L11 32L-17 27Z" fill="#526e56" stroke="none"/>
+ <path d="M-13 4L-5 -31M-13 4L16 10L33 -10M16 10L11 32" stroke-width="1" opacity=".5" fill="none"/>
+</g>
+<pattern id="canopy" width="290" height="242" patternUnits="userSpaceOnUse" patternTransform="rotate(-11)">
+ <rect width="290" height="242" fill="#2e5347"/>
+ <use xlink:href="#oak" transform="translate(0 0) rotate(-49) scale(1.00)"/>
+<use xlink:href="#fir" transform="translate(53 0) rotate(-20) scale(1.33)"/>
+<use xlink:href="#fir" transform="translate(106 0) rotate(9) scale(1.11)"/>
+<use xlink:href="#oak" transform="translate(159 0) rotate(38) scale(1.44)"/>
+<use xlink:href="#fir" transform="translate(212 0) rotate(-31) scale(1.22)"/>
+<use xlink:href="#fir" transform="translate(265 0) rotate(-2) scale(1.00)"/>
+<use xlink:href="#fir" transform="translate(24 48) rotate(24) scale(1.11)"/>
+<use xlink:href="#oak" transform="translate(77 48) rotate(-45) scale(1.44)"/>
+<use xlink:href="#fir" transform="translate(130 48) rotate(-16) scale(1.22)"/>
+<use xlink:href="#fir" transform="translate(183 48) rotate(13) scale(1.00)"/>
+<use xlink:href="#fir" transform="translate(236 48) rotate(42) scale(1.33)"/>
+<use xlink:href="#oak" transform="translate(289 48) rotate(-27) scale(1.11)"/>
+<use xlink:href="#oak" transform="translate(0 96) rotate(-1) scale(1.22)"/>
+<use xlink:href="#fir" transform="translate(53 96) rotate(28) scale(1.00)"/>
+<use xlink:href="#fir" transform="translate(106 96) rotate(-41) scale(1.33)"/>
+<use xlink:href="#oak" transform="translate(159 96) rotate(-12) scale(1.11)"/>
+<use xlink:href="#fir" transform="translate(212 96) rotate(17) scale(1.44)"/>
+<use xlink:href="#fir" transform="translate(265 96) rotate(46) scale(1.22)"/>
+<use xlink:href="#fir" transform="translate(24 144) rotate(-26) scale(1.33)"/>
+<use xlink:href="#fir" transform="translate(77 144) rotate(3) scale(1.11)"/>
+<use xlink:href="#oak" transform="translate(130 144) rotate(32) scale(1.44)"/>
+<use xlink:href="#fir" transform="translate(183 144) rotate(-37) scale(1.22)"/>
+<use xlink:href="#fir" transform="translate(236 144) rotate(-8) scale(1.00)"/>
+<use xlink:href="#oak" transform="translate(289 144) rotate(21) scale(1.33)"/>
+<use xlink:href="#oak" transform="translate(0 192) rotate(47) scale(1.44)"/>
+<use xlink:href="#fir" transform="translate(53 192) rotate(-22) scale(1.22)"/>
+<use xlink:href="#fir" transform="translate(106 192) rotate(7) scale(1.00)"/>
+<use xlink:href="#oak" transform="translate(159 192) rotate(36) scale(1.33)"/>
+<use xlink:href="#fir" transform="translate(212 192) rotate(-33) scale(1.11)"/>
+<use xlink:href="#fir" transform="translate(265 192) rotate(-4) scale(1.44)"/>
+<use xlink:href="#fir" transform="translate(24 240) rotate(22) scale(1.00)"/>
+<use xlink:href="#fir" transform="translate(77 240) rotate(-47) scale(1.33)"/>
+<use xlink:href="#oak" transform="translate(130 240) rotate(-18) scale(1.11)"/>
+<use xlink:href="#fir" transform="translate(183 240) rotate(11) scale(1.44)"/>
+<use xlink:href="#fir" transform="translate(236 240) rotate(40) scale(1.22)"/>
+<use xlink:href="#oak" transform="translate(289 240) rotate(-29) scale(1.00)"/>
+</pattern>
+<g id="rock" stroke="#344942" stroke-width="2">
+ <path d="M-24 11L-16 -14L8 -23L29 -4L25 16L-6 22Z" fill="#939a87"/>
+ <path d="M-24 11L-16 -14L8 -23L14 -3L-6 7Z" fill="#c4c4a7"/>
+ <path d="M14 -3L25 16L-6 22L-6 7Z" fill="#717e73" stroke="none"/>
+</g>
+<g id="trunk">
+ <path d="M-29 -59L30 -59L34 33L48 60L5 52L-46 61L-32 32Z" fill="#946c49" stroke="#533e33" stroke-width="3"/>
+ <path d="M-28 -57L-15 -57L-17 35L-42 58L-30 31Z" fill="#b78d5e"/>
+ <path d="M14 -57L28 -57L32 35L45 57L22 51Z" fill="#77533e"/>
+</g>
+<!-- The long tapered limb indicates the turn. -->
+<g id="branch" stroke-linejoin="round">
+ <path d="M-7 28L-7 -2L-29 -30L-14 -25L-1 -11L12 -13L3 -2L3 27Z" fill="#ffdf89" stroke="#4b3523" stroke-width="2"/>
+ <path d="M-24 -23L-4 -4V23" fill="none" stroke="#fff5c9" stroke-width="2.5"/>
+</g>
+<g id="marker">
+ <circle r="47" cy="4" fill="#173932" opacity=".25"/>
+ <circle r="44" fill="#233f3b" stroke="#f2e4c2" stroke-width="4"/>
+ <circle r="37" fill="#674d39" stroke="#ae8658" stroke-width="2"/>
+ <path d="M-18 -29L-21 5L-17 28M16 -31L21 1L17 31" fill="none" stroke="#937348" stroke-width="3"/>
+ <use xlink:href="#branch" transform="translate(4 1) scale(1.02)"/>
+</g>
+<g id="mushroom" stroke="#523d2e" stroke-width="1.4">
+ <path d="M-6 -2L-4 14L6 14L4 -2Z" fill="#f6e2b4"/>
+ <path d="M-15 1Q-13 -17 0 -16Q13 -15 16 2Q0 8 -15 1" fill="#b9593c"/>
+ <circle cx="-5" cy="-7" r="3" fill="#ffdfad" stroke="none"/><circle cx="5" cy="-4" r="2" fill="#ffdfad" stroke="none"/>
+</g>
+<path id="route" d="M531 1056Q541 1000 508 957Q470 903 515 856Q563 811 520 741C462 661 310 741 288 620Q279 578 308 502C351 422 479 518 546 452S594 336 728 328C742 217 617 231 587 158Q557 100 447 145"/>
+<path id="side" d="M520 741C570 701 629 770 696 735C739 712 757 630 837 644C999 672 945 881 823 904C675 933 642 813 696 735
+M308 502C248 462 192 550 149 510Q90 450 145 391C206 334 98 289 155 216C260 91 394 304 281 373C237 400 181 370 145 391
+M728 328C820 318 790 216 845 183C966 101 1042 347 877 408Q769 432 736 518C730 587 567 616 543 479
+M845 183Q851 75 722 100L686 122M149 510Q75 583 131 677Q178 733 157 776Q93 898 295 941
+M895 684C868 704 857 748 821 766"/>
+</defs>
+<rect width="1500" height="1080" fill="#f7f4e9"/>
+<g clip-path="url(#map)">
+ <rect width="1060" height="1080" fill="url(#canopy)"/>
+ <rect width="1060" height="1080" fill="#173f39" opacity=".26"/>
+ <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <g stroke="#2a4a38" stroke-width="98"><use xlink:href="#side"/><use xlink:href="#route"/></g>
+  <g stroke="#84936e" stroke-width="89"><use xlink:href="#side"/><use xlink:href="#route"/></g>
+  <g stroke="#aab280" stroke-width="69"><use xlink:href="#side"/><use xlink:href="#route"/></g>
+  <g stroke="#e4d0a4" stroke-width="49"><use xlink:href="#side"/><use xlink:href="#route"/></g>
+  <g stroke="#f0e0bb" stroke-width="40"><use xlink:href="#side"/><use xlink:href="#route"/></g>
+  <path d="M463 939L426 924" stroke="#e9d7ad" stroke-width="66"/>
+ </g>
+ <!-- A hollow tree marks the northern clearing. -->
+ <ellipse cx="454" cy="166" rx="118" ry="87" fill="#bfbb89"/>
+ <ellipse cx="457" cy="161" rx="95" ry="67" fill="#e8d9af"/>
+ <!-- Loop landmarks -->
+ <path d="M807 277L825 244L867 221L887 217L930 256L907 304L853 348L799 359L781 332Z" fill="#457774" stroke="#b0bc97" stroke-width="7"/>
+ <path d="M813 281L848 245L879 238L911 263L893 294L842 324L805 331Z" fill="#70a09b"/>
+ <path d="M829 287H871M850 273H883M816 305H848" fill="none" stroke="#d1e1cd" stroke-width="3"/>
+ <path d="M188 249L235 291L213 326L178 325L164 284Z" fill="#4b5944"/>
+ <use xlink:href="#rock" transform="translate(235 264) rotate(-20) scale(1.35)"/>
+ <use xlink:href="#rock" transform="translate(192 304) rotate(35) scale(1.16)"/>
+ <use xlink:href="#rock" transform="translate(251 306) scale(.6)"/>
+ <use xlink:href="#rock" transform="translate(188 258) scale(.55)"/>
+ <use xlink:href="#oak" transform="translate(370 545) scale(1.4)"/>
+ <use xlink:href="#fir" transform="translate(250 616) scale(.81)"/>
+ <use xlink:href="#fir" transform="translate(419 624) rotate(26) scale(1.13)"/>
+ <use xlink:href="#fir" transform="translate(784 202) scale(.73)"/>
+ <use xlink:href="#oak" transform="translate(828 366) scale(.68)"/>
+ <use xlink:href="#rock" transform="translate(777 390) scale(.88)"/>
+ <use xlink:href="#rock" transform="translate(97 650) scale(1.06)"/>
+ <use xlink:href="#rock" transform="translate(117 693) scale(.58)"/>
+ <use xlink:href="#oak" transform="translate(191 717) scale(.93)"/>
+ <use xlink:href="#oak" transform="translate(318 753) scale(1.2)"/>
+ <use xlink:href="#oak" transform="translate(238 902) scale(1.14)"/>
+ <use xlink:href="#fir" transform="translate(849 834) scale(1.08)"/>
+ <use xlink:href="#rock" transform="translate(662 778) scale(.83)"/>
+ <use xlink:href="#rock" transform="translate(702 846) scale(.64)"/>
+ <use xlink:href="#oak" transform="translate(793 603) scale(1.05)"/>
+ <use xlink:href="#rock" transform="translate(637 589) scale(.88)"/>
+ <use xlink:href="#fir" transform="translate(411 428) scale(.72)"/>
+ <use xlink:href="#oak" transform="translate(602 459) scale(.91)"/>
+ <use xlink:href="#mushroom" transform="translate(798 763) scale(1.45)"/>
+ <use xlink:href="#mushroom" transform="translate(758 793) scale(1.27)"/>
+ <use xlink:href="#mushroom" transform="translate(818 790)"/>
+ <use xlink:href="#mushroom" transform="translate(783 806) scale(.8)"/>
+ <path d="M230 920L282 890L302 902L318 950L287 979L243 971Z" fill="#b8ae84"/>
+ <use xlink:href="#rock" x="266" y="940"/>
+ <use xlink:href="#rock" transform="translate(298 965) scale(.67)"/>
+ <use xlink:href="#rock" transform="translate(292 916) scale(.62)"/>
+ <use xlink:href="#route" stroke="#18685e" stroke-dasharray="11 14" stroke-linecap="round" stroke-width="7" fill="none"/>
+ <!-- Woodcarver's cabin -->
+ <g transform="translate(393 905)" stroke="#303a36" stroke-width="3" stroke-linejoin="round">
+  <path d="M-49 41V-22L0 -67L49 -23V40Z" fill="#b28a60"/>
+  <path d="M-48 6H49M-48 22H49M-47 -10H46" stroke="#815b41"/>
+  <path d="M-59 -17L-47 -32V-61H-32V-46L0 -74L61 -19L48 -10L0 -52L-48 -8Z" fill="#934f36"/>
+  <path d="M-53 -19L-2 -65L53 -20" stroke="#ca8454" fill="none"/>
+  <path d="M-9 40V8Q0 -3 10 8V40Z" fill="#574435"/>
+  <rect x="-38" y="1" width="19" height="19" fill="#ffda7b"/>
+  <rect x="19" y="1" width="19" height="19" fill="#ffda7b"/>
+  <path d="M-30 2V20M29 2V20M-49 39H49" stroke-width="2"/>
+ </g>
+ <!-- Ancient tree -->
+ <g transform="translate(428 170)">
+  <path d="M-27 -68L-50 -99L-57 -72L-35 -45L-45 1L-78 36L-36 26L-26 45L1 21L33 45L41 29L85 41L42 -4L30 -39L74 -68L79 -90L30 -68Z" fill="#8d6746" stroke="#443e30" stroke-width="4"/>
+  <path d="M-22 -59L-37 0L-67 31L-22 10L-8 -53M20 -48L23 4L62 31L35 -2" fill="#c29c66"/>
+  <path d="M-21 35V9Q-19 -13 0 -24Q20 -14 21 8V35Z" fill="#254436" stroke="#503c2a" stroke-width="3"/>
+  <path d="M-13 31V15Q-13 1 0 -10Q12 2 12 15V31Z" fill="#e7be69"/>
+  <use xlink:href="#oak" transform="translate(-72 -55) scale(1.32)"/>
+  <use xlink:href="#oak" transform="translate(69 -60) scale(1.31)"/>
+  <use xlink:href="#oak" transform="translate(-39 -74) rotate(23) scale(1.5)"/>
+  <use xlink:href="#oak" transform="translate(28 -76) rotate(7) scale(1.55)"/>
+  <use xlink:href="#oak" transform="translate(-2 -54) scale(1.40)"/>
+ </g>
+ <use xlink:href="#marker" transform="translate(520 741)"/>
+ <use xlink:href="#marker" transform="translate(308 502) scale(-1 1)"/>
+ <use xlink:href="#marker" transform="translate(728 328)"/>
+ <g font-family="Segoe UI, Arial, sans-serif" font-weight="600" text-anchor="middle" font-size="22">
+ <g transform="translate(368 986)"><rect x="-128.5" y="-21" width="257" height="42" rx="5" fill="#233e39" stroke="#f7f2de" stroke-width="2"/><text y="7.5" fill="#fffcec">Woodcarver’s cabin</text></g>
+<g transform="translate(407 249)"><rect x="-92" y="-21" width="184" height="42" rx="5" fill="#233e39" stroke="#f7f2de" stroke-width="2"/><text y="7.5" fill="#fffcec">Ancient tree</text></g>
+<g transform="translate(519 656)"><rect x="-22.5" y="-21" width="45" height="42" rx="21" fill="#233e39" stroke="#f7f2de" stroke-width="2"/><text y="7.5" fill="#fffcec">1</text></g>
+<g transform="translate(302 427)"><rect x="-22.5" y="-21" width="45" height="42" rx="21" fill="#233e39" stroke="#f7f2de" stroke-width="2"/><text y="7.5" fill="#fffcec">2</text></g>
+<g transform="translate(716 409)"><rect x="-22.5" y="-21" width="45" height="42" rx="21" fill="#233e39" stroke="#f7f2de" stroke-width="2"/><text y="7.5" fill="#fffcec">3</text></g>
+ </g>
+</g>
+<rect x="1041" y="24" width="434" height="1032" fill="#efecde"/>
+<path d="M1041 24V1056" fill="none" stroke="#b9b5a2" stroke-width="1.5"/>
+<g font-family="Segoe UI, Arial, sans-serif" fill="#263f3d">
+ <g font-weight="700" font-size="16" letter-spacing="2">
+  <text x="1086" y="91">02   /   MAZE STUDY</text>
+  <text x="1086" y="345">TEXTURA</text>
+ </g>
+ <g font-family="Georgia, DejaVu Serif, serif" font-size="55">
+  <text x="1083" y="179">Forgotten</text>
+  <text x="1083" y="244">Forest</text>
+ </g>
+ <path d="M1086 291H1429M1086 788H1429M1086 950H1429" stroke="#a6a993" stroke-width="1.4"/>
+ <g font-size="21">
+  <text x="1086" y="394">Hold RMB at a fork to see</text>
+  <text x="1086" y="423">a carving. Its longest branch</text>
+  <text x="1086" y="452">points toward the next trail.</text>
+ </g>
+ <g transform="translate(1165 588)">
+  <rect x="-79" y="-87" width="158" height="174" rx="9" fill="#c5cbb3"/>
+  <rect x="104" y="-87" width="158" height="174" rx="9" fill="#284c41"/>
+  <use xlink:href="#trunk" transform="scale(1.27)"/>
+  <g transform="translate(183 0) scale(1.27)">
+   <use xlink:href="#trunk"/>
+   <path d="M-17 -55L-23 -16L-11 20L-23 47M6 -56L5 -39L26 13L24 36M18 -55L20 -27L25 -21M-10 -54L-10 -26L-1 -11M9 19L11 35L6 52" fill="none" stroke="#584332" stroke-width="2.4"/>
+   <use xlink:href="#branch" x="2"/>
+  </g>
+  <g text-anchor="middle" font-size="19" font-weight="600">
+   <text y="122">At rest</text><text x="183" y="122">Hold RMB</text>
+  </g>
+ </g>
+ <path d="M1089 840H1153" stroke="#18685e" stroke-width="7" stroke-linecap="round" stroke-dasharray="11 14"/>
+ <text x="1173" y="847" font-size="22" font-weight="600">Design route</text>
+ <text x="1086" y="897" font-size="20">Hidden during play</text>
+ <text x="1086" y="1005" font-size="15" font-weight="600" letter-spacing="1.8">THE SHADER MAGICIAN</text>
+</g>
+<rect x="23" y="23" width="1454" height="1034" stroke="#9b9987" fill="none" stroke-width="1.4"/>
+<use xlink:href="#corner" transform="translate(23 23)"/>
+<use xlink:href="#corner" transform="translate(1477 23) rotate(90)"/>
+<use xlink:href="#corner" transform="translate(23 1057) rotate(-90)"/>
+<use xlink:href="#corner" transform="translate(1477 1057) rotate(180)"/>
+</svg>
