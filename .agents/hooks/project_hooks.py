@@ -31,6 +31,13 @@ def file_list(*args):
     return set(git(*args, "-z").decode().split("\0")) - {""}
 
 
+# Referenced by the shared catalog, licensed for local use separately.
+PRIVATE_MODEL = re.compile(
+    r"assets/models/(?:creatures|forestwalk|stillwind|tutorial|valley)/[\w.-]+\.glb",
+    re.IGNORECASE,
+)
+
+
 def ignored(name):
     p = name.lower()
     return (p in LOCAL or p.startswith(SKIP) or "__pycache__" in p.split("/")
@@ -58,6 +65,10 @@ def check(staged=False):
             problems.append(f"{source} needs {name}")
             return True
         return False
+
+    for name in sorted(names):
+        if PRIVATE_MODEL.fullmatch(name):
+            problems.append(f"Private model must stay outside Git: {name}")
 
     docs = {}
     for name in sorted(names):
@@ -92,6 +103,14 @@ def check(staged=False):
                 problems.append(f"{name}: duplicate id {row['id']}")
             ids.add(row["id"])
             path = "assets/" + row[ref]
+            if name == CATALOG and PRIVATE_MODEL.fullmatch(path):
+                local = ROOT / path
+                if not local.resolve().is_relative_to(ROOT) or not local.is_file():
+                    problems.append(f"Private model required locally: {path}")
+                elif (row.get("bytes") != local.stat().st_size or
+                      row.get("fingerprint") != hashlib.sha256(local.read_bytes()).hexdigest()):
+                    problems.append(f"Local model disagrees with catalog: {path}")
+                continue
             if missing(path, name):
                 continue
             if name == CATALOG and staged:
@@ -120,20 +139,22 @@ def protected(event, cmd):
 def respond(event):
     kind = event["hook_event_name"]
     out = {"hookEventName": kind}
-    cmd = (event.get("tool_input") or {}).get("command", "")
+    payload = event.get("tool_input") or {}
+    cmd = payload if isinstance(payload, str) else (
+        payload.get("command") or payload.get("cmd") or payload.get("patch") or payload.get("input") or "")
     if kind == "SessionStart":
         plan = ROOT / ".design/next-steps.md"
         topics = re.findall(r"^## (.+)$", plan.read_text(encoding="utf-8"), re.M) if plan.exists() else []
         status = git("--no-optional-locks", "status", "--short", "--branch").decode()
         out["additionalContext"] = (
-            "The Shader Magician. See .design/README.md and .design/next-steps.md. "
+            "The Shader Magician. Game-only scope. Never edit the engine, installed Editor or bundled Player. Keep all work and outputs in this game. Report missing engine capabilities here. See .design/README.md and .design/next-steps.md. "
             "Design topics: " + " | ".join(topics[:6]) + "\nGit snapshot:\n" + status[:900])
     elif kind == "PreToolUse":
         if not protected(event, cmd):
             return {}
         out.update(permissionDecision="deny", permissionDecisionReason=(
             "Protect the game workspace, Editor recovery, locks and generated assets. "
-            "Use the Editor for generated data and the engine workspace for engine edits."))
+            "Use the Editor for generated data. Never edit the engine for game tasks."))
     elif kind == "PostToolUse":
         if event["tool_name"] == "Bash" and not WRITE.search(cmd):
             return {}

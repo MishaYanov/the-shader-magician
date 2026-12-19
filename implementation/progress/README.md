@@ -6,6 +6,8 @@
 
 **Initial review · 2026-12-17.** Start with the [two-room test](../engine/a-gameplay-integration.md). The first playable review is the village in M2. The [audit](../../.design/structure/engine-audit.md) tested engine capabilities. No game milestone has acceptance evidence yet.
 
+**Local asset intake · 2026-12-17.** Five Hivemind packs are available locally. See the [M0 record](M0.md#work-log) for conversion results, rights checks and the Editor test still due.
+
 ## Milestone board
 
 This table owns the current status and assignee for each game milestone. Open the ID for its handoff, or the title for the full acceptance checklist. Suggested teams in the briefs are available roles. A dash means unassigned.
@@ -13,13 +15,13 @@ This table owns the current status and assignee for each game milestone. Open th
 | ID | Brief | Status | Owner | Needs for acceptance | Player or builder can verify |
 | --- | --- | --- | --- | --- | --- |
 | [M0](M0.md) | [Project architecture and engine readiness](../engine/m0-foundation.md) | Waiting | — | [A](../engine/a-gameplay-integration.md) | Build and reopen the standalone project with its chosen gameplay path. |
-| [M1](M1.md) | [Movement, camera, staff and book](../engine/m1-magician.md) | Waiting | — | [M0](M0.md), [B](../engine/b-input-and-clocks.md), [C](../engine/c-target-queries.md), [D](../engine/d-movement-and-camera.md) | Walk the sanctuary road and control both hands. |
-| [M2](M2.md) | [Colorless Valley vertical slice](../engine/m2-valley.md) | Waiting | — | [M1](M1.md), [E](../engine/e-entrance-saves.md), [F](../engine/f-ui-and-accessibility.md), [G](../engine/g-restoration.md), [I](../engine/i-audio-lifecycle.md) | Restore the village, travel, return and reload. |
+| [M1](M1.md) | [Movement, camera, staff and book](../engine/m1-magician.md) | Waiting | — | [M0](M0.md), [B](../engine/b-input-and-clocks.md), [C](../engine/c-target-queries.md), [D](../engine/d-movement-and-camera.md) | Walk the sanctuary road and control both hands. [ForestWalk movement, low rock traversal, Grimoire, vegetation presets, Valley 1024, shared Null material and game-owned host, Chroma, animated hands, movement and LOD checks](M1.md#work-log). |
+| [M2](M2.md) | [Colorless Valley vertical slice](../engine/m2-valley.md) | Waiting | — | [M1](M1.md), [E](../engine/e-entrance-saves.md), [F](../engine/f-ui-and-accessibility.md), [G](../engine/g-restoration.md), [I](../engine/i-audio-lifecycle.md) | Restore the village, travel, return and reload. [Deer retaliation, spell feedback and Player timing](M2.md#work-log). |
 | [M3](M3.md) | [Shared spells, combat and animal restoration](../engine/m3-spells-and-animals.md) | Waiting | — | [M2](M2.md) | Reuse the village systems across spells, animals and saves. |
-| [M4](M4.md) | [Forest, mountains and chapel](../engine/m4-forest-to-chapel.md) | Waiting | — | [M3](M3.md) | Solve three new regions and return for a lost animal. |
+| [M4](M4.md) | [Forest, mountains and chapel](../engine/m4-forest-to-chapel.md) | Active | Codex | [M3](M3.md) | Solve three new regions and return for a lost animal. [Forest scene, passage and return verification](M4.md#work-log). |
 | [M5](M5.md) | [Caverns, lake and city](../engine/m5-caverns-to-city.md) | Waiting | — | [M4](M4.md), [H](../engine/h-reflected-targets.md) | Finish three different camera and encounter sequences. |
 | [M6](M6.md) | [The Heart and both endings](../engine/m6-heart-and-endings.md) | Waiting | — | [M5](M5.md) | Complete the run and earn each ending. |
-| [M7](M7.md) | [Menus, Continue and restored-world travel](../engine/m7-menus-and-postgame.md) | Waiting | — | [M6](M6.md) | Resume after completion and visit a moving world. |
+| [M7](M7.md) | [Menus, Continue and restored-world travel](../engine/m7-menus-and-postgame.md) | Waiting | — | [M6](M6.md) | Resume after completion and visit a moving world. [Title and Valley HUD](M7.md#work-log). |
 | [M8](M8.md) | [Polish and release candidate](../engine/m8-release.md) | Waiting | — | [M7](M7.md), [J](../engine/j-host-parity.md) | Deliver a verified build and test record. |
 
 ## How to move work forward

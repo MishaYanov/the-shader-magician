@@ -14,3 +14,7 @@ Thumbs.db
 /target/
 __pycache__/
 *.py[cod]
+
+# Private third-party library and local license records
+/assets/library/
+/licenses/

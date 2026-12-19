@@ -10,6 +10,8 @@ Health starts without passive regeneration. Recovering Lumina grants slow health
 
 ## Potion placement
 
+Reserve health and mana bottle models in the world for real pickups. Keep decorative copies out of the scene. A glowing ring marks each Valley pickup. Show 1 for health and 2 for mana as the player approaches and when the count changes. A full resource never consumes a dose.
+
 Scatter health and mana potions randomly around levels that contain killable monsters. Eligibility depends on the level's encounters. A player can collect potions while sneaking past every enemy. Killing a creature earns no drops.
 
 | Level | Placement |

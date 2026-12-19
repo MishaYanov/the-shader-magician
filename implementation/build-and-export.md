@@ -2,19 +2,11 @@
 
 [Implementation](README.md) · [M0 build record](progress/M0.md#work-log) · [Verification](verification.md) · [Release checklist](engine/m8-release.md)
 
-Use **[Editor export](#editor-export)** for a quick local build with a compatible installed Player. Use **[source build](#source-build)** to reproduce an engine revision, diagnose packaging or prepare a candidate. Both routes use the saved [project manifest](../project.json). Keep the editable project separate from every output.
-
-The current project opens Main with a camera. Credits is empty. The [baseline run](progress/M0.md#work-log) exercises this package. [Assignment A](engine/a-gameplay-integration.md) will establish how project-owned gameplay reaches all hosts. Update the commands here when that route is proven.
+Use the Editor for authoring and the [game build](#source-build) for the playable package. The game owns its native entry point, menu, input, Grimoire, camera feedback and graphics settings. The engine supplies reusable crates and a scene compiler. The local paths in the [game manifest](../native/Cargo.toml) assume the game and Coding directories are siblings. Build tools need the engine checkout. The distributed folder needs compatible Windows x64 hardware and a Vulkan 1.3 driver.
 
 ## Editor export
 
-1. Open the game's `project.json` with **File → Open Project…**. Resolve `startup_scene_id` against the manifest's scene list. Open that scene for comparison because Play starts in the open scene while the Player starts at the configured entrance.
-2. Run Play, check the expected scene, then Stop. Apply or dismiss outstanding edits, use **Save All** and resolve any save failures. Check the saved project with the [repository validator](../AGENTS.md#agent-workspace).
-3. Create a fresh output parent outside the game, for example `D:\Game Builds\valley-001`. Select **Export Game…** and choose that parent. The Editor creates a child named `The Shader Magician`. An existing child blocks export.
-4. Select **Run Exported Game**. Close it, exit the Editor and launch the exported `game.exe` directly. Record the Editor and bundled Player build identities. Keep the whole output folder together.
-5. For an archive check, open PowerShell 7, set `$work` to the output parent, `$projectName` to `'The Shader Magician'` and `$package` to `Join-Path $work $projectName`. Continue at [package verification](#package-verification).
-
-The packaged Windows Editor supplies a Player. Its capabilities depend on that distribution. Confirm it matches the assignment's required engine build before using the result for acceptance.
+Open the root project.json with an Editor supporting 1,024 gameplay object keys and commands. Preserve older recovery drafts separately. Check the Valley in Play, then stop and save the intended changes. A stock Editor export is useful for checking scene data. Its stock Player does not implement this game's title screen or HUD. Never replace a bundled Player. Run the game packaging tool below on the saved project.
 
 ## Source build
 
@@ -45,10 +37,10 @@ try {
 
 ### 2. Build the compiler, runner and Player
 
-Use one fresh directory on D for this run. The Cargo target, logs, temporary files, stage, export and archive stay together. The compiler uses the engine checkout it was built from and invokes Cargo again during export. Keep that checkout and its lockfile unchanged. A populated Cargo cache supports offline operation, including the nested build.
+Use one fresh directory on D for this run. The Cargo target, logs, temporary files, stage, export and archive stay together. The stage command compiles the project gameplay scripts. Keep that checkout and its lockfile unchanged. A populated Cargo cache supports offline operation, including the nested build.
 
 ```powershell
-$work = Join-Path $engine ('target\magician-' + [guid]::NewGuid().ToString('N'))
+$work = Join-Path $gameRoot ('target\magician-' + [guid]::NewGuid().ToString('N'))
 if (Test-Path -LiteralPath $work) { throw 'Choose a new work directory.' }
 $env:CARGO_TARGET_DIR = Join-Path $work 'cargo'
 $env:ENGINE_LOG_DIR = Join-Path $work 'logs'
@@ -59,8 +51,10 @@ $exportParent = Join-Path $work 'export'
 New-Item -ItemType Directory -Path $work, $env:TEMP, $env:ENGINE_LOG_DIR, $stageParent, $exportParent | Out-Null
 # For a fully cached build, uncomment the following line.
 # $env:CARGO_NET_OFFLINE = 'true'
-Set-Location -LiteralPath $engine
-cargo build --locked --release -p compiler -p engine-headless -p game
+Set-Location -LiteralPath $gameRoot
+cargo build --release --locked --manifest-path native/Cargo.toml
+if ($LASTEXITCODE) { throw 'Game host build failed.' }
+cargo build --release --locked --manifest-path (Join-Path $engine 'Cargo.toml') -p compiler -p engine-headless
 if ($LASTEXITCODE) { throw 'Engine build failed.' }
 $bin = Join-Path $env:CARGO_TARGET_DIR 'release'
 $compiler = Join-Path $bin 'compiler.exe'
@@ -96,10 +90,10 @@ For the camera-only project, 120 tick calls can legitimately produce zero fixed 
 
 ### 4. Export the executable
 
-`--export` reads the saved manifest again, stages a fresh copy, builds the locked release `game` package and installs `game.exe`. Keep source content unchanged between steps. The separate parent avoids a collision with the data stage.
+The game packager stages assets with the stock compiler, adds assets/journey.json and copies the game-owned executable to game.exe. By default every test export has an isolated save. Add --release only for compatible distribution builds that should retain progress.
 
 ```powershell
-& $compiler --export $manifest $exportParent
+python -B tools/export_forestwalk.py $compiler $exportParent --project $manifest
 if ($LASTEXITCODE) { throw 'Export failed. Inspect the compiler output.' }
 foreach ($item in 'project.json', 'assets', 'game.exe') {
     if (!(Test-Path -LiteralPath (Join-Path $package $item))) { throw "Missing $item" }

@@ -11,3 +11,5 @@ Open the game folder as a trusted Codex project. Use Review hooks or /hooks to r
 - The Git pre-commit hook checks the index, including asset hashes and accidentally staged local files. Stage the complete game for its first commit. On a new checkout run git config --local core.hooksPath .agents/hooks and ensure pre-commit is executable on Unix.
 
 From the project root run `python -B .agents/hooks/project_hooks.py check` for working files or `python -B .agents/hooks/project_hooks.py staged` for the index. Use `git hook run pre-commit` to test the actual Git hook.
+
+The five private model directories under assets/models keep their GLBs outside Git. Both checks verify each local model against the catalog size and SHA-256 fingerprint. Staging these models fails validation. On a new checkout, restore them from your private asset library before running checks.

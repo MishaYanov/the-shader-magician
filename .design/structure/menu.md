@@ -4,7 +4,7 @@
 
 ## Main menu
 
-Reuse the ancient tree as a live menu background. Each restoration changes it. At reunion branches, birds and water move and forest ambience joins the exploration theme. After the painting use the saved flower color in the foreground. Keep three primary actions and a separate Settings button.
+Reuse the ancient tree as a live menu background. Each restoration changes it. Solving the Valley seals restores color to the tree on returning to the title and on relaunch with that checkpoint. Motion remains frozen until the finale. At reunion branches, birds and water move and forest ambience joins the exploration theme. After the painting use the saved flower color in the foreground. Keep three primary actions and a separate Settings button.
 
 | Button | Action |
 | --- | --- |

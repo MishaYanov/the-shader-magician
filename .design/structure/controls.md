@@ -19,8 +19,8 @@ First person is the default. The Crystal Caverns use a side-scrolling view and t
 | E during a cutscene | Skip to the next playable moment |
 | Hold E during play | Show the spell wheel at 0.25× game speed |
 | Release E | Equip the selected spell and resume normal speed |
-| 1 | Use a health potion |
-| 2 | Use a mana potion |
+| 1 | Drink a health potion with the book closed. Restore up to 50 HP. |
+| 2 | Drink a mana potion with the book closed. Restore up to 50 mana. |
 
 During a cutscene, one fresh E press skips the sequence. Consume the release and require a new press to open the wheel. A held E from gameplay cannot skip the next scene. Keep the stair and mirror runs playable throughout. Test skipping the opening, a regional introduction and the ending without losing the chosen outcome.
 

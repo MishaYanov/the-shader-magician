@@ -4,6 +4,8 @@
 
 ## The encounter
 
+The Valley deer guards the garden. Hitting it breaks stealth and provokes repeated charges while the magician stays in sight and within reach. Each warning fixes a target the player can dodge. The deer returns to guard when the magician escapes. Layer moving dark violet 3D clouds around the animal with independently orbiting fragments. Each hit weakens the effect. The animal becomes easier to see as the cloud thins.
+
 A Nullborn attacks the magician. Its outline and motion resemble an animal. Through the silhouette the player sees disjointed objects, drifting black mist and empty space. Distorted calls can hint at the species. Preserve enough of the shape for the player to recognize the animal after the puzzle.
 
 [Small animals in limbo](encounters.md#animals-in-limbo) remain suspended until Aeternum. They never become Nullborn.

@@ -1,0 +1,640 @@
+{
+  "schema_version": 1,
+  "entry": "alert",
+  "states": [
+    {
+      "id": "alert",
+      "name": "Alert",
+      "clip": {
+        "kind": "imported",
+        "source": {
+          "asset_id": "23028587-ffe7-4709-9288-eec8c8960821",
+          "expected_sha256": "87536717969050695c14c71cb18fe7b837bea014c1621f798c223b65e2bde377",
+          "scene_index": 0,
+          "mesh_node": 0,
+          "skin_index": 0
+        },
+        "clip_index": 3
+      },
+      "looping": true
+    },
+    {
+      "id": "forward",
+      "name": "Forward",
+      "clip": {
+        "kind": "imported",
+        "source": {
+          "asset_id": "23028587-ffe7-4709-9288-eec8c8960821",
+          "expected_sha256": "87536717969050695c14c71cb18fe7b837bea014c1621f798c223b65e2bde377",
+          "scene_index": 0,
+          "mesh_node": 0,
+          "skin_index": 0
+        },
+        "clip_index": 8
+      },
+      "looping": true
+    },
+    {
+      "id": "returning",
+      "name": "Returning",
+      "clip": {
+        "kind": "imported",
+        "source": {
+          "asset_id": "23028587-ffe7-4709-9288-eec8c8960821",
+          "expected_sha256": "87536717969050695c14c71cb18fe7b837bea014c1621f798c223b65e2bde377",
+          "scene_index": 0,
+          "mesh_node": 0,
+          "skin_index": 0
+        },
+        "clip_index": 9
+      },
+      "looping": true
+    },
+    {
+      "id": "warn",
+      "name": "Warn",
+      "clip": {
+        "kind": "imported",
+        "source": {
+          "asset_id": "23028587-ffe7-4709-9288-eec8c8960821",
+          "expected_sha256": "87536717969050695c14c71cb18fe7b837bea014c1621f798c223b65e2bde377",
+          "scene_index": 0,
+          "mesh_node": 0,
+          "skin_index": 0
+        },
+        "clip_index": 0
+      },
+      "looping": true
+    },
+    {
+      "id": "rush",
+      "name": "Rush",
+      "clip": {
+        "kind": "imported",
+        "source": {
+          "asset_id": "23028587-ffe7-4709-9288-eec8c8960821",
+          "expected_sha256": "87536717969050695c14c71cb18fe7b837bea014c1621f798c223b65e2bde377",
+          "scene_index": 0,
+          "mesh_node": 0,
+          "skin_index": 0
+        },
+        "clip_index": 7
+      },
+      "looping": true
+    },
+    {
+      "id": "graze",
+      "name": "Graze",
+      "clip": {
+        "kind": "imported",
+        "source": {
+          "asset_id": "23028587-ffe7-4709-9288-eec8c8960821",
+          "expected_sha256": "87536717969050695c14c71cb18fe7b837bea014c1621f798c223b65e2bde377",
+          "scene_index": 0,
+          "mesh_node": 0,
+          "skin_index": 0
+        },
+        "clip_index": 2
+      },
+      "looping": true
+    },
+    {
+      "id": "fallen",
+      "name": "Fallen",
+      "clip": {
+        "kind": "imported",
+        "source": {
+          "asset_id": "23028587-ffe7-4709-9288-eec8c8960821",
+          "expected_sha256": "87536717969050695c14c71cb18fe7b837bea014c1621f798c223b65e2bde377",
+          "scene_index": 0,
+          "mesh_node": 0,
+          "skin_index": 0
+        },
+        "clip_index": 10
+      },
+      "looping": false
+    }
+  ],
+  "parameters": [
+    {
+      "id": "alert",
+      "name": "Alert",
+      "source": {
+        "kind": "boolean",
+        "default": true
+      }
+    },
+    {
+      "id": "forward",
+      "name": "Forward",
+      "source": {
+        "kind": "boolean",
+        "default": false
+      }
+    },
+    {
+      "id": "returning",
+      "name": "Returning",
+      "source": {
+        "kind": "boolean",
+        "default": false
+      }
+    },
+    {
+      "id": "warn",
+      "name": "Warn",
+      "source": {
+        "kind": "boolean",
+        "default": false
+      }
+    },
+    {
+      "id": "rush",
+      "name": "Rush",
+      "source": {
+        "kind": "boolean",
+        "default": false
+      }
+    },
+    {
+      "id": "graze",
+      "name": "Graze",
+      "source": {
+        "kind": "boolean",
+        "default": false
+      }
+    },
+    {
+      "id": "fallen",
+      "name": "Fallen",
+      "source": {
+        "kind": "boolean",
+        "default": false
+      }
+    }
+  ],
+  "transitions": [
+    {
+      "id": "alert_forward",
+      "from": "alert",
+      "to": "forward",
+      "condition": {
+        "kind": "bool",
+        "parameter": "forward",
+        "value": true
+      },
+      "blend_ticks": 6
+    },
+    {
+      "id": "alert_returning",
+      "from": "alert",
+      "to": "returning",
+      "condition": {
+        "kind": "bool",
+        "parameter": "returning",
+        "value": true
+      },
+      "blend_ticks": 16
+    },
+    {
+      "id": "alert_warn",
+      "from": "alert",
+      "to": "warn",
+      "condition": {
+        "kind": "bool",
+        "parameter": "warn",
+        "value": true
+      },
+      "blend_ticks": 6
+    },
+    {
+      "id": "alert_rush",
+      "from": "alert",
+      "to": "rush",
+      "condition": {
+        "kind": "bool",
+        "parameter": "rush",
+        "value": true
+      },
+      "blend_ticks": 6
+    },
+    {
+      "id": "alert_graze",
+      "from": "alert",
+      "to": "graze",
+      "condition": {
+        "kind": "bool",
+        "parameter": "graze",
+        "value": true
+      },
+      "blend_ticks": 6
+    },
+    {
+      "id": "forward_alert",
+      "from": "forward",
+      "to": "alert",
+      "condition": {
+        "kind": "bool",
+        "parameter": "alert",
+        "value": true
+      },
+      "blend_ticks": 6
+    },
+    {
+      "id": "forward_returning",
+      "from": "forward",
+      "to": "returning",
+      "condition": {
+        "kind": "bool",
+        "parameter": "returning",
+        "value": true
+      },
+      "blend_ticks": 16
+    },
+    {
+      "id": "forward_warn",
+      "from": "forward",
+      "to": "warn",
+      "condition": {
+        "kind": "bool",
+        "parameter": "warn",
+        "value": true
+      },
+      "blend_ticks": 6
+    },
+    {
+      "id": "forward_rush",
+      "from": "forward",
+      "to": "rush",
+      "condition": {
+        "kind": "bool",
+        "parameter": "rush",
+        "value": true
+      },
+      "blend_ticks": 6
+    },
+    {
+      "id": "forward_graze",
+      "from": "forward",
+      "to": "graze",
+      "condition": {
+        "kind": "bool",
+        "parameter": "graze",
+        "value": true
+      },
+      "blend_ticks": 6
+    },
+    {
+      "id": "returning_alert",
+      "from": "returning",
+      "to": "alert",
+      "condition": {
+        "kind": "bool",
+        "parameter": "alert",
+        "value": true
+      },
+      "blend_ticks": 16
+    },
+    {
+      "id": "returning_forward",
+      "from": "returning",
+      "to": "forward",
+      "condition": {
+        "kind": "bool",
+        "parameter": "forward",
+        "value": true
+      },
+      "blend_ticks": 16
+    },
+    {
+      "id": "returning_warn",
+      "from": "returning",
+      "to": "warn",
+      "condition": {
+        "kind": "bool",
+        "parameter": "warn",
+        "value": true
+      },
+      "blend_ticks": 16
+    },
+    {
+      "id": "returning_rush",
+      "from": "returning",
+      "to": "rush",
+      "condition": {
+        "kind": "bool",
+        "parameter": "rush",
+        "value": true
+      },
+      "blend_ticks": 16
+    },
+    {
+      "id": "returning_graze",
+      "from": "returning",
+      "to": "graze",
+      "condition": {
+        "kind": "bool",
+        "parameter": "graze",
+        "value": true
+      },
+      "blend_ticks": 16
+    },
+    {
+      "id": "warn_alert",
+      "from": "warn",
+      "to": "alert",
+      "condition": {
+        "kind": "bool",
+        "parameter": "alert",
+        "value": true
+      },
+      "blend_ticks": 6
+    },
+    {
+      "id": "warn_forward",
+      "from": "warn",
+      "to": "forward",
+      "condition": {
+        "kind": "bool",
+        "parameter": "forward",
+        "value": true
+      },
+      "blend_ticks": 6
+    },
+    {
+      "id": "warn_returning",
+      "from": "warn",
+      "to": "returning",
+      "condition": {
+        "kind": "bool",
+        "parameter": "returning",
+        "value": true
+      },
+      "blend_ticks": 16
+    },
+    {
+      "id": "warn_rush",
+      "from": "warn",
+      "to": "rush",
+      "condition": {
+        "kind": "bool",
+        "parameter": "rush",
+        "value": true
+      },
+      "blend_ticks": 6
+    },
+    {
+      "id": "warn_graze",
+      "from": "warn",
+      "to": "graze",
+      "condition": {
+        "kind": "bool",
+        "parameter": "graze",
+        "value": true
+      },
+      "blend_ticks": 6
+    },
+    {
+      "id": "rush_alert",
+      "from": "rush",
+      "to": "alert",
+      "condition": {
+        "kind": "bool",
+        "parameter": "alert",
+        "value": true
+      },
+      "blend_ticks": 6
+    },
+    {
+      "id": "rush_forward",
+      "from": "rush",
+      "to": "forward",
+      "condition": {
+        "kind": "bool",
+        "parameter": "forward",
+        "value": true
+      },
+      "blend_ticks": 6
+    },
+    {
+      "id": "rush_returning",
+      "from": "rush",
+      "to": "returning",
+      "condition": {
+        "kind": "bool",
+        "parameter": "returning",
+        "value": true
+      },
+      "blend_ticks": 16
+    },
+    {
+      "id": "rush_warn",
+      "from": "rush",
+      "to": "warn",
+      "condition": {
+        "kind": "bool",
+        "parameter": "warn",
+        "value": true
+      },
+      "blend_ticks": 6
+    },
+    {
+      "id": "rush_graze",
+      "from": "rush",
+      "to": "graze",
+      "condition": {
+        "kind": "bool",
+        "parameter": "graze",
+        "value": true
+      },
+      "blend_ticks": 6
+    },
+    {
+      "id": "graze_alert",
+      "from": "graze",
+      "to": "alert",
+      "condition": {
+        "kind": "bool",
+        "parameter": "alert",
+        "value": true
+      },
+      "blend_ticks": 6
+    },
+    {
+      "id": "graze_forward",
+      "from": "graze",
+      "to": "forward",
+      "condition": {
+        "kind": "bool",
+        "parameter": "forward",
+        "value": true
+      },
+      "blend_ticks": 6
+    },
+    {
+      "id": "graze_returning",
+      "from": "graze",
+      "to": "returning",
+      "condition": {
+        "kind": "bool",
+        "parameter": "returning",
+        "value": true
+      },
+      "blend_ticks": 16
+    },
+    {
+      "id": "graze_warn",
+      "from": "graze",
+      "to": "warn",
+      "condition": {
+        "kind": "bool",
+        "parameter": "warn",
+        "value": true
+      },
+      "blend_ticks": 6
+    },
+    {
+      "id": "graze_rush",
+      "from": "graze",
+      "to": "rush",
+      "condition": {
+        "kind": "bool",
+        "parameter": "rush",
+        "value": true
+      },
+      "blend_ticks": 6
+    },
+    {
+      "id": "alert_fallen",
+      "from": "alert",
+      "to": "fallen",
+      "condition": {
+        "kind": "bool",
+        "parameter": "fallen",
+        "value": true
+      },
+      "blend_ticks": 5
+    },
+    {
+      "id": "fallen_alert",
+      "from": "fallen",
+      "to": "alert",
+      "condition": {
+        "kind": "bool",
+        "parameter": "alert",
+        "value": true
+      },
+      "blend_ticks": 5
+    },
+    {
+      "id": "forward_fallen",
+      "from": "forward",
+      "to": "fallen",
+      "condition": {
+        "kind": "bool",
+        "parameter": "fallen",
+        "value": true
+      },
+      "blend_ticks": 5
+    },
+    {
+      "id": "fallen_forward",
+      "from": "fallen",
+      "to": "forward",
+      "condition": {
+        "kind": "bool",
+        "parameter": "forward",
+        "value": true
+      },
+      "blend_ticks": 5
+    },
+    {
+      "id": "returning_fallen",
+      "from": "returning",
+      "to": "fallen",
+      "condition": {
+        "kind": "bool",
+        "parameter": "fallen",
+        "value": true
+      },
+      "blend_ticks": 5
+    },
+    {
+      "id": "fallen_returning",
+      "from": "fallen",
+      "to": "returning",
+      "condition": {
+        "kind": "bool",
+        "parameter": "returning",
+        "value": true
+      },
+      "blend_ticks": 5
+    },
+    {
+      "id": "warn_fallen",
+      "from": "warn",
+      "to": "fallen",
+      "condition": {
+        "kind": "bool",
+        "parameter": "fallen",
+        "value": true
+      },
+      "blend_ticks": 5
+    },
+    {
+      "id": "fallen_warn",
+      "from": "fallen",
+      "to": "warn",
+      "condition": {
+        "kind": "bool",
+        "parameter": "warn",
+        "value": true
+      },
+      "blend_ticks": 5
+    },
+    {
+      "id": "rush_fallen",
+      "from": "rush",
+      "to": "fallen",
+      "condition": {
+        "kind": "bool",
+        "parameter": "fallen",
+        "value": true
+      },
+      "blend_ticks": 5
+    },
+    {
+      "id": "fallen_rush",
+      "from": "fallen",
+      "to": "rush",
+      "condition": {
+        "kind": "bool",
+        "parameter": "rush",
+        "value": true
+      },
+      "blend_ticks": 5
+    },
+    {
+      "id": "graze_fallen",
+      "from": "graze",
+      "to": "fallen",
+      "condition": {
+        "kind": "bool",
+        "parameter": "fallen",
+        "value": true
+      },
+      "blend_ticks": 5
+    },
+    {
+      "id": "fallen_graze",
+      "from": "fallen",
+      "to": "graze",
+      "condition": {
+        "kind": "bool",
+        "parameter": "graze",
+        "value": true
+      },
+      "blend_ticks": 5
+    }
+  ]
+}

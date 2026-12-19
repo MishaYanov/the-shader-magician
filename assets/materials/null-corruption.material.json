@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "parameters": {
+    "flow_speed": {
+      "type": "float",
+      "value": -1.65
+    },
+    "frequency": {
+      "type": "float",
+      "value": 3.4
+    },
+    "distortion": {
+      "type": "float",
+      "value": 8.2
+    },
+    "glow": {
+      "type": "color",
+      "value": [
+        0.085,
+        0.008,
+        0.2,
+        1
+      ]
+    },
+    "core": {
+      "type": "color",
+      "value": [
+        0.017,
+        0.002,
+        0.042,
+        1
+      ]
+    }
+  },
+  "shader_graph": {
+    "version": 2,
+    "nodes": [
+      {
+        "id": "clock",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "op": "time"
+      },
+      {
+        "id": "flow_speed",
+        "position": {
+          "x": 0,
+          "y": 186
+        },
+        "op": "parameter",
+        "name": "flow_speed"
+      },
+      {
+        "id": "drift",
+        "position": {
+          "x": 260,
+          "y": 0
+        },
+        "op": "multiply",
+        "a": "clock",
+        "b": "flow_speed"
+      },
+      {
+        "id": "height",
+        "position": {
+          "x": 0,
+          "y": 372
+        },
+        "op": "world_y"
+      },
+      {
+        "id": "frequency",
+        "position": {
+          "x": 0,
+          "y": 558
+        },
+        "op": "parameter",
+        "name": "frequency"
+      },
+      {
+        "id": "bands",
+        "position": {
+          "x": 260,
+          "y": 372
+        },
+        "op": "multiply",
+        "a": "height",
+        "b": "frequency"
+      },
+      {
+        "id": "rising",
+        "position": {
+          "x": 520,
+          "y": 186
+        },
+        "op": "add",
+        "a": "bands",
+        "b": "drift"
+      },
+      {
+        "id": "curl",
+        "position": {
+          "x": 260,
+          "y": 744
+        },
+        "op": "u"
+      },
+      {
+        "id": "distortion",
+        "position": {
+          "x": 260,
+          "y": 930
+        },
+        "op": "parameter",
+        "name": "distortion"
+      },
+      {
+        "id": "folds",
+        "position": {
+          "x": 520,
+          "y": 744
+        },
+        "op": "multiply",
+        "a": "curl",
+        "b": "distortion"
+      },
+      {
+        "id": "phase",
+        "position": {
+          "x": 780,
+          "y": 372
+        },
+        "op": "add",
+        "a": "rising",
+        "b": "folds"
+      },
+      {
+        "id": "wave",
+        "position": {
+          "x": 1040,
+          "y": 372
+        },
+        "op": "sine",
+        "input": "phase"
+      },
+      {
+        "id": "crest",
+        "position": {
+          "x": 1300,
+          "y": 372
+        },
+        "op": "clamp",
+        "input": "wave"
+      },
+      {
+        "id": "glow",
+        "position": {
+          "x": 1300,
+          "y": 558
+        },
+        "op": "parameter",
+        "name": "glow"
+      },
+      {
+        "id": "veins",
+        "position": {
+          "x": 1560,
+          "y": 372
+        },
+        "op": "multiply",
+        "a": "glow",
+        "b": "crest"
+      },
+      {
+        "id": "core",
+        "position": {
+          "x": 1560,
+          "y": 0
+        },
+        "op": "parameter",
+        "name": "core"
+      }
+    ],
+    "base_color": "core",
+    "emission": "veins"
+  }
+}

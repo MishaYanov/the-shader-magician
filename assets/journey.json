@@ -1,0 +1,50 @@
+{
+  "title": "The Shader Magician",
+  "new_game": "646b333c-b1c7-5c5b-a6ea-c4e0c7519c12",
+  "levels": {
+    "646b333c-b1c7-5c5b-a6ea-c4e0c7519c12": "Colorless Valley",
+    "94e5f738-3bba-4e53-97c4-9245c135e403": "Forgotten Forest"
+  },
+  "hud": true,
+  "restored_title": "cb526c26-ce89-4de4-9f49-6fd905b8c469",
+  "restoration_key": "valley_solved",
+  "vegetation": {
+    "models/forestwalk/WoodSMPineBig1001.glb": [
+      83,
+      48
+    ],
+    "models/forestwalk/WoodSMPineMedium1001.glb": [
+      75,
+      42
+    ],
+    "models/forestwalk/WoodSMPineSmall1001.glb": [
+      65,
+      36
+    ],
+    "models/forestwalk/WoodSMTree01001.glb": [
+      76,
+      44
+    ],
+    "models/forestwalk/WoodSMTree03001.glb": [
+      78,
+      45
+    ],
+    "models/forestwalk/WoodSMTree06001.glb": [
+      78,
+      45
+    ],
+    "models/forestwalk/WoodSMGrass01.glb": [
+      27,
+      13
+    ],
+    "models/forestwalk/WoodSMBush01.glb": [
+      38,
+      22
+    ],
+    "models/forestwalk/WoodSMFern.glb": [
+      26,
+      14
+    ]
+  },
+  "forest": "94e5f738-3bba-4e53-97c4-9245c135e403"
+}

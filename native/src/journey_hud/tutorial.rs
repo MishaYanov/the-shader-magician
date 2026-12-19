@@ -1,0 +1,38 @@
+use super::{GOLD, INK, ScreenCanvas, Vec2, WHITE, inventory::text};
+
+// The level script selects a cue. Keep the reticle and the landing area clear.
+pub(super) fn draw(c: &mut ScreenCanvas, cue: i32, s: f32) {
+    let (keys, action): (&[&str], _) = match cue {
+        1 => (&["W", "A", "S", "D"], "MOVE"),
+        2 => (&["SPACE"], "JUMP"),
+        3 => (&["C"], "CROUCH"),
+        4 => (&["SHIFT"], "SPRINT"),
+        5 => (&["Q"], "OPEN GRIMOIRE"),
+        6 => (&["F"], "TRACE THE CARVING"),
+        7 => (&["F"], "CONFIRM CARVING"),
+        8 => (&["F"], "TAKE WHISTLE"),
+        9 => (&["E"], "SKIP"),
+        _ => return,
+    };
+    let width = |key: &str| 18. + 12. * key.len() as f32;
+    let label = action.len() as f32 * 12.;
+    let total = keys.iter().map(|key| width(key) + 4.).sum::<f32>() + label + 24.;
+    let y = 600.;
+    let mut x = 640. - total * s * 0.5;
+    c.rect([x, y - 20. * s, total * s, 40. * s], INK);
+    x += 5. * s;
+    for key in keys {
+        let w = width(key) * s;
+        c.rect([x, y - 15. * s, w, 30. * s], GOLD);
+        c.rect([x + 2. * s, y - 13. * s, w - 4. * s, 26. * s], INK);
+        text(c, Vec2::new(x + w * 0.5, y), key, WHITE, s);
+        x += w + 4. * s;
+    }
+    text(
+        c,
+        Vec2::new(x + (7. + label * 0.5) * s, y),
+        action,
+        WHITE,
+        s,
+    );
+}

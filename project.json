@@ -9,11 +9,533 @@
     {
       "id": "4f433da0-7264-4cd4-9889-47636ca8b62c",
       "asset_path": "scenes/credits.json"
+    },
+    {
+      "id": "646b333c-b1c7-5c5b-a6ea-c4e0c7519c12",
+      "asset_path": "scenes/colorless-valley.json"
+    },
+    {
+      "id": "eb1807d4-af54-40c6-99ec-f51b928bdb55",
+      "asset_path": "scenes/valley-retry.json"
+    },
+    {
+      "id": "cb526c26-ce89-4de4-9f49-6fd905b8c469",
+      "asset_path": "scenes/restored-title.json"
+    },
+    {
+      "id": "94e5f738-3bba-4e53-97c4-9245c135e403",
+      "asset_path": "scenes/forgotten-forest.json"
+    },
+    {
+      "id": "e5723174-c094-448b-910f-6b5a9ee7de2e",
+      "asset_path": "scenes/forest-retry.json"
     }
   ],
   "startup_scene_id": "78aee571-0b86-4963-b969-450ab0307b69",
   "fixed_hz": 60,
   "max_catchup_steps": 8,
   "behaviors": [],
-  "behavior_definitions": []
+  "behavior_definitions": [],
+  "gameplay_module": "project",
+  "gameplay_settings": {
+    "objects": [
+      "98eab309-364a-59bd-b61a-5aaedb02f606",
+      "e31d884d-5415-50b6-8f7e-26b098afeacd",
+      "f03456a4-8ba0-5289-98c0-5c449f562450",
+      "33b99450-8d77-5b4f-954d-9ca44b31378d",
+      "6fc8e29f-6896-5c7d-a58f-d5f5bc938440",
+      "0613f75d-7ce8-50e6-87d2-15242b159887",
+      "d85e5533-e90c-5ea7-8040-88d5f121e434",
+      "d342c9a0-3000-5a3a-b88c-8e8b9f801801",
+      "6900b58d-53ef-5965-8955-639570f6b3c6",
+      "6d78f4c7-45b8-5dd0-9371-1dd577b7804f",
+      "2d2ee6b8-7e9f-5150-b68e-8bf441d0ea55",
+      "1a2f3e8f-ecb1-53e9-9c35-f02ea2c689ea",
+      "6c461612-fae7-5625-90ba-cdb6c03ff1ad",
+      "cf47b30e-7767-588d-bd60-19c185f3a374",
+      "7b172b30-0e5c-52d0-b940-345e20c294bd",
+      "419db184-84e9-5c75-8221-8956554398b3",
+      "96702d08-b187-5cf5-a4a0-f412d0e4359c",
+      "c2b18d47-854b-55bb-93cd-260cf5766551",
+      "08165b00-813b-5861-af14-e3db610276c4",
+      "408fabd3-d7cc-5fe1-94b7-f11b80db549b",
+      "a9f617fb-3b6e-5815-b9f8-1c62610fb77e",
+      "7b2c7e3c-bd14-534a-a38f-02b33c975a78",
+      "636972a1-337b-571c-af2c-ed83cddc40fe",
+      "54d92140-c883-5f0c-87a8-fa0e435caacb",
+      "c53458ad-38ff-514e-80ab-fbcf80ff9a31",
+      "c9041ef2-0668-515b-b352-bab95dcc6600",
+      "7483db99-4fab-5849-91fb-49f7621e7233",
+      "13e8ad05-5845-58a8-927b-e8208089c3a7",
+      "c84586dd-3f69-5bdd-8c39-a8decfc430c6",
+      "5b88e110-f298-599d-b3fc-048b8aa21095",
+      "d2507948-fca8-5248-88c5-fb06019230bc",
+      "550c7c2f-0f73-5ddf-bede-7782a54e51ce",
+      "fd4e46cc-6b77-5733-a230-c96b04d01255",
+      "3f696e17-b48d-5d3c-815a-12fbfec9d221",
+      "3ead55a9-241a-55cf-b8ce-b8dd1a668453",
+      "e613a670-6175-557c-9b88-8d439f5d6a9b",
+      "555d4020-ddd6-564d-8a67-0f2ca92bd6f8",
+      "1812d5eb-6b4b-5ec7-a65c-525f3e098fce",
+      "f39b2d18-0001-5fac-9ac6-17bcb1933649",
+      "stride",
+      "walker",
+      "chroma-sigil",
+      "2803b04b-7407-583a-b9eb-a1a3983672e6",
+      "chroma-aim",
+      "chroma-light",
+      "chroma-marker",
+      "chroma-glint-0",
+      "chroma-glint-1",
+      "chroma-glint-2",
+      "chroma-glint-3",
+      "1157fcff-355f-5dc2-98d9-b43c23e7b758",
+      "paint-tail-0",
+      "paint-tail-1",
+      "paint-tail-2",
+      "paint-tail-3",
+      "paint-tail-4",
+      "cloud-thin",
+      "cloud-trace",
+      "deer-blood",
+      "interact-prompt",
+      "paint-stream",
+      "potion-health",
+      "potion-mana",
+      "combat-aim",
+      "cloud-coil",
+      "cloud-wake",
+      "cloud-thin-shards",
+      "cloud-trace-shards",
+      "forest-shortcut",
+      "forest-relief",
+      "forest-book",
+      "forest-mark-0",
+      "forest-paint-0",
+      "forest-mark-1",
+      "forest-paint-1",
+      "forest-mark-2",
+      "forest-paint-2",
+      "forest-detail",
+      "forest-sigil-0",
+      "forest-sigil-1",
+      "forest-sigil-2",
+      "forest-roots",
+      "forest-whistle",
+      "forest-swallow",
+      "forest-horse",
+      "forest-fallen",
+      "forest-blood",
+      "forest-cloud",
+      "forest-hp",
+      "forest-mana"
+    ],
+    "save_id": "shader_magician",
+    "save_version": 1,
+    "actions": [
+      "crouch",
+      "sprint",
+      "jump",
+      "interact",
+      "cast",
+      "journal",
+      "page_left",
+      "page_right",
+      "reduce_motion",
+      "drink_health",
+      "drink_mana",
+      "defend",
+      "atlas_confirm",
+      "skip_intro"
+    ]
+  },
+  "input_profile": {
+    "schema_version": 1,
+    "movement": {
+      "negative_x": "a",
+      "positive_x": "d",
+      "negative_y": "s",
+      "positive_y": "w"
+    },
+    "actions": [
+      {
+        "id": "jump",
+        "key": "space"
+      },
+      {
+        "id": "crouch",
+        "key": "c"
+      },
+      {
+        "id": "sprint",
+        "key": "shift_left"
+      },
+      {
+        "id": "interact",
+        "key": "f"
+      },
+      {
+        "id": "cast",
+        "key": "r"
+      },
+      {
+        "id": "journal",
+        "key": "q"
+      },
+      {
+        "id": "page_left",
+        "key": "a"
+      },
+      {
+        "id": "page_right",
+        "key": "d"
+      },
+      {
+        "id": "reduce_motion",
+        "key": "f13"
+      },
+      {
+        "id": "drink_health",
+        "key": "digit1"
+      },
+      {
+        "id": "drink_mana",
+        "key": "digit2"
+      },
+      {
+        "id": "defend",
+        "key": "t"
+      },
+      {
+        "id": "atlas_confirm",
+        "key": "enter"
+      },
+      {
+        "id": "skip_intro",
+        "key": "e"
+      }
+    ],
+    "mouse_actions": [
+      {
+        "id": "cast",
+        "button": "left"
+      },
+      {
+        "id": "defend",
+        "button": "right"
+      }
+    ]
+  },
+  "visibility": {
+    "mesh_lods": [
+      {
+        "base": {
+          "model": "6df0fe43-7317-4aab-b068-6916f5899ed0",
+          "mesh": "677823c5-dacd-4a43-aadd-0c89f4a00d02"
+        },
+        "variants": [
+          {
+            "source": {
+              "model": "96b06f33-f6c1-42a8-9bf0-c9ea0fe29da1",
+              "mesh": "7191de92-b015-4b17-ab40-b60d7320098e"
+            },
+            "below_height_px": 260
+          },
+          {
+            "source": {
+              "model": "83f6a53e-b196-450d-9c79-cb272f151b7e",
+              "mesh": "99c301a5-19f1-4ebe-a1e8-74668cf5b600"
+            },
+            "below_height_px": 110
+          }
+        ]
+      },
+      {
+        "base": {
+          "model": "3bd31694-987d-4ff0-ac14-970e88707503",
+          "mesh": "79501c5d-ee77-4dc6-9352-d6f5bed80b99"
+        },
+        "variants": [
+          {
+            "source": {
+              "model": "4c96bf34-daeb-4049-821c-2c2adad9910d",
+              "mesh": "2692a044-9217-49f7-9352-20d2c34320c2"
+            },
+            "below_height_px": 260
+          },
+          {
+            "source": {
+              "model": "b4bbc155-9451-4829-a14d-b0f65bb95c5d",
+              "mesh": "1d0cf500-666e-4095-b314-6fd4f410dcf4"
+            },
+            "below_height_px": 110
+          }
+        ]
+      },
+      {
+        "base": {
+          "model": "ebfa14c0-49ad-4810-89ca-4c08f352a677",
+          "mesh": "aa1cc643-9592-4fbd-871d-5a9ad31cd907"
+        },
+        "variants": [
+          {
+            "source": {
+              "model": "8e471235-03b7-42de-a8b5-1094dd02f255",
+              "mesh": "983f90e1-e881-45c6-9a19-8724dd21447d"
+            },
+            "below_height_px": 260
+          },
+          {
+            "source": {
+              "model": "6686cb8e-4e96-48f8-a1ee-d969297d3752",
+              "mesh": "6e392f07-342d-45bd-a6cf-92384acfbdf8"
+            },
+            "below_height_px": 110
+          }
+        ]
+      },
+      {
+        "base": {
+          "model": "763eb31e-4190-426c-9b24-8ab855349873",
+          "mesh": "f342e58c-678d-4c50-8f60-da38bb5df854"
+        },
+        "variants": [
+          {
+            "source": {
+              "model": "64d3caab-3a64-4d98-8259-10491bba60d8",
+              "mesh": "77d241ed-96fc-4045-8fce-2078ae3f22ef"
+            },
+            "below_height_px": 260
+          },
+          {
+            "source": {
+              "model": "3e09164a-f739-42fb-9db7-96b24cab8026",
+              "mesh": "ee567aac-eaf3-421d-a9a4-3e1bd1027a62"
+            },
+            "below_height_px": 110
+          }
+        ]
+      },
+      {
+        "base": {
+          "model": "28a82fe2-a818-4e90-bcad-c493d3e84687",
+          "mesh": "a46c7787-95f3-459b-9996-a827e40e6ccd"
+        },
+        "variants": [
+          {
+            "source": {
+              "model": "3244573a-9a57-4696-8032-c98e07787fb0",
+              "mesh": "d974d7b6-366a-43e4-a98a-abb830aaa5d1"
+            },
+            "below_height_px": 260
+          },
+          {
+            "source": {
+              "model": "38842ebe-30dd-4c70-9b3a-18a1f39f688a",
+              "mesh": "54d50695-de05-4766-a73b-719292e7b285"
+            },
+            "below_height_px": 110
+          }
+        ]
+      },
+      {
+        "base": {
+          "model": "559b563c-f19d-4dcb-bfdc-eed7740dc9ab",
+          "mesh": "93198b67-edb7-4c76-90f2-b8af8ef7860d"
+        },
+        "variants": [
+          {
+            "source": {
+              "model": "469bcae5-2129-4f1d-9bcc-e2b33f42801a",
+              "mesh": "b04d0024-998b-446a-8c23-624522001312"
+            },
+            "below_height_px": 620
+          },
+          {
+            "source": {
+              "model": "9eb2ff7a-d60e-4862-9bda-9239c42a90f2",
+              "mesh": "e1c5002c-f9b4-4b23-98b0-26c21ebc8fbd"
+            },
+            "below_height_px": 310
+          }
+        ]
+      },
+      {
+        "base": {
+          "model": "56eb8869-2346-4ff6-a8ff-5274365b8c53",
+          "mesh": "28beab42-2f50-475a-a95c-97ddc00bd158"
+        },
+        "variants": [
+          {
+            "source": {
+              "model": "29e6dd04-c778-42e3-b5dc-a501709ba092",
+              "mesh": "70d231f7-5992-4de9-85a2-34f5d18229c4"
+            },
+            "below_height_px": 620
+          },
+          {
+            "source": {
+              "model": "d6751c17-be8e-4316-a347-59ef10d81462",
+              "mesh": "1c28e034-2f70-4675-a1da-3bdba724cc1d"
+            },
+            "below_height_px": 310
+          }
+        ]
+      },
+      {
+        "base": {
+          "model": "d6f31604-475a-4d48-b5fb-af4bf33ec37a",
+          "mesh": "edad87fd-608f-4cf0-85ee-01e41c155ac0"
+        },
+        "variants": [
+          {
+            "source": {
+              "model": "51576f8c-6767-43ef-8df1-292ebfd4b288",
+              "mesh": "68e97b60-d57d-4172-b7e2-94815a2fe6f1"
+            },
+            "below_height_px": 620
+          },
+          {
+            "source": {
+              "model": "6cf898d7-1e8b-4ef4-962f-0e32500a2eea",
+              "mesh": "fd616d9e-7a0a-4ce2-84d6-ff9527472171"
+            },
+            "below_height_px": 310
+          }
+        ]
+      },
+      {
+        "base": {
+          "model": "ebf0150c-650c-4f12-bfca-f6001787f11a",
+          "mesh": "2d1e9436-4a53-49e6-9f13-f61eed5c40a5"
+        },
+        "variants": [
+          {
+            "source": {
+              "model": "cca95953-989a-4ca7-8c66-06d3adea456e",
+              "mesh": "c7de59ae-a4b7-43f8-aa1d-269e9f92d981"
+            },
+            "below_height_px": 260
+          },
+          {
+            "source": {
+              "model": "65c84d9d-4ca5-4f27-a5cf-1a0c2a1926a3",
+              "mesh": "ed368fa2-50ae-484e-b528-6510e974c49c"
+            },
+            "below_height_px": 110
+          }
+        ]
+      },
+      {
+        "base": {
+          "model": "68bb17a9-fff0-4e47-8729-edf7de47f138",
+          "mesh": "67733564-bb95-4e00-88ff-8cc8cfd232f4"
+        },
+        "variants": [
+          {
+            "source": {
+              "model": "020c12bd-9bac-4e41-b75a-c7c2ead40295",
+              "mesh": "0ece144f-26f2-4ba5-baf4-37392724ea32"
+            },
+            "below_height_px": 260
+          },
+          {
+            "source": {
+              "model": "65fa4538-8855-4806-9693-88638b69d4ac",
+              "mesh": "27862083-8370-4d2c-a16d-fa65cf209ac9"
+            },
+            "below_height_px": 110
+          }
+        ]
+      },
+      {
+        "base": {
+          "model": "ad35e2ae-ec87-496b-a20d-0752175529d5",
+          "mesh": "33471f1a-533f-4557-8fd3-099528151043"
+        },
+        "variants": [
+          {
+            "source": {
+              "model": "42a8c0d7-19ff-46b0-85de-0bfb15f401c5",
+              "mesh": "21a662fc-f8d0-4f27-a6db-e89cff7ca5b4"
+            },
+            "below_height_px": 260
+          },
+          {
+            "source": {
+              "model": "4876c596-9442-409e-a671-78d884c34ea5",
+              "mesh": "2507867d-7bcd-4677-be23-2616b2cdd252"
+            },
+            "below_height_px": 110
+          }
+        ]
+      },
+      {
+        "base": {
+          "model": "fabc15df-8a69-4c8b-8b23-e8787cb93287",
+          "mesh": "4cc9b81a-c0c5-4162-8533-1a80801d00b5"
+        },
+        "variants": [
+          {
+            "source": {
+              "model": "e98ab2c0-0471-464f-b184-58b79e8b1d8b",
+              "mesh": "3ea246c7-ba0c-4a42-822e-803fd3c85f81"
+            },
+            "below_height_px": 620
+          },
+          {
+            "source": {
+              "model": "cf2c92e1-a66b-4cea-9201-7a37ef8a5b9f",
+              "mesh": "f8983d0b-a6bd-451b-ad08-c8aadffcebd8"
+            },
+            "below_height_px": 310
+          }
+        ]
+      },
+      {
+        "base": {
+          "model": "dffb4b3f-6edd-44aa-a853-806770d2ecf9",
+          "mesh": "03622862-41da-403b-9e7c-c9109ec2ed73"
+        },
+        "variants": [
+          {
+            "source": {
+              "model": "051db216-1a15-4f14-8617-0614a0b63ecc",
+              "mesh": "2880b67d-a1d9-401f-9b19-2775530a20be"
+            },
+            "below_height_px": 620
+          },
+          {
+            "source": {
+              "model": "a1ece671-6bdc-4053-a6de-e75bf5ba3345",
+              "mesh": "14275b29-179d-41ad-ba1e-6129b106fdbb"
+            },
+            "below_height_px": 310
+          }
+        ]
+      },
+      {
+        "base": {
+          "model": "e2eadba1-d648-447f-a6cd-0d46a08e53f0",
+          "mesh": "d8e465d4-82bf-4162-869d-1c52fc2ca2d6"
+        },
+        "variants": [
+          {
+            "source": {
+              "model": "7ead5ffb-2c2d-4e21-8dc1-9181594a65cb",
+              "mesh": "084fdea2-f475-4d4c-bec7-092ed1728ded"
+            },
+            "below_height_px": 620
+          },
+          {
+            "source": {
+              "model": "cc2aeb84-dd26-48c7-88ed-7ccc9754834b",
+              "mesh": "96a3ca4b-a058-4488-ad7c-e96c608f6acc"
+            },
+            "below_height_px": 310
+          }
+        ]
+      }
+    ]
+  }
 }

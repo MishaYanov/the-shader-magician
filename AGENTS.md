@@ -2,6 +2,13 @@
 
 This repository holds a standalone first-person puzzle adventure. Open project.json in the Game Engine Editor. Resolve the startup scene through its ID and asset path in that file.
 
+## Hard boundary for every game task
+
+- Work only in The Shader Magician repository. Apply this to every prompt and every delegated task, even when the session starts in the engine workspace. Resolve this repository root before editing.
+- Never edit, patch, stage, commit or publish changes in the engine repository, installed Editor, bundled Player or engine release folders. Never put game features, assets, identifiers, dependencies, tests or handoffs there. Keep build output, caches, temporary files and verification in game-owned paths.
+- Use the Editor, its supported asset formats, game scripts and public engine APIs as a consumer. If support is missing, record a minimal requirement in this game's implementation folder for the engine team. Do not work around it by modifying the engine or injecting patches into an engine build.
+- Check the game diff and verify the engine remains unchanged before handing off. Preserve existing engine work and live Editor drafts.
+
 ## Design and gameplay
 
 - Read the [scope freeze](.design/scope-freeze.md), [design index](.design/README.md) and relevant area briefs. The approved 1.0 baseline governs production. Keep tuning and implementation choices distinct from changes to scope. Obtain the owner’s approval before adding features, removing promised behavior or changing the ending rules.

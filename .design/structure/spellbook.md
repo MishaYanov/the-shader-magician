@@ -73,7 +73,7 @@ Hold E for a magical circle projected from the staff at quarter speed. Three att
 
 ## Working HUD
 
-Keep the closed cover readable in hand and floating at lower left in the other views. Test that it never hides a landing, charge, grate or runner. Use one center sigil, left red heart and right blue mana crystal. Keep symbols visible at zero. Below 25% HP the heart beats visibly. Damage briefly fractures the ring. Low mana dims the staff and an unaffordable cast sparks weakly. Avoid flashing screens and permanent vignettes.
+Keep the closed cover readable in hand and floating at lower left in the other views. Test that it never hides a landing, charge, grate or runner. Use one center sigil, left red heart and right blue mana crystal. Both arcs empty from the top as their values drop. Show remaining points above each depleted half. Keep symbols visible at zero. Below 25% HP the heart beats visibly. Damage briefly fractures the ring. Low mana dims the staff and an unaffordable cast sparks weakly. Avoid flashing screens and permanent vignettes.
 
 Two miniature bottles on the spine show stock by fill. Briefly show a count on pickup or use. Overhead in the city, mirror the two fires on the cover. Oldest on the left sputters, newest on the right burns steadily.
 

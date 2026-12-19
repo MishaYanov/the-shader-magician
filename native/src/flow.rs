@@ -1,0 +1,534 @@
+//! Opt-in native journey routing. Only explicit Load and Reset adopt saved progress.
+use super::{ElementState, GameApp, Key, PhysicalKey, SceneId, local_player_files::read_bounded};
+use engine_gameplay_catalog::project_gameplay::{Checkpoint, Progress};
+use std::{
+    collections::BTreeMap,
+    time::{Duration, Instant},
+};
+use winit::keyboard::KeyCode;
+
+#[derive(serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Config {
+    #[serde(default)]
+    vegetation: BTreeMap<String, [u16; 2]>,
+    title: String,
+    new_game: SceneId,
+    forest: Option<SceneId>,
+    levels: BTreeMap<String, String>,
+    #[serde(default)]
+    hud: bool,
+    restored_title: Option<SceneId>,
+    restoration_key: Option<String>,
+}
+
+#[derive(Clone, Copy, PartialEq)]
+pub(crate) enum Action {
+    Start,
+    Travel,
+    Load,
+    Reset,
+    Return,
+    Pause,
+    Resume,
+    Quit,
+}
+
+#[derive(Default)]
+pub(crate) struct Journey {
+    config: Option<Config>,
+    title: bool,
+    paused: bool,
+    loading: Option<(Action, String, Instant)>,
+    saved: Option<String>,
+    restored: bool,
+    error: Option<&'static str>,
+    closing_book: bool,
+    atlas_cursor: bool,
+    atlas_click: bool,
+}
+
+impl Journey {
+    pub fn vegetation(&self) -> Option<&BTreeMap<String, [u16; 2]>> {
+        self.config
+            .as_ref()
+            .map(|c| &c.vegetation)
+            .filter(|v| !v.is_empty())
+    }
+    pub fn settings_back(&self) -> usize {
+        if self.vegetation().is_some() { 8 } else { 7 }
+    }
+    pub fn enabled(&self) -> bool {
+        self.config.is_some()
+    }
+    pub fn hud(&self) -> bool {
+        self.config.as_ref().is_some_and(|c| c.hud)
+    }
+    pub fn title(&self) -> bool {
+        self.title
+    }
+    pub fn paused(&self) -> bool {
+        self.paused
+    }
+    pub fn loading(&self) -> Option<&str> {
+        self.loading.as_ref().map(|(_, s, _)| s.as_str())
+    }
+    pub fn saved(&self) -> Option<&str> {
+        self.saved.as_deref()
+    }
+    pub fn error(&self) -> Option<&str> {
+        self.error
+    }
+    pub fn modal(&self) -> bool {
+        self.title || self.paused || self.loading.is_some()
+    }
+    // Reset uses the current visit. Continue resumes the furthest entrance
+    // with the same committed resources, even after a Valley detour.
+    fn continue_from(&self, save: &Checkpoint) -> Result<Checkpoint, String> {
+        let cfg = self.config.as_ref().ok_or("No journey")?;
+        if save.scene() == &cfg.new_game
+            && let Some(forest) = &cfg.forest
+        {
+            let progress = save.clone().into_progress();
+            if progress.values().get("forest.visited") == Some(&1) {
+                let entry = serde_json::json!({
+                    "version": 1, "scene": forest.as_str(), "values": progress.values()
+                });
+                return Checkpoint::decode(entry.to_string().as_bytes(), 1);
+            }
+        }
+        Ok(save.clone())
+    }
+
+    pub fn inspect(&mut self, save: &Checkpoint) -> Result<(), String> {
+        let cfg = self
+            .config
+            .as_ref()
+            .ok_or("Missing journey configuration")?;
+        let label = cfg
+            .levels
+            .get(self.continue_from(save)?.scene().as_str())
+            .ok_or("Not a journey destination")?;
+        self.saved = Some(label.clone());
+        self.restored = cfg
+            .restoration_key
+            .as_ref()
+            .is_some_and(|key| save.clone().into_progress().values().get(key) == Some(&1));
+        Ok(())
+    }
+}
+
+impl GameApp {
+    pub(super) fn init_journey(&mut self) -> Result<(), String> {
+        if !self.standalone_runtime
+            || self.smoke_test
+            || self.portable_playtest.is_some()
+            || self.play_trace.is_some()
+            || self.playtest_checkpoints
+        {
+            return Ok(());
+        }
+        let Some(root) = self.asset_root.as_ref() else {
+            return Ok(());
+        };
+        let Some(bytes) = read_bounded(&root.join("journey.json"), 32768)? else {
+            return Ok(());
+        };
+        let cfg: Config =
+            serde_json::from_slice(&bytes).map_err(|e| format!("Invalid journey.json: {e}"))?;
+        let project = self.project.as_ref().ok_or("No project")?;
+        if !cfg.levels.contains_key(cfg.new_game.as_str()) || cfg.title.trim().is_empty() {
+            return Err("Missing journey title or starting destination".into());
+        }
+        if let Some(id) = cfg.forest.as_ref()
+            && (id == &cfg.new_game || !cfg.levels.contains_key(id.as_str()))
+        {
+            return Err("Missing or invalid Forest journey destination".into());
+        }
+        if let Some(id) = cfg.restored_title.as_ref() {
+            project.scene_path(id)?;
+        }
+        for (id, label) in &cfg.levels {
+            let scene = SceneId::new(id)?;
+            project.scene_path(&scene)?;
+            if scene == project.startup_scene_id
+                || cfg.restored_title.as_ref() == Some(&scene)
+                || label.trim().is_empty()
+            {
+                return Err("Invalid journey level".into());
+            }
+        }
+        if cfg
+            .vegetation
+            .values()
+            .any(|[normal, low]| *low == 0 || low > normal)
+        {
+            return Err("Invalid vegetation distance".into());
+        }
+        self.journey_ui.init(&cfg.title);
+        self.flow.config = Some(cfg);
+        self.flow.title = true;
+        Ok(())
+    }
+
+    pub(super) fn restore_title(&mut self) -> Result<(), String> {
+        if !self.flow.enabled() {
+            return Ok(());
+        }
+        self.flow.error = self.project_checkpoint.notice;
+        let id = self.title_scene()?;
+        if self.editor.play_scene_id() != Some(&id) {
+            self.install_play_scene(id, true)?;
+        }
+        Ok(())
+    }
+
+    fn title_scene(&self) -> Result<SceneId, String> {
+        if self.flow.restored
+            && let Some(id) = self
+                .flow
+                .config
+                .as_ref()
+                .and_then(|c| c.restored_title.clone())
+        {
+            return Ok(id);
+        }
+        Ok(self
+            .project
+            .as_ref()
+            .ok_or("No project")?
+            .startup_scene_id
+            .clone())
+    }
+
+    pub(super) fn journey_action(&mut self, action: Action) {
+        if self.flow.loading.is_some() {
+            return;
+        }
+        let Some(cfg) = self.flow.config.as_ref() else {
+            return;
+        };
+        let label = match action {
+            Action::Start if self.flow.title => Some(cfg.levels[cfg.new_game.as_str()].clone()),
+            Action::Travel if !self.flow.modal() => self
+                .editor
+                .pending_play_scene()
+                .and_then(|id| cfg.levels.get(id.as_str()))
+                .cloned(),
+            Action::Load if self.flow.title => self.flow.saved.clone(),
+            Action::Reset if self.flow.paused => Some(
+                self.editor
+                    .play_scene_id()
+                    .and_then(|id| cfg.levels.get(id.as_str()))
+                    .cloned()
+                    .unwrap_or_else(|| cfg.title.clone()),
+            ),
+            Action::Return if self.flow.paused => Some(cfg.title.clone()),
+            Action::Pause
+                if !self.flow.modal()
+                    && self.scene_transition.is_none()
+                    && self.editor.pending_play_scene().is_none() =>
+            {
+                self.flow.paused = true;
+                self.flow.error = self.project_checkpoint.notice;
+                None
+            }
+            Action::Resume if self.flow.paused => {
+                self.flow.paused = false;
+                None
+            }
+            Action::Quit if self.flow.title => {
+                self.ui_quit_requested = true;
+                None
+            }
+            _ => return,
+        };
+        if let Some(label) = label {
+            self.flow.loading = Some((action, label, Instant::now() + Duration::from_millis(280)));
+        }
+        self.clear_game_controls();
+        self.set_mouse_capture(false);
+        self.input.reset();
+        self.flow.closing_book = false;
+        self.flow.atlas_cursor = false;
+        self.flow.atlas_click = false;
+        if action == Action::Resume && self.editor.play_first_person_active() {
+            self.set_mouse_capture(true);
+        }
+        self.clock.reset();
+    }
+
+    pub(super) fn update_journey(&mut self) {
+        if self
+            .flow
+            .loading
+            .as_ref()
+            .is_none_or(|(_, _, start)| Instant::now() < *start)
+        {
+            return;
+        }
+        let Some((action, _, _)) = self.flow.loading.take() else {
+            return;
+        };
+        if let Err(error) = self.apply_journey(action) {
+            tracing::warn!(%error,"Journey scene could not be prepared");
+            if action == Action::Travel {
+                self.flow.paused = true;
+            }
+            self.flow.error = Some("Could not load scene. Try again.");
+            return;
+        }
+        self.flow.title = action == Action::Return;
+        self.flow.paused = false;
+        self.flow.error = self.project_checkpoint.notice;
+        if matches!(action, Action::Start | Action::Travel | Action::Load)
+            && let Some(project) = self.project.as_ref()
+        {
+            // Script entry is presentation-only. Allow one input-free fixed step to
+            // commit the new entrance before pause or reset can see the previous slot.
+            self.update_player(1.0 / project.fixed_hz as f32);
+        }
+        if !self.flow.title && self.editor.play_first_person_active() {
+            self.set_mouse_capture(true);
+        }
+        self.request_input_frame();
+    }
+
+    fn apply_journey(&mut self, action: Action) -> Result<(), String> {
+        match action {
+            Action::Travel => {
+                let scene = self
+                    .editor
+                    .pending_play_scene()
+                    .cloned()
+                    .ok_or("No pending travel")?;
+                self.install_play_scene(scene, false)
+            }
+            Action::Start => {
+                let scene = self
+                    .flow
+                    .config
+                    .as_ref()
+                    .ok_or("No journey")?
+                    .new_game
+                    .clone();
+                let seed = std::time::SystemTime::now()
+                    .duration_since(std::time::UNIX_EPOCH)
+                    .unwrap_or_default()
+                    .as_micros() as i32;
+                // Start from a fresh in-memory state. The first gameplay tick owns the save.
+                let initial = serde_json::json!({
+                    "version": 1, "scene": scene.as_str(), "values": {"journey.seed": seed}
+                });
+                self.adopt_checkpoint(Checkpoint::decode(initial.to_string().as_bytes(), 1)?)
+            }
+            Action::Return => {
+                if let Some(save) = self.project_checkpoint.written.as_ref() {
+                    self.flow.inspect(save)?;
+                }
+                self.install_play_scene(self.title_scene()?, true)
+            }
+            Action::Load | Action::Reset => {
+                let save = self
+                    .project_checkpoint
+                    .written
+                    .as_deref()
+                    .ok_or("No saved journey")?;
+                self.flow.inspect(save)?;
+                let entrance = if action == Action::Load {
+                    self.flow.continue_from(save)?
+                } else {
+                    save.clone()
+                };
+                self.adopt_checkpoint(entrance)
+            }
+            _ => Err("Unexpected journey transition".into()),
+        }
+    }
+
+    pub(super) fn sync_atlas_cursor(&mut self) {
+        if !self.flow.hud() {
+            return;
+        }
+        let open = self.editor.play_progress::<Progress>().is_some_and(|p| {
+            let v = p.values();
+            v.get("fps.pose") == Some(&8)
+                && v.get("fps.page") == Some(&3)
+                && v.get("forest.visited") == Some(&1)
+        });
+        if open != self.flow.atlas_cursor {
+            self.flow.atlas_cursor = open;
+            if self.flow.atlas_click {
+                self.input.release(Key::Enter);
+                self.flow.atlas_click = false;
+            }
+            self.set_mouse_capture(!open);
+        }
+    }
+
+    pub(super) fn atlas_pointer(
+        &mut self,
+        state: ElementState,
+        button: winit::event::MouseButton,
+    ) -> bool {
+        if !self.flow.atlas_cursor {
+            return false;
+        }
+        if button != winit::event::MouseButton::Left {
+            return true;
+        }
+        if state == ElementState::Released {
+            if self.flow.atlas_click {
+                self.input.release(Key::Enter);
+                self.flow.atlas_click = false;
+            }
+        } else if let Some(p) = self.editor.play_progress::<Progress>()
+            && p.values().get("forest.solved") == Some(&1)
+            && let Some(pos) = self.journey_ui.coords(self.cursor_position)
+            && crate::journey_hud::travel_hit(
+                pos,
+                self.journey_ui.settings.large,
+                p.values().get("forest.active") == Some(&1),
+            )
+        {
+            self.flow.atlas_click = true;
+            self.input.press(Key::Enter);
+        }
+        if let Err(error) = self.submit_play_controls() {
+            tracing::warn!(%error, "Atlas input rejected");
+        }
+        self.request_input_frame();
+        true
+    }
+
+    fn journal_pose(&self) -> Option<i32> {
+        self.editor
+            .play_progress::<Progress>()
+            .and_then(|p| p.values().get("fps.pose"))
+            .copied()
+    }
+
+    pub(super) fn close_pending_journal(&mut self) {
+        if !self.flow.closing_book {
+            return;
+        }
+        match self.journal_pose() {
+            Some(7 | 10 | 13) => return,
+            Some(8) if self.input.is_held(Key::Q) => return,
+            Some(8) => self.input.press(Key::Q),
+            _ => {
+                self.flow.closing_book = false;
+                self.input.release(Key::Q);
+            }
+        }
+        if let Err(error) = self.submit_play_controls() {
+            tracing::warn!(%error,"Journal close rejected");
+        }
+    }
+
+    pub(super) fn journey_key(
+        &mut self,
+        key: PhysicalKey,
+        state: ElementState,
+        repeat: bool,
+    ) -> bool {
+        if self.flow.modal() {
+            if let Some(action) = self.journey_ui.key(&self.flow, key, state, repeat) {
+                self.journey_action(action);
+            }
+            return true;
+        }
+        if key == PhysicalKey::Code(KeyCode::Escape) {
+            if state == ElementState::Pressed && !repeat {
+                if self.flow.hud() && matches!(self.journal_pose(), Some(7..=10 | 13)) {
+                    self.flow.closing_book = true;
+                    self.input.release(Key::Q);
+                } else {
+                    self.journey_action(Action::Pause);
+                }
+            }
+        } else {
+            let Some(k) = super::native_input::keyboard_key(key) else {
+                return false;
+            };
+            let s = &self.journey_ui.settings;
+            if !((k == Key::ShiftLeft && s.sprint_toggle) || (k == Key::C && s.crouch_toggle)) {
+                return false;
+            }
+            if state == ElementState::Pressed && !repeat {
+                if self.input.is_held(k) {
+                    self.input.release(k)
+                } else {
+                    self.input.press(k)
+                }
+            }
+        }
+        if let Err(error) = self.submit_play_controls() {
+            tracing::warn!(%error,"Journey control rejected");
+        }
+        true
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn continue_from_valley_detour_preserves_visit_save() {
+        let mut flow = Journey {
+            config: Some(
+                serde_json::from_str(
+                    r#"{
+                "title":"A","new_game":"valley","forest":"forest",
+                "levels":{"valley":"Valley","forest":"Forest"},"restoration_key":"valley_solved"
+            }"#,
+                )
+                .unwrap(),
+            ),
+            ..Default::default()
+        };
+        let visit = Checkpoint::decode(br#"{"version":1,"scene":"valley","values":{"valley_solved":1,"forest.visited":1,"bag":2}}"#, 1).unwrap();
+        flow.inspect(&visit).unwrap();
+        assert!(flow.restored);
+        assert_eq!(flow.saved(), Some("Forest"));
+        let load = flow.continue_from(&visit).unwrap();
+        assert_eq!(load.scene().as_str(), "forest");
+        assert_eq!(visit.scene().as_str(), "valley");
+        assert_eq!(
+            load.into_progress().values(),
+            visit.into_progress().values()
+        );
+    }
+
+    #[test]
+    fn inspect_is_read_only_and_only_accepts_campaign_destinations() {
+        let mut flow = Journey {
+            config: Some(
+                serde_json::from_str(
+                    r#"{
+				"title":"A", "new_game":"first",
+				"levels":{"first":"First","second":"Second"},
+				"restored_title":"green","restoration_key":"done"
+			}"#,
+                )
+                .unwrap(),
+            ),
+            title: true,
+            ..Default::default()
+        };
+        let save = Checkpoint::decode(br#"{"version":1,"scene":"second","values":{"done":1}}"#, 1)
+            .unwrap();
+        let before = save.encode().unwrap();
+        flow.inspect(&save).unwrap();
+        assert_eq!(flow.saved(), Some("Second"));
+        assert!(flow.restored && flow.title());
+        assert_eq!(save.encode().unwrap(), before);
+        let retry = Checkpoint::decode(br#"{"version":1,"scene":"retry","values":{}}"#, 1).unwrap();
+        assert!(flow.inspect(&retry).is_err());
+        assert_eq!(flow.saved(), Some("Second"));
+        let fresh = Checkpoint::decode(br#"{"version":1,"scene":"first","values":{}}"#, 1).unwrap();
+        flow.inspect(&fresh).unwrap();
+        assert!(!flow.restored);
+    }
+}

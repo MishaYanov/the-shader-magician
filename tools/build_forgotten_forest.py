@@ -1,0 +1,313 @@
+"""Rebuild M4 from the approved map and the local Valley assets.
+Writes additions for the project owner under target/forest2/scene.
+"""
+from pathlib import Path
+from hashlib import sha256
+from math import cos, sin, tau, dist, atan2, hypot
+from copy import deepcopy
+from uuid import uuid5, UUID
+import random, struct, re, json
+from null_cloud import imported_normal, MIST
+
+root=Path('assets')
+stage=Path('target/forest2/scene')
+stage.mkdir(parents=True,exist_ok=True)
+(root/'models/forgotten-forest').mkdir(exist_ok=True)
+sc=json.loads((root/'scenes/colorless-valley.json').read_bytes())
+catalog={a['path']:a for a in json.loads((root/'asset-catalog.json').read_bytes())['assets']}
+camera=sc['default_game_camera']
+old={e['key']:e for e in sc['entities']}
+entities=sc['entities']=[]
+groups=sc['organization']['root_membership']={}
+sc['organization']['folders']=sc['organization']['folders'][:7]
+assets=[]
+objects=[]
+rng=random.Random(54)
+ns=UUID('94e5f738-3bba-4e53-97c4-9245c135e403')
+
+def uid(name):
+    return str(uuid5(ns,name))
+
+def add(e,folder='world'):
+    entities.append(e)
+    if 'parent' not in e:
+        groups[e['key']]=folder
+    return e
+
+for key,e in old.items():
+    if key in (camera,'walker','stride','stride-plane','interact-prompt') or e.get('parent')==camera:
+        add(e,'player')
+for i in range(4):
+    e=add(old[f'chroma-glint-{i}'],'player')
+    e['transform']['position']=[0,-120,0]
+for key in (camera,'walker'):
+    old[key]['transform']['position']=[-4.5,1.64,39.35]
+cam=old[camera]
+cam['name']='Forgotten Forest entrance'
+cam['transform']['rotation'][0]=-.085
+cam['components'][0]['data']['settings']['rig']['settings']['initial_pitch']=-.085
+sky=add(old[sc['environment']['active_sky']])
+sky['name']='Pine haze'
+sky['components'][0]['data']['settings'].update(zenith=[.13,.35,.50],horizon=[.67,.75,.76])
+sc['environment'].update(ambient_linear=[.37,.42,.46],fog=dict(color_linear=[.31,.48,.54],base_height=1.5,density=.043,height_falloff=.18,start_distance=5.0))
+sc['lights'][0].update(color=[1,.88,.69],intensity=1.7)
+
+def obj(key,model,p,scale=1,yaw=0,folder='world',parent=None,interactive=False):
+    e=dict(key=key,name=key.replace('-',' ').title(),transform=dict(position=list(p),rotation=[0,yaw,0],scale=[scale]*3),components=[])
+    if model:
+        a=catalog['models/'+model+'.glb']
+        mesh=dict(kind='mesh_renderer',model_path=a['path'],asset_id=a['id'],mesh_index=0,mesh_id=a['meshes'][0]['identity']['id'])
+        e['components'].append(dict(id='mesh',enabled=True,schema_version=1,data=mesh))
+    if parent:e['parent']=parent
+    if interactive:objects.append(key)
+    return add(e,folder)
+
+def box(e,half,offset=(0,0,0),layer=1):
+    interaction=dict(sensor=layer!=1,layers=layer,mask={1:4294966943,2048:1024,8192:4096}[layer])
+    shape=dict(kind='box',half_extents=half,offset=offset,interaction=interaction)
+    e['components'].append(dict(id='collider',schema_version=1,enabled=True,data=dict(kind='collider',collider=shape)))
+
+# Small flat-shaded meshes. Make each face explicit to retain hard edges.
+def glb(name,faces):
+    buf=bytearray()
+    views,accessors,prims,mats=[],[],[],[]
+    colors=list(dict.fromkeys(c for c,_ in faces))
+    digest=sha256(b'engine-mesh-geometry-v1'+struct.pack('<Q',len(colors)))
+    def acc(rows,n,index=False):
+        data=b''.join(struct.pack('<'+('I' if index else 'f')*n,*r) for r in rows)
+        views.append(dict(buffer=0,byteOffset=len(buf),byteLength=len(data),target=34963 if index else 34962))
+        buf.extend(data)
+        a=dict(bufferView=len(views)-1,componentType=5125 if index else 5126,count=len(rows),type='SCALAR' if index else 'VEC'+str(n))
+        if n==3:a.update(min=list(map(min,zip(*rows))),max=list(map(max,zip(*rows))))
+        accessors.append(a)
+        return len(accessors)-1
+    for i,c in enumerate(colors):
+        mats.append(dict(name=name+str(i),doubleSided=True,pbrMetallicRoughness=dict(baseColorFactor=[*c,1],roughnessFactor=.91,metallicFactor=0),emissiveFactor=[x*.56 for x in c] if c in (gold,teal) else [0,0,0]))
+        pts,norm,ix=[],[],[]
+        for color,face in faces:
+            if color!=c: continue
+            a,b,d=face[:3]
+            x,y,z=[v-u for u,v in zip(a,b)]
+            u,v,w=[v-u for u,v in zip(a,d)]
+            t=(y*w-z*v,z*u-x*w,x*v-y*u)
+            if hypot(*t)<1e-8:continue
+            k=len(pts)
+            for j in range(1,len(face)-1):ix.extend([k,k+j,k+j+1])
+            pts.extend(face)
+            norm.extend([tuple(v/hypot(*t) for v in t)]*len(face))
+        uv=[(0.,0.)]*len(pts)
+        attrs=dict(POSITION=acc(pts,3),NORMAL=acc(norm,3),TEXCOORD_0=acc(uv,2))
+        prims.append(dict(material=i,attributes=attrs,indices=acc([(v,) for v in ix],1,True)))
+        digest.update(struct.pack('<Q',len(pts)))
+        for p,n in zip(pts,norm):digest.update(struct.pack('<8f',*p,0.,0.,*imported_normal(n)))
+        digest.update(struct.pack('<Q',len(ix))+struct.pack(f'<{len(ix)}I',*ix))
+    doc=dict(asset=dict(version='2.0'),scene=0,scenes=[dict(nodes=[0])],nodes=[dict(mesh=0)],meshes=[dict(name=name,primitives=prims)],accessors=accessors,bufferViews=views,buffers=[dict(byteLength=len(buf))],materials=mats)
+    h=json.dumps(doc,separators=(',',':')).encode()
+    h+=b' '*(-len(h)%4)
+    data=struct.pack('<4sIII4s',b'glTF',2,28+len(h)+len(buf),len(h),b'JSON')+h+struct.pack('<I4s',len(buf),b'BIN\0')+buf
+    path='models/forgotten-forest/'+name+'.glb'
+    (root/path).write_bytes(data)
+    rec=dict(id=uid(path),path=path,kind='model',revision=1,fingerprint=sha256(data).hexdigest(),bytes=len(data),meshes=[dict(name=name,index=0,primitives=len(colors),identity=dict(id=uid(name),geometry_sha256=digest.hexdigest()))])
+    assets.append(rec)
+    catalog[path]=rec
+    return 'forgotten-forest/'+name
+
+def block(c,x,y,z,w,h,d):
+    a=[(x+i*w,y-h,z+j*d) for i,j in [(-1,-1),(1,-1),(1,1),(-1,1)]]
+    b=[(i,y+h,j) for i,_,j in a]
+    return [(c,a),(c,b[::-1])]+[(c,[a[i-1],b[i-1],b[i],a[i]]) for i in range(4)]
+
+def ring(x,z,y,r,n=12):
+    return [(x+r*cos(tau*i/n),y,z-r*sin(tau*i/n)) for i in range(n)]
+
+def pillar(c,x,z,y,h,r,s,n=12):
+    a,b=ring(x,z,y,r,n),ring(x,z,y+h,s,n)
+    return [(c,b)]+[(c,[a[i-1],a[i],b[i],b[i-1]]) for i in range(n)]
+
+gold=(1,.71,.14)
+teal=(.13,.97,.8)
+wood=(.19,.076,.033)
+dark=(.065,.027,.018)
+sand=(.56,.38,.18)
+svg=Path('.design/structure/areas/02-forest-maze.svg').read_text()
+def paths(key):
+    data=re.search('id="'+key+'" d="([^"]+)"',svg)[1]
+    tokens=iter(re.findall(r'[MLQCS]|\d+',data))
+    for token in tokens:
+        pts=[complex((int(next(tokens))-525)/10,(int(next(tokens))-560)/10) for _ in range(dict(M=1,L=1,Q=2,C=3,S=2)[token])]
+        if token=='M':
+            line=[pts[0]]
+            yield line
+            continue
+        if token=='S':pts.insert(0,2*line[-1]-prev)
+        if len(pts)>1:prev=pts[-2]
+        controls=[line[-1]]+pts
+        for i in range(1,10):
+            sample=controls
+            while len(sample)>1:
+                sample=[a+(c-a)*i/9 for a,c in zip(sample,sample[1:])]
+            line.append(sample[0])
+lines=list(paths('route'))+list(paths('side'))
+lines.extend([[complex(-23.5,-7.9),complex(-23.5,-1.9)],[complex(-5,38),complex(-2,38)], [complex(-5,34),complex(-2,34)], [complex(-7.8,-41.5),complex(-5,-37)]])
+shortcut=[complex(-7.8,-39),complex(-7.8,-33),complex(-5,-12),complex(-4,4),complex(-.5,18.1)]
+tree=(-7.8,-41.5)
+cabin=(-5.,38.)
+forks=[(-.5,18.1),(-21.7,-5.8),(20.3,-23.2)]
+sigils=[[x,1.65,-39.43] for x in (-9.,-7.8,-6.6)]
+def segments(lines):
+    return [[round(v,3) for v in (a.real,a.imag,b.real,b.imag)] for line in lines for a,b in zip(line,line[1:])]
+def table(name,ty,rows):
+    return f'pub const {name}: {ty} = '+json.dumps(rows)+';\n'
+rs='// Generated by tools/build_forgotten_forest.py\n'
+for key,val in [('CABIN',cabin),('TREE',tree),('HORSE',[-23.5,-4.9])]:rs+=table(key,'[f32; 2]',val)
+rs+=table('FORKS','[[f32; 2]; 3]',forks)+table('SIGILS','[[f32; 3]; 3]',sigils)
+for key,values in [('PATH',lines),('SHORTCUT',[shortcut])]:
+    rs+=f'pub const {key}: &[[f32; 4]] = &[\n'+''.join('    '+str(row)+',\n' for row in segments(values))+'];\n'
+(root/'gameplay/forest_map2.rs').write_text(rs)
+
+floor=block((.105,.19,.061),0,-.32,0,66,.30,66)
+def trail(lines,shade):
+    faces=[]
+    for j,line in enumerate(lines):
+        prev=None
+        for i,p in enumerate(line):
+            delta=line[min(i+1,len(line)-1)]-line[max(i-1,0)]
+            side=delta/abs(delta)*1j*(1.83+.12*sin(i*.81))
+            pair=[(a.real,-.009+j*.0006+i*.000014,a.imag) for a in (p+side,p-side)]
+            if prev:faces.append((shade,[*prev,*pair[::-1]]))
+            prev=pair
+    return faces
+
+floor+=trail(lines,sand)
+for x,z in [tree,*forks,cabin]:
+    floor.append((sand,ring(x,z,.001,5.7 if (x,z)==tree else 3.45,20)))
+floor.append(((.07,.34,.39),ring(33.1,-28.1,.006,5.65,20)))
+ground=obj('forest-floor',glb('Earth',floor),(0,0,0))
+box(ground,[66,.3,66],[0,-.3,0])
+obj('forest-shortcut',glb('Shortcut',trail([shortcut],(.29,.27,.095))),(0,.025,0),interactive=True)
+house=obj('woodcarver','valley/GardenHouse',[-11.6,5.195,35.6],1.5,.48,'buildings')
+box(obj('cabin-walls',None,[0,0,0],parent='woodcarver'),[2.8,3,2.5])
+marker=glb('Waypost',pillar(wood,0,0,0,4.4,.55,.38,9)+pillar(dark,0,0,0,.34,.64,.55,9)+block(dark,0,1.55,.45,.49,.64,.055))
+obj('relief-post',marker,[-5.45,0,37.55],1,.67,'buildings')
+# Two carved figures share an off-center star above the carving.
+figures=[]
+for side in (-1,1):
+    x=.69*side
+    figures+=pillar(wood,x,0,0,1.45,.29,.14,7)
+    figures+=pillar((.46,.24,.095),x,0,1.42,.37,.2,.15,7)
+    figures+=pillar(dark,x,0,1.77,.43,.3,.015,7)
+    figures+=block(wood,x*.71,1.13,0,.26,.066,.076)
+for i in range(5):
+    a=tau*i/5+.2
+    figures.append((gold,[(0,2.45,.5),(.102*cos(a-.58),2.45+.102*sin(a-.58),.5),
+        (.245*cos(a),2.45+.245*sin(a),.5),(.102*cos(a+.58),2.45+.102*sin(a+.58),.5)]))
+obj('carved-pair',glb('CarvedPair',figures),[-5.45,0,37.55],1,.67,'buildings')
+def branch(lines,c=gold,w=.034):
+    faces=[]
+    for line in lines:
+        for (x,y),(u,v) in zip(line,line[1:]):
+            d=hypot(x-u,y-v)
+            a,b=(v-y)*w/d,(x-u)*w/d
+            faces.append((c,[(x+a,y+b,0),(u+a,v+b,0),(u-a,v-b,0),(x-a,y-b,0)]))
+    return faces
+
+glyphs=[]
+for i in range(3):
+    sign=-1 if i==0 else 1
+    shape=[[(0,-.46),(-.17,-.29),(0,-.12),(.17,-.29),(0,-.46)],[(0,-.12),(0,.47)],
+           [(0,.14),(-.29*sign,.34),(-.29*sign,.46)],[(0,.01),(.23*sign,.18),(.23*sign,.31)]]
+    if i==2:shape[-1]=[(0,.13),(.29,.34),(.29,.46)]
+    glyphs.append(glb('Rune'+str(i),branch(shape,teal)))
+obj('forest-relief',glyphs[1],[-5.11,1.55,37.97],1,.67,interactive=True)
+obj('forest-book',glyphs[1],[-.075,.015,-.38],.114,parent=camera,interactive=True)
+stain=glb('Paint',block((.96,.12,.026),0,0,0,.11,.07,.012))
+for i,((x,z),angle,sign) in enumerate(zip(forks,[0,.22,-.86],[-1,1,-1])):
+    post=obj('waypost-'+str(i),marker,[x,0,z],1,angle,'trees')
+    box(post,[.42,2,.42],[0,2,0])
+    obj('waypost-canopy-'+str(i),'forestwalk/WoodSMTree01001',[x,0,z],.45,angle,'trees')
+    glyph=glb('Branch'+str(i),branch([[(0,-.47),(0,.03),(.35*sign,.36)],[(0,-.12),(-.17*sign,.07)],[(.35*sign,.14),(.35*sign,.36),(.11*sign,.36)]]))
+    p=[x+.54*sin(angle),1.55,z+.54*cos(angle)]
+    target=obj('forest-mark-'+str(i),glyph,p,1,angle,interactive=True)
+    box(target,[.42,.56,.26],layer=2048)
+    obj('forest-paint-'+str(i),stain,[p[0],.99,p[2]],1,angle,interactive=True)
+oak=pillar(wood,0,0,0,10,2.02,1.35,16)+block(dark,0,1.62,1.88,1.77,.78,.165)
+for i in range(12):
+    a=tau*i/12
+    oak+=pillar(wood,1.64*cos(a),1.64*sin(a),0,3.2,.51,.17)
+obj('forest-oak',glb('OldOak',oak),[-7.8,0,-41.5],folder='trees')
+box(obj('oak-solid',None,[0,0,0],parent='forest-oak'),[1.83,4,1.83],[0,4,0])
+obj('ancient-crown','forestwalk/WoodSMTree06001',[-7.8,0,-41.5],1.15,.46,'trees')
+detail=[]
+for i in range(44):
+    a=tau*i/44
+    detail+=pillar((.41,.21,.056) if i%3 else (.43,.56,.081),2.02*cos(a),2.02*sin(a),0,4+sin(i),.123,.034,5)
+obj('forest-detail',glb('Bark',detail),[-7.8,0,-41.5],interactive=True)
+for i,p in enumerate(sigils):
+    target=obj('forest-sigil-'+str(i),glyphs[i],p,interactive=True)
+    box(target,[.48,.58,.094],layer=2048)
+roots=[]
+for i in range(13):
+    roots+=pillar(wood if i%2 else dark,(i-6)*.43,.14*sin(i),0,2+.53*cos(i*1.02),.46,.08,7)
+obj('forest-roots',glb('Roots',roots),[-7.8,0,-36.5],interactive=True)
+obj('forest-whistle',glb('Whistle',block(gold,0,0,0,.16,.06,.055)+block(dark,.04,.06,0,.03,.005,.041)),[-5,1,34],interactive=True)
+obj('whistle-stump',glb('Stump',pillar(wood,0,0,0,.9,.41,.33)),[-5,0,34])
+bird=block(dark,0,0,0,.054,.052,.16)+[(dark,[(0,0,0),(s*.42,.24,-.1),(s*.14,.08,.10)]) for s in (-1,1)]+[(dark,[(0,0,-.09),(s*.14,0,-.32),(s*.015,0,-.27)]) for s in (-1,1)]
+obj('forest-swallow',glb('Swallow',bird),[-5.8,2.56,-38.9],interactive=True)
+coat=(.39,.135,.041)
+horse=block(coat,0,1.1,0,.32,.32,.75)+block(coat,0,1.47,.62,.23,.43,.22)+block(coat,0,1.92,.83,.18,.185,.36)+block(dark,0,1.865,1.18,.169,.125,.1)+block(dark,0,1.64,.384,.082,.39,.084)+block(dark,0,.88,-.78,.08,.47,.095)
+for side in (-1,1):
+    horse+=pillar(coat,side*.122,.71,2.09,.195,.061,.008,5)+block(dark,side*.178,1.96,.96,.024,.04,.036)
+    for end in (-1,1):
+        horse+=pillar(coat,side*.195,end*.56,.17,.87,.068,.121,6)+pillar(dark,side*.195,end*.56,0,.19,.104,.069,6)
+model=glb('Bay',horse)
+box(obj('forest-horse',model,[-23.5,0,-4.9],folder='monsters',interactive=True),[.51,1,.83],[0,1,0],8192)
+fallen=obj('forest-fallen',model,[-23.5,.46,-4.9],folder='monsters',interactive=True)
+fallen['transform']['rotation'][2]=tau/4
+obj('forest-blood',glb('Pool',[((.39,.015,.013),ring(0,0,.021,.79))]),[-23.5,0,-4.9],interactive=True)
+cloud=deepcopy(old[MIST])
+cloud.update(key='forest-cloud',name='Corruption',parent='forest-horse')
+cloud['transform'].update(position=[0,1,0],scale=[1.18]*3)
+add(cloud)
+objects.append('forest-cloud')
+for key,model in [('forest-hp','HealthPotion'),('forest-mana','ManaPotion')]:
+    obj(key,'tutorial/'+model,[0,-120,0],interactive=True)
+
+samples=[]
+for line in lines+[shortcut]:
+    for a,b in zip(line,line[1:]):
+        count=max(1,int(abs(a-b)*2))
+        samples.extend(a+(b-a)*i/count for i in range(count))
+for x in range(-54,55,3):
+    for z in range(-54,55,3):
+        p=complex(x+rng.uniform(-1,1),z+rng.uniform(-1,1))
+        if min(abs(p-complex(*f)) for f in forks)<3.95 or abs(p-complex(*tree))<6 or abs(p-complex(-11.6,35.6))<7 or abs(p-complex(33,-28))<6:continue
+        gap=min(abs(p-q) for q in samples)
+        if gap<2.25:continue
+        if gap<3.2:
+            species=rng.choice(['Fern','Bush01','Grass01'])
+            scale=rng.uniform(.67,1.2)
+            group='plants'
+        else:
+            species=rng.choice(['Tree01001','Tree03001','Tree06001','PineBig1001','PineMedium1001','PineSmall1001','Rock01001'])
+            group='rocks' if 'Rock' in species else 'trees'
+            scale=rng.uniform(.32,.55) if 'Tree' in species else rng.uniform(.81,1.23)
+        obj('grove-'+str(len(entities)),'forestwalk/WoodSM'+species,[p.real,-.034,p.imag],scale,rng.random()*tau,group)
+for i in range(210):
+    p=rng.choice(samples)
+    theta=rng.random()*tau
+    p+=complex(cos(theta),sin(theta))*rng.uniform(2,3.9)
+    if min(abs(p-q) for q in samples)<1.87 or abs(p-complex(*tree))<5: continue
+    obj('fern-'+str(i),'forestwalk/WoodSM'+rng.choice(['Grass01','Bush01','Fern']),[p.real,-.01,p.imag],rng.uniform(.46,.81),theta,'plants')
+# Leave a clear line of sight during the first arrival at the relief.
+def clips_intro(e):
+    if not e['key'].startswith(('grove-','fern-')): return False
+    x,_,z=e['transform']['position']
+    t=max(0,min(1,(z-24)/15.35))
+    return 22<z<41 and abs(x-(1.5-6*t*t))<1.85
+for e in list(entities):
+    if clips_intro(e):
+        groups.pop(e['key'],None)
+        entities.remove(e)
+for path,data in [(stage/'catalog.json',assets),(stage/'objects.json',objects),(root/'scenes/forgotten-forest.json',sc)]:
+    path.write_text(json.dumps(data,indent=2,ensure_ascii=False)+'\n',encoding='utf8',newline='\n')
+print(len(entities),'objects,',len(assets),'models',objects)
