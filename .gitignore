@@ -21,4 +21,5 @@ __pycache__/
 /assets/SFX/
 /assets/audio/magician/
 /assets/models/hollow-mountains/*.glb
-/licenses/
+/licenses/*
+!/licenses/README.md

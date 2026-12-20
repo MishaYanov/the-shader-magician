@@ -1,0 +1,54 @@
+# The Shader Magician
+
+A short, low-poly first-person puzzle adventure. A magician wakes in a world drained of color, with his Grimoire scrambled. Find the missing shaders, use them as spells, and restore the world one region at a time.
+
+![First-person art study of the magician's staff and floating Grimoire](authoring/magician/v2.5/fps/Reference-flat.jpg)
+
+## Current build · v0.0.1
+
+Early playable campaign for Windows. Three chapters are implemented, with five more planned for the complete 2–3 hour adventure.
+
+| Chapter | Shader | Playable mechanics |
+| --- | --- | --- |
+| Colorless Valley | Chroma | Sample pigments, paint seals, restore the village and encounter the corrupted deer. |
+| Forgotten Forest | Textura | Reveal markings, follow the maze and restore the ancient tree. |
+| Hollow Mountains | Terra | Raise and lower stone platforms, choose a mountain route and solve the bridge. |
+
+The design also includes animal preservation, a physical Grimoire, checkpoint-based progression and a world that gradually comes alive.
+
+### Play the game
+
+Open [GitHub Releases](https://github.com/MishaYanov/the-shader-magician/releases). The v0.0.1 campaign ZIP is currently an unpublished draft available to repository maintainers while third-party distribution permissions are reviewed.
+
+Extract the ZIP, keep its files together and run `game.exe`. The packaged game requires Windows x64 and a graphics driver supporting Vulkan 1.3. The source checkout and engine editor are used for development.
+
+## Controls
+
+| Key | Action |
+| --- | --- |
+| W A S D / mouse | Move / look and aim |
+| Space / C / Shift | Jump / crouch / sprint |
+| Left / right mouse button | Attack / defend |
+| F | Interact |
+| Q / A and D | Open or close the Grimoire / turn pages |
+| E | Skip an introduction or switch attack spells in Hollow Mountains |
+| Mouse wheel / up and down arrows | Raise or lower with Terra |
+| 1 / 2 | Health / mana potion |
+| Esc | Pause menu |
+
+## Engine and development
+
+Built with [Game Engine](https://github.com/MishaYanov/GameEngine), the companion game engine project. It provides the Windows Editor, scene compiler, reusable Rust runtime and Vulkan renderer.
+
+The game owns its campaign scripts, native host, art and sound integration. To open the authoring project, load `project.json` in a compatible engine Editor. To build a standalone copy, use the game-specific packager and follow the [build and export instructions](implementation/build-and-export.md).
+
+The public checkout contains source code, scene data and original authoring work. A complete source build additionally requires the locally provisioned third-party models and sound files described in the [asset licenses and credits](licenses/README.md).
+
+## Project documentation
+
+- [Game design and scope](.design/README.md) — mechanics, regions and the 1.0 design baseline. Contains story and puzzle spoilers.
+- [Implementation guide](implementation/README.md) — architecture, data contracts, coordination and verification.
+- [Milestone progress](implementation/progress/README.md) — current chapter status and playtest evidence.
+- [Asset licenses and credits](licenses/README.md) — source packs, sound credits and distribution status.
+
+This is a work in progress.
