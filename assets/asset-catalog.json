@@ -8996,14 +8996,6 @@
       "revision": 1,
       "fingerprint": "e39b31f83f80248b298f675f4944042f7caeaed52f75dca403b3766c019b371c",
       "bytes": 12204
-    },
-    {
-      "id": "3638598e-38e0-51b7-9b59-5b38913c1836",
-      "path": "audio/magician/exploration.wav",
-      "kind": "audio_clip",
-      "revision": 1,
-      "fingerprint": "4cbdfb575a95a3f901e7044f2869392d760ae0bab3672018fa0f7ae317ae1cd4",
-      "bytes": 832044
     }
   ]
 }

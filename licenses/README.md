@@ -24,9 +24,9 @@ Reference sources for the actual acquisitions are the [Fab EULA](https://www.fab
 | --- | --- |
 | User-supplied `footsteps_*.wav` files | Walking, running, crouching and landing. Source and license information are pending identification. |
 | User-supplied `staff_*.wav` files | Staff contact with the ground. Source and license information are pending identification. |
-| `AmbAtmosMagicHarpFan EH1040.wav` | Exploration ambience. Embedded metadata credits Eilam Hoffman and Hollywood Edge. A 26-second loop was prepared for the game. Distribution rights are pending verification. |
+| `AmbAtmosMagicHarpFan EH1040.wav` | Previously evaluated exploration ambience. Embedded metadata credits Eilam Hoffman and Hollywood Edge. Removed from the playable v0.0.1 package after review. The original remains local. |
 
-The local audio library also contains the candidate tracks *Heaven Nirvana Peaceful* and *Afterlife Drone 01*, credited in the embedded metadata to Serafine Drone Sound Effects and Sound Ideas. They are not included in the v0.0.1 game soundtrack.
+The local audio library also contains the candidate tracks *Heaven Nirvana Peaceful* and *Afterlife Drone 01*, credited in the embedded metadata to Serafine Drone Sound Effects and Sound Ideas. They remain local candidates for future music selection.
 
 See the [audio source design notes](../.design/structure/sfx-sources.md) for planned cues and researched alternatives, and the [preparation script](../tools/prepare_movement_audio.py) for the runtime conversion.
 

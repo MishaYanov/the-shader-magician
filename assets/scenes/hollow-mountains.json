@@ -8476,46 +8476,6 @@
       "parent": "934d0b4f-a75a-54af-89f9-27f41183e2da"
     },
     {
-      "key": "audio-exploration",
-      "name": "Exploration",
-      "transform": {
-        "position": [
-          0,
-          0,
-          0
-        ],
-        "rotation": [
-          0,
-          0,
-          0
-        ],
-        "scale": [
-          1,
-          1,
-          1
-        ]
-      },
-      "components": [
-        {
-          "id": "source",
-          "schema_version": 1,
-          "enabled": true,
-          "data": {
-            "kind": "audio_source",
-            "settings": {
-              "clip": {
-                "asset": "3638598e-38e0-51b7-9b59-5b38913c1836"
-              },
-              "gain": 0.32,
-              "loop": true,
-              "playback": "on_scene_enter",
-              "bus": "music"
-            }
-          }
-        }
-      ]
-    },
-    {
       "key": "audio-foot-grass-0",
       "name": "Foot Grass 0",
       "transform": {
@@ -9874,8 +9834,7 @@
       "audio-staff-rock-2": "audio",
       "audio-staff-wood-0": "audio",
       "audio-staff-wood-1": "audio",
-      "audio-staff-wood-2": "audio",
-      "audio-exploration": "audio"
+      "audio-staff-wood-2": "audio"
     },
     "folders": [
       {

@@ -14,7 +14,7 @@ Early playable campaign for Windows. Three chapters are implemented, with five m
 | Forgotten Forest | Textura | Reveal markings, follow the maze and restore the ancient tree. |
 | Hollow Mountains | Terra | Raise and lower stone platforms, choose a mountain route and solve the bridge. |
 
-The design also includes animal preservation, a physical Grimoire, checkpoint-based progression and a world that gradually comes alive.
+The design also includes animal preservation, a physical Grimoire, checkpoint-based progression and a world that gradually comes alive. The current playtest uses footsteps and staff contact sounds, with background music on hold.
 
 ### Play the game
 

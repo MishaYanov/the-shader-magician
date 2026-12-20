@@ -11784,46 +11784,6 @@
           }
         }
       ]
-    },
-    {
-      "key": "audio-exploration",
-      "name": "Exploration",
-      "transform": {
-        "position": [
-          0,
-          0,
-          0
-        ],
-        "rotation": [
-          0,
-          0,
-          0
-        ],
-        "scale": [
-          1,
-          1,
-          1
-        ]
-      },
-      "components": [
-        {
-          "id": "source",
-          "schema_version": 1,
-          "enabled": true,
-          "data": {
-            "kind": "audio_source",
-            "settings": {
-              "clip": {
-                "asset": "3638598e-38e0-51b7-9b59-5b38913c1836"
-              },
-              "gain": 0.32,
-              "loop": true,
-              "playback": "on_scene_enter",
-              "bus": "music"
-            }
-          }
-        }
-      ]
     }
   ],
   "default_game_camera": "cf79c113-ad26-4d20-bd73-e39d9a25704b",
@@ -12212,8 +12172,7 @@
       "73bcc165-3ebd-5735-91e7-5f05704cae07": "rocks",
       "68ceab2b-518e-5f9c-9ef6-77d569bdd3c2": "rocks",
       "3f1e6f46-2406-5106-bad6-0a838da059a5": "rocks",
-      "4c400f89-8ced-5d95-9900-a6f9cee6d565": "rocks",
-      "audio-exploration": "audio"
+      "4c400f89-8ced-5d95-9900-a6f9cee6d565": "rocks"
     },
     "folders": [
       {
@@ -12244,10 +12203,6 @@
         "id": "cameras",
         "name": "Cameras",
         "parent": "world"
-      },
-      {
-        "id": "audio",
-        "name": "Audio"
       }
     ]
   }
