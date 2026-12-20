@@ -17,4 +17,8 @@ __pycache__/
 
 # Private third-party library and local license records
 /assets/library/
+/authoring/forgotten-forest/forest-review.blend
+/assets/SFX/
+/assets/audio/magician/
+/assets/models/hollow-mountains/*.glb
 /licenses/

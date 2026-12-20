@@ -161,6 +161,12 @@ impl GameApp {
         }
         loop {
             self.present_play_outcome(&mut outcome);
+            if outcome.steps > 0
+                && let Some(key) = self.flow.wheel.take()
+            {
+                self.input.release(key);
+                self.submit_play_controls()?;
+            }
             if let Some(trace) = self.play_trace.as_mut() {
                 trace.record_steps(outcome.steps);
                 trace.record_route_observation(&self.editor);
@@ -225,6 +231,24 @@ impl GameApp {
             for cue in &outcome.environment_cues {
                 cue.log_committed(&status.scene_id, &status.run_id, status.scene_generation);
             }
+        }
+        if outcome.steps > 0
+            && let Some(status) = self.editor.play_status()
+            && let Some(progress) = self
+                .editor
+                .play_progress::<engine_gameplay_catalog::project_gameplay::Progress>()
+            && let Some(document) = self.editor.play_document()
+        {
+            let owner = runtime::scene_audio::SceneAudioOwner::from_play(&status);
+            let contact = progress
+                .values()
+                .get("audio.contact")
+                .copied()
+                .unwrap_or_default();
+            let onsets = self
+                .movement_audio
+                .consume(&owner, &document, contact, outcome.tick);
+            self.scene_audio.queue_onsets(owner, onsets);
         }
         self.scene_audio.settle_sequences(&outcome.sequence_events);
         if let Some(camera) = self.editor.play_rig_camera() {

@@ -17362,41 +17362,6 @@
       ]
     },
     {
-      "key": "grove-480",
-      "name": "Grove 480",
-      "transform": {
-        "position": [
-          -11.482691947124026,
-          -0.034,
-          -47.19009398124241
-        ],
-        "rotation": [
-          0,
-          3.5022378648941257,
-          0
-        ],
-        "scale": [
-          0.33323036269943035,
-          0.33323036269943035,
-          0.33323036269943035
-        ]
-      },
-      "components": [
-        {
-          "id": "mesh",
-          "enabled": true,
-          "schema_version": 1,
-          "data": {
-            "kind": "mesh_renderer",
-            "model_path": "models/forestwalk/WoodSMTree03001.glb",
-            "asset_id": "dffb4b3f-6edd-44aa-a853-806770d2ecf9",
-            "mesh_index": 0,
-            "mesh_id": "03622862-41da-403b-9e7c-c9109ec2ed73"
-          }
-        }
-      ]
-    },
-    {
       "key": "grove-481",
       "name": "Grove 481",
       "transform": {
@@ -18167,111 +18132,6 @@
       ]
     },
     {
-      "key": "grove-503",
-      "name": "Grove 503",
-      "transform": {
-        "position": [
-          -9.014552903449541,
-          -0.034,
-          -53.38272479256877
-        ],
-        "rotation": [
-          0,
-          4.987232969496195,
-          0
-        ],
-        "scale": [
-          0.4181821924928608,
-          0.4181821924928608,
-          0.4181821924928608
-        ]
-      },
-      "components": [
-        {
-          "id": "mesh",
-          "enabled": true,
-          "schema_version": 1,
-          "data": {
-            "kind": "mesh_renderer",
-            "model_path": "models/forestwalk/WoodSMTree03001.glb",
-            "asset_id": "dffb4b3f-6edd-44aa-a853-806770d2ecf9",
-            "mesh_index": 0,
-            "mesh_id": "03622862-41da-403b-9e7c-c9109ec2ed73"
-          }
-        }
-      ]
-    },
-    {
-      "key": "grove-504",
-      "name": "Grove 504",
-      "transform": {
-        "position": [
-          -9.141670379857633,
-          -0.034,
-          -50.93340665884483
-        ],
-        "rotation": [
-          0,
-          2.6070054964777882,
-          0
-        ],
-        "scale": [
-          0.9921666456804197,
-          0.9921666456804197,
-          0.9921666456804197
-        ]
-      },
-      "components": [
-        {
-          "id": "mesh",
-          "enabled": true,
-          "schema_version": 1,
-          "data": {
-            "kind": "mesh_renderer",
-            "model_path": "models/forestwalk/WoodSMPineSmall1001.glb",
-            "asset_id": "d6f31604-475a-4d48-b5fb-af4bf33ec37a",
-            "mesh_index": 0,
-            "mesh_id": "edad87fd-608f-4cf0-85ee-01e41c155ac0"
-          }
-        }
-      ]
-    },
-    {
-      "key": "grove-505",
-      "name": "Grove 505",
-      "transform": {
-        "position": [
-          -8.876095376504487,
-          -0.034,
-          -48.83687410717563
-        ],
-        "rotation": [
-          0,
-          3.479645836577145,
-          0
-        ],
-        "scale": [
-          0.45363433586521495,
-          0.45363433586521495,
-          0.45363433586521495
-        ]
-      },
-      "components": [
-        {
-          "id": "mesh",
-          "enabled": true,
-          "schema_version": 1,
-          "data": {
-            "kind": "mesh_renderer",
-            "model_path": "models/forestwalk/WoodSMTree03001.glb",
-            "asset_id": "dffb4b3f-6edd-44aa-a853-806770d2ecf9",
-            "mesh_index": 0,
-            "mesh_id": "03622862-41da-403b-9e7c-c9109ec2ed73"
-          }
-        }
-      ]
-    },
-    {
       "key": "grove-506",
       "name": "Grove 506",
       "transform": {
@@ -18954,76 +18814,6 @@
           1.077970705926689,
           1.077970705926689,
           1.077970705926689
-        ]
-      },
-      "components": [
-        {
-          "id": "mesh",
-          "enabled": true,
-          "schema_version": 1,
-          "data": {
-            "kind": "mesh_renderer",
-            "model_path": "models/forestwalk/WoodSMPineBig1001.glb",
-            "asset_id": "559b563c-f19d-4dcb-bfdc-eed7740dc9ab",
-            "mesh_index": 0,
-            "mesh_id": "93198b67-edb7-4c76-90f2-b8af8ef7860d"
-          }
-        }
-      ]
-    },
-    {
-      "key": "grove-526",
-      "name": "Grove 526",
-      "transform": {
-        "position": [
-          -5.47293462190931,
-          -0.034,
-          -54.70484455063937
-        ],
-        "rotation": [
-          0,
-          3.6564350587937473,
-          0
-        ],
-        "scale": [
-          1.0207043859814948,
-          1.0207043859814948,
-          1.0207043859814948
-        ]
-      },
-      "components": [
-        {
-          "id": "mesh",
-          "enabled": true,
-          "schema_version": 1,
-          "data": {
-            "kind": "mesh_renderer",
-            "model_path": "models/forestwalk/WoodSMRock01001.glb",
-            "asset_id": "ebf0150c-650c-4f12-bfca-f6001787f11a",
-            "mesh_index": 0,
-            "mesh_id": "2d1e9436-4a53-49e6-9f13-f61eed5c40a5"
-          }
-        }
-      ]
-    },
-    {
-      "key": "grove-527",
-      "name": "Grove 527",
-      "transform": {
-        "position": [
-          -5.538290688581789,
-          -0.034,
-          -51.316401903491254
-        ],
-        "rotation": [
-          0,
-          0.27127987783423557,
-          0
-        ],
-        "scale": [
-          1.15936591985138,
-          1.15936591985138,
-          1.15936591985138
         ]
       },
       "components": [
@@ -40147,41 +39937,6 @@
       ]
     },
     {
-      "key": "fern-78",
-      "name": "Fern 78",
-      "transform": {
-        "position": [
-          -4.361385747048755,
-          -0.01,
-          -46.286655910513666
-        ],
-        "rotation": [
-          0,
-          4.5633043585811475,
-          0
-        ],
-        "scale": [
-          0.5262166125083652,
-          0.5262166125083652,
-          0.5262166125083652
-        ]
-      },
-      "components": [
-        {
-          "id": "mesh",
-          "enabled": true,
-          "schema_version": 1,
-          "data": {
-            "kind": "mesh_renderer",
-            "model_path": "models/forestwalk/WoodSMBush01.glb",
-            "asset_id": "3bd31694-987d-4ff0-ac14-970e88707503",
-            "mesh_index": 0,
-            "mesh_id": "79501c5d-ee77-4dc6-9352-d6f5bed80b99"
-          }
-        }
-      ]
-    },
-    {
       "key": "fern-81",
       "name": "Fern 81",
       "transform": {
@@ -42245,6 +42000,1161 @@
           }
         }
       ]
+    },
+    {
+      "key": "forest-pass",
+      "name": "Forest Pass",
+      "transform": {
+        "position": [
+          -7.8,
+          0,
+          -48.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forgotten-forest/MountainPass.glb",
+            "asset_id": "77dc9e17-9d9e-522d-a9b9-2840a3cd7f12",
+            "mesh_index": 0,
+            "mesh_id": "2a74bd03-e533-53ad-9476-d3e6887bc4f2"
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-exploration",
+      "name": "Exploration",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "3638598e-38e0-51b7-9b59-5b38913c1836"
+              },
+              "gain": 0.32,
+              "loop": true,
+              "playback": "on_scene_enter",
+              "bus": "music"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-foot-grass-0",
+      "name": "Foot Grass 0",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "6e0da794-1002-51b3-b5e0-7c7da85c9127"
+              },
+              "gain": 0.34,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-foot-grass-1",
+      "name": "Foot Grass 1",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "c6b2321a-5ac9-5c03-a406-649803ead3ee"
+              },
+              "gain": 0.34,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-foot-grass-2",
+      "name": "Foot Grass 2",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "86ad268b-3ea9-5e58-a59f-ba8afc10c8ff"
+              },
+              "gain": 0.34,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-foot-road-0",
+      "name": "Foot Road 0",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "515660b4-b4b5-5f8e-9efb-118cf10da012"
+              },
+              "gain": 0.34,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-foot-road-1",
+      "name": "Foot Road 1",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "0d41ae96-d889-52cb-870b-08a9af581cb6"
+              },
+              "gain": 0.34,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-foot-road-2",
+      "name": "Foot Road 2",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "ad9f61f1-beb8-520f-b457-dcedd30b9eb2"
+              },
+              "gain": 0.34,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-foot-pavement-0",
+      "name": "Foot Pavement 0",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "adcabb0b-a46b-5496-b22d-51d657a523d6"
+              },
+              "gain": 0.34,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-foot-pavement-1",
+      "name": "Foot Pavement 1",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "049fe7f0-5169-5a5a-95e4-0dcb3d3e0615"
+              },
+              "gain": 0.34,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-foot-pavement-2",
+      "name": "Foot Pavement 2",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "9e2800a7-1b11-51d9-bc8b-eeb4c908b52e"
+              },
+              "gain": 0.34,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-foot-concrete-0",
+      "name": "Foot Concrete 0",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "14e6cd2f-cceb-54e7-b899-87d3978cc43a"
+              },
+              "gain": 0.34,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-foot-concrete-1",
+      "name": "Foot Concrete 1",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "c7bce055-2d70-5846-9fff-4c189831be71"
+              },
+              "gain": 0.34,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-foot-concrete-2",
+      "name": "Foot Concrete 2",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "250b15ba-0851-55c4-afb4-f87b90e8b5c4"
+              },
+              "gain": 0.34,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-foot-wood-0",
+      "name": "Foot Wood 0",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "3b98e03a-46f3-55c2-9573-dae244bcbb94"
+              },
+              "gain": 0.34,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-foot-wood-1",
+      "name": "Foot Wood 1",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "ddda8438-5f2e-523b-9dab-9a880fbcad2a"
+              },
+              "gain": 0.34,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-foot-wood-2",
+      "name": "Foot Wood 2",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "be4d8ede-34e7-5003-81e8-c8b29a9fee80"
+              },
+              "gain": 0.34,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-foot-rock-0",
+      "name": "Foot Rock 0",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "9d5a37dc-10f2-5730-8b16-9cdb5a01aa57"
+              },
+              "gain": 0.34,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-foot-rock-1",
+      "name": "Foot Rock 1",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "4402ed03-8555-57da-afbc-2c128829044e"
+              },
+              "gain": 0.34,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-foot-rock-2",
+      "name": "Foot Rock 2",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "c0564e78-abd3-5782-b022-8dad3b723b98"
+              },
+              "gain": 0.34,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-staff-grass-0",
+      "name": "Staff Grass 0",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "facf49e6-8fb9-5907-8949-e9ca2724a5c2"
+              },
+              "gain": 0.25,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-staff-grass-1",
+      "name": "Staff Grass 1",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "5cee9840-bc03-52e1-b4b9-093e6bdf650f"
+              },
+              "gain": 0.25,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-staff-grass-2",
+      "name": "Staff Grass 2",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "6ff00ce5-a98e-53ca-ae6a-7366b4536d19"
+              },
+              "gain": 0.25,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-staff-rock-0",
+      "name": "Staff Rock 0",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "aab8c202-d8d2-5399-9494-6d6afd01e291"
+              },
+              "gain": 0.25,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-staff-rock-1",
+      "name": "Staff Rock 1",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "bcaf0b08-3e0a-557f-bb26-a9d6869bff94"
+              },
+              "gain": 0.25,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-staff-rock-2",
+      "name": "Staff Rock 2",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "c0db1aa8-93b2-54bd-82b8-db8e2734ea04"
+              },
+              "gain": 0.25,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-staff-wood-0",
+      "name": "Staff Wood 0",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "f9ea7668-f0bb-548c-941e-d15c72cd7f25"
+              },
+              "gain": 0.25,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-staff-wood-1",
+      "name": "Staff Wood 1",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "1d3e2a90-bda0-5c6f-bb81-23990988cd6d"
+              },
+              "gain": 0.25,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-staff-wood-2",
+      "name": "Staff Wood 2",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "c34e6b91-ac75-5107-ab4d-4f788d2c46a5"
+              },
+              "gain": 0.25,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
     }
   ],
   "default_game_camera": "934d0b4f-a75a-54af-89f9-27f41183e2da",
@@ -42759,7 +43669,6 @@
       "grove-477": "rocks",
       "grove-478": "trees",
       "grove-479": "trees",
-      "grove-480": "trees",
       "grove-481": "trees",
       "grove-482": "rocks",
       "grove-483": "trees",
@@ -42782,9 +43691,6 @@
       "grove-500": "trees",
       "grove-501": "trees",
       "grove-502": "trees",
-      "grove-503": "trees",
-      "grove-504": "trees",
-      "grove-505": "trees",
       "grove-506": "plants",
       "grove-507": "plants",
       "grove-508": "trees",
@@ -42805,8 +43711,6 @@
       "grove-523": "trees",
       "grove-524": "trees",
       "grove-525": "trees",
-      "grove-526": "rocks",
-      "grove-527": "trees",
       "grove-528": "plants",
       "grove-529": "plants",
       "grove-530": "rocks",
@@ -43410,7 +44314,6 @@
       "fern-66": "plants",
       "fern-70": "plants",
       "fern-77": "plants",
-      "fern-78": "plants",
       "fern-81": "plants",
       "fern-82": "plants",
       "fern-84": "plants",
@@ -43469,7 +44372,36 @@
       "fern-201": "plants",
       "fern-204": "plants",
       "fern-206": "plants",
-      "fern-207": "plants"
+      "fern-207": "plants",
+      "forest-pass": "world",
+      "audio-foot-grass-0": "audio",
+      "audio-foot-grass-1": "audio",
+      "audio-foot-grass-2": "audio",
+      "audio-foot-road-0": "audio",
+      "audio-foot-road-1": "audio",
+      "audio-foot-road-2": "audio",
+      "audio-foot-pavement-0": "audio",
+      "audio-foot-pavement-1": "audio",
+      "audio-foot-pavement-2": "audio",
+      "audio-foot-concrete-0": "audio",
+      "audio-foot-concrete-1": "audio",
+      "audio-foot-concrete-2": "audio",
+      "audio-foot-wood-0": "audio",
+      "audio-foot-wood-1": "audio",
+      "audio-foot-wood-2": "audio",
+      "audio-foot-rock-0": "audio",
+      "audio-foot-rock-1": "audio",
+      "audio-foot-rock-2": "audio",
+      "audio-staff-grass-0": "audio",
+      "audio-staff-grass-1": "audio",
+      "audio-staff-grass-2": "audio",
+      "audio-staff-rock-0": "audio",
+      "audio-staff-rock-1": "audio",
+      "audio-staff-rock-2": "audio",
+      "audio-staff-wood-0": "audio",
+      "audio-staff-wood-1": "audio",
+      "audio-staff-wood-2": "audio",
+      "audio-exploration": "audio"
     },
     "folders": [
       {
@@ -43502,6 +44434,10 @@
         "id": "plants",
         "name": "Plants",
         "parent": "world"
+      },
+      {
+        "id": "audio",
+        "name": "Audio"
       }
     ]
   }

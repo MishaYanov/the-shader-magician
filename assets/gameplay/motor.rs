@@ -11,6 +11,8 @@ pub struct Motion {
 	pub blocked: bool,
 }
 
+use crate::movement_audio::{self, Surface};
+
 const RADIUS: f32 = 0.30;
 const STAND: f32 = 1.64;
 const LOW: f32 = 1.02;
@@ -61,6 +63,26 @@ fn surface(x: f32, z: f32) -> f32 {
 		props(x, z, f32::MAX, f32::MIN, base).0
 	} else {
 		base
+	}
+}
+
+// Classify the same support used by the collision motor. Trail props can
+// carry the player on raised rock. The surrounding square is paved.
+fn contact_surface(g: &Game<'_>, x: f32, z: f32, floor: f32) -> Surface {
+	if g.scene() == crate::MOUNTAINS {
+		return crate::mountains::contact_surface(x, z);
+	}
+	if g.scene() == crate::FOREST {
+		return crate::forgotten::contact_surface(x, z, g.get("forest.solved") == 1);
+	}
+	if z >= 101.6 {
+		Surface::Stone
+	} else if (80.5..=83.).contains(&z) || (trail_props(z) && floor > terrain(x, z) + 0.015) {
+		Surface::Stone
+	} else if z > 17. {
+		Surface::Dirt
+	} else {
+		Surface::Pavement
 	}
 }
 
@@ -190,11 +212,21 @@ pub fn update(g: &mut Game<'_>) -> Result<Motion, String> {
 	let old_stance = g.get("motor.stance").clamp(0, 1000);
 	let height = |s: i32| STAND + (LOW - STAND) * s as f32 / 1000.;
 	let forest = g.scene() == crate::FOREST;
-	let ground = if forest { 0. } else { surface(x, z) };
+	let mountain = g.scene() == crate::MOUNTAINS;
+	let terrain = |game: &Game<'_>, x, z| {
+		if mountain {
+			crate::mountains::surface(game, x, z)
+		} else if forest {
+			0.
+		} else {
+			surface(x, z)
+		}
+	};
+	let ground = terrain(g, x, z);
 	let mut foot = (y - height(old_stance)).max(ground);
 	let mut vy = g.get("motor.vy") as f32 / 1000.;
 	let on_floor = foot <= ground + 0.001 && vy <= 0.;
-	let duck = g.held("crouch") || (!forest && under_beam(z));
+	let duck = g.held("crouch") || (!forest && !mountain && under_beam(z));
 	let amount = (dt * 6666.67).round() as i32;
 	let stance = (old_stance + if duck { amount } else { -amount }).clamp(0, 1000);
 	store(g, "motor.stance", stance);
@@ -213,10 +245,12 @@ pub fn update(g: &mut Game<'_>) -> Result<Motion, String> {
 		vy = 6.3;
 	}
 	let clear = |x: f32, z: f32, foot: f32, height: f32| {
-		if forest {
+		if mountain {
+			crate::mountains::clear(g, x, z, foot + STEP)
+		} else if forest {
 			crate::forgotten::walkable(x, z, g.get("forest.solved") == 1)
 		} else if z < -8.15 && g.get("valley.gate") == 1 {
-			z >= -15. && x.abs() < 1.68
+			z >= -12. && x.abs() <= 1.89
 		} else {
 			clear(x, z, foot, height)
 		}
@@ -232,7 +266,7 @@ pub fn update(g: &mut Game<'_>) -> Result<Motion, String> {
 			z += dz * step;
 		}
 	}
-	let floor = if forest { 0. } else { surface(x, z) };
+	let floor = terrain(g, x, z);
 	if on_floor && !jump && ground - floor <= STEP {
 		foot = floor;
 		vy = 0.;
@@ -249,7 +283,18 @@ pub fn update(g: &mut Game<'_>) -> Result<Motion, String> {
 	if eye != previous {
 		g.position("walker", eye);
 	}
-	let moving = (x - previous[0]).hypot(z - previous[2]) > 0.0002;
+	let distance = (x - previous[0]).hypot(z - previous[2]);
+	let moving = distance > 0.0002;
+	let grounded = foot <= floor + 0.001 && vy <= 0.;
+	let surface = contact_surface(g, x, z, floor);
+	movement_audio::update(
+		g,
+		distance,
+		grounded && floor > -50.,
+		!on_floor && grounded && floor > -50.,
+		sprinting,
+		surface,
+	);
 	Ok(Motion {
 		moving,
 		blocked: !moving && dx.hypot(dz) > 0.001,

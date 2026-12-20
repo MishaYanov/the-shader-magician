@@ -1,5 +1,5 @@
 """Rebuild M4 from the approved map and the local Valley assets.
-Writes additions for the project owner under target/forest2/scene.
+Writes additions for the project owner under target/mountains/forest.
 """
 from pathlib import Path
 from hashlib import sha256
@@ -10,7 +10,7 @@ import random, struct, re, json
 from null_cloud import imported_normal, MIST
 
 root=Path('assets')
-stage=Path('target/forest2/scene')
+stage=Path('target/mountains/forest')
 stage.mkdir(parents=True,exist_ok=True)
 (root/'models/forgotten-forest').mkdir(exist_ok=True)
 sc=json.loads((root/'scenes/colorless-valley.json').read_bytes())
@@ -308,6 +308,41 @@ for e in list(entities):
     if clips_intro(e):
         groups.pop(e['key'],None)
         entities.remove(e)
+# The restored oak opens a northbound passage. Cull after seeding so the
+# original grove keys, placements and all other random draws stay unchanged.
+def mountain_pass():
+    for e in list(entities):
+        x,_,z=e['transform']['position']
+        if e['key'].startswith(('grove-','fern-')) and z<-43 and abs(x+7.8)<3.85:
+            groups.pop(e['key'],None)
+            entities.remove(e)
+    slate=(.098,.171,.22)
+    marble=(.54,.58,.5)
+    brass=(.71,.34,.07)
+    pieces=block(sand,0,-.023,-.42,1.93,.03,4.8)
+    # Set a thin lit border around a faceted nine-stone arch.
+    def arch(r,R,i,n,c,depth):
+        a,b=(i+.018)*tau/(2*n),(i+.982)*tau/(2*n)
+        edge=[(d*cos(t),2.62+d*sin(t)) for d,t in ((r,a),(R,a),(R,b),(r,b))]
+        front=[(u,v,depth)for u,v in edge]
+        back=[(u,v,-depth)for u,v in edge]
+        return [(c,front),(c,back[::-1])]+[(c,[front[j-1],back[j-1],back[j],front[j]]) for j in range(4)]
+    for i in range(9):
+        pieces+=arch(2,2.65 if i==4 else 2.47,i,9,brass if i==4 else marble if i%2 else slate,.37)
+        pieces+=arch(1.96,2,i,9,gold,.39)
+    for side in (-1,1):
+        x=2.25*side
+        pieces+=pillar(slate,x,0,0,2.62,.38,.31,8)
+        for y in (.23,2.38):
+            pieces+=block(marble,x,y,0,.42,.2,.42)
+            pieces+=block(brass,x,y+.15,0,.44,.036,.44)
+        pieces+=block(gold,2*side,1.44,.22,.04,1.18,.04)
+        for z in (1.6,3.4):
+            pieces+=pillar(slate,x,z,0,.64,.32,.22,7)
+            pieces+=pillar(gold,x,z,.64,.51,.16,.01,6)
+    obj('forest-pass',glb('MountainPass',pieces),[-7.8,0,-48.],interactive=True)
+
+mountain_pass()
 for path,data in [(stage/'catalog.json',assets),(stage/'objects.json',objects),(root/'scenes/forgotten-forest.json',sc)]:
     path.write_text(json.dumps(data,indent=2,ensure_ascii=False)+'\n',encoding='utf8',newline='\n')
 print(len(entities),'objects,',len(assets),'models',objects)

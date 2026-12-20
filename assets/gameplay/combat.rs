@@ -56,6 +56,7 @@ pub fn prepare(g: &mut Game<'_>) -> bool {
 			"fps.page",
 			"motor.vy",
 			"motor.stance",
+			"audio.distance",
 			"motor.x",
 			"motor.z",
 		] {
@@ -233,13 +234,21 @@ pub fn clouds(g: &mut Game<'_>, x: f32, z: f32) {
 	if hp > 25 {
 		g.position(
 			WAKE,
-			[x + 0.49 * a.sin(), h + 0.42 * (2. * a).cos(), z - 0.58 * a.cos()],
+			[
+				x + 0.49 * a.sin(),
+				h + 0.42 * (2. * a).cos(),
+				z - 0.58 * a.cos(),
+			],
 		);
 	}
 	if hp > 15 {
 		g.position(
 			COIL,
-			[x - 0.36 * (3. * a).sin(), h + 0.29 * a.sin(), z + 0.44 * (3. * a).cos()],
+			[
+				x - 0.36 * (3. * a).sin(),
+				h + 0.29 * a.sin(),
+				z + 0.44 * (3. * a).cos(),
+			],
 		);
 	}
 	let orbit = [
@@ -249,7 +258,10 @@ pub fn clouds(g: &mut Game<'_>, x: f32, z: f32) {
 	];
 	if hp > 20 {
 		g.position(NULL[0], [x - 0.08 + sway, h + flare, z + surge]);
-		g.position(NULL[1], [x + orbit[0], 1.12 + flare + orbit[1], z + orbit[2]]);
+		g.position(
+			NULL[1],
+			[x + orbit[0], 1.12 + flare + orbit[1], z + orbit[2]],
+		);
 	} else {
 		let (fog, shards) = if hp > 10 {
 			(THIN, "cloud-thin-shards")

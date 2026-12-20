@@ -32,8 +32,8 @@ def file_list(*args):
 
 
 # Referenced by the shared catalog, licensed for local use separately.
-PRIVATE_MODEL = re.compile(
-    r"assets/models/(?:creatures|forestwalk|stillwind|tutorial|valley)/[\w.-]+\.glb",
+PRIVATE_ASSET = re.compile(
+    r"assets/(?:models/(?:creatures|forestwalk|hollow-mountains|stillwind|tutorial|valley)/[\w.-]+\.glb|audio/magician/[\w.-]+\.wav)",
     re.IGNORECASE,
 )
 
@@ -67,8 +67,8 @@ def check(staged=False):
         return False
 
     for name in sorted(names):
-        if PRIVATE_MODEL.fullmatch(name):
-            problems.append(f"Private model must stay outside Git: {name}")
+        if PRIVATE_ASSET.fullmatch(name):
+            problems.append(f"Private asset must stay outside Git: {name}")
 
     docs = {}
     for name in sorted(names):
@@ -103,13 +103,13 @@ def check(staged=False):
                 problems.append(f"{name}: duplicate id {row['id']}")
             ids.add(row["id"])
             path = "assets/" + row[ref]
-            if name == CATALOG and PRIVATE_MODEL.fullmatch(path):
+            if name == CATALOG and PRIVATE_ASSET.fullmatch(path):
                 local = ROOT / path
                 if not local.resolve().is_relative_to(ROOT) or not local.is_file():
-                    problems.append(f"Private model required locally: {path}")
+                    problems.append(f"Private asset required locally: {path}")
                 elif (row.get("bytes") != local.stat().st_size or
                       row.get("fingerprint") != hashlib.sha256(local.read_bytes()).hexdigest()):
-                    problems.append(f"Local model disagrees with catalog: {path}")
+                    problems.append(f"Local asset disagrees with catalog: {path}")
                 continue
             if missing(path, name):
                 continue

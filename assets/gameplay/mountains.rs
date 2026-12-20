@@ -1,0 +1,676 @@
+//! The stone crossings share one signed, fixed-width displacement rule.
+//! The authored column tops are the support surfaces for the script motor.
+use crate::{hands, inventory, motor, mountain_map::*, paint_fx};
+use engine_script_sdk::Game;
+
+const START: [i32; 14] = [-1, -1, -1, -1, 0, 0, 1, -1, 0, 0, 0, 0, 0, 1];
+const SPANS: [(usize, usize); 3] = [(0, 3), (3, 7), (7, 14)];
+const LIFT: f32 = 1.4;
+const VOID: f32 = -100.;
+const STOCK: [&str; 2] = ["inventory.health", "inventory.mana"];
+const BOTTLES: [&str; 2] = ["mountain-hp", "mountain-mana"];
+fn set(g: &mut Game<'_>, k: &str, n: i32) {
+	if g.get(k) != n {
+		g.set(k, n);
+	}
+}
+fn id(i: usize) -> String {
+	format!("mountain-column-{i}")
+}
+fn ghost(i: usize) -> String {
+	format!("mountain-ghost-{i}")
+}
+fn top(g: &Game<'_>, i: usize) -> f32 {
+	g.local_position(&id(i)).unwrap()[1]
+}
+fn offset(g: &Game<'_>, i: usize) -> i32 {
+	((top(g, i) - COLUMNS[i][4]) / LIFT).round() as i32
+}
+fn bank(_g: &Game<'_>, x: f32, z: f32) -> Option<usize> {
+	COLUMNS
+		.iter()
+		.position(|&[a, b, w, d, _]| (x - a).abs() <= w + 0.16 && (z - b).abs() <= d + 0.06)
+}
+fn path(x: f32, z: f32) -> f32 {
+	let mut highest = VOID;
+	for &[a, b, w, d, h, yaw, grade] in FLOORS {
+		let dx = x - a;
+		let dz = z - b;
+		if dx.abs() > w + d + 0.2 || dz.abs() > w + d + 0.2 {
+			continue;
+		}
+		let (s, c) = yaw.sin_cos();
+		let v = dx * s + dz * c;
+		if (dx * c - dz * s).abs() <= w + 0.04 && v.abs() <= d + 0.075 {
+			highest = highest.max(h + grade * v.clamp(-d, d));
+		}
+	}
+	highest
+}
+pub fn surface(g: &Game<'_>, x: f32, z: f32) -> f32 {
+	if let Some(i) = bank(g, x, z) {
+		top(g, i)
+	} else {
+		path(x, z)
+	}
+}
+pub fn contact_surface(x: f32, z: f32) -> crate::movement_audio::Surface {
+	use crate::movement_audio::Surface;
+	// Moving Terra columns and the cut-stone summit have firm support.
+	if COLUMNS
+		.iter()
+		.any(|&[a, b, w, d, _]| (x - a).abs() <= w + 0.16 && (z - b).abs() <= d + 0.06)
+		|| (x > 25. && z < -24.)
+	{
+		Surface::Stone
+	} else {
+		Surface::Gravel
+	}
+}
+
+pub fn clear(g: &Game<'_>, x: f32, z: f32, max: f32) -> bool {
+	if (x - GATE[0]).abs() < 4. && z < GATE[2] + 0.7 && g.get("mountain.solved") == 0 {
+		return false;
+	}
+	if let Some(i) = bank(g, x, z) {
+		if g.get("mountain.moving") > 0 && (g.get("mountain.center") - i as i32).abs() <= 1 {
+			return false;
+		}
+	}
+	surface(g, x, z) <= max + 0.17
+}
+fn reset(g: &mut Game<'_>, group: usize) {
+	let (a, b) = SPANS[group];
+	for i in a..b {
+		let [x, z, _, _, h] = COLUMNS[i];
+		let delta = if g.get("mountain.solved") == 1 {
+			0
+		} else {
+			START[i]
+		};
+		g.position(&id(i), [x, h + LIFT * delta as f32, z]);
+	}
+}
+fn step_span(g: &mut Game<'_>) -> bool {
+	let count = g.get("mountain.moving");
+	if count == 0 {
+		return false;
+	}
+	let i = g.get("mountain.center") as usize;
+	let direction = g.get("mountain.delta") as f32;
+	let t = 1. - (count - 1) as f32 / 18.;
+	let u = t * t * (3. - 2. * t);
+	for j in i - 1..=i + 1 {
+		let [x, z, _, _, h] = COLUMNS[j];
+		let start = g.get(&format!("terra.start{}", j + 1 - i)) as f32;
+		g.position(&id(j), [x, h + LIFT * (start + direction * u), z]);
+	}
+	g.set("mountain.moving", count - 1);
+	if count != 1 {
+		return false;
+	}
+	let group = SPANS.iter().position(|&(a, b)| i >= a && i < b).unwrap();
+	let (a, b) = SPANS[group];
+	let level = (a..b).all(|j| offset(g, j) == 0);
+	if level && group == 2 && g.get("mountain.solved") == 0 {
+		g.set("mountain.solved", 1);
+		g.visible("mountain-detail", true);
+		g.visible("mountain-gate", false);
+		show_goat(g);
+		return true;
+	}
+	false
+}
+
+pub fn target(g: &mut Game<'_>) -> i32 {
+	let d = if g.get("mountain.tick") % 2 == 0 {
+		0.
+	} else {
+		0.0001
+	};
+	g.position("mountain-aim", [0., 0., -22. - d]);
+	g.position("combat-aim", [0., 0., -7.51 - d]);
+	let mut mask = g.get("mountain.aim");
+	for i in 0..14 {
+		let k = format!("mountain-target-{i}");
+		if g.exited(&k, "mountain-aim") {
+			mask &= !(1 << i);
+		}
+		if g.entered(&k, "mountain-aim") {
+			mask |= 1 << i;
+		}
+	}
+	set(g, "mountain.aim", mask);
+	if g.exited("mountain-goat", "combat-aim") {
+		set(g, "goat.aim", 0);
+	}
+	if g.entered("mountain-goat", "combat-aim") {
+		set(g, "goat.aim", 1);
+	}
+	if g.get("goat.aim") == 1 && g.get("mountain.solved") == 0 && g.get("goat.dead") == 0 {
+		6
+	} else {
+		-1
+	}
+}
+fn preview(g: &mut Game<'_>, m: &motor::Motion) {
+	let [x, _, z] = m.eye;
+	let ready = g.get("mountain.attack") == 1
+		&& !hands::reading(g)
+		&& !m.sprinting
+		&& g.get("mountain.moving") == 0
+		&& g.get("mountain.solved") == 0;
+	let mask = g.get("mountain.aim");
+	let center = (0..14)
+		.filter(|i| ready && mask & (1 << i) != 0)
+		.min_by_key(|&i| ((x - COLUMNS[i][0]).hypot(z - COLUMNS[i][1]) * 100.) as i32);
+	let dir = g.get("mountain.direction");
+	let mut group = 0;
+	let mut invalid = false;
+	let mut visible = 0;
+	if let Some(i) = center {
+		let span = SPANS.iter().position(|&(a, b)| i >= a && i < b).unwrap();
+		let (a, b) = SPANS[span];
+		group = span as i32 + 1;
+		let edge = i == a || i + 1 == b;
+		invalid = edge;
+		if !edge {
+			visible = 7 << (i - 1);
+			invalid = (i - 1..=i + 1).any(|j| (offset(g, j) + dir).abs() > 1)
+				|| bank(g, x, z).is_some_and(|j| j.abs_diff(i) <= 1);
+			for j in i - 1..=i + 1 {
+				let [cx, cz, _, _, h] = COLUMNS[j];
+				let pos = [cx, h + LIFT * (offset(g, j) + dir) as f32 + 0.035, cz];
+				let key = ghost(j);
+				if g.local_position(&key) != Some(pos) {
+					g.position(&key, pos);
+				}
+				if g.get("mountain.invalid") != invalid as i32 || visible != g.get("mountain.ghost")
+				{
+					g.tint(
+						&key,
+						if invalid {
+							[1., 0.12, 0.08, 0.65]
+						} else {
+							[0.19, 1., 0.87, 0.62]
+						},
+					);
+				}
+			}
+		}
+		if g.pressed("cast") {
+			if invalid {
+				set(g, "hud.reject", 16);
+			} else {
+				for j in i - 1..=i + 1 {
+					set(g, &format!("terra.start{}", j + 1 - i), offset(g, j));
+				}
+				set(g, "mountain.center", i as i32);
+				set(g, "mountain.delta", dir);
+				g.set("mountain.moving", 18);
+			}
+		}
+	}
+	let changed = g.get("mountain.ghost") ^ visible;
+	for j in 0..14 {
+		if changed & (1 << j) != 0 {
+			g.visible(&ghost(j), visible & (1 << j) != 0);
+		}
+	}
+	set(g, "mountain.ghost", visible);
+	set(g, "mountain.group", group);
+	set(g, "mountain.preview", (visible != 0) as i32);
+	set(g, "mountain.invalid", invalid as i32);
+}
+
+fn checkpoint(g: &mut Game<'_>) {
+	set(
+		g,
+		"mountain.bag",
+		g.get(STOCK[0]) | (g.get(STOCK[1]) << 2) | (g.get("mountain.taken") << 4),
+	);
+	g.save();
+}
+fn drop_at(g: &Game<'_>, i: usize) -> [f32; 3] {
+	let seed = (g.get("journey.seed").rem_euclid(6) as usize + 4) % 6;
+	POTIONS[(seed % 3 + i * (1 + seed / 3)) % 3]
+}
+fn resources(g: &mut Game<'_>, m: &motor::Motion) {
+	if g.get("stream.active") == 0 && g.get("player.mana") < 100 {
+		let t = g.get("player.regen") + 1;
+		if t >= 20 {
+			g.set("player.mana", g.get("player.mana") + 1);
+			g.set("player.regen", 0);
+		} else {
+			g.set("player.regen", t);
+		}
+	}
+	if !inventory::use_potions(g) || !m.grounded {
+		return;
+	}
+	let [x, y, z] = m.eye;
+	let mut near = 0;
+	for i in 0..2 {
+		let [a, h, b] = drop_at(g, i);
+		let d = (x - a).hypot(z - b);
+		if d > 1.35 || (y - h).abs() > 2. || g.get("mountain.taken") & (1 << i) != 0 {
+			continue;
+		}
+		let n = g.get(STOCK[i]);
+		if n < 3 && d < 0.8 {
+			g.set(STOCK[i], n + 1);
+			g.set("mountain.taken", g.get("mountain.taken") | 1 << i);
+			g.position(BOTTLES[i], [0., -120., 0.]);
+			set(g, "inventory.notice", i as i32 + 1);
+			g.set("inventory.ticks", 60);
+		} else {
+			near = i as i32 + if n >= 3 { 3 } else { 1 };
+		}
+	}
+	set(g, "inventory.near", near);
+}
+
+fn show_goat(g: &mut Game<'_>) {
+	let dead = g.get("goat.dead") == 1;
+	let solved = g.get("mountain.solved") == 1;
+	g.visible("mountain-goat", !dead);
+	g.visible("mountain-cloud", !solved && !dead);
+	g.visible("mountain-fallen", dead);
+	g.visible("mountain-blood", dead && solved);
+	if dead {
+		let x = g.get("goat.x") as f32 / 1000.;
+		let z = g.get("goat.z") as f32 / 1000.;
+		let y = path(x, z);
+		g.position("mountain-fallen", [x, y + 0.4, z]);
+		g.position("mountain-blood", [x, y + 0.04, z]);
+	}
+}
+
+fn set_goat(g: &mut Game<'_>, x: f32, z: f32) {
+	if (x - GOAT[0]).abs() > 2.7 || (z - GOAT[2]).abs() > 2.9 {
+		return;
+	}
+	let y = path(x, z);
+	if y == VOID {
+		return;
+	}
+	g.position("mountain-goat", [x, y, z]);
+	set(g, "goat.x", (x * 1000.) as i32);
+	set(g, "goat.z", (z * 1000.) as i32);
+}
+
+fn goat(g: &mut Game<'_>, m: &motor::Motion) {
+	if g.get("goat.dead") == 1 || g.get("mountain.solved") == 1 {
+		return;
+	}
+	let [x, _, z] = m.eye;
+	let [a, _, b] = g.local_position("mountain-goat").unwrap();
+	let d = (a - x).hypot(b - z).max(0.01);
+	if d > 14. {
+		return;
+	}
+	let u = (x - a) / d;
+	let v = (z - b) / d;
+	let mut hp = g.get("goat.hp");
+	let mut t = g.get("goat.charge");
+	if g.get("stream.hit") == 1 && g.get("stream.clock") % 6 == 0 {
+		hp -= 1;
+		g.set("goat.hp", hp);
+		if hp == 0 {
+			g.set("goat.dead", 1);
+			show_goat(g);
+			return;
+		}
+	}
+	let phase = g.get("mountain.tick") as f32 * 0.1;
+	g.position(
+		"mountain-cloud",
+		[
+			0.18 * phase.sin(),
+			0.9 + 0.07 * phase.cos(),
+			0.14 * phase.cos(),
+		],
+	);
+	g.tint(
+		"mountain-cloud",
+		[0.34, 0.07, 0.57, 0.1 + 0.9 * hp as f32 / 50.],
+	);
+	if g.get("mountain.attack") == 1
+		&& g.get("goat.aim") == 1
+		&& g.get("mountain.aim") == 0
+		&& g.pressed("cast")
+		&& !m.sprinting
+		&& !hands::reading(g)
+	{
+		let mana = g.get("player.mana");
+		if g.get("terra.cooldown") != 0 || mana < 20 {
+			set(g, "hud.reject", 15);
+			return;
+		}
+		g.set("player.mana", mana - 20);
+		set(g, "player.regen", -60);
+		g.set("terra.cooldown", 120);
+		set(g, "goat.charge", -60);
+		// Resolve a single short displacement per frame. An obstruction stops
+		// the push, while the full stagger timer continues.
+		set(g, "goat.dx", (-2500. * u) as i32);
+		set(g, "goat.dz", (-2500. * v) as i32);
+		return;
+	}
+	if t < -48 {
+		set_goat(
+			g,
+			a + g.get("goat.dx") as f32 / 10000.,
+			b + g.get("goat.dz") as f32 / 10000.,
+		);
+	}
+	if t == 0 {
+		if d > (if g.held("crouch") { 2.5 } else { 6. }) && g.get("stream.hit") == 0 {
+			return;
+		}
+		set(g, "goat.hit", 0);
+	}
+	if t == -1 {
+		t = 97;
+	}
+	if (1..=66).contains(&t) {
+		g.position(
+			"mountain-goat",
+			[a, path(a, b) + 0.13 * (phase * 2.).sin().abs(), b],
+		);
+	} else if (67..=96).contains(&t) {
+		if d < 1.32 && g.get("goat.hit") == 0 {
+			let armor = g.get("forest.defend") == 1 && g.get("player.mana") >= 15;
+			if armor {
+				g.set("player.mana", g.get("player.mana") - 15);
+				set(g, "player.regen", -60);
+			}
+			g.set(
+				"player.hp",
+				g.get("player.hp") - if armor { 10 } else { 25 },
+			);
+			g.set("goat.hit", 1);
+			g.set("player.invuln", 48);
+		} else if d > 0.85 {
+			set_goat(g, a + u * 0.1, b + v * 0.1);
+		}
+	} else if t > 145 {
+		set_goat(g, a + (GOAT[0] - a) * 0.08, b + (GOAT[2] - b) * 0.08);
+	}
+	set(g, "goat.charge", if t >= 216 { 0 } else { t + 1 });
+}
+
+fn opening(g: &mut Game<'_>, ticks: i32) {
+	let t = 1. - ticks as f32 / 420.;
+	let s = t * t * (3. - 2. * t);
+	g.position(
+		"walker",
+		if ticks == 0 {
+			[0., 1.695, 56.2]
+		} else {
+			[2. + 3.6 * s, 17. - 13.3 * s, -11. + 57. * s]
+		},
+	);
+	set(g, "mountain.intro", ticks);
+	if ticks == 0 || ticks == 420 {
+		g.visible(hands::HANDS, ticks == 0);
+		g.visible("chroma-marker", ticks == 0);
+	}
+}
+
+pub fn enter(g: &mut Game<'_>) -> Result<(), String> {
+	g.position("mountain-aim", [0., 0., -21.99]);
+	Ok(())
+}
+
+fn arrive(g: &mut Game<'_>) {
+	let first = g.get("mountain.visited") == 0;
+	let solved = g.get("mountain.solved") == 1;
+	for k in [
+		"forest.active",
+		"forest.defend",
+		"forest.reject",
+		"forest.intro",
+		"audio.distance",
+		"motor.x",
+		"motor.z",
+		"motor.vy",
+		"motor.stance",
+		"fps.pose",
+		"fps.left",
+		"fps.page",
+		"player.regen",
+		"player.invuln",
+		"chroma.sample",
+		"chroma.aim",
+		"chroma.lift",
+		"fx.shot",
+		"fx.phase",
+		"stream.active",
+		"stream.clock",
+		"stream.hit",
+		"stream.splash",
+		"hud.movement",
+		"mountain.aim",
+		"mountain.tick",
+		"mountain.moving",
+		"mountain.preview",
+		"mountain.ghost",
+		"mountain.invalid",
+		"mountain.group",
+		"mountain.exit",
+		"mountain.intro",
+		"terra.cooldown",
+		"goat.hit",
+		"goat.charge",
+		"goat.aim",
+	] {
+		set(g, k, 0);
+	}
+	inventory::clear_feedback(g);
+	for k in [
+		"forest.solved",
+		"forest.visited",
+		"chroma_unlocked",
+		"valley_solved",
+		"textura_unlocked",
+		"mountain.active",
+		"mountain.visited",
+		"mountain.direction",
+	] {
+		set(g, k, 1);
+	}
+	if !solved {
+		set(g, "player.hp", 100);
+		set(g, "player.mana", 100);
+		set(g, "goat.hp", 50);
+		set(g, "goat.dead", 0);
+		set_goat(g, GOAT[0], GOAT[2]);
+		if !first {
+			let bag = g.get("mountain.bag");
+			set(g, STOCK[0], bag & 3);
+			set(g, STOCK[1], (bag >> 2) & 3);
+			set(g, "mountain.taken", bag >> 4);
+		}
+	}
+	set(g, "terra_unlocked", solved as i32);
+	set(g, "mountain.attack", solved as i32);
+	for group in 0..3 {
+		reset(g, group);
+	}
+	for i in 0..14 {
+		g.visible(&ghost(i), false);
+	}
+	g.visible("mountain-terra", !solved);
+	g.visible("mountain-detail", solved);
+	g.visible("mountain-gate", !solved);
+	g.visible("mountain-ear", g.get("mountain.ear") == 0);
+	show_goat(g);
+	for i in 0..2 {
+		g.position(
+			BOTTLES[i],
+			if g.get("mountain.taken") & (1 << i) != 0 {
+				[0., -120., 0.]
+			} else {
+				drop_at(g, i)
+			},
+		);
+	}
+	opening(
+		g,
+		if first && !g.held("reduce_motion") {
+			420
+		} else {
+			0
+		},
+	);
+	checkpoint(g);
+}
+
+fn recover(g: &mut Game<'_>, x: f32, z: f32) {
+	let sx = g.get("mountain.safe_x") as f32 / 1000.;
+	let sz = g.get("mountain.safe_z") as f32 / 1000.;
+	let h = path(sx, sz);
+	g.position(
+		"walker",
+		if h == VOID {
+			[0., 1.695, 56.2]
+		} else {
+			[sx, h + 1.64, sz]
+		},
+	);
+	set(g, "motor.stance", 0);
+	set(g, "motor.vy", 0);
+	if g.get("mountain.solved") == 0 {
+		for (group, &(a, b)) in SPANS.iter().enumerate() {
+			if (z - COLUMNS[a][1]).abs() < 6.
+				&& x > COLUMNS[a][0] - 5.
+				&& x < COLUMNS[b - 1][0] + 5.
+			{
+				set(g, "mountain.moving", 0);
+				reset(g, group);
+				break;
+			}
+		}
+	}
+}
+fn interact(g: &mut Game<'_>, m: &motor::Motion) {
+	let [x, _, z] = m.eye;
+	let near = |[a, _, b]: [f32; 3]| (x - a).hypot(z - b);
+	let ready = !m.sprinting && !hands::reading(g) && m.grounded;
+	let stone = RESET.iter().position(|&p| near(p) < 1.75);
+	let prompt = if !ready {
+		0
+	} else if g.get("terra_unlocked") == 0 && near(TERRA) < 2.65 {
+		4
+	} else if stone.is_some() && g.get("mountain.solved") == 0 && bank(g, x, z).is_none() {
+		5
+	} else if near(EAR) < 1.65 && g.get("mountain.ear") == 0 {
+		6
+	} else {
+		0
+	};
+	set(g, "hud.interact", prompt);
+	if prompt != 0 && g.pressed("interact") {
+		match prompt {
+			4 => {
+				g.set("terra_unlocked", 1);
+				g.visible("mountain-terra", false);
+				set(g, "mountain.attack", 1);
+			}
+			5 => {
+				set(g, "mountain.moving", 0);
+				reset(g, stone.unwrap() / 2);
+			}
+			_ => {
+				g.set("mountain.ear", 1);
+				g.visible("mountain-ear", false);
+			}
+		}
+		set(g, "hud.interact", 0);
+	}
+	if !hands::reading(g) && g.get("terra_unlocked") == 1 {
+		if g.pressed("skip_intro") {
+			set(g, "mountain.attack", 1 - g.get("mountain.attack"));
+		}
+		if g.pressed("terra_up") {
+			set(g, "mountain.direction", 1);
+		}
+		if g.pressed("terra_down") {
+			set(g, "mountain.direction", -1);
+		}
+	}
+	let defend = !m.sprinting && !hands::reading(g) && g.held("defend");
+	set(g, "forest.defend", defend as i32);
+	let style = g.get("mountain.attack") + 2 * (defend as i32);
+	if g.get("mountain.style") != style {
+		g.tint(
+			"chroma-marker",
+			if defend {
+				[0.26, 1., 0.54, 1.]
+			} else if style == 1 {
+				[1., 0.5, 0.11, 1.]
+			} else {
+				[1.; 4]
+			},
+		);
+		set(g, "mountain.style", style);
+	}
+}
+pub fn step(g: &mut Game<'_>) -> Result<(), String> {
+	if g.local_position("mountain-aim")
+		.ok_or("Missing Terra probe")?[2]
+		> -21.995
+	{
+		g.position("mountain-aim", [0., 0., -22.]);
+		arrive(g);
+		return Ok(());
+	}
+	let intro = g.get("mountain.intro");
+	if intro > 0 {
+		opening(
+			g,
+			if g.pressed("skip_intro") {
+				0
+			} else {
+				intro - 1
+			},
+		);
+		return Ok(());
+	}
+	set(g, "mountain.tick", 1 + g.get("mountain.tick") % 36000);
+	let m = motor::update(g)?;
+	let [x, y, z] = m.eye;
+	let floor = surface(g, x, z);
+	if floor == VOID && y < g.get("mountain.safe_y") as f32 / 1000. - 1.7 {
+		recover(g, x, z);
+		return Ok(());
+	}
+	if m.grounded && bank(g, x, z).is_none() && floor != VOID {
+		set(g, "mountain.safe_x", (x * 1000.) as i32);
+		set(g, "mountain.safe_z", (z * 1000.) as i32);
+		set(g, "mountain.safe_y", (floor * 1000.) as i32);
+	}
+	for k in ["player.invuln", "terra.cooldown"] {
+		if g.get(k) > 0 {
+			g.set(k, g.get(k) - 1);
+		}
+	}
+	interact(g, &m);
+	hands::update(g, &m);
+	paint_fx::update(g);
+	resources(g, &m);
+	let solved = step_span(g);
+	preview(g, &m);
+	goat(g, &m);
+	if g.get("player.hp") <= 0 {
+		g.travel(crate::MOUNTAIN_RETRY);
+	} else if solved {
+		checkpoint(g);
+	}
+	if g.get("mountain.solved") == 1 && m.grounded && (x - GATE[0]).abs() < 2. && z < GATE[2] - 0.45
+	{
+		set(g, "mountain.exit", 1);
+	}
+	Ok(())
+}

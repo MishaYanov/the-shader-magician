@@ -22,6 +22,7 @@ mod playtrace;
 mod portable_playtest;
 mod project_checkpoint;
 mod project_sound;
+mod movement_audio;
 mod scene_documents;
 mod scene_prefetch;
 mod scene_rendering;
@@ -137,6 +138,7 @@ struct GameApp {
     feedback_audio: feedback_audio::FeedbackAudio,
     feedback_captions: feedback_captions::FeedbackCaptions,
     project_sound: project_sound::ProjectSound,
+    movement_audio: movement_audio::MovementAudio,
     scene_audio: runtime::scene_audio::NativeSceneAudio,
     scene_load_timing: Option<SceneLoadTiming>,
     scene_prefetch: Option<scene_prefetch::PlayerPrefetch>,
@@ -714,7 +716,7 @@ impl GameApp {
             timing.cpu_ready();
             timing.gpu_started();
         }
-        let renderer = WindowRenderer::new(Arc::clone(&window), size.width, size.height).inspect_err(|_error| {
+        let renderer = WindowRenderer::new_editor(Arc::clone(&window), size.width, size.height).inspect_err(|_error| {
 			#[cfg(windows)]
 			if self.standalone_runtime && !self.smoke_test && self.portable_playtest.is_none() && self.play_trace.is_none() {
 				use windows_sys::Win32::UI::WindowsAndMessaging::{MessageBoxW, MB_ICONERROR, MB_OK};
@@ -1149,6 +1151,10 @@ impl ApplicationHandler for GameApp {
                 }
                 self.request_input_frame();
             }
+            WindowEvent::MouseWheel { delta, .. } if self.chapter_scroll(match delta {
+                MouseScrollDelta::LineDelta(_, y) => f64::from(y),
+                MouseScrollDelta::PixelDelta(p) => p.y,
+            }) => {}
             WindowEvent::MouseWheel { delta, .. } if self.game_camera_capture.is_some() => {
                 if self
                     .window

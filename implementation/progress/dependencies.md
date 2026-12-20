@@ -67,6 +67,10 @@ Next, the engine owner will report the supported integration route, repeatable b
 
 **Audio and tools** · Held sounds stop correctly and ambience follows world state. [Acceptance checks](../engine/i-audio-lifecycle.md#acceptance-checks)
 
+#### 2026-12-19 · Game movement audio API gap
+
+The native game host can submit public CommittedAudioOnset values to the scene audio mixer. The game-wide WASM Game SDK offers no matching audio-onset command. A minimal case is the existing motor contact in assets/gameplay/movement_audio.rs, which records a surface only after accepted movement. To support Editor Play parity, expose an optional project-owned, validated audio cue trigger using the existing scene Audio Source and voice lifecycle. Test the same source in Editor Play and Player, including removal on scene transition. The game's current native adapter is evidenced in [M2](M2.md#work-log). No engine work was performed for this game integration.
+
 ### J
 
 **QA and release engineering** · The same game works in Play and a clean standalone export. [Acceptance checks](../engine/j-host-parity.md#acceptance-checks)

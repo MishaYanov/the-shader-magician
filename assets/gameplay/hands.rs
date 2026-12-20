@@ -67,7 +67,11 @@ fn paint(g: &mut Game<'_>, hit: i32) {
 }
 
 pub fn update(g: &mut Game<'_>, m: &Motion) {
-	let hit = if g.scene() == crate::FOREST {
+	let mountain = g.scene() == crate::MOUNTAINS;
+	let terra = mountain && g.get("mountain.attack") == 1;
+	let hit = if mountain {
+		crate::mountains::target(g)
+	} else if g.scene() == crate::FOREST {
 		crate::forgotten::target(g)
 	} else {
 		target(g, m)
@@ -93,7 +97,7 @@ pub fn update(g: &mut Game<'_>, m: &Motion) {
 		&& (g.get("chroma_unlocked") == 0
 			|| m.sprinting
 			|| (cue == 2 && g.get("chroma.sample") == 0)
-			|| (cue != 1 && cue != 2 && g.get("player.mana") <= 0))
+			|| (!terra && cue != 1 && cue != 2 && g.get("player.mana") <= 0))
 	{
 		g.set("hud.reject", 14);
 	}
@@ -125,7 +129,9 @@ pub fn update(g: &mut Game<'_>, m: &Motion) {
 		crate::paint_fx::fire(g, hit);
 		paint(g, hit);
 		(11, 42)
-	} else if !m.sprinting && crate::stream::channel(g, hit) {
+	} else if terra && !m.sprinting && g.pressed("cast") {
+		(11, 14)
+	} else if !terra && !m.sprinting && crate::stream::channel(g, hit) {
 		(14, 0)
 	} else if !m.grounded {
 		(

@@ -120,7 +120,9 @@ pub(super) fn draw(
         return;
     };
     let get = |k: &str| progress.values().get(k).copied().unwrap_or(0);
-    if get("forest.intro") > 0 && get("forest.active") == 1 {
+    if get("mountain.intro") > 0 && get("mountain.active") == 1
+        || get("forest.intro") > 0 && get("forest.active") == 1
+    {
         tutorial::draw(c, 9, if large { 1.4 } else { 1. });
         return;
     }
@@ -135,7 +137,31 @@ pub(super) fn draw(
         return;
     }
     let scale = if large { 1.4 } else { 1. };
-    let prompt = if get("forest.active") == 1 {
+    let mountain = get("mountain.active") == 1;
+    let label = if get("chapter.end") == 1 || get("mountain.exit") == 1 {
+        "CHAPTER COMPLETE   ESC MENU"
+    } else if mountain && get("mountain.preview") == 1 {
+        if get("mountain.invalid") == 1 {
+            "LIMIT REACHED"
+        } else if get("mountain.direction") == 1 {
+            "RAISE"
+        } else {
+            "LOWER"
+        }
+    } else {
+        ""
+    };
+    if !label.is_empty() {
+        let w = (label.len() as f32 * 12. + 24.) * scale;
+        c.rect([640. - w * 0.5, 440. - 16. * scale, w, 32. * scale], INK);
+        inventory::text(c, Vec2::new(640., 440.), label, GOLD, scale);
+    }
+    let prompt = if mountain {
+        match get("hud.interact") {
+            v @ 4..=6 => v + 6,
+            _ => 0,
+        }
+    } else if get("forest.active") == 1 {
         match get("hud.interact") {
             1 => 6,
             2 => 7,

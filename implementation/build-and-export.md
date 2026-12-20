@@ -103,6 +103,17 @@ if ($sourceRun.state_hash -cne $exportRun.state_hash -or
     $sourceRun.fixed_steps -ne $exportRun.fixed_steps) { throw 'Export differs from source.' }
 ```
 
+### Select chapters for a test build
+
+Use a fresh output parent for each export. Run the normal export command without a filter for the campaign. These examples preview the campaign and build only Hollow Mountains.
+
+```powershell
+python -B tools/export_forestwalk.py $compiler $exportParent --dry-run
+python -B tools/export_forestwalk.py $compiler $exportParent --levels mountains --start mountains
+```
+
+Choose one or more of `valley`, `forest` and `mountains` after `--levels`. Start defaults to the earliest included map. Each test package keeps its title screens and the selected retry scenes, filters assets and LOD chains, and receives a fresh save ID. The source project stays intact. A missing next chapter ends the playable route. Use adjacent chapters to test road transitions. The stable `--release` profile requires all chapters and a Valley start.
+
 ## Package verification
 
 Compress the project folder, extract to a fresh sibling directory and compare every file by relative path and SHA-256. Save the archive digest with the candidate record. If packaging drops a file, resolve the discrepancy before testing the archive.

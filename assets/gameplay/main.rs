@@ -3,7 +3,12 @@
 //! linear colors after the tutorial grants Chroma at the painting.
 use engine_script_sdk::{Game, Gameplay, export_gameplay};
 mod bindings;
+mod chapters;
 mod combat;
+mod mountain_map;
+mod mountains;
+const MOUNTAINS: &str = "35b6c41b-38cb-4889-90e8-6da264305faa";
+const MOUNTAIN_RETRY: &str = "84d34713-5b2d-4465-a340-939c6c761687";
 mod forest_map;
 mod forest_map2;
 mod forgotten;
@@ -14,6 +19,7 @@ mod garden;
 mod hands;
 mod inventory;
 mod motor;
+mod movement_audio;
 mod paint_fx;
 mod stream;
 mod tutorial;
@@ -145,6 +151,9 @@ struct Magician;
 
 impl Gameplay for Magician {
 	fn enter(g: &mut Game<'_>) -> Result<(), String> {
+		if g.scene() == MOUNTAINS {
+			return mountains::enter(g);
+		}
 		if g.scene() == FOREST {
 			return forgotten::enter(g);
 		}
@@ -177,12 +186,22 @@ impl Gameplay for Magician {
 	}
 
 	fn update(g: &mut Game<'_>) -> Result<(), String> {
+		if g.scene() == MOUNTAIN_RETRY {
+			g.travel(MOUNTAINS);
+			return Ok(());
+		}
+		if g.scene() == MOUNTAINS {
+			if !passage::atlas(g) {
+				mountains::step(g)?;
+			}
+			return Ok(());
+		}
 		if g.scene() == FOREST_RETRY {
 			g.travel(FOREST);
 			return Ok(());
 		}
 		if g.scene() == FOREST {
-			if !passage::atlas(g) {
+			if !passage::forest_exit(g)? {
 				forgotten::step(g)?;
 			}
 			return Ok(());
@@ -220,6 +239,7 @@ impl Gameplay for Magician {
 					"stream.hit",
 					"stream.splash",
 					"deer.contact",
+					"audio.distance",
 					"motor.x",
 					"motor.z",
 					"motor.stance",
@@ -280,7 +300,7 @@ impl Gameplay for Magician {
 				}
 			}
 		}
-		if old >= END && passage::north(g)? {
+		if old >= 22. && passage::north(g)? {
 			return Ok(());
 		}
 		if old < END {

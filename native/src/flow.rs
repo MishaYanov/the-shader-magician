@@ -14,6 +14,8 @@ struct Config {
     vegetation: BTreeMap<String, [u16; 2]>,
     title: String,
     new_game: SceneId,
+    valley: Option<SceneId>,
+    mountains: Option<SceneId>,
     forest: Option<SceneId>,
     levels: BTreeMap<String, String>,
     #[serde(default)]
@@ -46,6 +48,7 @@ pub(crate) struct Journey {
     closing_book: bool,
     atlas_cursor: bool,
     atlas_click: bool,
+    pub(super) wheel: Option<Key>,
 }
 
 impl Journey {
@@ -86,13 +89,19 @@ impl Journey {
     // with the same committed resources, even after a Valley detour.
     fn continue_from(&self, save: &Checkpoint) -> Result<Checkpoint, String> {
         let cfg = self.config.as_ref().ok_or("No journey")?;
-        if save.scene() == &cfg.new_game
-            && let Some(forest) = &cfg.forest
-        {
-            let progress = save.clone().into_progress();
-            if progress.values().get("forest.visited") == Some(&1) {
+        let progress = save.clone().into_progress();
+        for (scene, visited) in [
+            (&cfg.mountains, "mountain.visited"),
+            (&cfg.forest, "forest.visited"),
+        ] {
+            if let Some(id) = scene
+                && progress.values().get(visited) == Some(&1)
+            {
+                if id == save.scene() {
+                    break;
+                }
                 let entry = serde_json::json!({
-                    "version": 1, "scene": forest.as_str(), "values": progress.values()
+                    "version": 1, "scene": id.as_str(), "values": progress.values()
                 });
                 return Checkpoint::decode(entry.to_string().as_bytes(), 1);
             }
@@ -140,10 +149,13 @@ impl GameApp {
         if !cfg.levels.contains_key(cfg.new_game.as_str()) || cfg.title.trim().is_empty() {
             return Err("Missing journey title or starting destination".into());
         }
-        if let Some(id) = cfg.forest.as_ref()
-            && (id == &cfg.new_game || !cfg.levels.contains_key(id.as_str()))
+        for id in [&cfg.valley, &cfg.forest, &cfg.mountains]
+            .into_iter()
+            .flatten()
         {
-            return Err("Missing or invalid Forest journey destination".into());
+            if !cfg.levels.contains_key(id.as_str()) {
+                return Err("Missing chapter destination".into());
+            }
         }
         if let Some(id) = cfg.restored_title.as_ref() {
             project.scene_path(id)?;
@@ -249,6 +261,7 @@ impl GameApp {
         self.clear_game_controls();
         self.set_mouse_capture(false);
         self.input.reset();
+        self.flow.wheel = None;
         self.flow.closing_book = false;
         self.flow.atlas_cursor = false;
         self.flow.atlas_click = false;
@@ -366,6 +379,35 @@ impl GameApp {
         }
     }
 
+    pub(super) fn chapter_scroll(&mut self, delta: f64) -> bool {
+        if delta == 0. || self.flow.modal() || !self.flow.enabled() {
+            return false;
+        }
+        let Some(p) = self.editor.play_progress::<Progress>() else {
+            return false;
+        };
+        if !self.flow.atlas_cursor
+            && (p.values().get("mountain.active") != Some(&1)
+                || p.values().get("terra_unlocked") != Some(&1))
+        {
+            return false;
+        }
+        let key = if delta > 0. {
+            Key::ArrowUp
+        } else {
+            Key::ArrowDown
+        };
+        if self.flow.wheel.is_none() && !self.input.is_held(key) {
+            self.flow.wheel = Some(key);
+            self.input.press(key);
+            if let Err(error) = self.submit_play_controls() {
+                tracing::warn!(%error,"Scroll input rejected");
+            }
+            self.request_input_frame();
+        }
+        true
+    }
+
     pub(super) fn atlas_pointer(
         &mut self,
         state: ElementState,
@@ -383,13 +425,9 @@ impl GameApp {
                 self.flow.atlas_click = false;
             }
         } else if let Some(p) = self.editor.play_progress::<Progress>()
-            && p.values().get("forest.solved") == Some(&1)
+            && p.values().get("atlas.target").is_some_and(|v| *v > 0)
             && let Some(pos) = self.journey_ui.coords(self.cursor_position)
-            && crate::journey_hud::travel_hit(
-                pos,
-                self.journey_ui.settings.large,
-                p.values().get("forest.active") == Some(&1),
-            )
+            && crate::journey_hud::travel_hit(pos, self.journey_ui.settings.large)
         {
             self.flow.atlas_click = true;
             self.input.press(Key::Enter);
@@ -473,6 +511,18 @@ impl GameApp {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn continue_prefers_included_mountain_entrance() {
+        let flow = Journey {
+            config: Some(serde_json::from_str(r#"{"title":"A","new_game":"forest","forest":"forest","mountains":"ridge","levels":{"forest":"Forest","ridge":"Mountains"}}"#).unwrap()),
+            ..Default::default()
+        };
+        let save=Checkpoint::decode(br#"{"version":1,"scene":"forest","values":{"forest.visited":1,"mountain.visited":1,"bag":2}}"#,1).unwrap();
+        let next = flow.continue_from(&save).unwrap();
+        assert_eq!(next.scene().as_str(), "ridge");
+        assert_eq!(next.into_progress().values(), save.into_progress().values());
+    }
 
     #[test]
     fn continue_from_valley_detour_preserves_visit_save() {

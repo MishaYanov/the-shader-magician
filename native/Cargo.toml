@@ -9,6 +9,7 @@ edition = "2024"
 ab_glyph = "0.2.32"
 bridge = { path = "../../Coding/Game Engine/crates/bridge" }
 compiler = { path = "../../Coding/Game Engine/compiler" }
+engine-core = { path = "../../Coding/Game Engine/crates/engine-core" }
 engine-gameplay-catalog = { package = "gameplay-catalog", path = "../../Coding/Game Engine/crates/gameplay-catalog" }
 engine-logger = { path = "../../Coding/Game Engine/crates/logger" }
 runtime = { path = "../../Coding/Game Engine/crates/runtime" }

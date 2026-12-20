@@ -23,6 +23,7 @@ pub fn channel(g: &mut Game<'_>, hit: i32) -> bool {
 	let ready = g.get("chroma_unlocked") == 1
 		&& mana > 0
 		&& (g.scene() == crate::FOREST
+			|| g.scene() == crate::MOUNTAINS
 			|| g.get("valley_solved") == 0
 			|| g.local_position(crate::WAVE).unwrap()[0] >= 40.);
 	if !ready
@@ -42,7 +43,10 @@ pub fn channel(g: &mut Game<'_>, hit: i32) -> bool {
 	flag(
 		g,
 		"stream.hit",
-		(hit == 6 && (g.scene() == crate::FOREST || g.get("deer.dead") == 0)) as i32,
+		(hit == 6
+			&& (g.scene() == crate::FOREST
+				|| g.scene() == crate::MOUNTAINS
+				|| g.get("deer.dead") == 0)) as i32,
 	);
 	true
 }
@@ -119,7 +123,9 @@ pub fn draw(g: &mut Game<'_>) {
 	}
 	if g.get("stream.hit") == 1 {
 		let [dx, _, dz] = g
-			.local_position(if g.scene() == crate::FOREST {
+			.local_position(if g.scene() == crate::MOUNTAINS {
+				"mountain-goat"
+			} else if g.scene() == crate::FOREST {
 				"forest-horse"
 			} else {
 				DEER

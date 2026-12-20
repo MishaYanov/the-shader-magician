@@ -22,7 +22,7 @@ def play(engine,pkg,tmp,mode):
         actions+=hold(435) if mode=='book' else hold(5)+hold(2,'KeyE')+hold(12)
         actions+=hold(2,'KeyF')+hold(10)
         if mode=='book':actions+=hold(2,'KeyQ')+hold(50)
-        if mode in ('route','solve','return','roundtrip','journey'):
+        if mode in ('pass','route','solve','return','roundtrip','journey'):
             x,z,yaw=-4.5,39.35,0.
             for a,b in [
                 (-3.25,38),(-3.25,34),(-2.5,31.7),(.8,27.3),(1.52,24.6),(1.1,21.3),(-.2,19.4),
@@ -44,6 +44,8 @@ def play(engine,pkg,tmp,mode):
                 actions+=turn(.54)+hold(12,'MouseRight')
             if mode!='route':
                 actions+=hold(2,"MouseRight","KeyF")+hold(110)
+            if mode=='pass':
+                actions+=hold(55,'KeyD')+hold(139,'KeyW')+hold(55,'KeyA')+hold(98,'KeyW')+hold(20)
             atlas=hold(2,"KeyQ")+hold(50)+hold(2,"KeyA")+hold(55)+hold(2,"Enter")+hold(90)
             if mode in ('return','roundtrip','journey'):actions+=atlas
             if mode in ('roundtrip','journey'):actions+=atlas
@@ -56,6 +58,9 @@ def play(engine,pkg,tmp,mode):
     print(mode,r['camera_runtime']['pose'],{k:v for k,v in values.items() if v and k.startswith(('forest','textura','valley','fps','hud','player','horse','chroma_unlocked'))},flush=True)
     print(r['play_scene_id'],flush=True)
     x,_,z=r['camera_runtime']['pose']['position']
+    if mode=='pass':
+        assert r['play_scene_id']==cfg['mountains'] and values['mountain.active']==1 and values['forest.solved']==1
+        return
     forest=cfg['forest']
     assert r['play_scene_id']==(cfg['new_game'] if mode in ('locked','return') else forest)
     if mode=='locked':

@@ -3,7 +3,8 @@
   "new_game": "646b333c-b1c7-5c5b-a6ea-c4e0c7519c12",
   "levels": {
     "646b333c-b1c7-5c5b-a6ea-c4e0c7519c12": "Colorless Valley",
-    "94e5f738-3bba-4e53-97c4-9245c135e403": "Forgotten Forest"
+    "94e5f738-3bba-4e53-97c4-9245c135e403": "Forgotten Forest",
+    "35b6c41b-38cb-4889-90e8-6da264305faa": "Hollow Mountains"
   },
   "hud": true,
   "restored_title": "cb526c26-ce89-4de4-9f49-6fd905b8c469",
@@ -46,5 +47,7 @@
       14
     ]
   },
-  "forest": "94e5f738-3bba-4e53-97c4-9245c135e403"
+  "forest": "94e5f738-3bba-4e53-97c4-9245c135e403",
+  "valley": "646b333c-b1c7-5c5b-a6ea-c4e0c7519c12",
+  "mountains": "35b6c41b-38cb-4889-90e8-6da264305faa"
 }

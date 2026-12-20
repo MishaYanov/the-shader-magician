@@ -12,6 +12,9 @@ pub(super) fn draw(c: &mut ScreenCanvas, cue: i32, s: f32) {
         7 => (&["F"], "CONFIRM CARVING"),
         8 => (&["F"], "TAKE WHISTLE"),
         9 => (&["E"], "SKIP"),
+        10 => (&["F"], "TAKE TERRA"),
+        11 => (&["F"], "RESET CROSSING"),
+        12 => (&["F"], "TAKE STONE EAR"),
         _ => return,
     };
     let width = |key: &str| 18. + 12. * key.len() as f32;

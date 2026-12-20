@@ -5,28 +5,27 @@ fn button(x: f32, s: f32) -> [f32; 4] {
     [640. + (x - 47.) * s, 360. + 26. * s, 94. * s, 26. * s]
 }
 
-pub(crate) fn travel_hit(pos: [f32; 2], large: bool, forest: bool) -> bool {
-    let [x, y, w, h] = button(
-        if forest { -100. } else { 100. },
-        if large { 1.25 } else { 1. },
-    );
+pub(crate) fn travel_hit(pos: [f32; 2], large: bool) -> bool {
+    let [x, y, w, h] = button(0., if large { 1.25 } else { 1. });
     (x..x + w).contains(&pos[0]) && (y..y + h).contains(&pos[1])
 }
 
 pub(super) fn spread(c: &mut ScreenCanvas, large: bool, get: impl Fn(&str) -> i32) {
     let s = if large { 1.25 } else { 1. };
     let forest = get("forest.active") == 1;
-    let restored = get("forest.solved") == 1;
+    let target = get("atlas.target");
     let page = get("fps.page");
     let at = |x: f32, y: f32| Vec2::new(640. + x * s, 360. + y * s);
     let (title, footer) = match page {
+        0 if get("terra_unlocked") == 1 && get("mountain.active") == 1 => {
+            ("TERRA", "E SWITCH   WHEEL RAISE / LOWER   LMB CAST")
+        }
         0 if get("textura_unlocked") == 1 => ("TEXTURA", "HOLD RMB TO READ THE GRAIN"),
         0 => ("CHROMA", "SAMPLE AND PAINT"),
         1 => ("TRACINGS", "FORGOTTEN FOREST"),
         2 => ("POTIONS", "1 HEALTH     2 MANA"),
-        3 if !restored => ("ATLAS", "RESTORE THIS PLACE TO TRAVEL"),
-        3 if forest => ("ATLAS", "ENTER   TRAVEL TO COLORLESS VALLEY"),
-        3 => ("ATLAS", "ENTER   RESUME IN FORGOTTEN FOREST"),
+        3 if target == 0 => ("ATLAS", "NO ROUTE AVAILABLE"),
+        3 => ("ATLAS", "UP / DOWN   SELECT     ENTER   TRAVEL"),
         _ => return,
     };
     for (y, label, color) in [
@@ -38,7 +37,11 @@ pub(super) fn spread(c: &mut ScreenCanvas, large: bool, get: impl Fn(&str) -> i3
         c.rect([640. - w / 2., at(0., y).y - 15. * s, w, 30. * s], INK);
         text(c, at(0., y), label, color, s);
     }
-    if page == 0 && get("textura_unlocked") == 1 {
+    if page == 0 && get("terra_unlocked") == 1 && get("mountain.active") == 1 {
+        c.rect([640. - 180. * s, 360. - 42. * s, 360. * s, 84. * s], INK);
+        text(c, at(0., -14.), "I LIFTED ONE STONE.", WHITE, s);
+        text(c, at(0., 14.), "ITS NEIGHBOURS FOLLOWED.", GOLD, s);
+    } else if page == 0 && get("textura_unlocked") == 1 {
         let center = at(96., 0.);
         c.rect(
             [center.x - 88. * s, center.y - 66. * s, 176. * s, 132. * s],
@@ -115,42 +118,18 @@ pub(super) fn spread(c: &mut ScreenCanvas, large: bool, get: impl Fn(&str) -> i3
     } else if page == 3 {
         let p = at(0., 0.);
         c.rect([p.x - 205. * s, p.y - 62. * s, 410. * s, 124. * s], INK);
-        for (x, label, here) in [(-100., "VALLEY", !forest), (100., "FOREST", forest)] {
-            let color = if here { WHITE } else { GOLD };
-            text(c, at(x, 12.), label, color, s);
-            if !here && restored {
-                let [l, t, w, h] = button(x, s);
-                c.rect([l, t, w, h], GOLD);
-                c.rect([l + 2., t + 2., w - 4., h - 4.], INK);
-            }
-            text(
-                c,
-                at(x, 39.),
-                if here {
-                    "HERE"
-                } else if restored {
-                    "TRAVEL"
-                } else {
-                    "LOCKED"
-                },
-                color,
-                s * 0.78,
-            );
-            let top = at(x, -47.);
-            for sign in [-1., 1.] {
-                let edge = at(x + sign * 18., -22.);
-                line(c, top, edge, 3. * s, color);
-                if x < 0. {
-                    line(c, edge, at(x + sign * 18., -10.), 3. * s, color);
-                } else {
-                    line(c, edge, at(x, -22.), 3. * s, color);
-                    line(c, at(x, -22.), at(x, -9.), 3. * s, color);
-                }
-            }
-        }
-        for j in -4..=4 {
-            let x = j as f32 * 10.;
-            line(c, at(x, -16.), at(x + 4., -16.), 2. * s, GOLD);
+        let label = match target {
+            1 => "COLORLESS VALLEY",
+            2 => "FORGOTTEN FOREST",
+            3 => "HOLLOW MOUNTAINS",
+            _ => "LOCKED",
+        };
+        text(c, at(0., -12.), label, GOLD, s);
+        if target != 0 {
+            let [l, t, w, h] = button(0., s);
+            c.rect([l, t, w, h], GOLD);
+            c.rect([l + 2., t + 2., w - 4., h - 4.], INK);
+            text(c, at(0., 39.), "TRAVEL", WHITE, s * 0.78);
         }
     }
 }
@@ -159,15 +138,12 @@ pub(super) fn spread(c: &mut ScreenCanvas, large: bool, get: impl Fn(&str) -> i3
 mod tests {
     use super::*;
     #[test]
-    fn only_the_other_destination_accepts_a_click() {
+    fn travel_hit_matches_button() {
         for large in [false, true] {
             let s = if large { 1.25 } else { 1. };
-            for forest in [false, true] {
-                let x = if forest { -100. } else { 100. };
-                assert!(travel_hit([640. + x * s, 360. + 39. * s], large, forest));
-                assert!(!travel_hit([640. - x * s, 360. + 39. * s], large, forest));
-                assert!(!travel_hit([640. + x * s, 360.], large, forest));
-            }
+            assert!(travel_hit([640., 360. + 39. * s], large));
+            assert!(!travel_hit([640. + 100. * s, 360. + 39. * s], large));
+            assert!(!travel_hit([640., 360.], large));
         }
     }
 }

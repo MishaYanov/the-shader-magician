@@ -29,6 +29,14 @@
     {
       "id": "e5723174-c094-448b-910f-6b5a9ee7de2e",
       "asset_path": "scenes/forest-retry.json"
+    },
+    {
+      "id": "35b6c41b-38cb-4889-90e8-6da264305faa",
+      "asset_path": "scenes/hollow-mountains.json"
+    },
+    {
+      "id": "84d34713-5b2d-4465-a340-939c6c761687",
+      "asset_path": "scenes/mountain-retry.json"
     }
   ],
   "startup_scene_id": "78aee571-0b86-4963-b969-450ab0307b69",
@@ -128,7 +136,61 @@
       "forest-blood",
       "forest-cloud",
       "forest-hp",
-      "forest-mana"
+      "forest-mana",
+      "forest-pass",
+      "mountain-column-0",
+      "mountain-target-0",
+      "mountain-ghost-0",
+      "mountain-column-1",
+      "mountain-target-1",
+      "mountain-ghost-1",
+      "mountain-column-2",
+      "mountain-target-2",
+      "mountain-ghost-2",
+      "mountain-column-3",
+      "mountain-target-3",
+      "mountain-ghost-3",
+      "mountain-column-4",
+      "mountain-target-4",
+      "mountain-ghost-4",
+      "mountain-column-5",
+      "mountain-target-5",
+      "mountain-ghost-5",
+      "mountain-column-6",
+      "mountain-target-6",
+      "mountain-ghost-6",
+      "mountain-column-7",
+      "mountain-target-7",
+      "mountain-ghost-7",
+      "mountain-column-8",
+      "mountain-target-8",
+      "mountain-ghost-8",
+      "mountain-column-9",
+      "mountain-target-9",
+      "mountain-ghost-9",
+      "mountain-column-10",
+      "mountain-target-10",
+      "mountain-ghost-10",
+      "mountain-column-11",
+      "mountain-target-11",
+      "mountain-ghost-11",
+      "mountain-column-12",
+      "mountain-target-12",
+      "mountain-ghost-12",
+      "mountain-column-13",
+      "mountain-target-13",
+      "mountain-ghost-13",
+      "mountain-gate",
+      "mountain-goat",
+      "mountain-fallen",
+      "mountain-terra",
+      "mountain-detail",
+      "mountain-ear",
+      "mountain-cloud",
+      "mountain-blood",
+      "mountain-hp",
+      "mountain-mana",
+      "mountain-aim"
     ],
     "save_id": "shader_magician",
     "save_version": 1,
@@ -146,7 +208,9 @@
       "drink_mana",
       "defend",
       "atlas_confirm",
-      "skip_intro"
+      "skip_intro",
+      "terra_up",
+      "terra_down"
     ]
   },
   "input_profile": {
@@ -213,6 +277,14 @@
       {
         "id": "skip_intro",
         "key": "e"
+      },
+      {
+        "id": "terra_up",
+        "key": "arrow_up"
+      },
+      {
+        "id": "terra_down",
+        "key": "arrow_down"
       }
     ],
     "mouse_actions": [

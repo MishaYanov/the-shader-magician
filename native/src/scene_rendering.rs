@@ -1,5 +1,6 @@
 pub(super) mod foliage;
 mod motion;
+mod impact;
 
 use super::*;
 use renderer::ui::{ScreenOverlay, ScreenOverlayLayout};
@@ -243,6 +244,9 @@ impl GameApp {
                 self.journey_ui.settings.low_graphics,
             ));
         }
+        let stream = self.editor
+            .play_progress::<engine_gameplay_catalog::project_gameplay::Progress>()
+            .and_then(|p| impact::Stream::prepare(&self.scene, &mut visibility, p.values()));
         self.particle_samples.clear();
         self.particle_samples.extend(self.editor.play_particles());
         if let Some(progress) = expedition {
@@ -322,6 +326,14 @@ impl GameApp {
                 &resident,
             )?
         };
+        if let Some(stream) = stream {
+            let start = objects.len();
+            stream.append(&self.scene, &mut objects);
+            for object in &objects[start..] {
+                stats.draw_calls += 1;
+                stats.triangles += object.index_range().len() / 3;
+            }
+        }
         for object in self.particle_draw.iter().flat_map(ParticleDraw::objects) {
             stats.draw_calls += 1;
             stats.triangles += object.index_range().len() / 3;

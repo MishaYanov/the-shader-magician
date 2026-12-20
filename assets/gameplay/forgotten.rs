@@ -29,6 +29,22 @@ fn on_path(path: &[[f32; 4]], x: f32, z: f32) -> bool {
 	})
 }
 
+pub fn contact_surface(x: f32, z: f32, solved: bool) -> crate::movement_audio::Surface {
+	use crate::movement_audio::Surface;
+	let dist = |[a, b]: [f32; 2]| (x - a).hypot(z - b);
+	if (solved && (x + 7.8).abs() <= 1.9 && (-53.0..=-44.0).contains(&z))
+		|| dist(TREE) <= 5.
+		|| dist(CABIN) <= 1.7
+		|| FORKS.iter().any(|&p| dist(p) < 3.)
+		|| on_path(PATH, x, z)
+		|| (solved && on_path(SHORTCUT, x, z))
+	{
+		Surface::Dirt
+	} else {
+		Surface::Grass
+	}
+}
+
 pub fn walkable(x: f32, z: f32, solved: bool) -> bool {
 	let dist = |[a, b]: [f32; 2]| (x - a).hypot(z - b);
 	if dist(TREE) < 2.2 || FORKS.iter().any(|&p| dist(p) < 0.65) {
@@ -40,6 +56,10 @@ pub fn walkable(x: f32, z: f32, solved: bool) -> bool {
 		|| ((x - HORSE[0]).abs() <= 1.35 && (z - HORSE[1]).abs() < 3.0)
 		|| on_path(PATH, x, z)
 		|| (solved && on_path(SHORTCUT, x, z))
+		|| (solved
+			&& crate::chapters::MOUNTAINS
+			&& (x + 7.8).abs() <= 1.9
+			&& (-53.0..=-44.0).contains(&z))
 }
 
 fn checkpoint(g: &mut Game<'_>) {
@@ -72,6 +92,8 @@ fn opening(g: &mut Game<'_>, remaining: i32) {
 fn arrive(g: &mut Game<'_>) {
 	let solved = g.get("forest.solved") == 1;
 	for key in [
+		"chapter.end",
+		"audio.distance",
 		"motor.x",
 		"motor.z",
 		"motor.vy",
@@ -135,6 +157,9 @@ fn arrive(g: &mut Game<'_>) {
 	g.visible("forest-roots", !solved);
 	g.visible("forest-detail", solved);
 	g.visible("forest-shortcut", solved);
+	g.visible("forest-pass", solved && crate::chapters::MOUNTAINS);
+	set(g, "mountain.active", 0);
+	set(g, "mountain.exit", 0);
 	g.visible("chroma-marker", true);
 	show_horse(g);
 	for (i, key) in DROPS.into_iter().enumerate() {
@@ -409,6 +434,7 @@ fn puzzle(g: &mut Game<'_>, m: &motor::Motion) -> bool {
 				g.set("forest.solved", 1);
 				g.visible("forest-detail", true);
 				g.visible("forest-shortcut", true);
+				g.visible("forest-pass", crate::chapters::MOUNTAINS);
 				g.set("forest.root", 100);
 				show_horse(g);
 				discovery = false;
