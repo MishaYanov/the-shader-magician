@@ -11,14 +11,14 @@ Early playable campaign for Windows. Three chapters are implemented, with five m
 | Chapter | Shader | Playable mechanics |
 | --- | --- | --- |
 | Colorless Valley | Chroma | Sample pigments, paint seals, restore the village and encounter the corrupted deer. |
-| Forgotten Forest | Textura | Reveal markings, follow the maze and restore the ancient tree. |
+| Forgotten Forest | Textura | Compare markings with the Grimoire, navigate three forks and rebuild the ancient carving. |
 | Hollow Mountains | Terra | Raise and lower stone platforms, choose a mountain route and solve the bridge. |
 
 The design also includes animal preservation, a physical Grimoire, checkpoint-based progression and a world that gradually comes alive. The current playtest uses footsteps and staff contact sounds, with background music on hold.
 
 ### Play the game
 
-Open [GitHub Releases](https://github.com/MishaYanov/the-shader-magician/releases). The v0.0.1 campaign ZIP is currently an unpublished draft available to repository maintainers while third-party distribution permissions are reviewed.
+[Download the Windows x64 ZIP](https://github.com/MishaYanov/the-shader-magician/releases/download/v0.0.11-alpha/The-Shader-Magician-v0.0.11-alpha.zip) · [Release notes and checksum](https://github.com/MishaYanov/the-shader-magician/releases/tag/v0.0.11-alpha)
 
 Extract the ZIP, keep its files together and run `game.exe`. The packaged game requires Windows x64 and a graphics driver supporting Vulkan 1.3. The source checkout and engine editor are used for development.
 

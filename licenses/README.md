@@ -22,8 +22,8 @@ Reference sources for the actual acquisitions are the [Fab EULA](https://www.fab
 
 | Source | In-game use and credit |
 | --- | --- |
-| User-supplied `footsteps_*.wav` files | Walking, running, crouching and landing. Source and license information are pending identification. |
-| User-supplied `staff_*.wav` files | Staff contact with the ground. Source and license information are pending identification. |
+| [AudioHero](https://www.audiohero.com/) · `footsteps_*.wav` | Walking, running, crouching and landing. |
+| [AudioHero](https://www.audiohero.com/) · `staff_*.wav` | Staff contact with the ground. |
 | `AmbAtmosMagicHarpFan EH1040.wav` | Previously evaluated exploration ambience. Embedded metadata credits Eilam Hoffman and Hollywood Edge. Removed from the playable v0.0.1 package after review. The original remains local. |
 
 The local audio library also contains the candidate tracks *Heaven Nirvana Peaceful* and *Afterlife Drone 01*, credited in the embedded metadata to Serafine Drone Sound Effects and Sound Ideas. They remain local candidates for future music selection.
@@ -34,6 +34,6 @@ See the [audio source design notes](../.design/structure/sfx-sources.md) for pla
 
 The original third-party library, audio masters, private runtime derivatives and detailed acquisition records remain in the local project. The asset catalog identifies required files by stable IDs and fingerprints. The public source checkout needs these privately provisioned assets to reproduce the campaign.
 
-The v0.0.1 ZIP is attached to an unpublished GitHub draft release for project maintainers. Public distribution of the ZIP and loose asset files remains pending review of the applicable asset licenses and packaging permissions.
+The project owner confirmed permission to distribute the included models and AudioHero sounds as part of the [v0.0.11-alpha Windows game](https://github.com/MishaYanov/the-shader-magician/releases/tag/v0.0.11-alpha). The release includes 18 footstep clips and nine staff contact clips. This confirmation covers the packaged game only.
 
 The local records include the individual pack notes in `licenses/`, the archived Fab agreement, `licenses/audio-intake.md` with checksums, and `assets/library/index.csv`. Those records and the original library are maintained separately from the public repository.
