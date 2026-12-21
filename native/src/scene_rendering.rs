@@ -1,6 +1,7 @@
 pub(super) mod foliage;
 pub(super) mod forest_surface;
 mod impact;
+mod pollen;
 mod animal_motion;
 mod motion;
 
@@ -258,6 +259,16 @@ impl GameApp {
             .and_then(|p| impact::Stream::prepare(&self.scene, &mut visibility, p.values()));
         self.particle_samples.clear();
         self.particle_samples.extend(self.editor.play_particles());
+        if self.editor.play_scene_id().is_some_and(|id| id.as_str() == forest_surface::FOREST) {
+            pollen::append(
+                &mut self.particle_samples,
+                self.camera.position.into(),
+                view_projection,
+                weather.elapsed_seconds,
+                self.journey_ui.settings.low_graphics,
+                self.journey_ui.settings.reduce_motion,
+            );
+        }
         if let Some(progress) = expedition {
             engine_gameplay_catalog::expedition_environment::rain(
                 progress,

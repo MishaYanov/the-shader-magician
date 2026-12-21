@@ -53,8 +53,8 @@ cam['transform']['rotation'][0]=-.085
 cam['components'][0]['data']['settings']['rig']['settings']['initial_pitch']=-.085
 sky=add(old[sc['environment']['active_sky']])
 sky['name']='Glacial haze'
-sky['components'][0]['data']['settings'].update(zenith=[.13,.35,.50],horizon=[.67,.75,.76])
-sc['environment'].update(ambient_linear=[.37,.42,.46],fog=dict(color_linear=[.31,.48,.54],base_height=1.5,density=.014,height_falloff=.18,start_distance=5.0))
+sky['components'][0]['data']['settings'].update(zenith=[.07,.17,.35],horizon=[.25,.43,.68])
+sc['environment'].update(ambient_linear=[.37,.42,.46],fog=dict(color_linear=[.18,.34,.59],base_height=5.,density=.062,height_falloff=.056,start_distance=6.5))
 sc['lights'][0].update(color=[1,.88,.69],intensity=1.7)
 
 def obj(key,model,p,scale=1,yaw=0,folder='world',parent=None,interactive=False):

@@ -916,14 +916,14 @@
             "kind": "sky",
             "settings": {
               "zenith": [
-                0.13,
-                0.35,
-                0.5
+                0.07,
+                0.17,
+                0.35
               ],
               "horizon": [
-                0.67,
-                0.75,
-                0.76
+                0.25,
+                0.43,
+                0.68
               ],
               "yaw_degrees": 0.0
             }
@@ -10360,14 +10360,14 @@
     ],
     "fog": {
       "color_linear": [
-        0.31,
-        0.48,
-        0.54
+        0.18,
+        0.34,
+        0.59
       ],
-      "density": 0.014,
-      "base_height": 1.5,
-      "height_falloff": 0.18,
-      "start_distance": 5.0
+      "density": 0.062,
+      "base_height": 5.0,
+      "height_falloff": 0.056,
+      "start_distance": 6.5
     }
   },
   "organization": {

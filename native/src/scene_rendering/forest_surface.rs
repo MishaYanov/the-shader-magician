@@ -11,7 +11,7 @@ use runtime::{
 use std::collections::{BTreeMap, HashMap, HashSet};
 
 const VALLEY: &str = "646b333c-b1c7-5c5b-a6ea-c4e0c7519c12";
-const FOREST: &str = "94e5f738-3bba-4e53-97c4-9245c135e403";
+pub(super) const FOREST: &str = "94e5f738-3bba-4e53-97c4-9245c135e403";
 const ANCIENT_TREE: [f32; 2] = [-7.8, -41.5];
 
 type Tint = [f32; 3];
