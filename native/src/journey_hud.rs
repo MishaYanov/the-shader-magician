@@ -115,6 +115,7 @@ pub(super) fn draw(
     editor: &SceneEditor,
     c: &mut ScreenCanvas,
     large: bool,
+    sprint_toggle: bool,
     objects: &[RenderObject<'_>],
     camera: &CameraUniform,
     _aspect: f32,
@@ -143,7 +144,7 @@ pub(super) fn draw(
     defense::draw(c, large, get);
     let mountain = get("mountain.active") == 1;
     if mountain && get("mountain.solved") == 0 {
-        crossing::draw(c, large, get);
+        crossing::draw(c, large, sprint_toggle, get);
     }
     let forest = get("forest.active") == 1;
     let guide = if forest { get("forest.guide") } else { 0 };

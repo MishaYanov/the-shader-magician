@@ -49,7 +49,7 @@ On acquisition, the original cabin carving appears on Textura's Grimoire page. A
 
 ## Terra
 
-**Attack · Hollow Mountains.** An eruption knocks enemies back without dealing damage. On a [stone crossing](areas/03-hollow-mountains.md#level-the-crossing), aim at the middle of exactly three adjacent columns. Scroll up for raise or down for lower. A ghost preview shows the result. Click LMB to move all three by one equal step. Environmental casts are free. Selected stones elsewhere can provide optional cover, a shortcut or a viewpoint. Keep each regional shader necessary.
+**Attack · Hollow Mountains.** An eruption knocks enemies back without dealing damage. On a [stone crossing](areas/03-hollow-mountains.md#level-the-crossing), select three adjacent columns with A/D at the landing or aim at their center. Check the highlighted group. Click LMB to raise or RMB to lower the trio by one step. Environmental casts are free. Selected stones elsewhere can provide optional cover, a shortcut or a viewpoint. Keep each regional shader necessary.
 
 ## Lumina
 

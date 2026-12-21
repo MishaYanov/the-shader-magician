@@ -32,7 +32,8 @@ Extract the ZIP, keep its files together and run `game.exe`. The packaged game r
 | F | Interact |
 | Q / A and D | Open or close the Grimoire / turn pages |
 | E | Skip an introduction or switch attack spells in Hollow Mountains |
-| Mouse wheel / up and down arrows | Raise or lower with Terra |
+| A / D at an unfinished Terra crossing | Select the previous / next group of three stones |
+| Left / right click with Terra at the bank | Raise / lower the selected group one step |
 | 1 / 2 | Health / mana potion |
 | Esc | Pause menu |
 

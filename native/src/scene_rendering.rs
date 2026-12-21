@@ -458,6 +458,7 @@ impl GameApp {
                     &self.editor,
                     &mut canvas,
                     self.journey_ui.settings.large,
+                    self.journey_ui.settings.sprint_toggle,
                     &objects,
                     &camera_uniform,
                     aspect,

@@ -213,6 +213,10 @@ pub fn update(g: &mut Game<'_>) -> Result<Motion, String> {
 	let height = |s: i32| STAND + (LOW - STAND) * s as f32 / 1000.;
 	let forest = g.scene() == crate::FOREST;
 	let mountain = g.scene() == crate::MOUNTAINS;
+	// Consume stride deltas even while selecting so releasing A/D cannot cause a jump.
+	let selecting = mountain && !g.held("sprint") && (g.held("page_left") || g.held("page_right"))
+		&& crate::mountains::selecting(g,x,z);
+	let (dx,dz) = if selecting { (0.,0.) } else { (dx,dz) };
 	let terrain = |game: &Game<'_>, x, z| {
 		if mountain {
 			crate::mountains::surface(game, x, z)
@@ -246,7 +250,7 @@ pub fn update(g: &mut Game<'_>) -> Result<Motion, String> {
 	}
 	let clear = |x: f32, z: f32, foot: f32, height: f32| {
 		if mountain {
-			crate::mountains::clear(g, previous, x, z, foot + STEP)
+			crate::mountains::clear(g, previous, x, z, foot + STEP, on_floor && !jump)
 		} else if forest {
 			crate::forgotten::walkable(x, z, g.get("forest.solved") == 1)
 		} else if z < -8.15 && g.get("valley.gate") == 1 {

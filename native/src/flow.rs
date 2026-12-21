@@ -440,13 +440,7 @@ impl GameApp {
         if delta == 0. || self.flow.modal() || !self.flow.enabled() {
             return false;
         }
-        let Some(p) = self.editor.play_progress::<Progress>() else {
-            return false;
-        };
-        if !self.flow.atlas_cursor
-            && (p.values().get("mountain.active") != Some(&1)
-                || p.values().get("terra_unlocked") != Some(&1))
-        {
+        if !self.flow.atlas_cursor {
             return false;
         }
         let key = if delta > 0. {

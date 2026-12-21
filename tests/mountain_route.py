@@ -32,9 +32,9 @@ def route(case):
 
     def cast(a, b, up, preview=False):
         aim(math.atan2(a-x, z-b), -math.atan2(1.64, math.hypot(a-x,b-z)))
-        actions.extend(hold(3, "ArrowUp" if up else "ArrowDown") + hold(5))
+        actions.extend(hold(8))
         if not preview:
-            actions.extend(hold(2, "MouseLeft") + hold(23))
+            actions.extend(hold(2, "MouseLeft" if up else "MouseRight") + hold(23))
 
     walk((-3.1,52.3),(-3.77,48.4),(-1.95,44.55),(-.81,42.92),(5.5,42.9))
     actions += hold(2, "KeyF") + hold(6)
@@ -42,12 +42,29 @@ def route(case):
         return actions
     walk((-.8,42.9),(-2.6,40.52),(-7.55,38.81),(-17.05,37.6),(-22.44,36.19),
          (-25.81,33.96),(-27.17,30.92),(-26.5,27.01),(-23.28,24.39),(-20.66,23.87),(-15.6,23.8))
+    if case in ("overrun","overshoot"):
+        # Keep sprinting past the prompt instead of braking at the test waypoint.
+        actions = actions[:-4] + hold(48 if case=="overrun" else 105,"KeyW","ShiftLeft")
+        actions += hold(40) + hold(2,"MouseLeft") + hold(30)
+        return actions
+    if case in ("jump_down","rescue"):
+        actions = actions[:-4]+hold(12,"KeyW","ShiftLeft")+hold(40,"KeyW","ShiftLeft","Space")+hold(30)
+        if case=="rescue":
+            actions += hold(2,"KeyF")+hold(12)+hold(2,"MouseLeft")+hold(24)
+        return actions
+    if case in ("sprint_hold","sprint_release"):
+        actions += hold(5,"ShiftLeft","MouseLeft")+hold(25,"MouseLeft")
+        if case=="sprint_release":
+            actions += hold(2)+hold(2,"MouseLeft")+hold(23)
+        return actions
+    if case=="book":
+        return actions+hold(2,"KeyQ")+hold(50)+hold(3,"KeyD","MouseLeft")+hold(60)+hold(3,"KeyA","MouseRight")+hold(60)
     if case=="surface":
         aim(math.pi/2, -math.atan2(1.64+1.4, -7.7-x))
         return actions+hold(12)+hold(2,"MouseLeft")+hold(25)
-    if case=="keyboard":
+    if case in ("keyboard","buttons"):
         aim(0., .1)
-        actions+=hold(10)+hold(3,"ArrowRight")+hold(2,"MouseLeft")+hold(24)
+        actions+=hold(10)+hold(3,"KeyD")+hold(2,"MouseLeft")+hold(24)
     else:
         cast(-7.7,23.8,case!="invalid",case=="preview")
     if case in ("invalid","quarry","preview"):
@@ -61,14 +78,22 @@ def route(case):
         return actions+hold(50)
     walk((10.,23.8),(14.8,22.84),(18.24,20.99),(20.26,18.55),(20.81,15.9),
          (19.85,13.38),(17.35,11.35),(13.26,10.16),(9.25,10.))
-    if case=="keyboard":
+    if case=="quick_select":
+        aim(0., .1)
+        return (actions+hold(10)+hold(2,"KeyD")+hold(2,"MouseLeft")+hold(4)
+                +hold(2,"KeyA")+hold(18)+hold(2,"MouseRight")+hold(26))
+    if case in ("keyboard","buttons"):
         # From the east bank, raise the far three then lower the near three.
         aim(0., .1)
-        actions+=hold(10)+hold(3,"ArrowRight")+hold(3)+hold(3,"ArrowRight")
-        actions+=hold(2,"MouseLeft")+hold(24)+hold(3,"ArrowLeft","ArrowDown")
-        return actions+hold(2,"MouseLeft")+hold(24)
-    cast(-2.15,10.,True)
-    cast(1.65,10.,False)
+        actions+=hold(10)+hold(3,"KeyD")+hold(3)
+        actions+=hold(2,"MouseLeft")+hold(24)+hold(3,"KeyA")
+        actions+=hold(26,"MouseRight")
+        if case=="keyboard":
+            return actions
+        actions+=hold(3)
+    else:
+        cast(-2.15,10.,True)
+        cast(1.65,10.,False)
     if case=="mine":
         return actions
     walk((-19.2,10.))
@@ -105,8 +130,17 @@ def route(case):
     casts = [(-10.85,True),(-5.35,False),(5.65,True),(11.15,False)]
     if case.startswith("order"):
         casts = list(itertools.permutations(casts))[int(case[5:])]
-    for a,up in casts:
-        cast(a,-23.2,up)
+    if case=="buttons":
+        # Select every trio from the bank without aiming at a column.
+        aim(0., .1)
+        actions+=hold(10)
+        for shifts,button in [(0,"MouseLeft"),(1,"MouseRight"),(2,"MouseLeft"),(1,"MouseRight")]:
+            for _ in range(shifts):
+                actions+=hold(3,"KeyD")+hold(3)
+            actions+=hold(2,button)+hold(23)
+    else:
+        for a,up in casts:
+            cast(a,-23.2,up)
     if case=="bridge" or case.startswith("order"):
         return actions
     walk((21.1,-23.2),(25.49,-24.37),(26.96,-25.63),(28.4,-29.55),(28.4,-33.2))
@@ -142,13 +176,25 @@ def play(engine, pkg, tmp, case):
         assert not any(values.get("mountain."+key) for key in ("preview","ghost","manual","invalid"))
     if case=="surface":
         assert values["mountain.near"]==1 and values["mountain.heights"]==0b010101
-    if case=="keyboard":
+    if case=="jump_down":
+        assert y < 5 and values.get("hud.interact")==5
+    if case in ("overrun","overshoot","sprint_release","quarry","rescue"):
+        assert values.get("mountain.heights")==21 and not values.get("mountain.standing")
+        assert values["player.mana"]==100 and values["player.hp"]==100
+    if case in ("sprint_hold","book","reset","fall"):
+        assert not values.get("mountain.heights") and not values.get("mountain.moving")
+        assert values["mountain.near"]==1
+    if case=="book":
+        assert values["fps.pose"]==8 and not values.get("fps.page")
+    if case in ("keyboard","quick_select"):
+        assert not values.get("forest.defend") and not values.get("ward.age")
+        assert abs(x-9.25)<.2 and abs(z-10.)<.2
         assert values["mountain.near"]==2 and values["mountain.reverse"]==1
         assert values["mountain.heights"]==0b01010101 and values["player.mana"]==100
     if case=="preview":
         assert values["mountain.preview"]==1
     if case=="invalid":
-        assert values["mountain.invalid"]==1
+        assert values.get("mountain.moving",0)==0 and values.get("mountain.heights",0)==0 and values["mountain.preview"]==1
     if case=="fall":
         assert x<-13 and values["player.hp"]==100
     if case=="push":
@@ -180,7 +226,7 @@ def play(engine, pkg, tmp, case):
         assert values["player.hp"]==90 and values["player.mana"]==85
     if case.startswith("order"):
         assert values.get("mountain.solved")==1 and values["player.mana"]==100
-    if case in ("solve","bridge","cliff"):
+    if case in ("solve","bridge","cliff","buttons"):
         assert values.get("mountain.solved")==1
         assert not values.get("goat.ai.mode") and not values.get("goat.dead")
         if case!="bridge":
@@ -190,7 +236,10 @@ def play(engine, pkg, tmp, case):
 
 
 if __name__=="__main__":
-    names = sys.argv[4:] or ["solve","cliff"]
+    names = sys.argv[4:] or [
+        "overrun", "overshoot", "jump_down", "rescue", "sprint_hold", "sprint_release",
+        "quick_select", "keyboard", "book", "invalid", "reset", "fall", "buttons", "solve", "cliff",
+    ]
     if names == ["orders"]:
         names = [f"order{i}" for i in range(24)]
     for name in names:

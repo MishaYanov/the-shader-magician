@@ -11,7 +11,7 @@ Keep inputs responsive while the journal, wheel, pause menu and scripted sequenc
 1. Trace physical input through `crates/engine-core/src/input/action_map.rs`, `crates/engine-core/src/input/profile.rs`, the Editor host and `apps/game/src/main.rs`. Identify where wheel delta becomes camera zoom. Expose discrete scroll and viewport-local pointer position alongside relative look and mouse buttons.
 2. Route events to a single owner. Cover gameplay, book, wheel, cutscene, pause and scripted runs. Consume the release of E after skipping. Reset held edges on lost focus or owner changes. Test both hosts with the same mapping.
 3. Separate real-time UI, fixed-step gameplay rate and environmental motion. Reuse environmental scale for frozen scenery. For slow gameplay, advance fewer fixed steps per second while keeping the step duration constant. Preserve presses between steps.
-4. Exercise the camera with a wheel, page and Terra preview on screen at different times. Each scroll changes exactly one thing.
+4. Exercise the camera with a wheel, page and Terra preview on screen at different times. Verify that A/D turn pages in the book and select a trio at an unfinished crossing. LMB and RMB must move the selected trio once per click without triggering defense.
 
 ## Acceptance checks
 

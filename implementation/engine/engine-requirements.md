@@ -31,7 +31,7 @@ The current manifest uses 60 fixed steps per second with up to eight catch-up st
 
 | Owner | Simulation | Required behavior |
 | --- | --- | --- |
-| Gameplay | Normal | WASD, Space, C, Shift, LMB/RMB, F, Q, E, 1 and 2 follow [controls](../../.design/structure/controls.md). Scroll selects Terra direction during targeting. |
+| Gameplay | Normal | WASD, Space, C, Shift, LMB/RMB, F, Q, E, 1 and 2 follow [controls](../../.design/structure/controls.md). At unfinished Terra crossings, A/D select the trio and LMB/RMB raise or lower it. |
 | Journal or Atlas | Normal outside scripted slowdowns | Q takes exclusive input. Hazards and automatic runs continue. Preserve crystal support through close until fresh movement. Q or Esc closes. Never consume a potion, cast or steer the camera through the page. |
 | Spell wheel | Quarter speed | Hold E to select. Release on a wedge to equip. Center release cancels. Esc cancels. Keep the pointer responsive. End wheel slowdown before opening the book. |
 | Cutscene | Sequence timing | Fresh E skips and consumes its release. Keep the interactive staircase and mirror run outside cutscene skip. |

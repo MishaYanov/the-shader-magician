@@ -17,7 +17,7 @@ pub(super) fn spread(c: &mut ScreenCanvas, large: bool, get: impl Fn(&str) -> i3
     let at = |x: f32, y: f32| Vec2::new(640. + x * s, 360. + y * s);
     let (title, footer) = match page {
         0 if get("terra_unlocked") == 1 && get("mountain.active") == 1 => {
-            ("TERRA", "SCROLL UP TO RAISE OR DOWN TO LOWER   LMB CAST")
+            ("TERRA", "LMB RAISE   RMB LOWER")
         }
         0 if get("textura_unlocked") == 1 => ("TEXTURA", "HOLD RMB TO REVEAL   F TO MOVE BRANCHES"),
         0 => ("CHROMA", "SAMPLE AND PAINT"),
@@ -43,7 +43,7 @@ pub(super) fn spread(c: &mut ScreenCanvas, large: bool, get: impl Fn(&str) -> i3
         text(c, at(0., 14.), "ITS NEIGHBOURS FOLLOWED.", GOLD, s);
         for (y, label) in [
             (78., "AIM AT THE MIDDLE OF THREE STONES"),
-            (110., "LEFT / RIGHT ARROWS SHIFT THE GROUP"),
+            (110., "A / D SHIFT THE GROUP AT THE BANK"),
             (142., "LEVEL THE STONES WITH BOTH BANKS"),
         ] {
             c.rect(

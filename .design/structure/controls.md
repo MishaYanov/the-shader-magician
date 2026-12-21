@@ -45,9 +45,9 @@ Press Q again to close the book immediately and return to the current gameplay v
 
 ## Terra on a crossing
 
-Equip Terra and aim at the middle of three adjacent columns. Scroll the mouse wheel up to select raise or down to select lower. Check the [ghost preview](areas/03-hollow-mountains.md#level-the-crossing), then click LMB to commit one step across the group.
+Equip Terra at an unfinished crossing and release Shift. A and D move the [highlighted trio](areas/03-hollow-mountains.md#level-the-crossing) left and right on the diagram. Mouse aim can also select a trio. LMB raises the group one step and RMB lowers it one step. Leave the landing or level the crossing to resume strafing and defense. Release RMB before raising a ward.
 
-While E is held, the spell selector has exclusive input. Scrolling cannot change Terra's direction and LMB cannot move the stones. Release E to return to aiming.
+While E is held, the spell selector has exclusive input. Neither mouse button moves stones. Release E to return to aiming.
 
 ## First walk
 

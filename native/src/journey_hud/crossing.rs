@@ -13,7 +13,7 @@ fn stones(heights: i32, ghost: i32, first: usize, count: usize, reverse: bool) -
         .collect()
 }
 
-pub(super) fn draw(c: &mut ScreenCanvas, large: bool, get: impl Fn(&str) -> i32) {
+pub(super) fn draw(c: &mut ScreenCanvas, large: bool, sprint_toggle: bool, get: impl Fn(&str) -> i32) {
     let (first, count) = match get("mountain.near") {
         1 => (0, 3),
         2 => (3, 4),
@@ -32,7 +32,7 @@ pub(super) fn draw(c: &mut ScreenCanvas, large: bool, get: impl Fn(&str) -> i32)
     let ready = get("mountain.attack") == 1 && get("terra_unlocked") == 1;
     let blocked = get("mountain.invalid") == 1;
     let selected = get("mountain.preview") == 1;
-    let up = get("mountain.direction") == 1;
+    let direction = get("mountain.direction");
     let title = if level {
         "LEVEL   CROSS TO THE OTHER SIDE"
     } else if !ready {
@@ -40,22 +40,24 @@ pub(super) fn draw(c: &mut ScreenCanvas, large: bool, get: impl Fn(&str) -> i32)
     } else if moving {
         "MOVING THREE STONES"
     } else if get("mountain.sprinting") == 1 {
-        "RELEASE SHIFT TO CAST"
+        if sprint_toggle {
+            "TAP SHIFT TO STOP SPRINTING"
+        } else {
+            "RELEASE SHIFT TO CAST"
+        }
+    } else if get("hud.interact") == 5 && get("mountain.standing") == 1 {
+        "F   RETURN TO BANK AND RESET"
     } else if blocked && !selected {
         "END STONE   AIM ONE STONE INWARD"
     } else if get("mountain.standing") == 1 {
         "STEP OFF THE SELECTED STONES"
     } else if blocked {
-        if up {
-            "TOO HIGH   SCROLL DOWN OR SHIFT GROUP"
-        } else {
-            "TOO LOW   SCROLL UP OR SHIFT GROUP"
-        }
+        "HEIGHT LIMIT   CHANGE GROUP OR DIRECTION"
     } else if selected {
-        if up {
-            "LMB   RAISE THREE STONES"
-        } else {
-            "LMB   LOWER THREE STONES"
+        match direction {
+            1 => "LMB   RAISE THREE STONES",
+            -1 => "RMB   LOWER THREE STONES",
+            _ => "THREE STONES SELECTED",
         }
     } else {
         "AIM AT THE MIDDLE OF THREE STONES"
@@ -88,8 +90,11 @@ pub(super) fn draw(c: &mut ScreenCanvas, large: bool, get: impl Fn(&str) -> i32)
         c.rect([x, y, 32. * s, mid + 22. * s - y], [0.16, 0.21, 0.29]);
         c.rect([x, y, 32. * s, 5. * s], if active { accent } else { WHITE });
         if active && !blocked {
-            let target = y + if up { -13. } else { 13. } * s;
-            c.rect([x, target, 32. * s, 2. * s], GOLD);
+            for step in [-1, 1] {
+                if direction == 0 || direction == step {
+                    c.rect([x, y - step as f32 * 13. * s, 32. * s, 2. * s], GOLD);
+                }
+            }
         }
     }
     for dir in [-1., 1.] {
@@ -115,8 +120,12 @@ pub(super) fn draw(c: &mut ScreenCanvas, large: bool, get: impl Fn(&str) -> i32)
         ("HOLD E AND POINT AT TERRA", "RELEASE E TO EQUIP")
     } else {
         (
-            "LEFT / RIGHT ARROWS   SHIFT GROUP",
-            "SCROLL OR UP / DOWN ARROWS   SET HEIGHT",
+            if count == 3 {
+                "ONE GROUP   LEVEL WITH BOTH BANKS"
+            } else {
+                "A / D   SHIFT GROUP"
+            },
+            "LMB   RAISE      RMB   LOWER",
         )
     };
     for (dy, label) in [(96., line1), (120., line2)] {

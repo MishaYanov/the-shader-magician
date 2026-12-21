@@ -71,7 +71,7 @@ A learned ability and its permanent world change are two different events. Use t
 
 **Priority 0 · Input, host and simulation.** `crates/engine-core/src/input/action_map.rs` includes pointer delta and scene/grounded layouts. The legacy profile supports mouse buttons. `apps/game/src/main.rs` routes captured wheel input through camera handling. `crates/engine-core/src/simulation_session/input.rs` supports held and pressed actions. Expose scroll steps, viewport pointer coordinates, relative motion and modal consumption to project rules in both hosts. Keep pointer capture and focus transitions consistent.
 
-- Q captures movement, casts and camera input while hazards continue. Esc pauses simulation. The first Esc in the book closes it. A held key cannot recast on close. E skips a cutscene without opening the wheel. Terra scroll must not zoom the camera.
+- Q captures movement, casts and camera input while hazards continue. Esc pauses simulation. The first Esc in the book closes it. A held key cannot recast on close. E skips a cutscene without opening the wheel. A/D and both clicks must have only one owner at a Terra crossing.
 - Test quarter speed with a moving projectile and an AI timer. At 60 Hz over four seconds of wall time, normal play should advance 240 steps and slow play about 60, with responsive UI. Avoid shrinking physics steps. Keep input edges until consumed. Clear stale edges on focus loss. Restore the previous rate after pause.
 - The separate environmental clock in `crates/engine-core/src/simulation_session/environment_clock.rs` can stay at zero through both rates. It is not a combat slow-motion control.
 

@@ -236,8 +236,6 @@
       "defend",
       "atlas_confirm",
       "skip_intro",
-      "terra_left",
-      "terra_right",
       "terra_up",
       "terra_down",
       "equip_chroma",
@@ -308,14 +306,6 @@
       {
         "id": "skip_intro",
         "key": "e"
-      },
-      {
-        "id": "terra_left",
-        "key": "arrow_left"
-      },
-      {
-        "id": "terra_right",
-        "key": "arrow_right"
       },
       {
         "id": "terra_up",

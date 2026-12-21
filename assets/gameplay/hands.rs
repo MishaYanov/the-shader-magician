@@ -154,7 +154,8 @@ pub fn update(g: &mut Game<'_>, m: &Motion) {
 		crate::paint_fx::fire(g, hit);
 		paint(g, hit);
 		(11, 42)
-	} else if terra && !m.sprinting && g.pressed("cast") {
+	} else if terra && !m.sprinting && (g.pressed("cast") ||
+		(mountain && g.pressed("defend") && crate::mountains::selecting(g,m.eye[0],m.eye[2]))) {
 		(11, 14)
 	} else if !terra && !m.sprinting && crate::stream::channel(g, hit) {
 		(14, 0)
@@ -199,7 +200,7 @@ pub fn update(g: &mut Game<'_>, m: &Motion) {
 
 // Holding the ward is free. Damage resolution alone spends mana.
 fn ward_feedback(g: &mut Game<'_>, m: &Motion) {
-	let held = g.held("defend");
+	let held = g.held("defend") && (g.scene() != crate::MOUNTAINS || g.get("forest.defend") == 1);
 	let known = g.get("textura_unlocked") == 1;
 	let active = held && known && !m.sprinting && !reading(g);
 	if g.scene() != crate::FOREST && g.scene() != crate::MOUNTAINS

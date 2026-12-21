@@ -75,11 +75,16 @@ pub fn contact_surface(x: f32, z: f32) -> crate::movement_audio::Surface {
 	}
 }
 
-pub fn clear(g: &Game<'_>, from: [f32; 3], x: f32, z: f32, max: f32) -> bool {
+pub fn clear(g: &Game<'_>, from: [f32; 3], x: f32, z: f32, max: f32, walking: bool) -> bool {
 	if (x - GATE[0]).abs() < 4. && z < GATE[2] + 0.7 && g.get("mountain.solved") == 0 {
 		return false;
 	}
 	if let Some(i) = bank(g, x, z) {
+		// A lowered deck is deeper than the jump height. Stop a walking
+		// approach at the lip, while still allowing a deliberate jump.
+		if walking && bank(g, from[0], from[2]).is_none() && offset(g, i) < 0 {
+			return false;
+		}
 		if g.get("mountain.moving") > 0 && (g.get("mountain.center") - i as i32).abs() <= 1 {
 			return false;
 		}
@@ -173,6 +178,20 @@ pub fn target(g: &mut Game<'_>) -> i32 {
 		-1
 	}
 }
+fn landing(x: f32, z: f32) -> Option<usize> {
+	RESET.iter().position(|p| (x-p[0]).hypot(z-p[2]) < 6.)
+}
+
+pub fn selecting(g: &Game<'_>, x: f32, z: f32) -> bool {
+	if g.get("mountain.attack") != 1 || g.get("mountain.solved") == 1 || hands::reading(g) {
+		return false;
+	}
+	landing(x,z).is_some_and(|side| {
+		let (a,b) = SPANS[side / 2];
+		g.get("mountain.moving") > 0 || (a..b).any(|j| offset(g,j) != 0)
+	})
+}
+
 fn preview(g: &mut Game<'_>, m: &motor::Motion) {
 	let [x, _, z] = m.eye;
 	let ready = g.get("mountain.attack") == 1
@@ -188,10 +207,10 @@ fn preview(g: &mut Game<'_>, m: &motor::Motion) {
 			let edge = SPANS.iter().any(|&(a,b)| i == a || i + 1 == b);
 			(edge, plane & (1 << i) == 0, ((x - COLUMNS[i][0]).hypot(z - COLUMNS[i][1]) * 100.) as i32)
 		});
-	let bank_side = RESET.iter().position(|p| (x-p[0]).hypot(z-p[2]) < 6.);
-	let nearby = bank_side.map(|n| n / 2).or_else(|| {
-		aimed.and_then(|i| SPANS.iter().position(|&(a,b)| a <= i && i < b))
-	});
+	let bank_side = landing(x,z);
+	// The diagram and both spell buttons belong to the same landing.
+	// A distant ray across a bridge must not turn a ward into a cast.
+	let nearby = bank_side.map(|n| n / 2);
 	let mut center = None;
 	let mut manual = 0;
 	let mut heights = 0;
@@ -203,17 +222,21 @@ fn preview(g: &mut Game<'_>, m: &motor::Motion) {
 			heights |= (offset(g,j) + 1) << (2 * (j-a));
 		}
 		center = aimed.filter(|&i| a <= i && i < b);
-		// Arrow selection is local to the landing. A fresh mouse target
+		// A/D selection is local to the landing. A fresh mouse target
 		// returns control to the reticle without a separate mode switch.
 		if bank_side.is_some() && g.get("mountain.attack") == 1 && !hands::reading(g) {
 			let old = g.get("mountain.manual") as usize;
 			if old > a && old < b-1 && g.get("mountain.previous") == plane {
 				manual = old;
 			}
-			let step = g.pressed("terra_right") as i32 - g.pressed("terra_left") as i32;
-			if ready && step != 0 {
+			let step = g.pressed("page_right") as i32 - g.pressed("page_left") as i32;
+			let nearest = if reverse { b-2 } else { a+1 };
+			center = Some(center.unwrap_or(nearest).clamp(a+1,b-2));
+			// The moving trio is locked by mountain.center. Let A/D select
+			// the next trio during the animation without moving that lock.
+			if !m.sprinting && step != 0 {
 				let dir = if reverse { -step } else { step };
-				let prev = if manual != 0 { manual } else { center.unwrap_or(if dir > 0 { a } else { b-1 }) };
+				let prev = if manual != 0 { manual } else { center.unwrap_or(nearest) };
 				manual = (prev as i32 + dir).clamp((a+1) as i32, (b-2) as i32) as usize;
 			}
 			if manual != 0 {
@@ -236,7 +259,7 @@ fn preview(g: &mut Game<'_>, m: &motor::Motion) {
 	let center = center.filter(|_| ready);
 	let standing = center.is_some_and(|i| bank(g,x,z).is_some_and(|j| j.abs_diff(i) <= 1));
 	set(g, "mountain.standing", standing as i32);
-	let dir = g.get("mountain.direction");
+	let click = g.pressed("cast") as i32 - g.pressed("defend") as i32;
 	let mut group = 0;
 	let mut invalid = false;
 	let mut visible = 0;
@@ -248,8 +271,12 @@ fn preview(g: &mut Game<'_>, m: &motor::Motion) {
 		invalid = edge;
 		if !edge {
 			visible = 7 << (i - 1);
-			invalid = (i - 1..=i + 1).any(|j| (offset(g, j) + dir).abs() > 1)
-				|| standing;
+			let can_raise = (i-1..=i+1).all(|j| offset(g,j) < 1);
+			let can_lower = (i-1..=i+1).all(|j| offset(g,j) > -1);
+			let dir = can_raise as i32 - can_lower as i32;
+			set(g, "mountain.direction", dir);
+			invalid = standing || (!can_raise && !can_lower)
+				|| (click == 1 && !can_raise) || (click == -1 && !can_lower);
 			for j in i - 1..=i + 1 {
 				let [cx, cz, _, _, h] = COLUMNS[j];
 				let pos = [cx, h + LIFT * (offset(g, j) + dir) as f32 + 0.035, cz];
@@ -270,7 +297,7 @@ fn preview(g: &mut Game<'_>, m: &motor::Motion) {
 				}
 			}
 		}
-		if g.pressed("cast") {
+		if click != 0 {
 			if invalid {
 				set(g, "hud.reject", 16);
 			} else {
@@ -278,7 +305,7 @@ fn preview(g: &mut Game<'_>, m: &motor::Motion) {
 					set(g, &format!("terra.start{}", j + 1 - i), offset(g, j));
 				}
 				set(g, "mountain.center", i as i32);
-				set(g, "mountain.delta", dir);
+				set(g, "mountain.delta", click);
 				g.set("mountain.moving", 18);
 			}
 		}
@@ -439,6 +466,7 @@ fn goat(g: &mut Game<'_>, m: &motor::Motion) {
 	}
 	if g.get("mountain.attack") == 1
 		&& g.get("goat.aim") == 1
+		&& !selecting(g,x,z)
 		&& g.get("mountain.aim") == 0
 		&& g.pressed("cast")
 		&& !m.sprinting
@@ -669,7 +697,10 @@ fn interact(g: &mut Game<'_>, m: &motor::Motion) {
 		0
 	} else if g.get("terra_unlocked") == 0 && near(TERRA) < 2.65 {
 		4
-	} else if stone.is_some() && g.get("mountain.solved") == 0 && bank(g, x, z).is_none() {
+	} else if g.get("mountain.solved") == 0 && match bank(g,x,z) {
+		Some(i) => offset(g,i) < 0,
+		None => stone.is_some(),
+	} {
 		5
 	} else if near(EAR) < 1.65 && g.get("mountain.ear") == 0 {
 		6
@@ -686,8 +717,12 @@ fn interact(g: &mut Game<'_>, m: &motor::Motion) {
 				set(g, "mountain.attack", 1);
 			}
 			5 => {
-				set(g, "mountain.moving", 0);
-				reset(g, stone.unwrap() / 2);
+				if bank(g,x,z).is_some() {
+					recover(g,x,z);
+				} else if let Some(side) = stone {
+					set(g, "mountain.moving", 0);
+					reset(g, side / 2);
+				}
 			}
 			_ => {
 				g.set("mountain.ear", 1);
@@ -697,15 +732,14 @@ fn interact(g: &mut Game<'_>, m: &motor::Motion) {
 		set(g, "hud.interact", 0);
 	}
 	hands::equip(g);
-	if !hands::reading(g) && g.get("terra_unlocked") == 1 && g.get("mountain.attack") == 1 {
-		if g.pressed("terra_up") {
-			set(g, "mountain.direction", 1);
-		}
-		if g.pressed("terra_down") {
-			set(g, "mountain.direction", -1);
-		}
+	// A held lower click must not start armor when the last stones settle.
+	if !g.held("defend") {
+		set(g, "mountain.lower_held", 0);
+	} else if selecting(g,x,z) {
+		set(g, "mountain.lower_held", 1);
 	}
-	let defend = !m.sprinting && !hands::reading(g) && g.held("defend");
+	let defend = !m.sprinting && !hands::reading(g) && g.held("defend")
+		&& g.get("mountain.lower_held") == 0;
 	set(g, "forest.defend", defend as i32);
 	let style = g.get("mountain.attack") + 2 * (defend as i32);
 	if g.get("mountain.style") != style {

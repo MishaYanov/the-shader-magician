@@ -2,15 +2,15 @@
 
 [Design index](../../README.md) · [World map](../world.md#working-map) · [Terra](../spells.md#terra)
 
-**Terra** · Attack · LMB · Working visit budget of 15 minutes
+**Terra** · Attack · LMB / RMB at crossings · Working visit budget of 15 minutes
 
 ## Level the crossing
 
 Terra teaches a **fixed-width sliding window**. Move the aim point along a row of stone columns. Every cast changes exactly three neighbors by the same amount. The player learns to cancel overlapping changes until the whole path sits level with its landings. The route requires neither Textura nor a kill.
 
-1. Equip Terra and aim at the middle column of a group of three. A ghost preview shows all three proposed heights. An end column cannot be the center.
-2. Scroll up to select raise or down to select lower. The preview changes before the stones move.
-3. Click LMB to move all three columns up or down one step. Environmental casts cost no mana.
+1. Equip Terra, approach the bank and release Shift. The nearest group of three is selected when the player is not aiming at a group.
+2. Tap A or D to slide the selection left or right on the diagram. Aiming at a middle column also selects a group. The first crossing has only one trio. During a move, A/D can select the next trio. Wait for the stones to settle before clicking again.
+3. Click LMB to raise all three columns one step or RMB to lower them. Environmental casts cost no mana. Normal movement and defense return when the bridge is level or the player leaves the bank.
 
 Use the level of the landings as the visual clue. Show which tops sit high, low or flush through their silhouettes and a continuous edge line. Keep letters and height values in the design notes. A mistaken cast can be reversed by casting the opposite direction on the same group. A reset restores this crossing's starting heights.
 
@@ -54,5 +54,7 @@ The first pair cancels at B and C, moving the deficit from A to D. The second pa
 ## Traversal and reset
 
 Use three legal heights, −1, 0 and +1. Reject an entire cast if any column would exceed the limit or cannot move safely. Update the tops and collision together. Place an F reset stone on each bank. Return a fallen player to safe ground before resetting the crossing without damage.
+
+Walking and sprinting stop at the lip of a recessed deck. After a deliberate jump onto a lowered column, release Shift and use F to return to the bank and reset that crossing.
 
 Keep the goat on the broad cliff trail. Allow skillful jumps, but only a level final bridge locks into place, opens the Summit Gate and restores surface relief.
