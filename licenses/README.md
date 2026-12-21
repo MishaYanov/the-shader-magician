@@ -26,6 +26,8 @@ Reference sources for the actual acquisitions are the [Fab EULA](https://www.fab
 | [AudioHero](https://www.audiohero.com/) · `staff_*.wav` | Staff contact with the ground. |
 | `AmbAtmosMagicHarpFan EH1040.wav` | Previously evaluated exploration ambience. Embedded metadata credits Eilam Hoffman and Hollywood Edge. Removed from the playable v0.0.1 package after review. The original remains local. |
 
+[AudioHero’s End User License Agreement](https://www.audiohero.com/end-user-license-agreement) covers sound effects synchronized with computer games. It requires an active subscription when synchronizing sounds and restricts separate distribution of unsynchronized audio. The game download grants no permission to extract and reuse these clips. The supplied agreement is archived locally as `licenses/AudioHero-EULA-2026-12-19.pdf`.
+
 The local audio library also contains the candidate tracks *Heaven Nirvana Peaceful* and *Afterlife Drone 01*, credited in the embedded metadata to Serafine Drone Sound Effects and Sound Ideas. They remain local candidates for future music selection.
 
 See the [audio source design notes](../.design/structure/sfx-sources.md) for planned cues and researched alternatives, and the [preparation script](../tools/prepare_movement_audio.py) for the runtime conversion.
