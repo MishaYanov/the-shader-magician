@@ -15,10 +15,9 @@ def cases(suite):
     settle = hold(14)
     # Brake on each bend, then sprint sideways for over five metres.
     east = hold(75, "KeyW", sprint) + curve([
-        (30, -.24117), (40, .36227), (52, .76275), (55, .83819)]) + settle
+        (29, -.12889), (32, .64215), (36, .80424)]) + settle
     west = route["landed"] + curve([
-        (26, -.2606), (46, -.63281), (50, -.72878), (44, -.52326),
-        (25, -.16599), (50, -.7267), (68, -.99483)]) + settle
+        (22, -.51257), (35, -.77117), (29, -.50532), (32, -.70237), (50, -1.04101)]) + settle
     lip = route["approach"] + hold(6, "KeyW", sprint) + settle
     return {
         "door": hold(23, "KeyA") + settle + hold(90, "KeyW", sprint),
@@ -41,13 +40,13 @@ def check(name, report):
     assert camera["mode"] == "first_person" and not camera["first_person"]["target_lost"]
     assert not stance and not state.get("chroma_unlocked") and not state.get("valley_solved")
     valid = {
-        "door": -.9 < x < -.2 and 103.45 < z < 103.85 and abs(y-31.84) < .1,
-        "east": 8.2 < x < 9.1 and 89 < z < 91,
-        "west": -5.7 < x < -4.85 and 60 < z < 62,
-        "lip_left": 9.79 <= x < 10.1 and 82.5 < z < 83 and abs(y-21.64) < .1,
-        "lip_right": 11.9 < x <= 12.21 and 82.5 < z < 83 and abs(y-21.64) < .1,
-        "stand": abs(x+11) < .4 and 50.1 < z < 51.2 and abs(y-12.64) < .1,
-        "reverse": abs(x+11) < .4 and 51.32 < z < 51.46 and abs(y-12.64) < .1,
+        "door": -.9 < x < -.2 and 65.45 < z < 65.85 and abs(y-19.84) < .1,
+        "east": 5.45 < x < 6.0 and 56 < z < 58,
+        "west": -5.35 < x < -4.75 and 39.5 < z < 41.5,
+        "lip_left": 4.79 <= x < 5.1 and 52.5 < z < 53.0 and abs(y-13.64) < .1,
+        "lip_right": 6.9 < x <= 7.21 and 52.5 < z < 53.0 and abs(y-13.64) < .1,
+        "stand": abs(x+6.0) < .4 and 34.1 < z < 35.2 and abs(y-8.64) < .1,
+        "reverse": abs(x+6.0) < .4 and 35.32 < z < 35.46 and abs(y-8.64) < .1,
         "bench_solid": abs(x) < .4 and 4.40 < z < 4.51 and abs(y-1.64) < .1,
     }
     assert valid[name], (name, x, y, z, stance)

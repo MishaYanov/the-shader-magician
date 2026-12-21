@@ -66,13 +66,38 @@ fn paint(g: &mut Game<'_>, hit: i32) {
 	}
 }
 
+// Native wheel releases emit explicit, idempotent choices. Textura is the
+// only defense in the shipped chapters and stays equipped across attacks.
+pub fn equip(g: &mut Game<'_>) {
+	if reading(g) || g.get("terra_unlocked") != 1 {
+		return;
+	}
+	if g.pressed("equip_chroma") || g.pressed("equip_terra") {
+		let attack = g.pressed("equip_terra") as i32;
+		if g.get("mountain.attack") != attack {
+			g.set("mountain.attack", attack);
+		}
+	}
+}
+
 pub fn update(g: &mut Game<'_>, m: &Motion) {
 	let mountain = g.scene() == crate::MOUNTAINS;
-	let terra = mountain && g.get("mountain.attack") == 1;
+	if !mountain {
+		equip(g);
+	}
+	let terra = g.get("terra_unlocked") == 1 && g.get("mountain.attack") == 1;
+	if !mountain && g.get("terra_unlocked") == 1 && g.get("forest.defend") == 0
+		&& (g.get("fps.terra") != terra as i32 || g.get("fps.region") != g.get("forest.active"))
+	{
+		g.tint("chroma-marker", if terra { [1., 0.5, 0.11, 1.] } else { [1.; 4] });
+		g.set("fps.terra", terra as i32);
+		g.set("fps.region", g.get("forest.active"));
+	}
 	let hit = if mountain {
 		crate::mountains::target(g)
 	} else if g.scene() == crate::FOREST {
-		crate::forgotten::target(g)
+		let hit = crate::forgotten::target(g);
+		if hit == 0 && m.sprinting { -1 } else { hit }
 	} else {
 		target(g, m)
 	};
@@ -117,7 +142,7 @@ pub fn update(g: &mut Game<'_>, m: &Motion) {
 		(old, left - 1)
 	} else if matches!(old, 7 | 8 | 10 | 13) {
 		(8, 0)
-	} else if g.scene() == crate::FOREST && hit == 0 && !m.sprinting && g.pressed("cast") {
+	} else if !terra && g.scene() == crate::FOREST && hit == 0 && !m.sprinting && g.pressed("cast") {
 		crate::forgotten::paint(g);
 		(11, 42)
 	} else if g.pressed("cast")
@@ -168,5 +193,30 @@ pub fn update(g: &mut Game<'_>, m: &Motion) {
 		if reading(g) != matches!(old, 7..=10 | 13) && g.get("chroma_unlocked") == 1 {
 			g.visible("chroma-marker", !reading(g));
 		}
+	}
+	ward_feedback(g, m);
+}
+
+// Holding the ward is free. Damage resolution alone spends mana.
+fn ward_feedback(g: &mut Game<'_>, m: &Motion) {
+	let held = g.held("defend");
+	let known = g.get("textura_unlocked") == 1;
+	let active = held && known && !m.sprinting && !reading(g);
+	if g.scene() != crate::FOREST && g.scene() != crate::MOUNTAINS
+		&& active != (g.get("forest.defend") == 1)
+	{
+		g.set("forest.defend", active as i32);
+	}
+	let age = g.get("ward.age");
+	let next = if active { (age + 1).min(32) } else { 0 };
+	if next != age {
+		g.set("ward.age", next);
+	}
+	let hint = if !held || reading(g) || active { 0 } else if !known { 1 } else { 2 };
+	if hint != g.get("ward.hint") {
+		g.set("ward.hint", hint);
+	}
+	if g.get("ward.absorbed") > 0 && g.get("player.invuln") == 0 {
+		g.set("ward.absorbed", 0);
 	}
 }

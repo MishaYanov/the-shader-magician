@@ -42,7 +42,14 @@ def route(case):
         return actions
     walk((-.8,42.9),(-2.6,40.52),(-7.55,38.81),(-17.05,37.6),(-22.44,36.19),
          (-25.81,33.96),(-27.17,30.92),(-26.5,27.01),(-23.28,24.39),(-20.66,23.87),(-15.6,23.8))
-    cast(-7.7,23.8,case!="invalid",case=="preview")
+    if case=="surface":
+        aim(math.pi/2, -math.atan2(1.64+1.4, -7.7-x))
+        return actions+hold(12)+hold(2,"MouseLeft")+hold(25)
+    if case=="keyboard":
+        aim(0., .1)
+        actions+=hold(10)+hold(3,"ArrowRight")+hold(2,"MouseLeft")+hold(24)
+    else:
+        cast(-7.7,23.8,case!="invalid",case=="preview")
     if case in ("invalid","quarry","preview"):
         return actions
     if case=="reset":
@@ -54,22 +61,40 @@ def route(case):
         return actions+hold(50)
     walk((10.,23.8),(14.8,22.84),(18.24,20.99),(20.26,18.55),(20.81,15.9),
          (19.85,13.38),(17.35,11.35),(13.26,10.16),(9.25,10.))
+    if case=="keyboard":
+        # From the east bank, raise the far three then lower the near three.
+        aim(0., .1)
+        actions+=hold(10)+hold(3,"ArrowRight")+hold(3)+hold(3,"ArrowRight")
+        actions+=hold(2,"MouseLeft")+hold(24)+hold(3,"ArrowLeft","ArrowDown")
+        return actions+hold(2,"MouseLeft")+hold(24)
     cast(-2.15,10.,True)
     cast(1.65,10.,False)
     if case=="mine":
         return actions
     walk((-19.2,10.))
-    if case in ("cliff","goat","armor","death","push","lethal"):
+    if case in ("cliff","dodge","goat","armor","death","push","lethal","escape","repeat","corpse","warning"):
         walk((-24.63,9.3),(-31.48,6.51),(-35.22,3.7))
-        if case in ("armor","push","lethal"):
+        if case in ("armor","push","lethal","corpse"):
             walk((-36.1,2.7))
             aim(math.atan2(-37.25-x,z+.7), -.02)
             if case=="armor":
                 return actions+hold(115,"MouseRight")
             if case=="push":
                 return actions+hold(8)+hold(2,"MouseLeft")+hold(5)
-            return actions+hold(2,"KeyE")+hold(12)+hold(360,"MouseLeft")
+            actions += hold(2,"KeyZ")+hold(12)+hold(360,"MouseLeft")
+            if case=="lethal":
+                return actions
+            actions += hold(2,"KeyX")+hold(15)
         walk((-37.3,.9))
+        if case=="dodge":
+            return actions+hold(17)+hold(27,"ShiftLeft","KeyA")+hold(22)
+        if case=="warning":
+            return actions+hold(20)
+        if case=="escape":
+            walk((-35.22,3.7),(-31.48,6.51),(-24.63,9.3),(-19.2,10.))
+            return actions+hold(420)
+        if case=="repeat":
+            return actions+hold(350)
         if case in ("goat","death"):
             return actions+hold(940 if case=="death" else 115)
         walk((-38.48,-3.36),(-37.,-7.3),(-33.81,-10.66),(-30,-12.46),(-25.55,-12.7),(-20.47,-11.37))
@@ -109,9 +134,17 @@ def play(engine, pkg, tmp, case):
           ("mountain","terra","hud","player","goat"))},flush=True)
     assert report["play_scene_id"] == config["mountains"]
     if case=="death":
+        assert values["goat.hp"]==50 and not values.get("goat.dead")
         assert z>54 and values["player.hp"]==100
         return
     assert values["terra_unlocked"]==1
+    if case in ("surface","keyboard","mine","solve"):
+        assert not any(values.get("mountain."+key) for key in ("preview","ghost","manual","invalid"))
+    if case=="surface":
+        assert values["mountain.near"]==1 and values["mountain.heights"]==0b010101
+    if case=="keyboard":
+        assert values["mountain.near"]==2 and values["mountain.reverse"]==1
+        assert values["mountain.heights"]==0b01010101 and values["player.mana"]==100
     if case=="preview":
         assert values["mountain.preview"]==1
     if case=="invalid":
@@ -120,20 +153,40 @@ def play(engine, pkg, tmp, case):
         assert x<-13 and values["player.hp"]==100
     if case=="push":
         assert values["player.mana"]==80 and values["goat.hp"]==50
-    if case=="lethal":
-        assert values["goat.dead"]==1
+        assert values["goat.ai.mode"]==9 and values["goat.ai.timer"]>0
+        assert values["player.hp"]==100 and values["goat.z"] < -700
+    if case=="escape":
+        assert values.get("goat.ai.mode", 0) in (0,1)
+        assert not values.get("goat.ai.aggro") and not values.get("goat.ai.contacts")
+        assert abs(values["goat.x"] + 37250) < 200
+        assert -2300 <= values["goat.z"] <= -500
+    if case=="repeat":
+        assert values["player.hp"]==50
+    if case in ("lethal","corpse"):
+        assert values["goat.dead"]==1 and values["goat.hp"]==0
+        assert not values.get("goat.ai.mode") and values["goat.ai.enabled"]==-1
+        assert values["goat.z"] > 1500  # Kill site near the approach, away from the home rock.
+        if case=="corpse":
+            assert values["mountain.solved"]==1 and values["mountain.exit"]==1
+    if case=="warning":
+        assert values["goat.ai.mode"]==4 and values["player.hp"]==100
+        assert values["goat.ai.contacts"]==3
+    if case=="dodge":
+        assert values["player.hp"]==100 and values["goat.ai.mode"]==6 and not values.get("goat.hit")
     if case=="goat":
+        assert values["goat.ai.mode"]==6 and values["goat.hit"]==1
         assert values["player.hp"]==75
     if case=="armor":
-        assert values["player.hp"]==90
+        assert values["player.hp"]==90 and values["player.mana"]==85
     if case.startswith("order"):
         assert values.get("mountain.solved")==1 and values["player.mana"]==100
     if case in ("solve","bridge","cliff"):
         assert values.get("mountain.solved")==1
+        assert not values.get("goat.ai.mode") and not values.get("goat.dead")
         if case!="bridge":
             assert values.get("mountain.exit")==1
-        if case!="cliff":
-            assert values["player.hp"]==100 and values["player.mana"]==100
+        assert values["goat.ai.enabled"]==-1 and values["goat.hp"]==50
+        assert values["player.hp"]==(75 if case=="cliff" else 100) and values["player.mana"]==100
 
 
 if __name__=="__main__":

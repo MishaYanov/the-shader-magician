@@ -37,16 +37,22 @@ def samples():
             x,y,z = struct.unpack_from("<3f", buf, start + i*view.get("byteStride",12))
             rows[z].add((round(x,5),round(y,5)))
     out = []
-    for i in range(170):
+    from bisect import bisect_right
+    levels = sorted(rows)
+    for i in range(94):
         z = 17 + i/2
-        section = sorted(rows[z])
+        j = min(len(levels)-2,bisect_right(levels,z)-1)
+        lo,hi=levels[j:j+2]
+        t=(z-lo)/(hi-lo)
+        section=[[a+(b-a)*t for a,b in zip(left,right)]
+                 for left,right in zip(sorted(rows[lo]),sorted(rows[hi]))]
         assert len(section) == 5, z
         x,h = section[2]
         w = section[3][0] - section[1][0]
-        if 80.5 <= z <= 83:
-            w,h = 1.5,20.
-        if 50.5 <= z <= 53.5:
-            h = 11.
+        if 50.5 <= z <= 53:
+            w,h = 1.5,12.
+        if 34.5 <= z <= 37.5:
+            h = 7.
         if z == 17:
             h = 2.2
         out.append((x,h,w))
@@ -88,31 +94,31 @@ def strip(z,a,t,b):
 
 for i,(a,b) in enumerate(zip(road,road[1:])):
     z = 17 + i/2
-    if 81.5 <= z < 82.5:
+    if 51.5 <= z < 52.5:
         continue
     strip(z,a,z+.5,b)
-strip(101.5,road[-1],101.9,(0,30.15,1.7))
+strip(63.5,road[-1],63.9,(0,18.15,1.7))
 strip(10,(0,0,1.5),17,(0,2.2,1.5))
 solid("road",[0,0,0],kind="static_tri_mesh",vertices=vertices,indices=indices)
-box("recovery-floor",11,19.15,82,1.5,.1,.5)
+box("recovery-floor",6,11.15,52,1.5,.1,.5)
 for sign in (-1,1):
-    box("bridge-side"+str(sign),11+sign*1.6,20.6,82,.1,1.5,.5)
-for i,y in enumerate([19.44,19.63,19.82]):
-    box("recovery-"+str(i),11.95,(19.25+y)/2,82.125-.25*i,.25,(y-19.25)/2,.125)
+    box("bridge-side"+str(sign),6+sign*1.6,12.6,52,.1,1.5,.5)
+for i,y in enumerate([11.44,11.63,11.82]):
+    box("recovery-"+str(i),6.95,(11.25+y)/2,52.125-.25*i,.25,(y-11.25)/2,.125)
 for side in (-1,1):
-    box("beam-post"+str(side),-11+side*1.47,11.66,52,.27,.66,.34)
-solid("fallen-timber",[-11,12.505,52],kind="oriented_box",
+    box("beam-post"+str(side),-6+side*1.47,7.66,36,.27,.66,.34)
+solid("fallen-timber",[-6,8.505,36],kind="oriented_box",
       half_extents=[2.24,.205,.25],offset=[0,0,0])
 entities[-1]["transform"]["rotation"][2]=math.atan(.045)
-box("sanctuary",0,30.0,105.1,2.72,.2,3.2)
-box("tread",.8,30.258,102.5,.75,.097,.5)
-box("rear-wall",0,31.2,108.6,2.72,1.,.1)
-box("arch-left",-1.23,31.4,102.95,1.43,1.2,.32)
-box("arch-right",2.06,31.4,102.95,.61,1.2,.32)
+box("sanctuary",0,18.0,67.1,2.72,.2,3.2)
+box("tread",.8,18.258,64.5,.75,.097,.5)
+box("rear-wall",0,19.2,70.6,2.72,1.,.1)
+box("arch-left",-1.23,19.4,64.95,1.43,1.2,.32)
+box("arch-right",2.06,19.4,64.95,.61,1.2,.32)
 for sign in (-1,1):
-    box("ruin-side"+str(sign),sign*2.82,31.2,105.1,.1,1.,3.5)
-    for z in (102,107):
-        box("column"+str(sign)+"-"+str(z),sign*2.,32.,z,.67,1.8,.67)
+    box("ruin-side"+str(sign),sign*2.82,19.2,67.1,.1,1.,3.5)
+    for z in (64,69):
+        box("column"+str(sign)+"-"+str(z),sign*2.,20.0,z,.67,1.8,.67)
 # The courtyard keeps its original walkable footprint and dressing.
 box("square",0,-.15,.75,8.6,.15,9.25)
 for side in (-1,1):
@@ -139,9 +145,9 @@ for obj in list(entities):
         continue
     tr = obj["transform"]
     x,y,z = tr["position"]
-    if not 17 <= z <= 101.5:
+    if not 17 <= z <= 63.5:
         continue
-    i = min(168, int((z-17)*2))
+    i = min(92, int((z-17)*2))
     cx,_,width = road[i]
     if abs(cx-x) > width + 4.5:
         continue

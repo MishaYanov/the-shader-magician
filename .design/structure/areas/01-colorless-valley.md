@@ -61,7 +61,7 @@ After recovering Chroma, the player meets the first hostile Nullborn, a deer-sha
 
 **Working playtest.** Give the player a chance to change their mind after one Chroma hit. Try letting a few fragments fall away to expose a crooked antler. Check that the magician can break sight behind the planted bed, reach the red bucket and finish the puzzle without firing at the deer again.
 
-Return after restoration to see the living deer if it survived, or its bloody corpse where it fell.
+The hostile deer follows a wider loop along the garden apron while guarding the red bucket. After restoration, a living deer walks through the northern gate toward the forest and remains outside the village on return visits. A killed deer remains where it fell until revived.
 
 ## Village acceptance
 

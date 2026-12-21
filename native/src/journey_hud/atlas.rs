@@ -12,16 +12,16 @@ pub(crate) fn travel_hit(pos: [f32; 2], large: bool) -> bool {
 
 pub(super) fn spread(c: &mut ScreenCanvas, large: bool, get: impl Fn(&str) -> i32) {
     let s = if large { 1.25 } else { 1. };
-    let forest = get("forest.active") == 1;
     let target = get("atlas.target");
     let page = get("fps.page");
     let at = |x: f32, y: f32| Vec2::new(640. + x * s, 360. + y * s);
     let (title, footer) = match page {
         0 if get("terra_unlocked") == 1 && get("mountain.active") == 1 => {
-            ("TERRA", "E SWITCH   WHEEL RAISE / LOWER   LMB CAST")
+            ("TERRA", "SCROLL UP TO RAISE OR DOWN TO LOWER   LMB CAST")
         }
-        0 if get("textura_unlocked") == 1 => ("TEXTURA", "HOLD RMB TO READ THE GRAIN"),
+        0 if get("textura_unlocked") == 1 => ("TEXTURA", "HOLD RMB TO REVEAL   F TO MOVE BRANCHES"),
         0 => ("CHROMA", "SAMPLE AND PAINT"),
+        1 if get("textura_unlocked") == 1 => ("TRACINGS", "READ FROM THE ROOT TO THE CROWN"),
         1 => ("TRACINGS", "FORGOTTEN FOREST"),
         2 => ("POTIONS", "1 HEALTH     2 MANA"),
         3 if target == 0 => ("ATLAS", "NO ROUTE AVAILABLE"),
@@ -41,19 +41,33 @@ pub(super) fn spread(c: &mut ScreenCanvas, large: bool, get: impl Fn(&str) -> i3
         c.rect([640. - 180. * s, 360. - 42. * s, 360. * s, 84. * s], INK);
         text(c, at(0., -14.), "I LIFTED ONE STONE.", WHITE, s);
         text(c, at(0., 14.), "ITS NEIGHBOURS FOLLOWED.", GOLD, s);
+        for (y, label) in [
+            (78., "AIM AT THE MIDDLE OF THREE STONES"),
+            (110., "LEFT / RIGHT ARROWS SHIFT THE GROUP"),
+            (142., "LEVEL THE STONES WITH BOTH BANKS"),
+        ] {
+            c.rect(
+                [640. - 230. * s, at(0., y).y - 14. * s, 460. * s, 28. * s],
+                INK,
+            );
+            text(c, at(0., y), label, WHITE, s);
+        }
     } else if page == 0 && get("textura_unlocked") == 1 {
-        let center = at(96., 0.);
+        let instruction = "THE WOODCARVER   ORIGINAL";
+        let w = (instruction.len() as f32 * 12. + 28.) * s;
+        c.rect([640. - w / 2., at(0., 145.).y - 15. * s, w, 30. * s], INK);
+        text(c, at(0., 145.), instruction, WHITE, s);
+        let center = at(96., 21.);
         c.rect(
-            [center.x - 88. * s, center.y - 66. * s, 176. * s, 132. * s],
+            [640. - 184. * s, center.y - 100. * s, 368. * s, 200. * s],
             INK,
         );
         for (i, words) in [
-            "I TRIED TO CARVE",
-            "THE SAME TREE",
-            "TWICE. EVEN THE",
-            "TREES COULD TELL",
-            "WHICH ONE I",
-            "DID FIRST.",
+            "I REMEMBER",
+            "EVERY BRANCH",
+            "I CARVED.",
+            "EVEN THOSE",
+            "I CUT AWAY.",
         ]
         .iter()
         .enumerate()
@@ -66,53 +80,19 @@ pub(super) fn spread(c: &mut ScreenCanvas, large: bool, get: impl Fn(&str) -> i3
                 0.82 * s,
             );
         }
-        // The forest uses a camera-attached copy of the actual relief.
-        // Keep the original sketch available on the return trip too.
-        if !forest {
-            let center = at(-96., 0.);
-            c.rect(
-                [center.x - 60. * s, center.y - 66. * s, 120. * s, 132. * s],
-                INK,
-            );
-            for path in [
-                &[
-                    (0., -46.),
-                    (-17., -29.),
-                    (0., -12.),
-                    (17., -29.),
-                    (0., -46.),
-                ][..],
-                &[(0., -12.), (0., 47.)],
-                &[(0., 14.), (-29., 34.), (-29., 46.)],
-                &[(0., 1.), (23., 18.), (23., 31.)],
-            ] {
-                for pair in path.windows(2) {
-                    let point = |(x, y): (f32, f32)| center + Vec2::new(x, -y) * s;
-                    line(c, point(pair[0]), point(pair[1]), 3. * s, GOLD);
-                }
-            }
-        }
+        carving(c, at(-85., 21.), 120. * s, 0, 0.);
     } else if page == 1 {
         let seen = get("forest.tracings");
-        for (i, dir) in [-1., 1., -1.].into_iter().enumerate() {
-            let x = (i as f32 - 1.) * 97.;
-            if seen & (1 << i) == 0 {
-                continue;
-            }
-            let p = at(x, 12.);
-            c.rect([p.x - 31. * s, p.y - 48. * s, 62. * s, 96. * s], INK);
-            for (a, b) in [
-                ((0., 32.), (0., -21.)),
-                ((0., 6.), (dir * 21., -30.)),
-                ((0., 15.), (-dir * 13., -5.)),
-            ] {
-                line(
-                    c,
-                    p + Vec2::from(a) * s,
-                    p + Vec2::from(b) * s,
-                    3. * s,
-                    GOLD,
-                );
+        for (i, mask) in [2, 4, 5].into_iter().enumerate() {
+            let p = at((i as f32 - 1.) * 141., 8.);
+            c.rect([p.x - 68. * s, p.y - 83. * s, 136. * s, 166. * s], INK);
+            if seen & (1 << i) != 0 {
+                let rotation = if i == 1 {
+                    std::f32::consts::FRAC_PI_2
+                } else {
+                    0.
+                };
+                carving(c, p, 105. * s, mask, rotation);
             }
         }
     } else if page == 3 {
@@ -144,6 +124,49 @@ mod tests {
             assert!(travel_hit([640., 360. + 39. * s], large));
             assert!(!travel_hit([640. + 100. * s, 360. + 39. * s], large));
             assert!(!travel_hit([640., 360.], large));
+        }
+    }
+}
+
+// The stroke layout mirrors the original, rotated and cut reliefs in missing_branch.py.
+fn carving(c: &mut ScreenCanvas, center: Vec2, scale: f32, cut: i32, rotation: f32) {
+    let (sin, cos) = rotation.sin_cos();
+    let point = |x: f32, y: f32| center + Vec2::new(x * cos - y * sin, -x * sin - y * cos) * scale;
+    let width = scale * 0.024;
+    let mut stroke = |a: (f32, f32), b: (f32, f32), wood: bool| {
+        line(
+            c,
+            point(a.0, a.1),
+            point(b.0, b.1),
+            width,
+            if wood { GOLD } else { WHITE },
+        );
+    };
+    stroke((0., -0.395), (0., 0.602), false);
+    for (i, (x, y, sides)) in [
+        (0., -0.503, 4),
+        (-0.323, -0.11, 3),
+        (0.323, 0.203, 18),
+        (-0.323, 0.516, 4),
+    ]
+    .into_iter()
+    .enumerate()
+    {
+        if i > 0 {
+            if cut & (1 << (i - 1)) != 0 {
+                continue;
+            }
+            let stem = (i as f32 - 2.) * 0.313;
+            stroke((0., stem), (x * 0.44, stem + 0.04), true);
+            stroke((x * 0.44, stem + 0.04), (x * 0.81, stem + 0.152), true);
+        }
+        let r = if i == 0 { 0.108 } else { 0.086 };
+        let vertex = |j: i32| {
+            let (s, t) = (std::f32::consts::TAU * j as f32 / sides as f32).sin_cos();
+            (x + r * s, y + r * t)
+        };
+        for j in 0..sides {
+            stroke(vertex(j), vertex(j + 1), i != 0);
         }
     }
 }

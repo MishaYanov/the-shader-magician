@@ -139,6 +139,7 @@ struct GameApp {
     feedback_captions: feedback_captions::FeedbackCaptions,
     project_sound: project_sound::ProjectSound,
     movement_audio: movement_audio::MovementAudio,
+    forest_surfaces: scene_rendering::forest_surface::ForestSurfaces,
     scene_audio: runtime::scene_audio::NativeSceneAudio,
     scene_load_timing: Option<SceneLoadTiming>,
     scene_prefetch: Option<scene_prefetch::PlayerPrefetch>,
@@ -505,6 +506,7 @@ impl GameApp {
     }
 
     fn clear_game_controls(&mut self) {
+        self.flow.spells = None;
         if self.replaying_playtest() {
             return;
         }
@@ -1061,6 +1063,12 @@ impl ApplicationHandler for GameApp {
                 self.cursor_position = None;
             }
             WindowEvent::MouseInput { state, button, .. } => {
+                if self.flow.spells.is_some() {
+                    if state == ElementState::Released {
+                        self.input.release(native_input::mouse_button(button));
+                    }
+                    return;
+                }
                 if self.flow.modal() {
                     if let Some(action) =
                         self.journey_ui
@@ -1151,6 +1159,7 @@ impl ApplicationHandler for GameApp {
                 }
                 self.request_input_frame();
             }
+            WindowEvent::MouseWheel { .. } if self.flow.spells.is_some() => {}
             WindowEvent::MouseWheel { delta, .. } if self.chapter_scroll(match delta {
                 MouseScrollDelta::LineDelta(_, y) => f64::from(y),
                 MouseScrollDelta::PixelDelta(p) => p.y,
@@ -1420,7 +1429,12 @@ impl ApplicationHandler for GameApp {
         }
 
         if let DeviceEvent::MouseMotion { delta: (dx, dy) } = event {
-            self.captured_motion(dx, dy);
+            if let Some(wheel) = self.flow.spells.as_mut() {
+                wheel.motion(dx, dy);
+                self.request_input_frame();
+            } else {
+                self.captured_motion(dx, dy);
+            }
         }
     }
 

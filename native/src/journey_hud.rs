@@ -1,7 +1,10 @@
 //! Screen-space gauges projected from the held object's animated cover.
 mod atlas;
+mod defense;
 pub(crate) use atlas::travel_hit;
+mod crossing;
 mod inventory;
+pub(crate) mod spells;
 mod tutorial;
 use engine_gameplay_catalog::project_gameplay::Progress;
 use glam::{Mat4, Vec2, Vec4};
@@ -137,35 +140,80 @@ pub(super) fn draw(
         return;
     }
     let scale = if large { 1.4 } else { 1. };
+    defense::draw(c, large, get);
     let mountain = get("mountain.active") == 1;
+    if mountain && get("mountain.solved") == 0 {
+        crossing::draw(c, large, get);
+    }
+    let forest = get("forest.active") == 1;
+    let guide = if forest { get("forest.guide") } else { 0 };
     let label = if get("chapter.end") == 1 || get("mountain.exit") == 1 {
         "CHAPTER COMPLETE   ESC MENU"
-    } else if mountain && get("mountain.preview") == 1 {
-        if get("mountain.invalid") == 1 {
-            "LIMIT REACHED"
-        } else if get("mountain.direction") == 1 {
-            "RAISE"
+    } else if forest && get("forest.reject") > 0 {
+        "THE BRANCHES DO NOT MATCH"
+    } else if forest && get("forest.marked") > 0 {
+        "TRAIL MARKED"
+    } else if guide == 3 {
+        if get("forest.root") > 0 {
+            "FOREST RESTORED"
         } else {
-            "LOWER"
+            "FOLLOW THE LIGHTS AROUND THE TREE"
         }
+    } else if guide == 2 && get("forest.tracings") != 7 {
+        match get("forest.tracings") {
+            0 => "MISSING TRACING   FIRST FORK",
+            1 => "MISSING TRACING   SECOND FORK",
+            _ => "MISSING TRACING   THIRD FORK",
+        }
+    } else if guide == 2 {
+        match get("forest.held") {
+            1 => "CARRYING TRIANGLE",
+            2 => "CARRYING CIRCLE",
+            3 => "CARRYING DIAMOND",
+            _ => "RESTORE THE CARVING",
+        }
+    } else if forest && get("forest.lesson") > 0 {
+        "Q   WOODCARVER'S ORIGINAL"
+    } else if mountain && get("mountain.wheel_hint") > 0 && get("mountain.near") == 0 {
+        "TERRA   MOVE THREE STONES TOGETHER"
     } else {
         ""
     };
     if !label.is_empty() {
+        let y = if guide >= 2 { 672. } else if forest { 512. } else { 440. };
+        if guide == 3 && get("forest.root") == 0 && get("chapter.end") == 0 {
+            let top = y - 34. * scale;
+            c.rect(
+                [
+                    640. - 110. * scale,
+                    top - 16. * scale,
+                    220. * scale,
+                    32. * scale,
+                ],
+                INK,
+            );
+            inventory::text(c, Vec2::new(640., top), "HOLLOW MOUNTAINS", WHITE, scale);
+        }
         let w = (label.len() as f32 * 12. + 24.) * scale;
-        c.rect([640. - w * 0.5, 440. - 16. * scale, w, 32. * scale], INK);
-        inventory::text(c, Vec2::new(640., 440.), label, GOLD, scale);
+        c.rect([640. - w * 0.5, y - 16. * scale, w, 32. * scale], INK);
+        inventory::text(c, Vec2::new(640., y), label, GOLD, scale);
     }
     let prompt = if mountain {
         match get("hud.interact") {
             v @ 4..=6 => v + 6,
+            _ if get("mountain.wheel_hint") > 0 && get("mountain.near") == 0 => 16,
             _ => 0,
         }
-    } else if get("forest.active") == 1 {
+    } else if forest {
         match get("hud.interact") {
             1 => 6,
             2 => 7,
             3 => 8,
+            action @ 4..=7 => action + 15,
+            _ if guide == 2 && get("forest.defend") == 0 => 17,
+            _ if guide == 2 && get("forest.compare") > 0 => 18,
+            _ if guide == 1 && get("forest.defend") == 0 => 14,
+            _ if get("forest.lesson") > 0 => 13,
             _ => 0,
         }
     } else {

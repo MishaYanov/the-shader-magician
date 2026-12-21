@@ -23,3 +23,20 @@ __pycache__/
 /assets/models/hollow-mountains/*.glb
 /licenses/*
 !/licenses/README.md
+
+# Forest meshes derived from the private library and packed authoring scenes.
+/authoring/forgotten-forest/Missing Branch.blend
+/authoring/chapel-of-light/*.blend
+/assets/models/forgotten-forest/Bark.glb
+/assets/models/forgotten-forest/Bay.glb
+/assets/models/forgotten-forest/Earth.glb
+/assets/models/forgotten-forest/OldOak.glb
+/assets/models/forgotten-forest/Roots.glb
+/assets/models/forgotten-forest/Shortcut.glb
+/assets/models/forgotten-forest/Stump.glb
+/assets/models/forgotten-forest/Waypost.glb
+/assets/models/forgotten-forest/Memory1.glb
+/assets/models/forgotten-forest/Memory2.glb
+/assets/models/forgotten-forest/Memory3.glb
+/assets/models/forgotten-forest/Memory13.glb
+/assets/models/forgotten-forest/Memory31.glb

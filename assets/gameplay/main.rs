@@ -5,6 +5,7 @@ use engine_script_sdk::{Game, Gameplay, export_gameplay};
 mod bindings;
 mod chapters;
 mod combat;
+mod encounter_ai;
 mod mountain_map;
 mod mountains;
 const MOUNTAINS: &str = "35b6c41b-38cb-4889-90e8-6da264305faa";
@@ -121,7 +122,7 @@ fn resume(g: &mut Game<'_>) {
 			}
 			"scroll" | "leaf" => {
 				let u = t.min(3.0);
-				let floor = if role == "leaf" { 30.25 } else { 0.07 };
+				let floor = if role == "leaf" { 18.25 } else { 0.07 };
 				[
 					x + u * 0.74,
 					(y - u * 1.4).max(floor),
@@ -292,6 +293,7 @@ impl Gameplay for Magician {
 				ResultSet::Solved => {
 					inventory::commit(g);
 					g.set("valley_solved", 1);
+					garden::deactivate(g);
 					if g.get("deer.dead") == 0 {
 						g.set("deer.hp", 30);
 					}

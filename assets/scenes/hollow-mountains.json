@@ -217,7 +217,7 @@
     },
     {
       "key": "2803b04b-7407-583a-b9eb-a1a3983672e6",
-      "name": "Magician â€¢ staff and Grimoire",
+      "name": "Magician • staff and Grimoire",
       "components": [
         {
           "id": "mesh",
@@ -7328,71 +7328,37 @@
       ]
     },
     {
-      "key": "ridge07_9_10",
-      "name": "Ridge07_9_10",
-      "transform": {
-        "position": [
-          -9.0,
-          0,
-          9.0
-        ],
-        "rotation": [
-          0,
-          0,
-          0
-        ],
-        "scale": [
-          1,
-          1,
-          1
-        ]
-      },
-      "components": [
-        {
-          "id": "mesh",
-          "enabled": true,
-          "schema_version": 1,
-          "data": {
-            "kind": "mesh_renderer",
-            "model_path": "models/hollow-mountains/Ridge07_9_10.glb",
-            "asset_id": "cc789084-a47f-54fc-acb3-3ac8f2b5762d",
-            "mesh_index": 0,
-            "mesh_id": "ce1baa19-c34f-59c6-b1a7-f8ed041ccd27"
-          }
-        }
-      ]
-    },
-    {
       "key": "ridge07_8_10",
       "name": "Ridge07_8_10",
       "transform": {
         "position": [
           -27.0,
-          0,
+          0.0,
           9.0
         ],
         "rotation": [
-          0,
-          0,
-          0
+          0.0,
+          0.0,
+          0.0
         ],
         "scale": [
-          1,
-          1,
-          1
+          1.0,
+          1.0,
+          1.0
         ]
       },
       "components": [
         {
           "id": "mesh",
-          "enabled": true,
           "schema_version": 1,
+          "enabled": true,
           "data": {
             "kind": "mesh_renderer",
             "model_path": "models/hollow-mountains/Ridge07_8_10.glb",
             "asset_id": "f4d71af0-9311-5123-85f3-30175b87c7b4",
             "mesh_index": 0,
-            "mesh_id": "55ab6ecb-b5da-56dd-9b86-a74f542eaec8"
+            "mesh_id": "55ab6ecb-b5da-56dd-9b86-a74f542eaec8",
+            "material": null
           }
         }
       ]
@@ -7403,66 +7369,32 @@
       "transform": {
         "position": [
           9.0,
-          0,
+          0.0,
           9.0
         ],
         "rotation": [
-          0,
-          0,
-          0
+          0.0,
+          0.0,
+          0.0
         ],
         "scale": [
-          1,
-          1,
-          1
+          1.0,
+          1.0,
+          1.0
         ]
       },
       "components": [
         {
           "id": "mesh",
-          "enabled": true,
           "schema_version": 1,
+          "enabled": true,
           "data": {
             "kind": "mesh_renderer",
             "model_path": "models/hollow-mountains/Ridge07_10_10.glb",
             "asset_id": "944c1dea-9d2f-52a9-bd18-ed96a136a3df",
             "mesh_index": 0,
-            "mesh_id": "20bac0b5-3b3b-52f9-8d8f-4f91f13e9e33"
-          }
-        }
-      ]
-    },
-    {
-      "key": "ridge07_8_9",
-      "name": "Ridge07_8_9",
-      "transform": {
-        "position": [
-          -27.0,
-          0,
-          -9.0
-        ],
-        "rotation": [
-          0,
-          0,
-          0
-        ],
-        "scale": [
-          1,
-          1,
-          1
-        ]
-      },
-      "components": [
-        {
-          "id": "mesh",
-          "enabled": true,
-          "schema_version": 1,
-          "data": {
-            "kind": "mesh_renderer",
-            "model_path": "models/hollow-mountains/Ridge07_8_9.glb",
-            "asset_id": "2d31ae1c-e514-55f1-a679-ec31287e1481",
-            "mesh_index": 0,
-            "mesh_id": "773145b0-ca87-5ac8-be65-ef2044abdc2c"
+            "mesh_id": "20bac0b5-3b3b-52f9-8d8f-4f91f13e9e33",
+            "material": null
           }
         }
       ]
@@ -9554,6 +9486,844 @@
           }
         }
       ]
+    },
+    {
+      "key": "player-awareness-probe",
+      "name": "Player awareness probe",
+      "parent": "walker",
+      "transform": {
+        "position": [
+          0,
+          -0.7,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "collider",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "collider",
+            "collider": {
+              "kind": "sphere",
+              "radius": 0.3,
+              "offset": [
+                0,
+                0,
+                0
+              ],
+              "interaction": {
+                "sensor": false,
+                "layers": 16384,
+                "mask": 32768
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "goat-awareness",
+      "name": "Goat awareness (6 m)",
+      "parent": "mountain-goat",
+      "transform": {
+        "position": [
+          0,
+          0.9,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "collider",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "collider",
+            "collider": {
+              "kind": "sphere",
+              "radius": 6.0,
+              "offset": [
+                0,
+                0,
+                0
+              ],
+              "interaction": {
+                "sensor": true,
+                "layers": 32768,
+                "mask": 16384
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "goat-chase",
+      "name": "Goat chase (9 m)",
+      "parent": "mountain-goat",
+      "transform": {
+        "position": [
+          0,
+          0.9,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "collider",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "collider",
+            "collider": {
+              "kind": "sphere",
+              "radius": 9.0,
+              "offset": [
+                0,
+                0,
+                0
+              ],
+              "interaction": {
+                "sensor": true,
+                "layers": 32768,
+                "mask": 16384
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "mountain-top-0",
+      "name": "Mountain Top 0",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "collider",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "collider",
+            "collider": {
+              "kind": "box",
+              "half_extents": [
+                1.87,
+                0.065,
+                1.99
+              ],
+              "offset": [
+                0,
+                0,
+                0
+              ],
+              "interaction": {
+                "sensor": true,
+                "layers": 32768,
+                "mask": 16384
+              }
+            }
+          }
+        }
+      ],
+      "parent": "mountain-column-0"
+    },
+    {
+      "key": "mountain-top-1",
+      "name": "Mountain Top 1",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "collider",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "collider",
+            "collider": {
+              "kind": "box",
+              "half_extents": [
+                1.87,
+                0.065,
+                1.99
+              ],
+              "offset": [
+                0,
+                0,
+                0
+              ],
+              "interaction": {
+                "sensor": true,
+                "layers": 32768,
+                "mask": 16384
+              }
+            }
+          }
+        }
+      ],
+      "parent": "mountain-column-1"
+    },
+    {
+      "key": "mountain-top-2",
+      "name": "Mountain Top 2",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "collider",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "collider",
+            "collider": {
+              "kind": "box",
+              "half_extents": [
+                1.87,
+                0.065,
+                1.99
+              ],
+              "offset": [
+                0,
+                0,
+                0
+              ],
+              "interaction": {
+                "sensor": true,
+                "layers": 32768,
+                "mask": 16384
+              }
+            }
+          }
+        }
+      ],
+      "parent": "mountain-column-2"
+    },
+    {
+      "key": "mountain-top-3",
+      "name": "Mountain Top 3",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "collider",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "collider",
+            "collider": {
+              "kind": "box",
+              "half_extents": [
+                1.72,
+                0.065,
+                1.99
+              ],
+              "offset": [
+                0,
+                0,
+                0
+              ],
+              "interaction": {
+                "sensor": true,
+                "layers": 32768,
+                "mask": 16384
+              }
+            }
+          }
+        }
+      ],
+      "parent": "mountain-column-3"
+    },
+    {
+      "key": "mountain-top-4",
+      "name": "Mountain Top 4",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "collider",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "collider",
+            "collider": {
+              "kind": "box",
+              "half_extents": [
+                1.72,
+                0.065,
+                1.99
+              ],
+              "offset": [
+                0,
+                0,
+                0
+              ],
+              "interaction": {
+                "sensor": true,
+                "layers": 32768,
+                "mask": 16384
+              }
+            }
+          }
+        }
+      ],
+      "parent": "mountain-column-4"
+    },
+    {
+      "key": "mountain-top-5",
+      "name": "Mountain Top 5",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "collider",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "collider",
+            "collider": {
+              "kind": "box",
+              "half_extents": [
+                1.72,
+                0.065,
+                1.99
+              ],
+              "offset": [
+                0,
+                0,
+                0
+              ],
+              "interaction": {
+                "sensor": true,
+                "layers": 32768,
+                "mask": 16384
+              }
+            }
+          }
+        }
+      ],
+      "parent": "mountain-column-5"
+    },
+    {
+      "key": "mountain-top-6",
+      "name": "Mountain Top 6",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "collider",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "collider",
+            "collider": {
+              "kind": "box",
+              "half_extents": [
+                1.72,
+                0.065,
+                1.99
+              ],
+              "offset": [
+                0,
+                0,
+                0
+              ],
+              "interaction": {
+                "sensor": true,
+                "layers": 32768,
+                "mask": 16384
+              }
+            }
+          }
+        }
+      ],
+      "parent": "mountain-column-6"
+    },
+    {
+      "key": "mountain-top-7",
+      "name": "Mountain Top 7",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "collider",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "collider",
+            "collider": {
+              "kind": "box",
+              "half_extents": [
+                2.57,
+                0.065,
+                2.3
+              ],
+              "offset": [
+                0,
+                0,
+                0
+              ],
+              "interaction": {
+                "sensor": true,
+                "layers": 32768,
+                "mask": 16384
+              }
+            }
+          }
+        }
+      ],
+      "parent": "mountain-column-7"
+    },
+    {
+      "key": "mountain-top-8",
+      "name": "Mountain Top 8",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "collider",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "collider",
+            "collider": {
+              "kind": "box",
+              "half_extents": [
+                2.57,
+                0.065,
+                2.3
+              ],
+              "offset": [
+                0,
+                0,
+                0
+              ],
+              "interaction": {
+                "sensor": true,
+                "layers": 32768,
+                "mask": 16384
+              }
+            }
+          }
+        }
+      ],
+      "parent": "mountain-column-8"
+    },
+    {
+      "key": "mountain-top-9",
+      "name": "Mountain Top 9",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "collider",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "collider",
+            "collider": {
+              "kind": "box",
+              "half_extents": [
+                2.57,
+                0.065,
+                2.3
+              ],
+              "offset": [
+                0,
+                0,
+                0
+              ],
+              "interaction": {
+                "sensor": true,
+                "layers": 32768,
+                "mask": 16384
+              }
+            }
+          }
+        }
+      ],
+      "parent": "mountain-column-9"
+    },
+    {
+      "key": "mountain-top-10",
+      "name": "Mountain Top 10",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "collider",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "collider",
+            "collider": {
+              "kind": "box",
+              "half_extents": [
+                2.57,
+                0.065,
+                2.3
+              ],
+              "offset": [
+                0,
+                0,
+                0
+              ],
+              "interaction": {
+                "sensor": true,
+                "layers": 32768,
+                "mask": 16384
+              }
+            }
+          }
+        }
+      ],
+      "parent": "mountain-column-10"
+    },
+    {
+      "key": "mountain-top-11",
+      "name": "Mountain Top 11",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "collider",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "collider",
+            "collider": {
+              "kind": "box",
+              "half_extents": [
+                2.57,
+                0.065,
+                2.3
+              ],
+              "offset": [
+                0,
+                0,
+                0
+              ],
+              "interaction": {
+                "sensor": true,
+                "layers": 32768,
+                "mask": 16384
+              }
+            }
+          }
+        }
+      ],
+      "parent": "mountain-column-11"
+    },
+    {
+      "key": "mountain-top-12",
+      "name": "Mountain Top 12",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "collider",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "collider",
+            "collider": {
+              "kind": "box",
+              "half_extents": [
+                2.57,
+                0.065,
+                2.3
+              ],
+              "offset": [
+                0,
+                0,
+                0
+              ],
+              "interaction": {
+                "sensor": true,
+                "layers": 32768,
+                "mask": 16384
+              }
+            }
+          }
+        }
+      ],
+      "parent": "mountain-column-12"
+    },
+    {
+      "key": "mountain-top-13",
+      "name": "Mountain Top 13",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "collider",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "collider",
+            "collider": {
+              "kind": "box",
+              "half_extents": [
+                2.57,
+                0.065,
+                2.3
+              ],
+              "offset": [
+                0,
+                0,
+                0
+              ],
+              "interaction": {
+                "sensor": true,
+                "layers": 32768,
+                "mask": 16384
+              }
+            }
+          }
+        }
+      ],
+      "parent": "mountain-column-13"
     }
   ],
   "default_game_camera": "934d0b4f-a75a-54af-89f9-27f41183e2da",
@@ -9573,7 +10343,7 @@
         -0.38
       ],
       "color": [
-        1,
+        1.0,
         0.88,
         0.69
       ],
@@ -9594,8 +10364,8 @@
         0.48,
         0.54
       ],
-      "base_height": 1.5,
       "density": 0.014,
+      "base_height": 1.5,
       "height_falloff": 0.18,
       "start_distance": 5.0
     }
@@ -9778,10 +10548,6 @@
       "ridge07_9_12": "rocks",
       "mountain-terra": "world",
       "ridge07_8_11": "rocks",
-      "ridge07_9_10": "rocks",
-      "ridge07_8_10": "rocks",
-      "ridge07_10_10": "rocks",
-      "ridge07_8_9": "rocks",
       "ridge09_9_9": "rocks",
       "ridge09_8_9": "rocks",
       "ridge09_11_8": "rocks",
@@ -9834,7 +10600,9 @@
       "audio-staff-rock-2": "audio",
       "audio-staff-wood-0": "audio",
       "audio-staff-wood-1": "audio",
-      "audio-staff-wood-2": "audio"
+      "audio-staff-wood-2": "audio",
+      "ridge07_8_10": "rocks",
+      "ridge07_10_10": "rocks"
     },
     "folders": [
       {

@@ -1,17 +1,20 @@
 """Rebuild M4 from the approved map and the local Valley assets.
-Writes additions for the project owner under target/mountains/forest.
+Refresh the current scene by default. --bootstrap builds the legacy base for a new working copy.
 """
+import sys
 from pathlib import Path
 from hashlib import sha256
 from math import cos, sin, tau, dist, atan2, hypot
 from copy import deepcopy
 from uuid import uuid5, UUID
 import random, struct, re, json
+import forest_props
 from null_cloud import imported_normal, MIST
 
 root=Path('assets')
 stage=Path('target/mountains/forest')
-stage.mkdir(parents=True,exist_ok=True)
+if '--dress' in sys.argv: stage=Path('target/forest-dressing')
+if '--dress' in sys.argv or '--bootstrap' in sys.argv:stage.mkdir(parents=True,exist_ok=True)
 (root/'models/forgotten-forest').mkdir(exist_ok=True)
 sc=json.loads((root/'scenes/colorless-valley.json').read_bytes())
 catalog={a['path']:a for a in json.loads((root/'asset-catalog.json').read_bytes())['assets']}
@@ -24,6 +27,14 @@ assets=[]
 objects=[]
 rng=random.Random(54)
 ns=UUID('94e5f738-3bba-4e53-97c4-9245c135e403')
+
+def forest_aim(items):
+    aim=next(e for e in items if e['key']=='chroma-aim')
+    collider=next(c['data']['collider'] for c in aim['components'] if c['id']=='collider')
+    assert collider['kind']=='oriented_box'
+    aim['transform']['position'][2]=-3.10
+    collider['half_extents'][2]=3.08
+
 
 def uid(name):
     return str(uuid5(ns,name))
@@ -42,6 +53,7 @@ for i in range(4):
     e['transform']['position']=[0,-120,0]
 for key in (camera,'walker'):
     old[key]['transform']['position']=[-4.5,1.64,39.35]
+forest_aim(entities)
 cam=old[camera]
 cam['name']='Forgotten Forest entrance'
 cam['transform']['rotation'][0]=-.085
@@ -49,8 +61,8 @@ cam['components'][0]['data']['settings']['rig']['settings']['initial_pitch']=-.0
 sky=add(old[sc['environment']['active_sky']])
 sky['name']='Pine haze'
 sky['components'][0]['data']['settings'].update(zenith=[.13,.35,.50],horizon=[.67,.75,.76])
-sc['environment'].update(ambient_linear=[.37,.42,.46],fog=dict(color_linear=[.31,.48,.54],base_height=1.5,density=.043,height_falloff=.18,start_distance=5.0))
-sc['lights'][0].update(color=[1,.88,.69],intensity=1.7)
+sc['environment'].update(ambient_linear=[.37,.42,.46],fog=dict(color_linear=[.31,.48,.54],base_height=1.5,density=.036,height_falloff=.18,start_distance=7.0))
+sc['lights'][0].update(color=[1,.9,.73],intensity=1.56,direction=[-.395,-.736,-.55])
 
 def obj(key,model,p,scale=1,yaw=0,folder='world',parent=None,interactive=False):
     e=dict(key=key,name=key.replace('-',' ').title(),transform=dict(position=list(p),rotation=[0,yaw,0],scale=[scale]*3),components=[])
@@ -129,6 +141,129 @@ teal=(.13,.97,.8)
 wood=(.19,.076,.033)
 dark=(.065,.027,.018)
 sand=(.56,.38,.18)
+def branch(lines,c=gold,w=.034):
+    faces=[]
+    for line in lines:
+        for (x,y),(u,v) in zip(line,line[1:]):
+            d=hypot(x-u,y-v)
+            a,b=(v-y)*w/d,(x-u)*w/d
+            faces.append((c,[(x+a,y+b,0),(u+a,v+b,0),(u-a,v-b,0),(x-a,y-b,0)]))
+    return faces
+
+def make_wayfinding():
+    marker=glb('Waypost',forest_props.timber(False))
+
+    # The relief has the exact journal silhouette with a separate halo.
+    # A single mesh allows the pickup to remove both at once.
+    aura=branch(original_shape(1),teal)
+    for i in range(40):
+        if i%10 in (4,5):
+            continue
+        a,b=tau*i/40,tau*(i+1)/40
+        aura.append((teal if i%10 in (3,6) else gold,
+                     [(r*cos(t),1.16*r*sin(t),.012)
+                      for r,t in ((.536,a),(.565,a),(.565,b),(.536,b))]))
+    for i in range(12):
+        t=tau*(i+.5)/12
+        x,y=.71*cos(t),.81*sin(t)
+        r=.032+.021*(i%2)
+        aura.append((gold if i%3 else teal,
+                     [(x,y-.094,.057),(x+r,y,.057),(x,y+.094,.057),(x-r,y,.057)]))
+    relief=glb('Relief',aura)
+
+    # A tapered swipe and flecks pick up the pigment chosen by the script.
+    chalk=(1.,1.,1.)
+    strokes=[]
+    swipe=[(-.46,-.096,.008),(-.405,-.04,.055),(-.26,-.01,.089),
+           (-.11,.015,.10),(.06,.028,.084),(.22,.036,.058),(.4,.084,.019),(.45,.114,.001)]
+    for (x,y,h),(u,v,k) in zip(swipe,swipe[1:]):
+        strokes.append((chalk,[(x,y-h,0),(u,v-k,0),(u,v+k,0),(x,y+h,0)]))
+    for x,y,w,h in [(-.42,.078,.036,.028),(-.33,.123,.019,.015),
+                    (.34,-.046,.043,.032),(.42,-.074,.02,.021),
+                    (-.2,-.125,.089,.012),(.27,.121,.133,.009)]:
+        strokes.append((chalk,[(x+w*cos(tau*i/8),y+h*sin(tau*i/8),.004) for i in range(8)]))
+    # The paint reads as a quick brush mark across the wood, below the slate.
+    strokes=[(c,[(x,y*.8-.043,z) for x,y,z in face]) for c,face in strokes]
+    stain=glb('Paint',strokes)
+
+    arrows=[]
+    for i,s in enumerate((-1,1,-1)):
+        # Match the Grimoire tracings. The long bough leans into the trail.
+        arrow=branch([[(0,-.46),(0,.31)],[(0,-.08),(s*.33,.46)],
+                      [(0,-.22),(-s*.20,.08)]],gold,.043)
+        arrows.append(glb('Branch'+str(i),arrow))
+    return marker,relief,stain,arrows
+
+
+def original_shape(i):
+    sign=-1 if i==0 else 1
+    shape=[[(0,-.46),(-.17,-.29),(0,-.12),(.17,-.29),(0,-.46)],[(0,-.12),(0,.47)],
+           [(0,.14),(-.29*sign,.34),(-.29*sign,.46)],[(0,.01),(.23*sign,.18),(.23*sign,.31)]]
+    if i==2:shape[-1]=[(0,.13),(.29,.34),(.29,.46)]
+    return shape
+
+
+def pass_mesh():
+    slate=(.098,.171,.22)
+    marble=(.54,.58,.5)
+    brass=(.71,.34,.07)
+    pieces=block(sand,0,-.023,-.42,1.93,.03,4.8)
+    # Set a thin lit border around a faceted nine-stone arch.
+    def arch(r,R,i,n,c,depth):
+        a,b=(i+.018)*tau/(2*n),(i+.982)*tau/(2*n)
+        edge=[(d*cos(t),2.62+d*sin(t)) for d,t in ((r,a),(R,a),(R,b),(r,b))]
+        front=[(u,v,depth)for u,v in edge]
+        back=[(u,v,-depth)for u,v in edge]
+        return [(c,front),(c,back[::-1])]+[(c,[front[j-1],back[j-1],back[j],front[j]]) for j in range(4)]
+    for i in range(9):
+        pieces+=arch(2,2.65 if i==4 else 2.47,i,9,brass if i==4 else marble if i%2 else slate,.37)
+        pieces+=arch(1.86,2,i,9,gold,.39)
+    for side in (-1,1):
+        x=2.25*side
+        pieces+=pillar(slate,x,0,0,2.62,.38,.31,8)
+        for y in (.23,2.38):
+            pieces+=block(marble,x,y,0,.42,.2,.42)
+            pieces+=block(brass,x,y+.15,0,.44,.036,.44)
+        pieces+=block(gold,1.93*side,1.44,.34,.07,1.18,.06)
+        for z in (1.6,3.4):
+            pieces+=pillar(slate,x,z,0,.64,.32,.22,7)
+            pieces+=pillar(gold,x,z,.64,.51,.16,.01,6)
+    # All coordinates are local to the gate. Both routes stay on the
+    # walkable disc (r=5) around the oak (r=2.2) before joining the pass.
+    for sign in (-1,1):
+        lane=[(0,10.4),(1.06,9.97),(2.22,9.13),(3.03,8.04),(3.26,6.68),
+              (3.07,5.31),(2.14,4.34),(1.06,3.49),(0,2.45),(0,1.24),(0,0)]
+        for i in range(1,len(lane)-1):
+            if sign<0 and lane[i][0]==0:continue
+            x,z=lane[i]
+            dx=lane[i+1][0]-lane[i-1][0]
+            dz=lane[i+1][1]-lane[i-1][1]
+            d=hypot(dx,dz)
+            dx,dz=dx/d,dz/d
+            for y,w,c in ((.035,.126,slate),(.041,.077,gold)):
+                for _,face in branch([[(-.37,-.13),(0,.16),(.37,-.13)]],c,w):
+                    points=[(sign*(x+dx*v-dz*u),y,z+dz*v+dx*u) for u,v,_ in face]
+                    pieces.append((c,points if sign>0 else points[::-1]))
+        # High beacons flank the hidden arch so the turn reads at eye level.
+        for x,z in [(3.84,8.41),(3.82,4.72)]:
+            pieces+=pillar(slate,sign*x,z,0,1.19,.21,.14,6)
+            pieces+=pillar(brass,sign*x,z,1.19,.14,.14,.27,6)
+            pieces+=pillar(gold,sign*x,z,1.33,.28,.06,.20,6)
+            pieces+=pillar(gold,sign*x,z,1.61,.39,.20,.005,6)
+    # Mountain crest over the opening.
+    for _,face in branch([[(-1.18,0),(-.63,.60),(-.33,.32),(.18,1.1),(1.18,0)],
+                          [(-1.18,0),(1.18,0)]],gold,.073):
+        pieces.append((gold,[(x,y+3.72,z+.45) for x,y,z in face]))
+    return glb('MountainPass',pieces)
+
+
+if '--dress' in sys.argv:
+    for name,faces in forest_props.models(gold).items():
+        glb(name,faces)
+    (stage/'catalog.json').write_text(json.dumps(assets,indent=2)+'\n',encoding='utf8')
+    print([(a['path'],a['bytes']) for a in assets])
+    sys.exit(0)
+
 svg=Path('.design/structure/areas/02-forest-maze.svg').read_text()
 def paths(key):
     data=re.search('id="'+key+'" d="([^"]+)"',svg)[1]
@@ -153,19 +288,11 @@ shortcut=[complex(-7.8,-39),complex(-7.8,-33),complex(-5,-12),complex(-4,4),comp
 tree=(-7.8,-41.5)
 cabin=(-5.,38.)
 forks=[(-.5,18.1),(-21.7,-5.8),(20.3,-23.2)]
-sigils=[[x,1.65,-39.43] for x in (-9.,-7.8,-6.6)]
+sigils=[[-7.8,y,-39.43] for y in (1.02,1.52,2.02)]
 def segments(lines):
     return [[round(v,3) for v in (a.real,a.imag,b.real,b.imag)] for line in lines for a,b in zip(line,line[1:])]
 def table(name,ty,rows):
     return f'pub const {name}: {ty} = '+json.dumps(rows)+';\n'
-rs='// Generated by tools/build_forgotten_forest.py\n'
-for key,val in [('CABIN',cabin),('TREE',tree),('HORSE',[-23.5,-4.9])]:rs+=table(key,'[f32; 2]',val)
-rs+=table('FORKS','[[f32; 2]; 3]',forks)+table('SIGILS','[[f32; 3]; 3]',sigils)
-for key,values in [('PATH',lines),('SHORTCUT',[shortcut])]:
-    rs+=f'pub const {key}: &[[f32; 4]] = &[\n'+''.join('    '+str(row)+',\n' for row in segments(values))+'];\n'
-(root/'gameplay/forest_map2.rs').write_text(rs)
-
-floor=block((.105,.19,.061),0,-.32,0,66,.30,66)
 def trail(lines,shade):
     faces=[]
     for j,line in enumerate(lines):
@@ -178,6 +305,20 @@ def trail(lines,shade):
             prev=pair
     return faces
 
+# Retain the live scene hierarchy and camera, including for the old --signs command.
+if '--bootstrap' not in sys.argv:
+    import missing_branch
+    missing_branch.rebuild(globals())
+    sys.exit(0)
+
+rs='// Generated by tools/build_forgotten_forest.py\n'
+for key,val in [('CABIN',cabin),('TREE',tree),('HORSE',[-23.5,-4.9])]:rs+=table(key,'[f32; 2]',val)
+rs+=table('FORKS','[[f32; 2]; 3]',forks)+table('SIGILS','[[f32; 3]; 3]',sigils)
+for key,values in [('PATH',lines),('SHORTCUT',[shortcut])]:
+    rs+=f'pub const {key}: &[[f32; 4]] = &[\n'+''.join('    '+str(row)+',\n' for row in segments(values))+'];\n'
+(root/'gameplay/forest_map2.rs').write_text(rs)
+
+floor=block((.105,.19,.061),0,-.32,0,66,.30,66)
 floor+=trail(lines,sand)
 for x,z in [tree,*forks,cabin]:
     floor.append((sand,ring(x,z,.001,5.7 if (x,z)==tree else 3.45,20)))
@@ -186,79 +327,37 @@ ground=obj('forest-floor',glb('Earth',floor),(0,0,0))
 box(ground,[66,.3,66],[0,-.3,0])
 obj('forest-shortcut',glb('Shortcut',trail([shortcut],(.29,.27,.095))),(0,.025,0),interactive=True)
 house=obj('woodcarver','valley/GardenHouse',[-11.6,5.195,35.6],1.5,.48,'buildings')
-box(obj('cabin-walls',None,[0,0,0],parent='woodcarver'),[2.8,3,2.5])
-marker=glb('Waypost',pillar(wood,0,0,0,4.4,.55,.38,9)+pillar(dark,0,0,0,.34,.64,.55,9)+block(dark,0,1.55,.45,.49,.64,.055))
-obj('relief-post',marker,[-5.45,0,37.55],1,.67,'buildings')
-# Two carved figures share an off-center star above the carving.
-figures=[]
-for side in (-1,1):
-    x=.69*side
-    figures+=pillar(wood,x,0,0,1.45,.29,.14,7)
-    figures+=pillar((.46,.24,.095),x,0,1.42,.37,.2,.15,7)
-    figures+=pillar(dark,x,0,1.77,.43,.3,.015,7)
-    figures+=block(wood,x*.71,1.13,0,.26,.066,.076)
-for i in range(5):
-    a=tau*i/5+.2
-    figures.append((gold,[(0,2.45,.5),(.102*cos(a-.58),2.45+.102*sin(a-.58),.5),
-        (.245*cos(a),2.45+.245*sin(a),.5),(.102*cos(a+.58),2.45+.102*sin(a+.58),.5)]))
-obj('carved-pair',glb('CarvedPair',figures),[-5.45,0,37.55],1,.67,'buildings')
-def branch(lines,c=gold,w=.034):
-    faces=[]
-    for line in lines:
-        for (x,y),(u,v) in zip(line,line[1:]):
-            d=hypot(x-u,y-v)
-            a,b=(v-y)*w/d,(x-u)*w/d
-            faces.append((c,[(x+a,y+b,0),(u+a,v+b,0),(u-a,v-b,0),(x-a,y-b,0)]))
-    return faces
-
-glyphs=[]
-for i in range(3):
-    sign=-1 if i==0 else 1
-    shape=[[(0,-.46),(-.17,-.29),(0,-.12),(.17,-.29),(0,-.46)],[(0,-.12),(0,.47)],
-           [(0,.14),(-.29*sign,.34),(-.29*sign,.46)],[(0,.01),(.23*sign,.18),(.23*sign,.31)]]
-    if i==2:shape[-1]=[(0,.13),(.29,.34),(.29,.46)]
-    glyphs.append(glb('Rune'+str(i),branch(shape,teal)))
-obj('forest-relief',glyphs[1],[-5.11,1.55,37.97],1,.67,interactive=True)
+box(obj('cabin-walls',None,[0,0,0],parent='woodcarver'),[2.8,3.2,2.5],[0,-.27,0])
+marker,relief,stain,arrows=make_wayfinding()
+box(obj('relief-post',marker,[-5.45,0,37.55],1,.67,'buildings'),[.47,1.1,.42],[0,1.1,0])
+obj('carved-pair',glb('CarvedPair',forest_props.carved_pair(gold)),[-5.45,0,37.55],1,.67,'buildings')
+glyphs=[glb('Rune'+str(i),branch(original_shape(i),teal)) for i in range(3)]
+obj('forest-relief',relief,[-5.11,1.55,37.97],1,.67,interactive=True)
 obj('forest-book',glyphs[1],[-.075,.015,-.38],.114,parent=camera,interactive=True)
-stain=glb('Paint',block((.96,.12,.026),0,0,0,.11,.07,.012))
-for i,((x,z),angle,sign) in enumerate(zip(forks,[0,.22,-.86],[-1,1,-1])):
+for i,((x,z),angle) in enumerate(zip(forks,[0,.22,-.86])):
     post=obj('waypost-'+str(i),marker,[x,0,z],1,angle,'trees')
     box(post,[.42,2,.42],[0,2,0])
     obj('waypost-canopy-'+str(i),'forestwalk/WoodSMTree01001',[x,0,z],.45,angle,'trees')
-    glyph=glb('Branch'+str(i),branch([[(0,-.47),(0,.03),(.35*sign,.36)],[(0,-.12),(-.17*sign,.07)],[(.35*sign,.14),(.35*sign,.36),(.11*sign,.36)]]))
+    glyph=arrows[i]
     p=[x+.54*sin(angle),1.55,z+.54*cos(angle)]
     target=obj('forest-mark-'+str(i),glyph,p,1,angle,interactive=True)
     box(target,[.42,.56,.26],layer=2048)
     obj('forest-paint-'+str(i),stain,[p[0],.99,p[2]],1,angle,interactive=True)
-oak=pillar(wood,0,0,0,10,2.02,1.35,16)+block(dark,0,1.62,1.88,1.77,.78,.165)
-for i in range(12):
-    a=tau*i/12
-    oak+=pillar(wood,1.64*cos(a),1.64*sin(a),0,3.2,.51,.17)
+oak=forest_props.timber(True)
 obj('forest-oak',glb('OldOak',oak),[-7.8,0,-41.5],folder='trees')
 box(obj('oak-solid',None,[0,0,0],parent='forest-oak'),[1.83,4,1.83],[0,4,0])
 obj('ancient-crown','forestwalk/WoodSMTree06001',[-7.8,0,-41.5],1.15,.46,'trees')
-detail=[]
-for i in range(44):
-    a=tau*i/44
-    detail+=pillar((.41,.21,.056) if i%3 else (.43,.56,.081),2.02*cos(a),2.02*sin(a),0,4+sin(i),.123,.034,5)
+detail=forest_props.roots(True)
 obj('forest-detail',glb('Bark',detail),[-7.8,0,-41.5],interactive=True)
 for i,p in enumerate(sigils):
     target=obj('forest-sigil-'+str(i),glyphs[i],p,interactive=True)
     box(target,[.48,.58,.094],layer=2048)
-roots=[]
-for i in range(13):
-    roots+=pillar(wood if i%2 else dark,(i-6)*.43,.14*sin(i),0,2+.53*cos(i*1.02),.46,.08,7)
-obj('forest-roots',glb('Roots',roots),[-7.8,0,-36.5],interactive=True)
-obj('forest-whistle',glb('Whistle',block(gold,0,0,0,.16,.06,.055)+block(dark,.04,.06,0,.03,.005,.041)),[-5,1,34],interactive=True)
-obj('whistle-stump',glb('Stump',pillar(wood,0,0,0,.9,.41,.33)),[-5,0,34])
-bird=block(dark,0,0,0,.054,.052,.16)+[(dark,[(0,0,0),(s*.42,.24,-.1),(s*.14,.08,.10)]) for s in (-1,1)]+[(dark,[(0,0,-.09),(s*.14,0,-.32),(s*.015,0,-.27)]) for s in (-1,1)]
-obj('forest-swallow',glb('Swallow',bird),[-5.8,2.56,-38.9],interactive=True)
-coat=(.39,.135,.041)
-horse=block(coat,0,1.1,0,.32,.32,.75)+block(coat,0,1.47,.62,.23,.43,.22)+block(coat,0,1.92,.83,.18,.185,.36)+block(dark,0,1.865,1.18,.169,.125,.1)+block(dark,0,1.64,.384,.082,.39,.084)+block(dark,0,.88,-.78,.08,.47,.095)
-for side in (-1,1):
-    horse+=pillar(coat,side*.122,.71,2.09,.195,.061,.008,5)+block(dark,side*.178,1.96,.96,.024,.04,.036)
-    for end in (-1,1):
-        horse+=pillar(coat,side*.195,end*.56,.17,.87,.068,.121,6)+pillar(dark,side*.195,end*.56,0,.19,.104,.069,6)
+obj('forest-roots',glb('Roots',forest_props.roots(False)),[-7.8,0,-36.5],interactive=True)
+obj('forest-whistle',glb('Whistle',forest_props.whistle()),[-5,1,34],interactive=True)
+obj('whistle-stump',glb('Stump',forest_props.stump()),[-5,0,34])
+# Reuse the village's imported flying bird. Keep the stable limbo role for the finale.
+obj('forest-swallow','stillwind/Seagull2',[-5.4,2.75,-38.9],.82,.48,interactive=True)
+horse=forest_props.bay()
 model=glb('Bay',horse)
 box(obj('forest-horse',model,[-23.5,0,-4.9],folder='monsters',interactive=True),[.51,1,.83],[0,1,0],8192)
 fallen=obj('forest-fallen',model,[-23.5,.46,-4.9],folder='monsters',interactive=True)
@@ -316,31 +415,7 @@ def mountain_pass():
         if e['key'].startswith(('grove-','fern-')) and z<-43 and abs(x+7.8)<3.85:
             groups.pop(e['key'],None)
             entities.remove(e)
-    slate=(.098,.171,.22)
-    marble=(.54,.58,.5)
-    brass=(.71,.34,.07)
-    pieces=block(sand,0,-.023,-.42,1.93,.03,4.8)
-    # Set a thin lit border around a faceted nine-stone arch.
-    def arch(r,R,i,n,c,depth):
-        a,b=(i+.018)*tau/(2*n),(i+.982)*tau/(2*n)
-        edge=[(d*cos(t),2.62+d*sin(t)) for d,t in ((r,a),(R,a),(R,b),(r,b))]
-        front=[(u,v,depth)for u,v in edge]
-        back=[(u,v,-depth)for u,v in edge]
-        return [(c,front),(c,back[::-1])]+[(c,[front[j-1],back[j-1],back[j],front[j]]) for j in range(4)]
-    for i in range(9):
-        pieces+=arch(2,2.65 if i==4 else 2.47,i,9,brass if i==4 else marble if i%2 else slate,.37)
-        pieces+=arch(1.96,2,i,9,gold,.39)
-    for side in (-1,1):
-        x=2.25*side
-        pieces+=pillar(slate,x,0,0,2.62,.38,.31,8)
-        for y in (.23,2.38):
-            pieces+=block(marble,x,y,0,.42,.2,.42)
-            pieces+=block(brass,x,y+.15,0,.44,.036,.44)
-        pieces+=block(gold,2*side,1.44,.22,.04,1.18,.04)
-        for z in (1.6,3.4):
-            pieces+=pillar(slate,x,z,0,.64,.32,.22,7)
-            pieces+=pillar(gold,x,z,.64,.51,.16,.01,6)
-    obj('forest-pass',glb('MountainPass',pieces),[-7.8,0,-48.],interactive=True)
+    obj('forest-pass',pass_mesh(),[-7.8,0,-48.],interactive=True)
 
 mountain_pass()
 for path,data in [(stage/'catalog.json',assets),(stage/'objects.json',objects),(root/'scenes/forgotten-forest.json',sc)]:

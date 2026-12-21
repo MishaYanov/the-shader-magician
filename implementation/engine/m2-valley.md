@@ -16,7 +16,7 @@ Deliver one complete region that demonstrates the game’s central promise. A re
 
 ## Acceptance checks
 
-- [ ] Complete at zero mana with no kill. The living deer grazes and the small mouse remains suspended.
+- [ ] Complete at zero mana with no kill. The living deer walks through the open gate toward the forest and grazes along the woodland road. The small mouse remains suspended.
 - [ ] Kill the deer, finish and return. The body remains where it fell. Die before clearance in another run. Restart at the sanctuary without Chroma, without the intro and with the original deer.
 - [ ] A failed color set resets only the seals. A miss keeps the sample. Repaint without consuming a combat resource.
 - [ ] Check the first visible frame on return, potion identities and Continue after a process restart. Verify no duplicate reward and no raw missing-material flash.

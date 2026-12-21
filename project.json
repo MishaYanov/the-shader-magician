@@ -140,45 +140,59 @@
       "forest-pass",
       "mountain-column-0",
       "mountain-target-0",
+      "mountain-top-0",
       "mountain-ghost-0",
       "mountain-column-1",
       "mountain-target-1",
+      "mountain-top-1",
       "mountain-ghost-1",
       "mountain-column-2",
       "mountain-target-2",
+      "mountain-top-2",
       "mountain-ghost-2",
       "mountain-column-3",
       "mountain-target-3",
+      "mountain-top-3",
       "mountain-ghost-3",
       "mountain-column-4",
       "mountain-target-4",
+      "mountain-top-4",
       "mountain-ghost-4",
       "mountain-column-5",
       "mountain-target-5",
+      "mountain-top-5",
       "mountain-ghost-5",
       "mountain-column-6",
       "mountain-target-6",
+      "mountain-top-6",
       "mountain-ghost-6",
       "mountain-column-7",
       "mountain-target-7",
+      "mountain-top-7",
       "mountain-ghost-7",
       "mountain-column-8",
       "mountain-target-8",
+      "mountain-top-8",
       "mountain-ghost-8",
       "mountain-column-9",
       "mountain-target-9",
+      "mountain-top-9",
       "mountain-ghost-9",
       "mountain-column-10",
       "mountain-target-10",
+      "mountain-top-10",
       "mountain-ghost-10",
       "mountain-column-11",
       "mountain-target-11",
+      "mountain-top-11",
       "mountain-ghost-11",
       "mountain-column-12",
       "mountain-target-12",
+      "mountain-top-12",
       "mountain-ghost-12",
       "mountain-column-13",
       "mountain-target-13",
+      "mountain-top-13",
       "mountain-ghost-13",
       "mountain-gate",
       "mountain-goat",
@@ -190,7 +204,20 @@
       "mountain-blood",
       "mountain-hp",
       "mountain-mana",
-      "mountain-aim"
+      "mountain-aim",
+      "player-awareness-probe",
+      "deer-awareness",
+      "deer-chase",
+      "horse-awareness",
+      "horse-chase",
+      "goat-awareness",
+      "goat-chase",
+      "forest-stand-1",
+      "forest-piece-1",
+      "forest-stand-2",
+      "forest-piece-2",
+      "forest-stand-3",
+      "forest-piece-3"
     ],
     "save_id": "shader_magician",
     "save_version": 1,
@@ -209,8 +236,12 @@
       "defend",
       "atlas_confirm",
       "skip_intro",
+      "terra_left",
+      "terra_right",
       "terra_up",
-      "terra_down"
+      "terra_down",
+      "equip_chroma",
+      "equip_terra"
     ]
   },
   "input_profile": {
@@ -279,12 +310,28 @@
         "key": "e"
       },
       {
+        "id": "terra_left",
+        "key": "arrow_left"
+      },
+      {
+        "id": "terra_right",
+        "key": "arrow_right"
+      },
+      {
         "id": "terra_up",
         "key": "arrow_up"
       },
       {
         "id": "terra_down",
         "key": "arrow_down"
+      },
+      {
+        "id": "equip_chroma",
+        "key": "z"
+      },
+      {
+        "id": "equip_terra",
+        "key": "x"
       }
     ],
     "mouse_actions": [

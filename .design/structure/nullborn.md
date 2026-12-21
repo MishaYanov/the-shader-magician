@@ -66,7 +66,7 @@ Use one configurable behavior model for the four large animals. Validate availab
 
 | Encounter | Movement and warning | Peaceful solution |
 | --- | --- | --- |
-| Deer at the [red bucket](areas/01-colorless-valley.md#deer-in-the-garden) | Walk a short loop around the flower bed. Lift the head to investigate. Stamp twice, lower the antlers and charge in a straight line. | Crouch behind the bed during the patrol or step aside after the second stamp. Use the recovery to sample red. |
+| Deer at the [red bucket](areas/01-colorless-valley.md#deer-in-the-garden) | Walk a larger loop along the garden apron behind the flower beds. Lift the head to investigate. Stamp twice, lower the antlers and charge in a straight line. | Crouch behind the bed during the patrol or step aside after the second stamp. Use the recovery to sample red. |
 | Horse at the second [forest fork](areas/02-forgotten-forest.md#the-maze) | Walk the logging track. Turn the ears toward a disturbance, toss the head and bolt along the track toward the crossing. | Watch from behind a trunk. Let it gallop past and cross behind it, or take the loop. |
 | Goat on the [quarry approach](areas/03-hollow-mountains.md#working-route) | Guard a broad patch of level rock. Sidestep to face an intruder, scrape a hoof and make a short headbutt. Stay off the moving bridge. | Wait for the turn, take the mine route or push it aside with Terra. Keep the whole exchange clear of lethal drops. |
 | Bull in the [city](#eternal-city-bull) | Reuse the deer's committed charge on a larger scale. Ignis sets the destination. The bull needs space to turn and time to recover. | Ring an iron sign, then move behind the fountain. |
@@ -89,10 +89,10 @@ Give ordinary Nullborn one simple routine. Keep these reactions local to the enc
 
 **Movement reuse.** Try idle, walk, fast movement and one species-specific warning. Use the fast movement for both approach and attack, with a short head or shoulder movement at contact. Match stride to ground speed. Keep the creature's feet and warning pose readable through its shifting outline. Reuse each animal's own motion after restoration. Check animation availability before committing to any shared rig.
 
-**Restoration.** Cancel attacks and contact damage the moment the puzzle clears, even in mid-charge. A surviving deer returns to the same flower bed. It stamps twice, then lowers its head to eat. Keep a fallen deer at its death site unless revived before reunion. Keep animal paths on reachable ground, outside gates and moving puzzle pieces. Let living animals breathe and move before Aeternum while the surrounding world remains still.
+**Restoration.** Cancel attacks and contact damage the moment the puzzle clears, even in mid-charge. A surviving or revived deer leaves the garden, walks through the open northern gate and settles along the woodland road outside the village. Keep a fallen deer at its death site unless revived before reunion. Keep animal paths on reachable ground, outside gates and moving puzzle pieces. Let living animals breathe and move before Aeternum while the surrounding world remains still.
 
 ## Restored behavior
 
-Let the deer approach to sniff the staff, the horse trot alongside, the goat watch from a rock and the bull rest beside the fountain. Reuse a small reaction when painted. Disable damage to restored animals and prevent them blocking the path.
+Let the deer graze near the woodland road, the horse trot alongside, the goat watch from a rock and the bull rest beside the fountain. Reuse a small reaction when painted. Disable damage to restored animals and prevent them blocking the path.
 
 Use stationary Echoes in the city and rushing ones on the stairs. When attacks overlap, delay an incoming shot if it would close the only escape. Keep flame timing predictable. Test peaceful and fighting routes, recovery from one hit and return access to each fallen animal.

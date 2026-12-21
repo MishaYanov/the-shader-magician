@@ -66,15 +66,19 @@ def main(engine, project, scratch, *cases):
                 if name == "stream":
                     assert any(a["state"] == "channel" for a in report["native_components"]["animators"])
             elif name in ("garden", "stealth", "warn", "rush"):
-                expected = {"garden":2,"stealth":1,"warn":3,"rush":4}
-                assert values["garden.pose"] == expected[name]
+                # Investigate, patrol, telegraph, then commit the rush.
+                state = {"garden": 2, "stealth": 1, "warn": 4, "rush": 5}
+                poses = {"garden": (0, 1, 2), "stealth": (1, 2), "warn": (3,), "rush": (4,)}
+                assert values["deer.ai.mode"] == state[name]
+                assert values.get("garden.pose", 0) in poses[name]
                 assert -5.66 <= z <= -1.64
             elif name == "splash":
                 assert all(1.39 < p[1] < 2 for p in drops)
                 assert abs(hands[1] + .024) > .001
                 assert any(p[2] < -.9 for p in tail)
             elif name == "solve":
-                assert values["valley_solved"] and values["garden.pose"] == 5
+                assert values["valley_solved"] and values["garden.pose"] in (1, 2, 5)
+                assert values["garden.departure"] > 0
                 assert all(p[2]>0 for p in tail)
             else:
                 assert all(p[1]<-100 for p in drops)

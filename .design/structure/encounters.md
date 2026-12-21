@@ -16,7 +16,7 @@ Large animals touched by Null can move while the world is still. Clearing the re
 
 | Region | Placement and safe passage | A moment caught in time |
 | --- | --- | --- |
-| [Colorless Valley](areas/01-colorless-valley.md#deer-in-the-garden) | One deer circles the red bucket after Chroma. Wait for it to turn away and crouch along the south edge of the flower bed. Leave the route back to the statue open. | A mouse halfway across a gap between two crates by the workshop. |
+| [Colorless Valley](areas/01-colorless-valley.md#deer-in-the-garden) | One deer patrols a broad loop behind the red bucket after Chroma. Wait for it to turn away and crouch along the south edge of the flower bed. Leave the route back to the statue open. | A mouse halfway across a gap between two crates by the workshop. |
 | [Forgotten Forest](areas/02-forgotten-forest.md#the-maze) | One horse crosses the second fork on an old logging track. Its ears turn, it tosses its head and it bolts down the track. Wait behind a trunk, then cross behind it or take the loop. Read the mark from cover. Keep the first fork and the ancient tree quiet. | A swallow hangs a wingbeat short of a branch beside the ancient carving. Keep it clear of the glyph. |
 | [Hollow Mountains](areas/03-hollow-mountains.md#working-route) | One goat scrapes a hoof and headbutts on the wide shelf of the cliff trail after the two Terra lessons. Choose the mine passage or step behind a boulder. Keep the overlook and bridge clear. | A second mouse leaps between two mine timbers. |
 | [Sunless Kingdom](areas/04-sunless-kingdom.md#chapel-of-light) | A quiet hill from the priest to the chapel. Give the player time to trace light paths, read about Lumina and consider a return trip. | Two birds just lifting off the chapel steps, below the line of sight to the seal. |
@@ -29,7 +29,7 @@ Large animals touched by Null can move while the world is still. Clearing the re
 
 Limit each killable animal's patrol, charge and knockback to walkable ground reachable from both ends of the route. The deer stays in the garden, the horse on the logging track and the goat on the broad shelf. Keep the cliff trail open even if the player first crossed through the mine. Preserve the actual death position. Check the approach from the entrance after teleporting back with Lumina.
 
-On a peaceful return the deer grazes, the horse lowers its head to the grass and the goat rests in the sun. The smaller animals remain suspended. Only the three mortal animals can leave an empty place in the final painting.
+On a peaceful return the deer grazes along the woodland road outside the village, the horse lowers its head to the grass and the goat rests in the sun. The smaller animals remain suspended. Only the three mortal animals can leave an empty place in the final painting.
 
 ## Potion candidates
 

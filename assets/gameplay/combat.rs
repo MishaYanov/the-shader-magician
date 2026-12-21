@@ -19,6 +19,14 @@ fn set(g: &mut Game<'_>, k: &str, v: i32) {
 	}
 }
 pub fn prepare(g: &mut Game<'_>) -> bool {
+	// A fresh scene owns fresh contact sensors, including old cleared saves.
+	let restored_arrival = g.get("valley_solved") == 1
+		&& g.local_position(crate::WAVE)
+			.is_some_and(|p| p[0] == 0. && p[1] < 0.);
+	if g.get("garden.ready") == 0 || restored_arrival {
+		crate::garden::arrive(g);
+		set(g, "garden.ready", 1);
+	}
 	if g.get("player.hp") == 0 {
 		g.set("player.hp", 100);
 		g.set("player.mana", 100);
@@ -31,6 +39,8 @@ pub fn prepare(g: &mut Game<'_>) -> bool {
 			"chroma.sample",
 			"chroma.aim",
 			"chroma.lift",
+			"garden.ready",
+			"garden.departure",
 			"garden.pose",
 			"garden.wait",
 			"garden.tick",
@@ -105,7 +115,7 @@ pub fn prepare(g: &mut Game<'_>) -> bool {
 	true
 }
 
-// Use the same cover footprint as the village motor. The fixed garden lane
+// Use the same cover footprint as the village motor. The garden patrol
 // is the only combat target. Puzzle targeting remains on its own short probe.
 pub fn target(g: &Game<'_>, m: &Motion, mask: i32) -> i32 {
 	let puzzles = mask & 63;
@@ -198,6 +208,7 @@ pub fn strike(g: &mut Game<'_>, x: f32, z: f32) -> bool {
 		}
 		if hp == 0 {
 			g.set("deer.dead", 1);
+			crate::garden::deactivate(g);
 			g.set("deer.x", (x * 1000.).round() as i32);
 			g.set("deer.z", (z * 1000.).round() as i32);
 			g.set("deer.stun", 60);

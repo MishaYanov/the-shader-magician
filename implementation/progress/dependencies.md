@@ -47,6 +47,11 @@ Next, the engine owner will report the supported integration route, repeatable b
 
 **Controller and camera** · A crouching player fits under a beam and the staff clears a wall. [Acceptance checks](../engine/d-movement-and-camera.md#acceptance-checks)
 
+#### 2026-12-20 · Gameplay-authored animal heading
+
+The game-wide Game SDK provides local position and collision sensor events but no local rotation command. A generic validated rotation command for project-owned movable entities would allow the same authored animal heading in Editor Play and the native game host. Minimal fixture: an entity with child sphere sensors patrols, turns smoothly toward a target, commits a charge, and returns without breaking sensor hierarchy or resetting overlap state. The game currently uses the public native scene transform API for its rendered heading. Sphere perception and AI itself use the existing simulation SDK. See [M3](M3.md#work-log).
+
+
 ### E
 
 **Runtime and storage** · Reload and death select the correct entrance and inventory. [Acceptance checks](../engine/e-entrance-saves.md#acceptance-checks)
@@ -58,6 +63,10 @@ Next, the engine owner will report the supported integration route, repeatable b
 ### G
 
 **Runtime and rendering** · A restored map is correct on the first visible frame. [Acceptance checks](../engine/g-restoration.md#acceptance-checks)
+
+#### 2026-12-20 · Textura material channel parity
+
+The renderer exposes per-instance texture contribution and normal strength. The game-wide WASM Game SDK exposes tint and visibility, but no command for these material channels. For Editor Play parity, a reusable project-authored material-channel hook should support conditional temporary reveal and permanent restoration from committed game state. A minimal fixture is a textured tree with normal detail: start with both channels zero, hold a game action to reveal, release to conceal, complete a puzzle to restore, then reload. Check all shared LOD variants and retained base colors. The game currently implements the native presentation with public instance controls in native/src/scene_rendering/forest_surface.rs and records its evidence in [M4](M4.md#work-log). The engine remains a separate assignment.
 
 ### H
 

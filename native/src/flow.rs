@@ -49,6 +49,7 @@ pub(crate) struct Journey {
     atlas_cursor: bool,
     atlas_click: bool,
     pub(super) wheel: Option<Key>,
+    pub(crate) spells: Option<crate::journey_hud::spells::Wheel>,
 }
 
 impl Journey {
@@ -464,6 +465,14 @@ impl GameApp {
         }
     }
 
+    pub(super) fn available_spells(&self) -> Option<crate::journey_hud::spells::Wheel> {
+        if !self.flow.hud() || self.flow.modal() || self.flow.atlas_cursor {
+            return None;
+        }
+        let p = self.editor.play_progress::<Progress>()?;
+        crate::journey_hud::spells::Wheel::read(|k| p.values().get(k).copied().unwrap_or(0))
+    }
+
     pub(super) fn journey_key(
         &mut self,
         key: PhysicalKey,
@@ -474,6 +483,51 @@ impl GameApp {
             if let Some(action) = self.journey_ui.key(&self.flow, key, state, repeat) {
                 self.journey_action(action);
             }
+            return true;
+        }
+        // These bindings are virtual one-tick commands, never physical shortcuts.
+        if matches!(key, PhysicalKey::Code(KeyCode::KeyX | KeyCode::KeyZ)) {
+            return true;
+        }
+        if let Some(wheel) = self.flow.spells {
+            if state == ElementState::Released && key == PhysicalKey::Code(KeyCode::KeyE) {
+                self.flow.spells = None;
+                if let Some(choice) = wheel.choice()
+                    && self.available_spells().is_some()
+                {
+                    self.flow.wheel = Some(choice);
+                    self.input.press(choice);
+                    if let Err(error) = self.submit_play_controls() {
+                        tracing::warn!(%error, "Spell selection rejected");
+                    }
+                }
+                return true;
+            }
+            if state == ElementState::Pressed
+                && !repeat
+                && matches!(key, PhysicalKey::Code(KeyCode::Escape | KeyCode::KeyQ))
+            {
+                self.flow.spells = None;
+                return key == PhysicalKey::Code(KeyCode::Escape);
+            }
+            if state == ElementState::Released
+                && let Some(k) = super::native_input::keyboard_key(key)
+            {
+                self.input.release(k);
+            }
+            return true;
+        }
+        if key == PhysicalKey::Code(KeyCode::KeyE)
+            && state == ElementState::Pressed
+            && !repeat
+            && let Some(wheel) = self.available_spells()
+        {
+            if let Some(pending) = self.flow.wheel.take() {
+                self.input.release(pending);
+            }
+            self.input.suppress_held();
+            self.editor.clear_play_input();
+            self.flow.spells = Some(wheel);
             return true;
         }
         if key == PhysicalKey::Code(KeyCode::Escape) {
@@ -511,6 +565,25 @@ impl GameApp {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn radial_shortcuts_consume_escape_but_pass_q_to_the_journal() {
+        let mut app = GameApp::default();
+        let wheel = crate::journey_hud::spells::Wheel::read(|key| {
+            i32::from(matches!(key, "chroma_unlocked" | "player.hp"))
+        })
+        .unwrap();
+        for (k, consumed) in [(KeyCode::Escape, true), (KeyCode::KeyQ, false)] {
+            app.flow.spells = Some(wheel);
+            assert_eq!(
+                app.journey_key(PhysicalKey::Code(k), ElementState::Pressed, false),
+                consumed
+            );
+            assert!(app.flow.spells.is_none());
+            assert!(app.flow.wheel.is_none());
+            assert!(!app.flow.paused());
+        }
+    }
 
     #[test]
     fn continue_prefers_included_mountain_entrance() {

@@ -53,7 +53,7 @@ Let the player finish with the first spell. Offer Chroma and the permanent palet
 
 ### Out of the Frame
 
-The painted flower bends in the wind. The deer stamps twice, just as it did before its first charge. It takes a bite of the flower and wanders out of the picture. One by one the other animals follow until only the moving landscape remains. The player hears two hoofbeats behind them. The real deer is in the garden.
+The painted flower bends in the wind. The deer stamps twice, just as it did before its first charge. It takes a bite of the flower and wanders out of the picture. One by one the other animals follow until only the moving landscape remains. The player hears two hoofbeats from the woodland road where the living deer settled.
 
 **Final line in the Grimoire**
 
@@ -63,7 +63,7 @@ The painted flower bends in the wind. The deer stamps twice, just as it did befo
 
 The flower bends and the painted river flows. The animals that lived wander out of the picture. Each animal left dead stays exactly where the artist painted it. The wind moves the grass around its feet.
 
-If the deer died, the flower remains untouched and the garden is quiet. If the deer lived, keep its familiar two stamps and the bite from the flower. An animal lost elsewhere must be recognizable on the canvas even when the garden is full of life.
+If the deer died, the flower remains untouched and the garden is quiet. If the deer lived, keep its familiar two stamps and the bite from the flower. An animal lost elsewhere must be recognizable on the canvas even when the restored woodland is full of life.
 
 **Final line in the Grimoire**
 

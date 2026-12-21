@@ -54,7 +54,7 @@ fn props(x: f32, z: f32, foot: f32, head: f32, base: f32) -> (f32, bool) {
 }
 
 fn trail_props(z: f32) -> bool {
-	z > 17. && z < 101.6 && !under_beam(z) && !(80.5..=83.).contains(&z)
+	z > 17. && z < 63.6 && !under_beam(z) && !(50.5..=53.).contains(&z)
 }
 
 fn surface(x: f32, z: f32) -> f32 {
@@ -75,9 +75,9 @@ fn contact_surface(g: &Game<'_>, x: f32, z: f32, floor: f32) -> Surface {
 	if g.scene() == crate::FOREST {
 		return crate::forgotten::contact_surface(x, z, g.get("forest.solved") == 1);
 	}
-	if z >= 101.6 {
+	if z >= 63.6 {
 		Surface::Stone
-	} else if (80.5..=83.).contains(&z) || (trail_props(z) && floor > terrain(x, z) + 0.015) {
+	} else if (50.5..=53.).contains(&z) || (trail_props(z) && floor > terrain(x, z) + 0.015) {
 		Surface::Stone
 	} else if z > 17. {
 		Surface::Dirt
@@ -90,57 +90,57 @@ fn terrain(x: f32, z: f32) -> f32 {
 	if z < 17. {
 		return 2.2 * ((z - 10.) / 7.).clamp(0., 1.);
 	}
-	if z >= 102. {
-		return if z <= 103. && (0.05..=1.55).contains(&x) {
-			30.355
-		} else if z >= 103. {
-			30.2
+	if z >= 64. {
+		return if z <= 65. && (0.05..=1.55).contains(&x) {
+			18.355
+		} else if z >= 65. {
+			18.2
 		} else {
-			30.15
+			18.15
 		};
 	}
 	// Below the broken paving the right-hand steps climb back to the path.
-	if z > 81.5 && z < 82.5 {
-		return if x < 11.7 || z > 82.25 {
-			19.25
-		} else if z > 82. {
-			19.44
-		} else if z > 81.75 {
-			19.63
+	if z > 51.5 && z < 52.5 {
+		return if x < 6.7 || z > 52.25 {
+			11.25
+		} else if z > 52. {
+			11.44
+		} else if z > 51.75 {
+			11.63
 		} else {
-			19.82
+			11.82
 		};
 	}
-	if z > 101.5 {
-		return 29.995 + 0.155 * ((z - 101.5) / 0.4).min(1.);
+	if z > 63.5 {
+		return 17.995 + 0.155 * ((z - 63.5) / 0.4).min(1.);
 	}
 	section(z)[1]
 }
 
 fn under_beam(z: f32) -> bool {
-	(z - 52.).abs() <= 0.25 + RADIUS
+	(z - 36.).abs() <= 0.25 + RADIUS
 }
 
 fn clear(x: f32, z: f32, foot: f32, eye_height: f32) -> bool {
 	let side = x.abs();
-	if !(-8.15..=108.2).contains(&z) || terrain(x, z) > foot + STEP {
+	if !(-8.15..=70.2).contains(&z) || terrain(x, z) > foot + STEP {
 		return false;
 	}
-	if z >= 101.6 {
-		if (z - 102.95).abs() < 0.32 + RADIUS && !(0.50..=1.15).contains(&x) {
+	if z >= 63.6 {
+		if (z - 64.95).abs() < 0.32 + RADIUS && !(0.50..=1.15).contains(&x) {
 			return false;
 		}
 		let column = |row: f32| (side - 2.).hypot(z - row) < 0.75 + RADIUS;
-		return side <= (if z >= 102.3 { 2.42 } else { 1.7 }) && !column(102.) && !column(107.);
+		return side <= (if z >= 64.3 { 2.42 } else { 1.7 }) && !column(64.) && !column(69.);
 	}
 	if z > 17. {
 		if under_beam(z) {
 			// The beam leans slightly left. Include the top of the head.
-			return (x + 11.).abs() <= 1.2 - RADIUS
-				&& foot + eye_height + 0.14 <= 12.3 + 0.045 * (x + 11.);
+			return (x + 6.).abs() <= 1.2 - RADIUS
+				&& foot + eye_height + 0.14 <= 8.3 + 0.045 * (x + 6.);
 		}
-		if (80.5..=83.).contains(&z) {
-			return (x - 11.).abs() <= 1.5 - RADIUS;
+		if (50.5..=53.).contains(&z) {
+			return (x - 6.).abs() <= 1.5 - RADIUS;
 		}
 		// Width measured normal to the trail. Project onto X at each Z slice.
 
@@ -246,7 +246,7 @@ pub fn update(g: &mut Game<'_>) -> Result<Motion, String> {
 	}
 	let clear = |x: f32, z: f32, foot: f32, height: f32| {
 		if mountain {
-			crate::mountains::clear(g, x, z, foot + STEP)
+			crate::mountains::clear(g, previous, x, z, foot + STEP)
 		} else if forest {
 			crate::forgotten::walkable(x, z, g.get("forest.solved") == 1)
 		} else if z < -8.15 && g.get("valley.gate") == 1 {

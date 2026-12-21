@@ -30,8 +30,7 @@ def routes():
     w, c, shift = "KeyW", "KeyC", "ShiftLeft"
     # Narrow doorway, then turn east to reach the broken span.
     approach = hold(75, w, shift) + run_curve([
-        (30, -.24117), (40, .36227), (52, .76275), (55, .83819),
-        (51, .7382), (40, .36248), (7, -.07081)])
+        (29, -.12889), (32, .64215), (36, .80424), (32, .69957), (20, .30065)])
     miss = approach + hold(40, w) + hold(15)
     recover = miss + hold(15, "KeyS") + hold(12) + hold(18, "KeyD") + hold(12) + hold(32, w)
     launch = approach + hold(2, w, shift, "Space")
@@ -39,17 +38,15 @@ def routes():
     landed = jump + hold(25, w, shift)
     # Two descending turns to the timber. Running into it should arrest movement.
     blocked = landed + run_curve([
-        (26, -.2606), (46, -.63281), (50, -.72878), (44, -.52326),
-        (25, -.16599), (50, -.7267), (68, -.99483), (68, -.98308),
-        (36, -.81153), (27, -.38705), (26, 0.)])
+        (22, -.51257), (35, -.77117), (29, -.50532), (32, -.70237),
+        (50, -1.04101), (42, -.92714), (19, -.17909), (15, 0.)])
     under = blocked + hold(28, w, c) + hold(5, w)
     clear = under + hold(19, w)
     # Swing east again, then back southwest to the unchanged village entrance.
     downhill = [
-        (14, 0.), (27, .38737), (37, .83321), (70, 1.01548),
-        (75, 1.0492), (65, .95185), (31, .64634), (25, .01813),
-        (30, -.52539), (51, -.75248), (50, -.73264), (28, -.48964),
-        (25, -.07524), (201, 0.)]
+        (17, .16859), (27, .8109), (37, 1.0288), (39, 1.06611),
+        (42, .93429), (19, .28845), (22, -.51216), (35, -.77347),
+        (30, -.58645), (37, -.01616), (155, .00134)]
     lane = clear + run_curve(downhill[:-3])
     bench = clear + run_curve(downhill) + hold(24)
     pickup = bench + hold(3, "KeyF") + hold(24)
@@ -64,9 +61,9 @@ def routes():
         "right": hold(22, "KeyD"),
         "back": hold(22, "KeyS"),
         "door_book": hold(70, w),
-        # Straight out of the doorway. The old rock box stopped both at z=99.4.
+        # Straight out of the doorway. The straight now ends at the first bend near z=59.
         "rock_walk": hold(170, w),
-        "rock_sprint": hold(142, w, shift),
+        "rock_sprint": hold(122, w, shift),
         "rock_return": hold(178, w) + hold(85, "KeyS"),
         "walk": hold(35, w),
         "sprint": hold(35, w, shift),
@@ -107,29 +104,29 @@ def check(name, report):
     assert unlocked == int(name in ("pickup", "repeat", "journal", "closed", "early_read", "lingering")), "Wrong Chroma unlock state"
     assert materials and (0 < colors < len(materials) if unlocked else colors == 0), "Color leaked"
     valid = {
-        "start": abs(x-.57)<.05 and abs(y-31.84)<.08 and abs(z-106.93)<.1 and abs(pose["yaw"])<.01 and abs(pose["pitch"]+.265)<.01,
+        "start": abs(x-.57)<.05 and abs(y-19.84)<.08 and abs(z-68.93)<.1 and abs(pose["yaw"])<.01 and abs(pose["pitch"]+.265)<.01,
         "look": abs(pose["yaw"]-.25)<.01 and abs(pose["pitch"]+.165)<.01,
-        "early": abs(z-106.93)<.1,
+        "early": abs(z-68.93)<.1,
         "left": x<.1,
         "right": .88<x<1.05,
-        "back": z>107.4,
-        "rock_walk": abs(x-.57)<.05 and 98<z<98.35 and 30.87<y<31.04,
-        "rock_sprint": abs(x-.57)<.05 and 95.8<z<96.3 and 29.3<y<29.7,
-        "rock_return": abs(x-.57)<.05 and 100.9<z<101.3 and 31.5<y<31.75,
-        "door_book": 96 < z < 104.5,
-        "walk": 105.1<z<105.7,
-        "sprint": 104.2<z<104.8,
-        "wall": abs(x+1)<.5 and 103.3<z<104.1,
-        "approach": abs(x-11)<.4 and 83.2<z<83.8,
-        "miss": 81.4<z<82.5 and abs(y-20.89)<.16,
-        "recover": 11.65<x<12.3 and 79.5<z<81.5 and abs(y-21.64)<.18,
-        "jump": 81.5<z<82.5 and y>22.18,
-        "landed": abs(x-11)<.5 and 79.6<z<80.4 and abs(y-21.64)<.14,
-        "blocked": abs(x+11)<.5 and 52.4<z<52.8 and abs(y-12.64)<.1,
-        "under": 51.45<z<52.45 and abs(y-12.02)<.1 and stance>900,
-        "clear": 50.52<z<51.1 and y>12.4 and stance==0,
-        "lane": 20 < z < 31,
-        "running": 20 < z < 31,
+        "back": z>69.4,
+        "rock_walk": abs(x-.57)<.05 and 60.0<z<60.35 and 18.0<y<18.37,
+        "rock_sprint": abs(x-.57)<.05 and 59.4<z<59.8 and 17.5<y<18.0,
+        "rock_return": abs(x-.57)<.05 and 62.9<z<63.3 and 19.5<y<19.75,
+        "door_book": 58.0 < z < 66.5,
+        "walk": 67.1<z<67.7,
+        "sprint": 66.2<z<66.8,
+        "wall": abs(x+1)<.5 and 65.3<z<66.1,
+        "approach": abs(x-6.0)<.4 and 53.2<z<53.8,
+        "miss": 51.4<z<52.5 and abs(y-12.89)<.16,
+        "recover": 6.65<x<7.3 and 49.5<z<51.5 and abs(y-13.64)<.18,
+        "jump": 51.5<z<52.5 and y>14.18,
+        "landed": abs(x-6.0)<.5 and 49.6<z<50.4 and abs(y-13.64)<.14,
+        "blocked": abs(x+6.0)<.5 and 36.4<z<36.8 and abs(y-8.64)<.1,
+        "under": 35.45<z<36.45 and abs(y-8.02)<.1 and stance>900,
+        "clear": 34.52<z<35.1 and y>8.4 and stance==0,
+        "lane": 18 < z < 26,
+        "running": 18 < z < 26,
         "bench": 3.4 < z < 5.41 and y < 1.8,
         "pickup": 3.4 < z < 5.41 and y < 1.8 and values.get("chroma.lift",0)>0,
         "journal": values.get("fps.pose") == 8,

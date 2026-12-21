@@ -1,6 +1,8 @@
 pub(super) mod foliage;
-mod motion;
+pub(super) mod forest_surface;
 mod impact;
+mod animal_motion;
+mod motion;
 
 use super::*;
 use renderer::ui::{ScreenOverlay, ScreenOverlayLayout};
@@ -194,6 +196,12 @@ impl GameApp {
         }
         let camera_uniform = CameraUniform::from_view_projection(view_projection);
 
+        if let Some(scene_id) = self.editor.play_scene_id()
+            && let Some(progress) = self.editor.play_progress::<engine_gameplay_catalog::project_gameplay::Progress>()
+        {
+            animal_motion::apply(&mut self.scene, scene_id.as_str(), progress.values());
+        }
+
         let sky = expedition.map(engine_gameplay_catalog::expedition_environment::sky);
         let environment_profile = self.editor.play_environment().or(sky.as_ref());
         self.scene
@@ -244,7 +252,8 @@ impl GameApp {
                 self.journey_ui.settings.low_graphics,
             ));
         }
-        let stream = self.editor
+        let stream = self
+            .editor
             .play_progress::<engine_gameplay_catalog::project_gameplay::Progress>()
             .and_then(|p| impact::Stream::prepare(&self.scene, &mut visibility, p.values()));
         self.particle_samples.clear();
@@ -326,6 +335,29 @@ impl GameApp {
                 &resident,
             )?
         };
+        // Textura restores color texture and tangent-space detail through the
+        // renderer's existing instance controls. The game owns the progression.
+        let surface_state = self
+            .editor
+            .play_progress::<engine_gameplay_catalog::project_gameplay::Progress>()
+            .and_then(|progress| {
+                let scene = self.editor.play_scene_id()?.as_str();
+                forest_surface::SurfaceState::from_progress(scene, progress.values())
+            });
+        if let Some(state) = surface_state {
+            self.forest_surfaces.prepare(
+                &self.scene,
+                self.asset_manager.as_mut(),
+                renderer,
+                exposure_key,
+                self.tools.culling,
+            );
+            objects = self
+                .forest_surfaces
+                .apply(objects, state, self.camera.position);
+        } else {
+            self.forest_surfaces.clear();
+        }
         if let Some(stream) = stream {
             let start = objects.len();
             stream.append(&self.scene, &mut objects);
@@ -419,7 +451,9 @@ impl GameApp {
                 self.journey_ui.announce(&self.flow, window);
             }
             let mut canvas = renderer::ui::ScreenCanvas::new([1280., 720.]);
-            if self.flow.hud() && !self.flow.modal() {
+            if let Some(wheel) = self.flow.spells.as_ref() {
+                wheel.draw(&mut canvas, self.journey_ui.settings.large, &objects, &camera_uniform);
+            } else if self.flow.hud() && !self.flow.modal() {
                 crate::journey_hud::draw(
                     &self.editor,
                     &mut canvas,

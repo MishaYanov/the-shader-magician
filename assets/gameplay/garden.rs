@@ -1,5 +1,9 @@
-//! A short garden lane inside the flower beds, clear of the red stand.
-use crate::{combat, motor::Motion};
+//! Garden patrol and the peaceful departure along the north woodland road.
+use crate::{
+	combat,
+	encounter_ai::{self, Mode},
+	motor::Motion,
+};
 use engine_script_sdk::Game;
 pub const DEER: &str = "1157fcff-355f-5dc2-98d9-b43c23e7b758";
 const LAMP: &str = "f39b2d18-0001-5fac-9ac6-17bcb1933649";
@@ -15,6 +19,19 @@ const CLIPS: [&str; 7] = [
 const X: f32 = 5.81;
 const FAR: f32 = -5.65;
 const BED: f32 = -1.65;
+// First clear the narrow red-bucket lane, then turn around the statue and
+// follow the authored forest road through the opened gate.
+const DEPARTURE: [[f32; 2]; 8] = [
+	[4.35, -4.48],
+	[3.0, -4.9],
+	[1.65, -5.98],
+	[0.85, -7.25],
+	[0.65, -10.75],
+	[0.38, -14.6],
+	[-0.25, -18.0],
+	[-0.65, -21.1],
+];
+const ARRIVED: i32 = DEPARTURE.len() as i32 + 1;
 fn pose(g: &mut Game<'_>, next: i32) {
 	let old = g.get("garden.pose").clamp(0, 6);
 	if old != next {
@@ -26,6 +43,98 @@ fn pose(g: &mut Game<'_>, next: i32) {
 pub fn fallen(g: &mut Game<'_>) {
 	pose(g, 6);
 }
+fn feedback(g: &mut Game<'_>) {
+	// Keep legacy animation and HUD values as readouts of the shared brain.
+	for (key, source) in [
+		("deer.provoked", "deer.ai.aggro"),
+		("garden.wait", "deer.ai.timer"),
+		("garden.watch", "deer.ai.alert"),
+	] {
+		let value = g.get(source);
+		if g.get(key) != value {
+			g.set(key, value);
+		}
+	}
+}
+
+pub fn arrive(g: &mut Game<'_>) {
+	let active = g.get("valley_solved") == 0 && g.get("deer.dead") == 0;
+	encounter_ai::reset(g, &encounter_ai::DEER, active);
+	g.collision(DEER, active);
+	// A cleared save reconstructs a living deer in the woodland. Its walk is
+	// a presentation of the first restoration; a corpse keeps its death site.
+	if g.get("valley_solved") == 1 && g.get("deer.dead") == 0 {
+		let [x, z] = DEPARTURE[DEPARTURE.len() - 1];
+		g.position(DEER, [x, 0.035, z]);
+		g.set("garden.departure", ARRIVED);
+		g.set("deer.ai.yaw", -3142);
+	} else {
+		g.set("garden.departure", 0);
+	}
+	feedback(g);
+}
+
+pub fn deactivate(g: &mut Game<'_>) {
+	encounter_ai::deactivate(g, &encounter_ai::DEER);
+	g.collision(DEER, false);
+	feedback(g);
+}
+
+// Never leave the garden for the statue, even when the player shoots
+// through a long sightline. Leave the bucket itself clear on both sides.
+fn clear(x: f32, z: f32) -> bool {
+	let west = if z <= -3.6 { 2.85 } else { 5.4 };
+	(west..=7.03).contains(&x) && (FAR..=BED).contains(&z) && !crate::motor::covered(x, z)
+}
+
+fn can_see(g: &Game<'_>, x: f32, z: f32, m: &Motion) -> bool {
+	let [px, _, pz] = m.eye;
+	if g.get("deer.ai.aggro") == 0 && g.get("stream.hit") == 0 {
+		// Crossing the courtyard and crouching at the red bucket stay safe.
+		let approach = (px - X).abs() < 1.95 && (-4.3..0.5).contains(&pz);
+		// Cover the full patrol loop, including the rear of the flower bed.
+		let behind_bed = !m.sprinting && clear(px, pz);
+		if (!approach && !behind_bed) || g.get("motor.stance") > 0 || g.held("crouch") {
+			return false;
+		}
+	}
+	(1..16).all(|i| {
+		let t = i as f32 / 16.;
+		!crate::motor::covered(x + (px - x) * t, z + (pz - z) * t)
+	})
+}
+
+fn depart(g: &mut Game<'_>, x: f32, z: f32) {
+	let index = g.get("garden.departure").clamp(0, ARRIVED);
+	if index == ARRIVED {
+		pose(g, 5);
+		return;
+	}
+	let goal = if index == 0 {
+		// Align the body with the gap before turning across the apron. A
+		// deer already patrolling the apron can head to the exit directly.
+		[if z > -3.6 { x.clamp(5.75, 6.6) } else { x }, -4.45]
+	} else {
+		DEPARTURE[index as usize - 1]
+	};
+	let distance = (goal[0] - x).hypot(goal[1] - z);
+	let step = 1.65 * g.step_seconds();
+	if distance <= step {
+		g.position(DEER, [goal[0], 0.035, goal[1]]);
+		g.set("garden.departure", index + 1);
+		if index + 1 == ARRIVED {
+			pose(g, 5);
+		}
+		return;
+	}
+	let t = step / distance;
+	let nx = x + (goal[0] - x) * t;
+	let nz = z + (goal[1] - z) * t;
+	encounter_ai::face(g, &encounter_ai::DEER, [x, z], goal);
+	pose(g, if nz > z { 1 } else { 2 });
+	g.position(DEER, [nx, 0.035, nz]);
+}
+
 pub fn step(g: &mut Game<'_>, m: &Motion) {
 	if g.get("chroma_unlocked") == 0 && g.get("valley_solved") == 0 {
 		if m.eye[2] < 22. {
@@ -36,27 +145,10 @@ pub fn step(g: &mut Game<'_>, m: &Motion) {
 	}
 	let [x, _, z] = g.local_position(DEER).unwrap();
 	if g.get("valley_solved") == 1 {
-		// The wave owns the arc and light commands during restoration.
-		if g.local_position(crate::WAVE).unwrap()[0] < 40. {
+		if g.get("deer.dead") == 1 || g.get("valley.gate") == 0 {
 			return;
 		}
-		if g.get("deer.dead") == 1 {
-			return;
-		}
-		let delta = BED - z;
-		if (X - x).hypot(delta) > 0.025 {
-			pose(g, 1);
-			g.position(
-				DEER,
-				[
-					x + (X - x).clamp(-0.018, 0.018),
-					0.035,
-					z + delta.clamp(-0.018, 0.018),
-				],
-			);
-		} else {
-			pose(g, 5);
-		}
+		depart(g, x, z);
 		return;
 	}
 	if combat::strike(g, x, z) {
@@ -67,90 +159,35 @@ pub fn step(g: &mut Game<'_>, m: &Motion) {
 	if stun > 0 {
 		g.set("deer.stun", stun - 1);
 	}
-	let [px, _, pz] = m.eye;
-	let mut mode = g.get("garden.pose");
-	let mut wait = g.get("garden.wait");
-	let mut next = [x, z];
-	let range = (px - x).hypot(pz - z);
 	let hit = g.get("stream.hit") == 1;
-	// A direct hit breaks stealth. Keep charging until the magician takes
-	// cover or escapes the garden. Lock the destination only at each stamp.
-	let sight = (1..16).all(|i| {
-		let t = i as f32 / 16.;
-		!crate::motor::covered(x + (px - x) * t, z + (pz - z) * t)
-	});
-	let pursuing = hit
-		|| (g.get("deer.provoked") != 0
-			&& sight
-			&& range < 8.
-			&& (px - X).hypot(pz - BED) < 10.);
-	if pursuing != (g.get("deer.provoked") != 0) {
-		g.set("deer.provoked", pursuing as i32);
-	}
-	let visible = range < 4.4
-		&& (px - X).abs() < 1.95
-		&& pz > -4.3
-		&& pz < 0.5
-		&& g.get("motor.stance") == 0
-		&& sight;
-	// Give a passerby a moment to crouch. Direct spell hits skip this grace period.
-	let watch = g.get("garden.watch");
-	let alert = if visible { (watch + 1).min(50) } else { 0 };
-	if watch != alert {
-		g.set("garden.watch", alert);
-	}
-	// A hit provokes even while crouched. Commit the line at the warning,
-	// then let the player dodge. Further hits cannot restart the windup.
-	if !matches!(mode, 3 | 4) && !(mode == 0 && wait > 0) && (pursuing || alert == 50) {
-		let stride = (range - 0.94).clamp(0., 6.5) / range.max(0.01);
-		g.set("deer.tx", ((x + (px - x) * stride) * 1000.).round() as i32);
-		g.set("deer.tz", ((z + (pz - z) * stride) * 1000.).round() as i32);
-		mode = 3;
-		wait = if pursuing { 32 } else { 55 };
-	} else {
-		match mode {
-			3 if wait <= 1 => {
-				g.set("deer.struck", 0);
-				mode = 4;
-				wait = 0;
-			}
-			_ if wait > 0 => wait -= 1,
-			4 => {
-				let dx = g.get("deer.tx") as f32 / 1000. - x;
-				let dz = g.get("deer.tz") as f32 / 1000. - z;
-				let dist = dx.hypot(dz);
-				let t = (7. / 60.) / dist.max(7. / 60.);
-				let (nx, nz) = (x + dx * t, z + dz * t);
-				let blocked = crate::motor::covered(nx, nz);
-				if !blocked {
-					next = [nx, nz];
-					combat::charge(g, m, nx, nz);
-				}
-				if blocked || dist <= 7. / 60. {
-					mode = 0;
-					wait = 160;
-				}
-			}
-			_ => {
-				// Return to the guard post before resuming the short patrol.
-				let goal = if mode == 1 { BED } else { FAR };
-				let dist = (X - x).hypot(goal - z);
-				let t = 0.021 / dist.max(0.021);
-				next = [x + (X - x) * t, z + (goal - z) * t];
-				mode = if mode == 1 { 1 } else { 2 };
-				if dist <= 0.021 {
-					mode = if mode == 1 { 2 } else { 1 };
-					wait = 16;
-				}
+	let sight = can_see(g, x, z, m);
+	let action = encounter_ai::update(g, &encounter_ai::DEER, [x, 0.035, z], m, sight, hit, clear);
+	feedback(g);
+	let [nx, nz] = action.pos;
+	let clip = match action.mode {
+		Mode::Warn => 3,
+		Mode::Attack => 4,
+		// GardenReturn faces -Z in Editor Play. The native renderer offsets
+		// its baked half-turn when it applies the brain's continuous heading.
+		Mode::Patrol | Mode::Investigate | Mode::Chase | Mode::Search | Mode::Return
+			if (nx - x).hypot(nz - z) > 0.0005 =>
+		{
+			if nz > z {
+				1
+			} else {
+				2
 			}
 		}
+		_ => 0,
+	};
+	pose(g, clip);
+	if action.attack_started {
+		g.set("deer.struck", 0);
 	}
-	if wait != g.get("garden.wait") {
-		g.set("garden.wait", wait);
+	if action.attack_active {
+		combat::charge(g, m, nx, nz);
 	}
-	pose(g, mode);
-	let [nx, nz] = next;
-	if next != [x, z] {
+	if action.pos != [x, z] {
 		g.position(DEER, [nx, 0.035, nz]);
 		g.position(LAMP, [nx, 1.56, nz + 0.38]);
 	}

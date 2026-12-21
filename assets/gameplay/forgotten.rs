@@ -1,6 +1,7 @@
 //! Forgotten Forest. All coordinates are in metres on the XZ plane.
 use crate::{
-	forest_map2::{CABIN, FORKS, HORSE, PATH, SHORTCUT, TREE},
+	encounter_ai::{self, Mode},
+	forest_map2::{CABIN, FORKS, HORSE, PATH, SHORTCUT, SIGILS, TREE},
 	hands, inventory, motor, paint_fx,
 };
 use engine_script_sdk::Game;
@@ -10,6 +11,83 @@ const STAINS: [&str; 3] = ["forest-paint-0", "forest-paint-1", "forest-paint-2"]
 const GLYPHS: [&str; 3] = ["forest-sigil-0", "forest-sigil-1", "forest-sigil-2"];
 const DROPS: [&str; 2] = ["forest-hp", "forest-mana"];
 const BAG: [&str; 2] = ["inventory.health", "inventory.mana"];
+
+// Piece IDs 1, 2, 3 are triangle, circle, diamond. Zero means empty.
+// The three fixed stand sensors remain addressable while pieces move.
+const PIECES: [&str; 3] = ["forest-piece-1", "forest-piece-2", "forest-piece-3"];
+const STANDS: [&str; 3] = ["forest-stand-1", "forest-stand-2", "forest-stand-3"];
+const SOCKETS: [&str; 3] = ["forest.bottom", "forest.middle", "forest.top"];
+const ORIGINAL: [i32; 3] = [1, 2, 3];
+
+fn display_branches(g: &mut Game<'_>, slots: [i32; 3], held: i32) {
+	for (i, key) in PIECES.into_iter().enumerate() {
+		let id = i as i32 + 1;
+		if held == id {
+			g.visible(key, false);
+			continue;
+		}
+		let pos = if let Some(socket) = slots.iter().position(|&v| v == id) {
+			let mut p = SIGILS[socket];
+			p[2] += 0.025;
+			p
+		} else {
+			g.local_position(STANDS[i]).unwrap()
+		};
+		// Keep placement stable on transitions even when the socket is hidden.
+		g.position(key, pos);
+		g.visible(key, true);
+	}
+}
+
+#[derive(Clone, Copy)]
+enum BranchAction {
+	Take(i32),
+	Return,
+	Socket(usize),
+}
+
+impl BranchAction {
+	fn prompt(self, slots: [i32; 3], held: i32) -> i32 {
+		match self {
+			Self::Take(_) => 4,
+			Self::Return => 6,
+			Self::Socket(i) if slots[i] == 0 => 2,
+			Self::Socket(_) if held == 0 => 5,
+			Self::Socket(_) => 7,
+		}
+	}
+
+	fn apply(self, slots: &mut [i32; 3], held: &mut i32) {
+		match self {
+			Self::Take(id) => *held = id,
+			Self::Return => *held = 0,
+			Self::Socket(i) => std::mem::swap(held, &mut slots[i]),
+		}
+	}
+}
+
+// Bit 6 is reserved for the horse. A carried piece returns only to its
+// own stand. Exchanging two pieces is always reversible before completion.
+fn branch_action(mask: i32, slots: [i32; 3], held: i32) -> Option<BranchAction> {
+	let stands = (mask >> 7) & 7;
+	if stands.count_ones() == 1 {
+		let id = stands.trailing_zeros() as i32 + 1;
+		if held == id {
+			return Some(BranchAction::Return);
+		}
+		if held == 0 && !slots.contains(&id) {
+			return Some(BranchAction::Take(id));
+		}
+	}
+	let sockets = (mask >> 3) & 7;
+	if sockets.count_ones() == 1 {
+		let i = sockets.trailing_zeros() as usize;
+		if held != 0 || slots[i] != 0 {
+			return Some(BranchAction::Socket(i));
+		}
+	}
+	None
+}
 
 fn set(g: &mut Game<'_>, key: &str, n: i32) {
 	if g.get(key) != n {
@@ -47,7 +125,12 @@ pub fn contact_surface(x: f32, z: f32, solved: bool) -> crate::movement_audio::S
 
 pub fn walkable(x: f32, z: f32, solved: bool) -> bool {
 	let dist = |[a, b]: [f32; 2]| (x - a).hypot(z - b);
-	if dist(TREE) < 2.2 || FORKS.iter().any(|&p| dist(p) < 0.65) {
+	if crate::forest_map2::LANDMARKS
+		.iter()
+		.any(|&p| dist(p) < 0.73)
+		|| dist(TREE) < 2.2
+		|| FORKS.iter().any(|&p| dist(p) < 0.65)
+	{
 		return false;
 	}
 	dist(TREE) <= 5.
@@ -116,16 +199,38 @@ fn arrive(g: &mut Game<'_>) {
 		"forest.aim",
 		"forest.defend",
 		"forest.reject",
+		"forest.lesson",
+		"forest.guide",
+		"forest.marked",
+		"forest.compare",
 		"forest.reveal",
 		"forest.book",
 		"forest.tick",
 		"forest.root",
-		"horse.charge",
 		"horse.hit",
-		"horse.provoked",
 	] {
 		set(g, key, 0);
 	}
+	// Preserve completed forests from earlier saves. Unfinished assemblies
+	// restart from the level entrance on death, just like Textura.
+	set(g, "forest.held", 0);
+	let slots = if solved { ORIGINAL } else { [0; 3] };
+	for (key, piece) in SOCKETS.into_iter().zip(slots) {
+		set(g, key, piece);
+	}
+	// Early saves recorded arbitrary subsets of the three clues. Keep
+	// their longest valid prefix so an out-of-order mask cannot deadlock.
+	let traced = match g.get("forest.tracings") & 7 {
+		_ if solved => 7,
+		7 => 7,
+		3 => 3,
+		1 | 5 => 1,
+		_ => 0,
+	};
+	set(g, "forest.tracings", traced);
+	set(g, "forest.read", traced);
+	display_branches(g, slots, 0);
+	encounter_ai::reset(g, &encounter_ai::HORSE, !solved);
 	inventory::clear_feedback(g);
 	set(g, "chroma_unlocked", 1);
 	set(g, "valley_solved", 1);
@@ -225,13 +330,14 @@ pub fn target(g: &mut Game<'_>) -> i32 {
 	} else {
 		0.0001
 	};
-	g.position("chroma-aim", [0., 0., -2.15 - offset]);
+	g.position("chroma-aim", [0., 0., -3.10 - offset]);
 	g.position("combat-aim", [0., 0., -7.51 - offset]);
 	let mut mask = g.get("forest.aim");
 	for (i, key) in MARKS
 		.into_iter()
 		.chain(GLYPHS)
 		.chain(["forest-horse"])
+		.chain(STANDS)
 		.enumerate()
 	{
 		let aim = if i == 6 { "combat-aim" } else { "chroma-aim" };
@@ -243,101 +349,191 @@ pub fn target(g: &mut Game<'_>) -> i32 {
 		}
 	}
 	set(g, "forest.aim", mask);
-	if mask & 7 != 0 {
+	// Invisible glyphs retain their sensors. Only a mark already on screen
+	// and still held open by Textura can receive a cosmetic paint stroke.
+	let mark = (mask & g.get("forest.reveal") & 7).trailing_zeros() as usize;
+	if mark < 3 && g.held("defend") && facing_post(g, mark) {
 		0
-	} else if mask & 64 != 0 && g.get("horse.dead") == 0 && g.get("forest.solved") == 0 {
+	} else if mask & 64 != 0
+		&& g.get("horse.dead") == 0
+		&& g.get("forest.solved") == 0
+		&& sight(
+			g.local_position("forest-horse").unwrap(),
+			g.local_position("walker").unwrap(),
+		) {
 		6
 	} else {
 		-1
 	}
 }
 
+// The sensor can overlap through wood. Only the marked face accepts paint.
+fn facing_post(g: &Game<'_>, i: usize) -> bool {
+	let [x, _, z] = g.local_position("walker").unwrap();
+	let [a, _, b] = g.local_position(MARKS[i]).unwrap();
+	let [u, v] = FORKS[i];
+	(x - a) * (a - u) + (z - b) * (b - v) > 0.
+}
+
 pub fn paint(g: &mut Game<'_>) {
-	let i = (g.get("forest.aim") & 7).trailing_zeros() as usize;
+	let i = (g.get("forest.aim") & g.get("forest.reveal") & 7).trailing_zeros() as usize;
 	if i < 3 {
 		g.visible(STAINS[i], true);
 		g.tint(STAINS[i], crate::PALETTE[i]);
+		g.set("forest.marked", 72);
 	}
 }
 
 fn show_horse(g: &mut Game<'_>) {
 	let dead = g.get("horse.dead") == 1;
-	g.visible("forest-horse", !dead);
-	g.visible("forest-cloud", !dead && g.get("forest.solved") == 0);
-	g.visible("forest-fallen", dead);
-	g.visible("forest-blood", dead && g.get("forest.solved") == 1);
-	if dead {
-		let z = g.get("horse.fell") as f32 / 1000.;
-		g.position("forest-fallen", [HORSE[0], 0.46, z]);
-		g.position("forest-blood", [HORSE[0], 0.025, z]);
+	let solved = g.get("forest.solved") == 1;
+	if dead || solved {
+		encounter_ai::deactivate(g, &encounter_ai::HORSE);
 	}
+	g.visible("forest-horse", !dead);
+	g.visible("forest-cloud", !dead && !solved);
+	g.visible("forest-fallen", dead);
+	g.visible("forest-blood", dead && solved);
+	if dead {
+		// Older saves only recorded the longitudinal coordinate of the charge.
+		let x = if g.get("horse.fell_x") == 0 {
+			HORSE[0]
+		} else {
+			g.get("horse.fell_x") as f32 / 1000.
+		};
+		let z = g.get("horse.fell") as f32 / 1000.;
+		g.position("forest-fallen", [x, 0.46, z]);
+		g.position("forest-blood", [x, 0.025, z]);
+	}
+}
+
+// The logging track joins the trail at the second fork. Keep the horse
+// clear of the trunk even when it pursues a player heading around it.
+fn on_track(x: f32, z: f32) -> bool {
+	let [a, b] = FORKS[1];
+	(HORSE[1] - 3.0..=2.2).contains(&z)
+		&& (x - HORSE[0]).abs() <= 1.15
+		&& (x - a).hypot(z - b) >= 1.02
+		&& walkable(x, z, false)
+}
+
+// Occlusion at the post and the wooded edges of the winding approach.
+// The perception profile separately handles facing, awareness and hearing.
+fn sight([a, _, b]: [f32; 3], [x, _, z]: [f32; 3]) -> bool {
+	let length = (a - x).hypot(b - z);
+	if length > 15. {
+		return false;
+	}
+	let samples = (length / 0.45).ceil() as i32;
+	(1..samples).all(|i| {
+		let t = i as f32 / samples as f32;
+		walkable(a + t * (x - a), b + t * (z - b), false)
+	})
 }
 
 fn horse(g: &mut Game<'_>, m: &motor::Motion) {
 	if g.get("horse.dead") == 1 {
 		return;
 	}
-	let [x, _, z] = m.eye;
-	let [a, b] = HORSE;
+	let actor = g.local_position("forest-horse").unwrap();
+	let [a, _, b] = actor;
+	let [x, y, z] = m.eye;
 	let phase = g.get("forest.tick") as f32 * 0.08;
 	if g.get("forest.solved") == 1 {
-		g.position("forest-horse", [a, 0., b + 0.4 * (phase * 0.15).sin()]);
+		// A freed horse can trot alongside on the open lane, with no contact damage.
+		let follow = (x - HORSE[0]).abs() < 3. && (z - HORSE[1]).abs() < 7.;
+		let goal = if follow {
+			(z - 1.2).clamp(HORSE[1] - 2.5, 1.6)
+		} else {
+			HORSE[1]
+		};
+		let dz = (goal - b).clamp(-0.045, 0.045);
+		let dx = (HORSE[0] - a).clamp(-0.035, 0.035);
+		if on_track(a + dx, b + dz) {
+			let bob = if dz.abs() > 0.01 {
+				0.035 * (phase * 2.).sin().abs()
+			} else {
+				0.
+			};
+			g.position("forest-horse", [a + dx, bob, b + dz]);
+		}
 		return;
 	}
-	let near = (x - a).hypot(z - b);
-	let mut t = g.get("horse.charge");
+	let visible = sight(actor, m.eye);
+	let provoked = g.get("stream.hit") == 1 && visible;
 	let mut hp = g.get("horse.hp");
-	if g.get("stream.hit") == 1 && near < 13. {
-		set(g, "horse.provoked", 1);
-		if g.get("stream.clock") % 6 == 0 {
-			hp -= 1;
-			g.set("horse.hp", hp);
-			if hp <= 0 {
-				let pos = g.local_position("forest-horse").unwrap();
-				g.set("horse.fell", (pos[2] * 1000.) as i32);
-				g.set("horse.dead", 1);
-				show_horse(g);
-				return;
-			}
+	if provoked && g.get("stream.clock") % 6 == 0 {
+		hp -= 1;
+		g.set("horse.hp", hp);
+		if hp <= 0 {
+			g.set("horse.fell_x", (a * 1000.).round() as i32);
+			g.set("horse.fell", (b * 1000.).round() as i32);
+			g.set("horse.dead", 1);
+			show_horse(g);
+			return;
 		}
 	}
-	if near > 16. {
-		return;
-	}
-	if t == 0 && (near < if g.held("crouch") { 2. } else { 7. } || g.get("horse.provoked") == 1) {
-		t = 1;
+	let step = encounter_ai::update(
+		g,
+		&encounter_ai::HORSE,
+		actor,
+		m,
+		visible,
+		provoked,
+		on_track,
+	);
+	let [hx, hz] = step.pos;
+	if step.attack_started {
 		set(g, "horse.hit", 0);
-		set(g, "horse.provoked", 0);
 	}
-	let u = match t {
-		0 => 0.,
-		1..=72 => -0.14 * (phase * 2.).sin().abs(),
-		73..=124 => (t - 72) as f32 / 52.,
-		125..=174 => 1.,
-		_ => 1. - (t - 174) as f32 / 70.,
-	};
-	let hz = b - 3. + 6. * u;
-	let bounce = if (1..=72).contains(&t) {
-		0.15 * (phase * 2.).sin().abs()
-	} else if t > 72 {
-		0.08 * (phase * 4.).sin().abs()
+	let distance = (x - hx).hypot(z - hz);
+	let warning = matches!(step.mode, Mode::Warn);
+	let moving = (a - hx).hypot(b - hz) > 0.0001;
+	let lift = if warning {
+		let progress = 1. - (g.get("horse.ai.timer") as f32 / 72.).clamp(0., 1.);
+		0.23 * (std::f32::consts::PI * progress).sin().powi(2)
+	} else if moving {
+		let speed = if step.attack_active { 3.4 } else { 1.7 };
+		0.052 * (phase * speed).sin().abs()
 	} else {
 		0.
 	};
-	g.position("forest-horse", [a, bounce, hz]);
-	g.position(
-		"forest-cloud",
-		[
-			0.2 * phase.cos(),
-			1. + 0.1 * phase.sin(),
-			0.16 * phase.sin(),
-		],
-	);
-	let strength = hp as f32 / 40.;
-	g.tint("forest-cloud", [0.34, 0.07, 0.57, 0.1 + 0.9 * strength]);
-	if (73..=124).contains(&t) && g.get("horse.hit") == 0 && (x - a).hypot(z - hz) < 1.35 {
+	if [hx, lift, hz] != actor {
+		g.position("forest-horse", [hx, lift, hz]);
+	}
+	if distance <= 17. {
+		let strength = hp as f32 / 40.;
+		let radius = 0.2 * strength;
+		g.position(
+			"forest-cloud",
+			[
+				radius * phase.cos(),
+				1. + 0.1 * phase.sin() + lift,
+				0.8 * radius * phase.sin(),
+			],
+		);
+		let rgb = if warning {
+			[0.68, 0.15, 0.8]
+		} else {
+			[0.34, 0.07, 0.57]
+		};
+		g.tint(
+			"forest-cloud",
+			[rgb[0], rgb[1], rgb[2], 0.1 + 0.9 * strength],
+		);
+	}
+	let stance = g.get("motor.stance").clamp(0, 1000) as f32 / 1000.;
+	let feet = y - (1.64 - 0.62 * stance);
+	if step.attack_active
+		&& visible
+		&& distance < 1.35
+		&& feet.abs() < 0.8
+		&& g.get("horse.hit") == 0
+		&& g.get("player.invuln") == 0
+	{
 		let block = g.get("forest.defend") == 1 && g.get("player.mana") >= 15;
 		if block {
+			g.set("ward.absorbed", 12);
 			g.set("player.mana", g.get("player.mana") - 15);
 			g.set("player.regen", -60);
 		}
@@ -345,11 +541,7 @@ fn horse(g: &mut Game<'_>, m: &motor::Motion) {
 		g.set("player.invuln", 48);
 		g.set("horse.hit", 1);
 	}
-	if t > 0 {
-		g.set("horse.charge", if t >= 244 { 0 } else { t + 1 });
-	}
 }
-
 fn puzzle(g: &mut Game<'_>, m: &motor::Motion) -> bool {
 	let mut discovery = false;
 	let [x, _, z] = m.eye;
@@ -358,11 +550,56 @@ fn puzzle(g: &mut Game<'_>, m: &motor::Motion) -> bool {
 	let ready = !m.sprinting && !hands::reading(g);
 	let known = g.get("textura_unlocked") == 1;
 	let shield = known && ready && g.held("defend");
+	// Keep each local prompt available while the player is in reach.
+	let tree = known && !solved && near(TREE) <= 8.;
+	// Keep guidance local. Looking at a fork is enough, painting is optional.
+	let guide = if solved && crate::chapters::MOUNTAINS && near(TREE) <= 8. {
+		3
+	} else if tree {
+		2
+	} else if known && !solved && FORKS.iter().any(|&p| near(p) <= 8.) {
+		1
+	} else {
+		0
+	};
+	set(g, "forest.guide", guide);
+	let lesson = g.get("forest.lesson");
+	if lesson > 0 {
+		g.set(
+			"forest.lesson",
+			if shield || hands::reading(g) {
+				0
+			} else {
+				lesson - 1
+			},
+		);
+	}
+	if tree && g.get("fps.pose") == 7 {
+		set(g, "fps.page", 0);
+	}
+	let compare = g.get("forest.compare");
+	if tree && compare == 0 {
+		g.set("forest.compare", 300);
+	} else if compare > 0 {
+		g.set(
+			"forest.compare",
+			if !tree || hands::reading(g) || compare == 1 {
+				-1
+			} else {
+				compare - 1
+			},
+		);
+	}
+	if g.get("forest.marked") > 0 {
+		g.set("forest.marked", g.get("forest.marked") - 1);
+	}
 	if shield != (g.get("forest.defend") == 1) {
 		g.tint(
 			"chroma-marker",
 			if shield {
 				[0.26, 1., 0.54, 1.]
+			} else if g.get("terra_unlocked") == 1 && g.get("mountain.attack") == 1 {
+				[1., 0.5, 0.11, 1.]
 			} else {
 				[1.; 4]
 			},
@@ -371,21 +608,29 @@ fn puzzle(g: &mut Game<'_>, m: &motor::Motion) -> bool {
 	}
 	let book = known && g.get("fps.pose") == 8 && g.get("fps.page") == 0;
 	if book != (g.get("forest.book") == 1) {
-		g.visible("forest-book", book);
+		// The native journal draws the full carving above the page mesh.
 		g.set("forest.book", book as i32);
 	}
-	let mut shown = 0;
-	if shield {
+	let mut shown = if solved { 56 } else { 0 };
+	if shield && !solved {
 		for (i, p) in FORKS.into_iter().enumerate() {
 			if near(p) <= 8. {
 				shown |= 1 << i;
 			}
 		}
-		if near(TREE) <= 8. {
+		if near(TREE) <= 8. && z > SIGILS[1][2] {
 			shown |= 56;
 		}
 	}
 	let changed = shown ^ g.get("forest.reveal");
+	if changed & 56 != 0 {
+		for socket in SOCKETS {
+			let id = g.get(socket);
+			if (1..=3).contains(&id) {
+				g.visible(PIECES[(id - 1) as usize], shown & 56 != 0);
+			}
+		}
+	}
 	if changed != 0 {
 		for (i, key) in MARKS.into_iter().chain(GLYPHS).enumerate() {
 			if changed & (1 << i) != 0 {
@@ -393,10 +638,21 @@ fn puzzle(g: &mut Game<'_>, m: &motor::Motion) -> bool {
 			}
 		}
 		g.set("forest.reveal", shown);
-		let seen = g.get("forest.tracings") | (shown & 7);
-		if seen != g.get("forest.tracings") {
-			g.set("forest.tracings", seen);
-			discovery = true;
+		let read = g.get("forest.read") | (shown & 7);
+		set(g, "forest.read", read);
+	}
+	// Reading a mark alone is insufficient. Record each tracing only on
+	// the corresponding exit, after the trails have separated. Retracing
+	// an earlier leg never removes discoveries or locks a return loop.
+	const EXITS: [[f32; 2]; 3] = [[-5., 15.], [-18., -8.6], [20., -27.7]];
+	let traced = g.get("forest.tracings");
+	if known && !solved {
+		for (i, exit) in EXITS.into_iter().enumerate() {
+			let bit = 1 << i;
+			if traced == bit - 1 && g.get("forest.read") & bit != 0 && near(exit) < 2.2 {
+				g.set("forest.tracings", traced | bit);
+				discovery = true;
+			}
 		}
 	}
 	let rejected = g.get("forest.reject");
@@ -408,13 +664,19 @@ fn puzzle(g: &mut Game<'_>, m: &motor::Motion) -> bool {
 			}
 		}
 	}
-	let aimed = g.get("forest.aim") & shown & 56;
+	let mut slots = SOCKETS.map(|key| g.get(key));
+	let mut held = g.get("forest.held");
+	let action = if tree && shield && traced == 7 && shown & 56 != 0 {
+		branch_action(g.get("forest.aim"), slots, held)
+	} else {
+		None
+	};
 	let prompt = if !ready {
 		0
 	} else if !known && near(CABIN) < 2.2 {
 		1
-	} else if !solved && aimed.count_ones() == 1 {
-		2
+	} else if let Some(a) = action {
+		a.prompt(slots, held)
 	} else if g.get("forest.whistle") == 0 && near([-5., 34.]) < 1.7 {
 		3
 	} else {
@@ -422,16 +684,34 @@ fn puzzle(g: &mut Game<'_>, m: &motor::Motion) -> bool {
 	};
 	set(g, "hud.interact", prompt);
 	if prompt != 0 && g.pressed("interact") {
-		match prompt {
-			1 => {
-				g.visible("forest-relief", false);
-				g.set("textura_unlocked", 1);
-				set(g, "fps.page", 0);
-				g.set("forest.original", 1);
-				discovery = true;
+		set(g, "hud.interact", 0);
+		if prompt == 1 {
+			g.visible("forest-relief", false);
+			g.set("textura_unlocked", 1);
+			g.set("forest.lesson", 240);
+			set(g, "fps.page", 0);
+			g.set("forest.original", 1);
+			discovery = true;
+		} else if prompt == 3 {
+			g.visible("forest-whistle", false);
+			g.set("forest.whistle", 1);
+			discovery = true;
+		} else if let Some(a) = action {
+			a.apply(&mut slots, &mut held);
+			set(g, "forest.held", held);
+			for (key, id) in SOCKETS.into_iter().zip(slots) {
+				set(g, key, id);
 			}
-			2 if aimed == 16 => {
+			display_branches(g, slots, held);
+			if rejected > 0 {
+				set(g, "forest.reject", 0);
+				for key in GLYPHS {
+					g.tint(key, [1.; 4]);
+				}
+			}
+			if slots == ORIGINAL {
 				g.set("forest.solved", 1);
+				set(g, "forest.compare", -1);
 				g.visible("forest-detail", true);
 				g.visible("forest-shortcut", true);
 				g.visible("forest-pass", crate::chapters::MOUNTAINS);
@@ -439,18 +719,12 @@ fn puzzle(g: &mut Game<'_>, m: &motor::Motion) -> bool {
 				show_horse(g);
 				discovery = false;
 				checkpoint(g);
-			}
-			2 => {
-				g.set("forest.reject", 24);
-				g.tint(
-					GLYPHS[aimed.trailing_zeros() as usize - 3],
-					[1., 0.11, 0.05, 1.],
-				);
-			}
-			_ => {
-				g.visible("forest-whistle", false);
-				g.set("forest.whistle", 1);
-				discovery = true;
+			} else if !slots.contains(&0) {
+				// Reject the arrangement without identifying individual errors.
+				g.set("forest.reject", 96);
+				for key in GLYPHS {
+					g.tint(key, [1., 0.11, 0.05, 1.]);
+				}
 			}
 		}
 	}
@@ -459,7 +733,7 @@ fn puzzle(g: &mut Game<'_>, m: &motor::Motion) -> bool {
 		let t = 1. - left as f32 / 100.;
 		g.position(
 			"forest-roots",
-			[TREE[0], -3. * t * t * (3. - 2. * t), TREE[1] + 5.],
+			[TREE[0], -3. * t * t * (3. - 2. * t), TREE[1] + 6.4],
 		);
 		if left == 1 {
 			g.visible("forest-roots", false);

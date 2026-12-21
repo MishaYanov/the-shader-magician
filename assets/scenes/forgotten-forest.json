@@ -323,7 +323,7 @@
         "position": [
           0,
           0,
-          -2.15
+          -3.1
         ],
         "rotation": [
           0,
@@ -348,7 +348,7 @@
               "half_extents": [
                 0.04,
                 0.04,
-                2.13
+                3.08
               ],
               "offset": [
                 0,
@@ -1093,12 +1093,12 @@
               "kind": "box",
               "half_extents": [
                 2.8,
-                3,
+                3.2,
                 2.5
               ],
               "offset": [
                 0,
-                0,
+                -0.27,
                 0
               ],
               "interaction": {
@@ -1143,6 +1143,32 @@
             "asset_id": "77d7e714-3036-559d-bf58-1fbabdec323c",
             "mesh_index": 0,
             "mesh_id": "1ab3ba4d-30f1-538e-b7ea-368413cbad77"
+          }
+        },
+        {
+          "id": "collider",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "collider",
+            "collider": {
+              "kind": "box",
+              "half_extents": [
+                0.47,
+                1.1,
+                0.42
+              ],
+              "offset": [
+                0,
+                1.1,
+                0
+              ],
+              "interaction": {
+                "sensor": false,
+                "layers": 1,
+                "mask": 4294966943
+              }
+            }
           }
         }
       ]
@@ -1209,10 +1235,10 @@
           "schema_version": 1,
           "data": {
             "kind": "mesh_renderer",
-            "model_path": "models/forgotten-forest/Rune1.glb",
-            "asset_id": "97c04962-ba2c-5cd6-8e85-c23bafda9694",
+            "model_path": "models/forgotten-forest/Relief.glb",
+            "asset_id": "5de869d7-4abd-5f88-9b8d-0d94abe7158f",
             "mesh_index": 0,
-            "mesh_id": "fef2a284-7b2f-5aae-ad28-aea8c0dabbf8"
+            "mesh_id": "5b08a71c-0523-5b3a-84ab-72928333825e"
           }
         }
       ]
@@ -1244,10 +1270,10 @@
           "schema_version": 1,
           "data": {
             "kind": "mesh_renderer",
-            "model_path": "models/forgotten-forest/Rune1.glb",
-            "asset_id": "97c04962-ba2c-5cd6-8e85-c23bafda9694",
+            "model_path": "models/forgotten-forest/Original.glb",
+            "asset_id": "90f0a911-19f3-5389-9e01-336e505df646",
             "mesh_index": 0,
-            "mesh_id": "fef2a284-7b2f-5aae-ad28-aea8c0dabbf8"
+            "mesh_id": "23a38655-16dd-5c7c-a63a-e715ce406ec6"
           }
         }
       ],
@@ -1989,8 +2015,8 @@
       "name": "Forest Sigil 0",
       "transform": {
         "position": [
-          -9.0,
-          1.65,
+          -7.8,
+          1.02,
           -39.43
         ],
         "rotation": [
@@ -2011,10 +2037,10 @@
           "schema_version": 1,
           "data": {
             "kind": "mesh_renderer",
-            "model_path": "models/forgotten-forest/Rune0.glb",
-            "asset_id": "f3fbd1c1-54fc-52cc-b576-366fe6daa79b",
+            "model_path": "models/forgotten-forest/Socket1.glb",
+            "asset_id": "760a103c-298a-508e-9c89-d0b5224ea766",
             "mesh_index": 0,
-            "mesh_id": "69b5dc89-170c-57f9-b4a1-42a6db0918fd"
+            "mesh_id": "327a4c87-fa93-500b-85fd-d340a8882a4f"
           }
         },
         {
@@ -2026,9 +2052,9 @@
             "collider": {
               "kind": "box",
               "half_extents": [
-                0.48,
-                0.58,
-                0.094
+                0.26,
+                0.18,
+                0.07
               ],
               "offset": [
                 0,
@@ -2051,7 +2077,7 @@
       "transform": {
         "position": [
           -7.8,
-          1.65,
+          1.52,
           -39.43
         ],
         "rotation": [
@@ -2072,10 +2098,10 @@
           "schema_version": 1,
           "data": {
             "kind": "mesh_renderer",
-            "model_path": "models/forgotten-forest/Rune1.glb",
-            "asset_id": "97c04962-ba2c-5cd6-8e85-c23bafda9694",
+            "model_path": "models/forgotten-forest/Socket2.glb",
+            "asset_id": "41d969e7-5935-5ab1-a4f9-9826582f99b4",
             "mesh_index": 0,
-            "mesh_id": "fef2a284-7b2f-5aae-ad28-aea8c0dabbf8"
+            "mesh_id": "260e5a65-fcad-5407-864f-716c4f7a5bea"
           }
         },
         {
@@ -2087,9 +2113,9 @@
             "collider": {
               "kind": "box",
               "half_extents": [
-                0.48,
-                0.58,
-                0.094
+                0.26,
+                0.18,
+                0.07
               ],
               "offset": [
                 0,
@@ -2111,8 +2137,8 @@
       "name": "Forest Sigil 2",
       "transform": {
         "position": [
-          -6.6,
-          1.65,
+          -7.8,
+          2.02,
           -39.43
         ],
         "rotation": [
@@ -2133,10 +2159,10 @@
           "schema_version": 1,
           "data": {
             "kind": "mesh_renderer",
-            "model_path": "models/forgotten-forest/Rune2.glb",
-            "asset_id": "3862f03d-65e3-5b60-9338-4eecdce1e164",
+            "model_path": "models/forgotten-forest/Socket3.glb",
+            "asset_id": "9ad3a21b-8114-5c05-b8b7-38bb8ff7f592",
             "mesh_index": 0,
-            "mesh_id": "8fe2bb38-327a-500b-ba8c-4849223270a8"
+            "mesh_id": "58aed280-fd2c-50d5-953e-29a038628fd6"
           }
         },
         {
@@ -2148,9 +2174,9 @@
             "collider": {
               "kind": "box",
               "half_extents": [
-                0.48,
-                0.58,
-                0.094
+                0.26,
+                0.18,
+                0.07
               ],
               "offset": [
                 0,
@@ -2174,7 +2200,7 @@
         "position": [
           -7.8,
           0,
-          -36.5
+          -35.1
         ],
         "rotation": [
           0,
@@ -2277,19 +2303,19 @@
       "name": "Forest Swallow",
       "transform": {
         "position": [
-          -5.8,
-          2.56,
+          -5.4,
+          2.75,
           -38.9
         ],
         "rotation": [
           0,
-          0,
+          0.48,
           0
         ],
         "scale": [
-          1,
-          1,
-          1
+          0.82,
+          0.82,
+          0.82
         ]
       },
       "components": [
@@ -2299,10 +2325,10 @@
           "schema_version": 1,
           "data": {
             "kind": "mesh_renderer",
-            "model_path": "models/forgotten-forest/Swallow.glb",
-            "asset_id": "a7371ed9-5342-572c-8aef-6a613369f68b",
+            "model_path": "models/stillwind/Seagull2.glb",
+            "asset_id": "2d4e1937-7da1-4af1-abad-408dcccaa50e",
             "mesh_index": 0,
-            "mesh_id": "493599a1-f279-543b-a5b8-c47f92ba475f"
+            "mesh_id": "88f8951d-d883-4f1a-a784-7e2537810987"
           }
         }
       ]
@@ -10677,41 +10703,6 @@
       ]
     },
     {
-      "key": "grove-289",
-      "name": "Grove 289",
-      "transform": {
-        "position": [
-          -32.188650765318414,
-          -0.034,
-          -0.7433281372217073
-        ],
-        "rotation": [
-          0,
-          0.49960171418333404,
-          0
-        ],
-        "scale": [
-          0.42916666115083035,
-          0.42916666115083035,
-          0.42916666115083035
-        ]
-      },
-      "components": [
-        {
-          "id": "mesh",
-          "enabled": true,
-          "schema_version": 1,
-          "data": {
-            "kind": "mesh_renderer",
-            "model_path": "models/forestwalk/WoodSMTree03001.glb",
-            "asset_id": "dffb4b3f-6edd-44aa-a853-806770d2ecf9",
-            "mesh_index": 0,
-            "mesh_id": "03622862-41da-403b-9e7c-c9109ec2ed73"
-          }
-        }
-      ]
-    },
-    {
       "key": "grove-290",
       "name": "Grove 290",
       "transform": {
@@ -11622,181 +11613,6 @@
       ]
     },
     {
-      "key": "grove-316",
-      "name": "Grove 316",
-      "transform": {
-        "position": [
-          -30.710940751226573,
-          -0.034,
-          -12.574287287270803
-        ],
-        "rotation": [
-          0,
-          3.3292902743271973,
-          0
-        ],
-        "scale": [
-          0.373007640345195,
-          0.373007640345195,
-          0.373007640345195
-        ]
-      },
-      "components": [
-        {
-          "id": "mesh",
-          "enabled": true,
-          "schema_version": 1,
-          "data": {
-            "kind": "mesh_renderer",
-            "model_path": "models/forestwalk/WoodSMTree03001.glb",
-            "asset_id": "dffb4b3f-6edd-44aa-a853-806770d2ecf9",
-            "mesh_index": 0,
-            "mesh_id": "03622862-41da-403b-9e7c-c9109ec2ed73"
-          }
-        }
-      ]
-    },
-    {
-      "key": "grove-317",
-      "name": "Grove 317",
-      "transform": {
-        "position": [
-          -29.98849791875212,
-          -0.034,
-          -8.657083793411456
-        ],
-        "rotation": [
-          0,
-          4.656602151249478,
-          0
-        ],
-        "scale": [
-          0.8308512215535279,
-          0.8308512215535279,
-          0.8308512215535279
-        ]
-      },
-      "components": [
-        {
-          "id": "mesh",
-          "enabled": true,
-          "schema_version": 1,
-          "data": {
-            "kind": "mesh_renderer",
-            "model_path": "models/forestwalk/WoodSMBush01.glb",
-            "asset_id": "3bd31694-987d-4ff0-ac14-970e88707503",
-            "mesh_index": 0,
-            "mesh_id": "79501c5d-ee77-4dc6-9352-d6f5bed80b99"
-          }
-        }
-      ]
-    },
-    {
-      "key": "grove-318",
-      "name": "Grove 318",
-      "transform": {
-        "position": [
-          -30.335909406330615,
-          -0.034,
-          -2.26637193894564
-        ],
-        "rotation": [
-          0,
-          5.284587728012249,
-          0
-        ],
-        "scale": [
-          1.1581308625645887,
-          1.1581308625645887,
-          1.1581308625645887
-        ]
-      },
-      "components": [
-        {
-          "id": "mesh",
-          "enabled": true,
-          "schema_version": 1,
-          "data": {
-            "kind": "mesh_renderer",
-            "model_path": "models/forestwalk/WoodSMBush01.glb",
-            "asset_id": "3bd31694-987d-4ff0-ac14-970e88707503",
-            "mesh_index": 0,
-            "mesh_id": "79501c5d-ee77-4dc6-9352-d6f5bed80b99"
-          }
-        }
-      ]
-    },
-    {
-      "key": "grove-319",
-      "name": "Grove 319",
-      "transform": {
-        "position": [
-          -30.450546678367928,
-          -0.034,
-          0.9551129869088892
-        ],
-        "rotation": [
-          0,
-          1.447306879898282,
-          0
-        ],
-        "scale": [
-          0.5212170546806705,
-          0.5212170546806705,
-          0.5212170546806705
-        ]
-      },
-      "components": [
-        {
-          "id": "mesh",
-          "enabled": true,
-          "schema_version": 1,
-          "data": {
-            "kind": "mesh_renderer",
-            "model_path": "models/forestwalk/WoodSMTree03001.glb",
-            "asset_id": "dffb4b3f-6edd-44aa-a853-806770d2ecf9",
-            "mesh_index": 0,
-            "mesh_id": "03622862-41da-403b-9e7c-c9109ec2ed73"
-          }
-        }
-      ]
-    },
-    {
-      "key": "grove-320",
-      "name": "Grove 320",
-      "transform": {
-        "position": [
-          -29.457703337435238,
-          -0.034,
-          3.565904282713083
-        ],
-        "rotation": [
-          0,
-          2.490867632800846,
-          0
-        ],
-        "scale": [
-          0.9722051879461544,
-          0.9722051879461544,
-          0.9722051879461544
-        ]
-      },
-      "components": [
-        {
-          "id": "mesh",
-          "enabled": true,
-          "schema_version": 1,
-          "data": {
-            "kind": "mesh_renderer",
-            "model_path": "models/forestwalk/WoodSMPineSmall1001.glb",
-            "asset_id": "d6f31604-475a-4d48-b5fb-af4bf33ec37a",
-            "mesh_index": 0,
-            "mesh_id": "edad87fd-608f-4cf0-85ee-01e41c155ac0"
-          }
-        }
-      ]
-    },
-    {
       "key": "grove-321",
       "name": "Grove 321",
       "transform": {
@@ -12672,76 +12488,6 @@
       ]
     },
     {
-      "key": "grove-346",
-      "name": "Grove 346",
-      "transform": {
-        "position": [
-          -26.73754998786873,
-          -0.034,
-          -15.27232500433269
-        ],
-        "rotation": [
-          0,
-          2.5980905865650463,
-          0
-        ],
-        "scale": [
-          0.9836501974024165,
-          0.9836501974024165,
-          0.9836501974024165
-        ]
-      },
-      "components": [
-        {
-          "id": "mesh",
-          "enabled": true,
-          "schema_version": 1,
-          "data": {
-            "kind": "mesh_renderer",
-            "model_path": "models/forestwalk/WoodSMBush01.glb",
-            "asset_id": "3bd31694-987d-4ff0-ac14-970e88707503",
-            "mesh_index": 0,
-            "mesh_id": "79501c5d-ee77-4dc6-9352-d6f5bed80b99"
-          }
-        }
-      ]
-    },
-    {
-      "key": "grove-347",
-      "name": "Grove 347",
-      "transform": {
-        "position": [
-          -26.731627617427872,
-          -0.034,
-          -12.102572631172116
-        ],
-        "rotation": [
-          0,
-          4.20946668630677,
-          0
-        ],
-        "scale": [
-          0.35120533733782466,
-          0.35120533733782466,
-          0.35120533733782466
-        ]
-      },
-      "components": [
-        {
-          "id": "mesh",
-          "enabled": true,
-          "schema_version": 1,
-          "data": {
-            "kind": "mesh_renderer",
-            "model_path": "models/forestwalk/WoodSMTree03001.glb",
-            "asset_id": "dffb4b3f-6edd-44aa-a853-806770d2ecf9",
-            "mesh_index": 0,
-            "mesh_id": "03622862-41da-403b-9e7c-c9109ec2ed73"
-          }
-        }
-      ]
-    },
-    {
       "key": "grove-348",
       "name": "Grove 348",
       "transform": {
@@ -12842,41 +12588,6 @@
             "asset_id": "56eb8869-2346-4ff6-a8ff-5274365b8c53",
             "mesh_index": 0,
             "mesh_id": "28beab42-2f50-475a-a95c-97ddc00bd158"
-          }
-        }
-      ]
-    },
-    {
-      "key": "grove-351",
-      "name": "Grove 351",
-      "transform": {
-        "position": [
-          -26.99888220562562,
-          -0.034,
-          2.200470303962194
-        ],
-        "rotation": [
-          0,
-          2.067917197630106,
-          0
-        ],
-        "scale": [
-          1.1109125346957187,
-          1.1109125346957187,
-          1.1109125346957187
-        ]
-      },
-      "components": [
-        {
-          "id": "mesh",
-          "enabled": true,
-          "schema_version": 1,
-          "data": {
-            "kind": "mesh_renderer",
-            "model_path": "models/forestwalk/WoodSMFern.glb",
-            "asset_id": "763eb31e-4190-426c-9b24-8ab855349873",
-            "mesh_index": 0,
-            "mesh_id": "f342e58c-678d-4c50-8f60-da38bb5df854"
           }
         }
       ]
@@ -13717,76 +13428,6 @@
             "asset_id": "56eb8869-2346-4ff6-a8ff-5274365b8c53",
             "mesh_index": 0,
             "mesh_id": "28beab42-2f50-475a-a95c-97ddc00bd158"
-          }
-        }
-      ]
-    },
-    {
-      "key": "grove-376",
-      "name": "Grove 376",
-      "transform": {
-        "position": [
-          -23.991152040979088,
-          -0.034,
-          -14.874249769194952
-        ],
-        "rotation": [
-          0,
-          3.536217455532376,
-          0
-        ],
-        "scale": [
-          0.3255108804124782,
-          0.3255108804124782,
-          0.3255108804124782
-        ]
-      },
-      "components": [
-        {
-          "id": "mesh",
-          "enabled": true,
-          "schema_version": 1,
-          "data": {
-            "kind": "mesh_renderer",
-            "model_path": "models/forestwalk/WoodSMTree06001.glb",
-            "asset_id": "e2eadba1-d648-447f-a6cd-0d46a08e53f0",
-            "mesh_index": 0,
-            "mesh_id": "d8e465d4-82bf-4162-869d-1c52fc2ca2d6"
-          }
-        }
-      ]
-    },
-    {
-      "key": "grove-377",
-      "name": "Grove 377",
-      "transform": {
-        "position": [
-          -24.561789222631884,
-          -0.034,
-          -12.100780316587695
-        ],
-        "rotation": [
-          0,
-          4.375742418111752,
-          0
-        ],
-        "scale": [
-          0.46388198856154694,
-          0.46388198856154694,
-          0.46388198856154694
-        ]
-      },
-      "components": [
-        {
-          "id": "mesh",
-          "enabled": true,
-          "schema_version": 1,
-          "data": {
-            "kind": "mesh_renderer",
-            "model_path": "models/forestwalk/WoodSMTree01001.glb",
-            "asset_id": "fabc15df-8a69-4c8b-8b23-e8787cb93287",
-            "mesh_index": 0,
-            "mesh_id": "4cc9b81a-c0c5-4162-8533-1a80801d00b5"
           }
         }
       ]
@@ -20617,41 +20258,6 @@
       ]
     },
     {
-      "key": "grove-580",
-      "name": "Grove 580",
-      "transform": {
-        "position": [
-          -0.2598834961876695,
-          -0.034,
-          36.9417729801962
-        ],
-        "rotation": [
-          0,
-          4.013414329285938,
-          0
-        ],
-        "scale": [
-          1.0743568856685504,
-          1.0743568856685504,
-          1.0743568856685504
-        ]
-      },
-      "components": [
-        {
-          "id": "mesh",
-          "enabled": true,
-          "schema_version": 1,
-          "data": {
-            "kind": "mesh_renderer",
-            "model_path": "models/forestwalk/WoodSMBush01.glb",
-            "asset_id": "3bd31694-987d-4ff0-ac14-970e88707503",
-            "mesh_index": 0,
-            "mesh_id": "79501c5d-ee77-4dc6-9352-d6f5bed80b99"
-          }
-        }
-      ]
-    },
-    {
       "key": "grove-581",
       "name": "Grove 581",
       "transform": {
@@ -22192,41 +21798,6 @@
       ]
     },
     {
-      "key": "grove-625",
-      "name": "Grove 625",
-      "transform": {
-        "position": [
-          5.759166215691951,
-          -0.034,
-          23.294300417775023
-        ],
-        "rotation": [
-          0,
-          1.5127566471503184,
-          0
-        ],
-        "scale": [
-          1.2241355614706484,
-          1.2241355614706484,
-          1.2241355614706484
-        ]
-      },
-      "components": [
-        {
-          "id": "mesh",
-          "enabled": true,
-          "schema_version": 1,
-          "data": {
-            "kind": "mesh_renderer",
-            "model_path": "models/forestwalk/WoodSMPineSmall1001.glb",
-            "asset_id": "d6f31604-475a-4d48-b5fb-af4bf33ec37a",
-            "mesh_index": 0,
-            "mesh_id": "edad87fd-608f-4cf0-85ee-01e41c155ac0"
-          }
-        }
-      ]
-    },
-    {
       "key": "grove-626",
       "name": "Grove 626",
       "transform": {
@@ -23272,76 +22843,6 @@
             "asset_id": "dffb4b3f-6edd-44aa-a853-806770d2ecf9",
             "mesh_index": 0,
             "mesh_id": "03622862-41da-403b-9e7c-c9109ec2ed73"
-          }
-        }
-      ]
-    },
-    {
-      "key": "grove-656",
-      "name": "Grove 656",
-      "transform": {
-        "position": [
-          8.018169234847628,
-          -0.034,
-          21.29105404588319
-        ],
-        "rotation": [
-          0,
-          4.076879052949109,
-          0
-        ],
-        "scale": [
-          1.1439858597964392,
-          1.1439858597964392,
-          1.1439858597964392
-        ]
-      },
-      "components": [
-        {
-          "id": "mesh",
-          "enabled": true,
-          "schema_version": 1,
-          "data": {
-            "kind": "mesh_renderer",
-            "model_path": "models/forestwalk/WoodSMPineBig1001.glb",
-            "asset_id": "559b563c-f19d-4dcb-bfdc-eed7740dc9ab",
-            "mesh_index": 0,
-            "mesh_id": "93198b67-edb7-4c76-90f2-b8af8ef7860d"
-          }
-        }
-      ]
-    },
-    {
-      "key": "grove-657",
-      "name": "Grove 657",
-      "transform": {
-        "position": [
-          9.980268616470925,
-          -0.034,
-          24.30666430919624
-        ],
-        "rotation": [
-          0,
-          4.2530083083960415,
-          0
-        ],
-        "scale": [
-          0.9453956288957321,
-          0.9453956288957321,
-          0.9453956288957321
-        ]
-      },
-      "components": [
-        {
-          "id": "mesh",
-          "enabled": true,
-          "schema_version": 1,
-          "data": {
-            "kind": "mesh_renderer",
-            "model_path": "models/forestwalk/WoodSMRock01001.glb",
-            "asset_id": "ebf0150c-650c-4f12-bfca-f6001787f11a",
-            "mesh_index": 0,
-            "mesh_id": "2d1e9436-4a53-49e6-9f13-f61eed5c40a5"
           }
         }
       ]
@@ -25832,76 +25333,6 @@
       ]
     },
     {
-      "key": "grove-729",
-      "name": "Grove 729",
-      "transform": {
-        "position": [
-          17.32201749110691,
-          -0.034,
-          -18.881835802616223
-        ],
-        "rotation": [
-          0,
-          0.8985308678771767,
-          0
-        ],
-        "scale": [
-          0.49909291445206805,
-          0.49909291445206805,
-          0.49909291445206805
-        ]
-      },
-      "components": [
-        {
-          "id": "mesh",
-          "enabled": true,
-          "schema_version": 1,
-          "data": {
-            "kind": "mesh_renderer",
-            "model_path": "models/forestwalk/WoodSMTree01001.glb",
-            "asset_id": "fabc15df-8a69-4c8b-8b23-e8787cb93287",
-            "mesh_index": 0,
-            "mesh_id": "4cc9b81a-c0c5-4162-8533-1a80801d00b5"
-          }
-        }
-      ]
-    },
-    {
-      "key": "grove-730",
-      "name": "Grove 730",
-      "transform": {
-        "position": [
-          17.717989961069204,
-          -0.034,
-          -15.68750449989435
-        ],
-        "rotation": [
-          0,
-          3.9012784999960677,
-          0
-        ],
-        "scale": [
-          1.2029504217693137,
-          1.2029504217693137,
-          1.2029504217693137
-        ]
-      },
-      "components": [
-        {
-          "id": "mesh",
-          "enabled": true,
-          "schema_version": 1,
-          "data": {
-            "kind": "mesh_renderer",
-            "model_path": "models/forestwalk/WoodSMRock01001.glb",
-            "asset_id": "ebf0150c-650c-4f12-bfca-f6001787f11a",
-            "mesh_index": 0,
-            "mesh_id": "2d1e9436-4a53-49e6-9f13-f61eed5c40a5"
-          }
-        }
-      ]
-    },
-    {
       "key": "grove-731",
       "name": "Grove 731",
       "transform": {
@@ -26724,76 +26155,6 @@
           0.8755994949175794,
           0.8755994949175794,
           0.8755994949175794
-        ]
-      },
-      "components": [
-        {
-          "id": "mesh",
-          "enabled": true,
-          "schema_version": 1,
-          "data": {
-            "kind": "mesh_renderer",
-            "model_path": "models/forestwalk/WoodSMPineMedium1001.glb",
-            "asset_id": "56eb8869-2346-4ff6-a8ff-5274365b8c53",
-            "mesh_index": 0,
-            "mesh_id": "28beab42-2f50-475a-a95c-97ddc00bd158"
-          }
-        }
-      ]
-    },
-    {
-      "key": "grove-755",
-      "name": "Grove 755",
-      "transform": {
-        "position": [
-          20.676610739719134,
-          -0.034,
-          -17.237116424375586
-        ],
-        "rotation": [
-          0,
-          5.4319516857832895,
-          0
-        ],
-        "scale": [
-          0.8934545279594966,
-          0.8934545279594966,
-          0.8934545279594966
-        ]
-      },
-      "components": [
-        {
-          "id": "mesh",
-          "enabled": true,
-          "schema_version": 1,
-          "data": {
-            "kind": "mesh_renderer",
-            "model_path": "models/forestwalk/WoodSMPineMedium1001.glb",
-            "asset_id": "56eb8869-2346-4ff6-a8ff-5274365b8c53",
-            "mesh_index": 0,
-            "mesh_id": "28beab42-2f50-475a-a95c-97ddc00bd158"
-          }
-        }
-      ]
-    },
-    {
-      "key": "grove-756",
-      "name": "Grove 756",
-      "transform": {
-        "position": [
-          21.412103230645638,
-          -0.034,
-          -15.137773829456272
-        ],
-        "rotation": [
-          0,
-          1.5634724147766408,
-          0
-        ],
-        "scale": [
-          1.2139293899093033,
-          1.2139293899093033,
-          1.2139293899093033
         ]
       },
       "components": [
@@ -27652,41 +27013,6 @@
       ]
     },
     {
-      "key": "grove-781",
-      "name": "Grove 781",
-      "transform": {
-        "position": [
-          24.774611743966126,
-          -0.034,
-          -15.711558441093633
-        ],
-        "rotation": [
-          0,
-          1.4607599270977636,
-          0
-        ],
-        "scale": [
-          0.5429548451681548,
-          0.5429548451681548,
-          0.5429548451681548
-        ]
-      },
-      "components": [
-        {
-          "id": "mesh",
-          "enabled": true,
-          "schema_version": 1,
-          "data": {
-            "kind": "mesh_renderer",
-            "model_path": "models/forestwalk/WoodSMTree06001.glb",
-            "asset_id": "e2eadba1-d648-447f-a6cd-0d46a08e53f0",
-            "mesh_index": 0,
-            "mesh_id": "d8e465d4-82bf-4162-869d-1c52fc2ca2d6"
-          }
-        }
-      ]
-    },
-    {
       "key": "grove-782",
       "name": "Grove 782",
       "transform": {
@@ -28457,146 +27783,6 @@
       ]
     },
     {
-      "key": "grove-804",
-      "name": "Grove 804",
-      "transform": {
-        "position": [
-          27.978580058401043,
-          -0.034,
-          -24.03258548856683
-        ],
-        "rotation": [
-          0,
-          2.8208644884404217,
-          0
-        ],
-        "scale": [
-          0.7074631224208088,
-          0.7074631224208088,
-          0.7074631224208088
-        ]
-      },
-      "components": [
-        {
-          "id": "mesh",
-          "enabled": true,
-          "schema_version": 1,
-          "data": {
-            "kind": "mesh_renderer",
-            "model_path": "models/forestwalk/WoodSMBush01.glb",
-            "asset_id": "3bd31694-987d-4ff0-ac14-970e88707503",
-            "mesh_index": 0,
-            "mesh_id": "79501c5d-ee77-4dc6-9352-d6f5bed80b99"
-          }
-        }
-      ]
-    },
-    {
-      "key": "grove-805",
-      "name": "Grove 805",
-      "transform": {
-        "position": [
-          26.036726650431966,
-          -0.034,
-          -20.440933410834845
-        ],
-        "rotation": [
-          0,
-          4.609872442565674,
-          0
-        ],
-        "scale": [
-          1.0230991330550228,
-          1.0230991330550228,
-          1.0230991330550228
-        ]
-      },
-      "components": [
-        {
-          "id": "mesh",
-          "enabled": true,
-          "schema_version": 1,
-          "data": {
-            "kind": "mesh_renderer",
-            "model_path": "models/forestwalk/WoodSMPineBig1001.glb",
-            "asset_id": "559b563c-f19d-4dcb-bfdc-eed7740dc9ab",
-            "mesh_index": 0,
-            "mesh_id": "93198b67-edb7-4c76-90f2-b8af8ef7860d"
-          }
-        }
-      ]
-    },
-    {
-      "key": "grove-806",
-      "name": "Grove 806",
-      "transform": {
-        "position": [
-          26.761089750387026,
-          -0.034,
-          -17.281547092684743
-        ],
-        "rotation": [
-          0,
-          2.8629441545418612,
-          0
-        ],
-        "scale": [
-          1.0137621559437282,
-          1.0137621559437282,
-          1.0137621559437282
-        ]
-      },
-      "components": [
-        {
-          "id": "mesh",
-          "enabled": true,
-          "schema_version": 1,
-          "data": {
-            "kind": "mesh_renderer",
-            "model_path": "models/forestwalk/WoodSMPineMedium1001.glb",
-            "asset_id": "56eb8869-2346-4ff6-a8ff-5274365b8c53",
-            "mesh_index": 0,
-            "mesh_id": "28beab42-2f50-475a-a95c-97ddc00bd158"
-          }
-        }
-      ]
-    },
-    {
-      "key": "grove-807",
-      "name": "Grove 807",
-      "transform": {
-        "position": [
-          26.861417389501053,
-          -0.034,
-          -14.626762790735254
-        ],
-        "rotation": [
-          0,
-          0.5460399467793204,
-          0
-        ],
-        "scale": [
-          1.0914514367641703,
-          1.0914514367641703,
-          1.0914514367641703
-        ]
-      },
-      "components": [
-        {
-          "id": "mesh",
-          "enabled": true,
-          "schema_version": 1,
-          "data": {
-            "kind": "mesh_renderer",
-            "model_path": "models/forestwalk/WoodSMBush01.glb",
-            "asset_id": "3bd31694-987d-4ff0-ac14-970e88707503",
-            "mesh_index": 0,
-            "mesh_id": "79501c5d-ee77-4dc6-9352-d6f5bed80b99"
-          }
-        }
-      ]
-    },
-    {
       "key": "grove-808",
       "name": "Grove 808",
       "transform": {
@@ -29327,41 +28513,6 @@
             "asset_id": "d6f31604-475a-4d48-b5fb-af4bf33ec37a",
             "mesh_index": 0,
             "mesh_id": "edad87fd-608f-4cf0-85ee-01e41c155ac0"
-          }
-        }
-      ]
-    },
-    {
-      "key": "grove-829",
-      "name": "Grove 829",
-      "transform": {
-        "position": [
-          29.587848924288224,
-          -0.034,
-          -18.08252792568459
-        ],
-        "rotation": [
-          0,
-          5.2566016879778035,
-          0
-        ],
-        "scale": [
-          0.47347560930560634,
-          0.47347560930560634,
-          0.47347560930560634
-        ]
-      },
-      "components": [
-        {
-          "id": "mesh",
-          "enabled": true,
-          "schema_version": 1,
-          "data": {
-            "kind": "mesh_renderer",
-            "model_path": "models/forestwalk/WoodSMTree01001.glb",
-            "asset_id": "fabc15df-8a69-4c8b-8b23-e8787cb93287",
-            "mesh_index": 0,
-            "mesh_id": "4cc9b81a-c0c5-4162-8533-1a80801d00b5"
           }
         }
       ]
@@ -38887,41 +38038,6 @@
       ]
     },
     {
-      "key": "fern-15",
-      "name": "Fern 15",
-      "transform": {
-        "position": [
-          25.30446990343076,
-          -0.01,
-          -13.912109814982333
-        ],
-        "rotation": [
-          0,
-          4.003036194636501,
-          0
-        ],
-        "scale": [
-          0.48705636888778137,
-          0.48705636888778137,
-          0.48705636888778137
-        ]
-      },
-      "components": [
-        {
-          "id": "mesh",
-          "enabled": true,
-          "schema_version": 1,
-          "data": {
-            "kind": "mesh_renderer",
-            "model_path": "models/forestwalk/WoodSMGrass01.glb",
-            "asset_id": "28a82fe2-a818-4e90-bcad-c493d3e84687",
-            "mesh_index": 0,
-            "mesh_id": "a46c7787-95f3-459b-9996-a827e40e6ccd"
-          }
-        }
-      ]
-    },
-    {
       "key": "fern-23",
       "name": "Fern 23",
       "transform": {
@@ -39097,41 +38213,6 @@
       ]
     },
     {
-      "key": "fern-29",
-      "name": "Fern 29",
-      "transform": {
-        "position": [
-          -1.528120174661234,
-          -0.01,
-          20.179915787758574
-        ],
-        "rotation": [
-          0,
-          3.1090794389461087,
-          0
-        ],
-        "scale": [
-          0.7745032437139537,
-          0.7745032437139537,
-          0.7745032437139537
-        ]
-      },
-      "components": [
-        {
-          "id": "mesh",
-          "enabled": true,
-          "schema_version": 1,
-          "data": {
-            "kind": "mesh_renderer",
-            "model_path": "models/forestwalk/WoodSMGrass01.glb",
-            "asset_id": "28a82fe2-a818-4e90-bcad-c493d3e84687",
-            "mesh_index": 0,
-            "mesh_id": "a46c7787-95f3-459b-9996-a827e40e6ccd"
-          }
-        }
-      ]
-    },
-    {
       "key": "fern-30",
       "name": "Fern 30",
       "transform": {
@@ -39302,41 +38383,6 @@
             "asset_id": "3bd31694-987d-4ff0-ac14-970e88707503",
             "mesh_index": 0,
             "mesh_id": "79501c5d-ee77-4dc6-9352-d6f5bed80b99"
-          }
-        }
-      ]
-    },
-    {
-      "key": "fern-38",
-      "name": "Fern 38",
-      "transform": {
-        "position": [
-          -21.957781993455956,
-          -0.01,
-          -9.164973839994703
-        ],
-        "rotation": [
-          0,
-          5.221177663088043,
-          0
-        ],
-        "scale": [
-          0.7171313109328126,
-          0.7171313109328126,
-          0.7171313109328126
-        ]
-      },
-      "components": [
-        {
-          "id": "mesh",
-          "enabled": true,
-          "schema_version": 1,
-          "data": {
-            "kind": "mesh_renderer",
-            "model_path": "models/forestwalk/WoodSMGrass01.glb",
-            "asset_id": "28a82fe2-a818-4e90-bcad-c493d3e84687",
-            "mesh_index": 0,
-            "mesh_id": "a46c7787-95f3-459b-9996-a827e40e6ccd"
           }
         }
       ]
@@ -40917,41 +39963,6 @@
       ]
     },
     {
-      "key": "fern-138",
-      "name": "Fern 138",
-      "transform": {
-        "position": [
-          -19.88465921137417,
-          -0.01,
-          -10.221388440897796
-        ],
-        "rotation": [
-          0,
-          4.201965872514704,
-          0
-        ],
-        "scale": [
-          0.7216739710700832,
-          0.7216739710700832,
-          0.7216739710700832
-        ]
-      },
-      "components": [
-        {
-          "id": "mesh",
-          "enabled": true,
-          "schema_version": 1,
-          "data": {
-            "kind": "mesh_renderer",
-            "model_path": "models/forestwalk/WoodSMBush01.glb",
-            "asset_id": "3bd31694-987d-4ff0-ac14-970e88707503",
-            "mesh_index": 0,
-            "mesh_id": "79501c5d-ee77-4dc6-9352-d6f5bed80b99"
-          }
-        }
-      ]
-    },
-    {
       "key": "fern-144",
       "name": "Fern 144",
       "transform": {
@@ -41319,41 +40330,6 @@
           0.47391868847628255,
           0.47391868847628255,
           0.47391868847628255
-        ]
-      },
-      "components": [
-        {
-          "id": "mesh",
-          "enabled": true,
-          "schema_version": 1,
-          "data": {
-            "kind": "mesh_renderer",
-            "model_path": "models/forestwalk/WoodSMFern.glb",
-            "asset_id": "763eb31e-4190-426c-9b24-8ab855349873",
-            "mesh_index": 0,
-            "mesh_id": "f342e58c-678d-4c50-8f60-da38bb5df854"
-          }
-        }
-      ]
-    },
-    {
-      "key": "fern-169",
-      "name": "Fern 169",
-      "transform": {
-        "position": [
-          16.891835290075857,
-          -0.01,
-          -19.70838779122187
-        ],
-        "rotation": [
-          0,
-          1.0779996783468755,
-          0
-        ],
-        "scale": [
-          0.6794788746435434,
-          0.6794788746435434,
-          0.6794788746435434
         ]
       },
       "components": [
@@ -43115,6 +42091,746 @@
           }
         }
       ]
+    },
+    {
+      "key": "player-awareness-probe",
+      "name": "Player awareness probe",
+      "parent": "walker",
+      "transform": {
+        "position": [
+          0,
+          -0.7,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "collider",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "collider",
+            "collider": {
+              "kind": "sphere",
+              "radius": 0.3,
+              "offset": [
+                0,
+                0,
+                0
+              ],
+              "interaction": {
+                "sensor": false,
+                "layers": 16384,
+                "mask": 32768
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "horse-awareness",
+      "name": "Horse awareness (7 m)",
+      "parent": "forest-horse",
+      "transform": {
+        "position": [
+          0,
+          0.9,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "collider",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "collider",
+            "collider": {
+              "kind": "sphere",
+              "radius": 7.0,
+              "offset": [
+                0,
+                0,
+                0
+              ],
+              "interaction": {
+                "sensor": true,
+                "layers": 32768,
+                "mask": 16384
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "horse-chase",
+      "name": "Horse chase (10 m)",
+      "parent": "forest-horse",
+      "transform": {
+        "position": [
+          0,
+          0.9,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "collider",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "collider",
+            "collider": {
+              "kind": "sphere",
+              "radius": 10.0,
+              "offset": [
+                0,
+                0,
+                0
+              ],
+              "interaction": {
+                "sensor": true,
+                "layers": 32768,
+                "mask": 16384
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "memory-stone-0",
+      "name": "Memory Stone 0",
+      "transform": {
+        "position": [
+          -4.3,
+          0,
+          17.87
+        ],
+        "rotation": [
+          0,
+          0.9964,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forgotten-forest/Memory2.glb",
+            "asset_id": "9f34cc4b-12c5-55f3-b152-ca11fd717607",
+            "mesh_index": 0,
+            "mesh_id": "0f2efddd-0eed-5e1d-a6c4-6086ec561bc2"
+          }
+        }
+      ]
+    },
+    {
+      "key": "memory-stone-1",
+      "name": "Memory Stone 1",
+      "transform": {
+        "position": [
+          3.24,
+          0,
+          18.92
+        ],
+        "rotation": [
+          0,
+          -0.7551,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forgotten-forest/Memory3.glb",
+            "asset_id": "2c2f1493-88c8-57bb-9a3d-8bde8971c8cc",
+            "mesh_index": 0,
+            "mesh_id": "6a85a56f-c6d6-5d53-a122-005d9bab05c7"
+          }
+        }
+      ]
+    },
+    {
+      "key": "memory-stone-2",
+      "name": "Memory Stone 2",
+      "transform": {
+        "position": [
+          -27,
+          0,
+          -4.8
+        ],
+        "rotation": [
+          0,
+          0.9685,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forgotten-forest/Memory2.glb",
+            "asset_id": "9f34cc4b-12c5-55f3-b152-ca11fd717607",
+            "mesh_index": 0,
+            "mesh_id": "0f2efddd-0eed-5e1d-a6c4-6086ec561bc2"
+          }
+        }
+      ]
+    },
+    {
+      "key": "memory-stone-3",
+      "name": "Memory Stone 3",
+      "transform": {
+        "position": [
+          -24.9,
+          0,
+          -9.7
+        ],
+        "rotation": [
+          0,
+          0.1537,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forgotten-forest/Memory1.glb",
+            "asset_id": "8dd4f7a2-45fd-5e18-b79a-797e798beb80",
+            "mesh_index": 0,
+            "mesh_id": "a481b649-0239-542a-a0fe-e264dc2822cc"
+          }
+        }
+      ]
+    },
+    {
+      "key": "memory-stone-4",
+      "name": "Memory Stone 4",
+      "transform": {
+        "position": [
+          -19.2,
+          0,
+          -10.7
+        ],
+        "rotation": [
+          0,
+          -0.5165,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forgotten-forest/Memory3.glb",
+            "asset_id": "2c2f1493-88c8-57bb-9a3d-8bde8971c8cc",
+            "mesh_index": 0,
+            "mesh_id": "6a85a56f-c6d6-5d53-a122-005d9bab05c7"
+          }
+        }
+      ]
+    },
+    {
+      "key": "memory-stone-5",
+      "name": "Memory Stone 5",
+      "transform": {
+        "position": [
+          18.11,
+          0,
+          -26.1
+        ],
+        "rotation": [
+          0,
+          -0.5554,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forgotten-forest/Memory13.glb",
+            "asset_id": "5a5d179d-e375-567b-9ad9-fd8e225c3136",
+            "mesh_index": 0,
+            "mesh_id": "8581cf4b-5bca-502d-8e13-0883ed4a4541"
+          }
+        }
+      ]
+    },
+    {
+      "key": "memory-stone-6",
+      "name": "Memory Stone 6",
+      "transform": {
+        "position": [
+          24.3,
+          0,
+          -21.8
+        ],
+        "rotation": [
+          0,
+          -1.6788,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forgotten-forest/Memory31.glb",
+            "asset_id": "8a47d68b-f6cb-5137-94f8-b4162d508317",
+            "mesh_index": 0,
+            "mesh_id": "baf1f0fd-6fde-586e-95c0-262ca8f5aee8"
+          }
+        }
+      ]
+    },
+    {
+      "key": "forest-stand-1",
+      "name": "Forest Stand 1",
+      "transform": {
+        "position": [
+          -5.68,
+          1.2,
+          -40.24
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "collider",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "collider",
+            "collider": {
+              "kind": "box",
+              "half_extents": [
+                0.24,
+                0.28,
+                0.1
+              ],
+              "offset": [
+                0,
+                0,
+                0
+              ],
+              "interaction": {
+                "sensor": true,
+                "layers": 2048,
+                "mask": 1024
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "forest-piece-1",
+      "name": "Forest Piece 1",
+      "transform": {
+        "position": [
+          -5.68,
+          1.2,
+          -40.24
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forgotten-forest/Bough1.glb",
+            "asset_id": "5892375c-5e29-5458-b1ff-adcc794739c0",
+            "mesh_index": 0,
+            "mesh_id": "1475747a-f7b1-56e6-b7ce-010c1730e348"
+          }
+        }
+      ]
+    },
+    {
+      "key": "stand-base-1",
+      "name": "Stand Base 1",
+      "transform": {
+        "position": [
+          -5.68,
+          0,
+          -40.24
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forgotten-forest/Stump.glb",
+            "asset_id": "99d85e65-7375-5378-b739-008a4d29860b",
+            "mesh_index": 0,
+            "mesh_id": "c9597335-3e05-51fc-8a74-2571309018f1"
+          }
+        }
+      ]
+    },
+    {
+      "key": "forest-stand-2",
+      "name": "Forest Stand 2",
+      "transform": {
+        "position": [
+          -11.75,
+          1.2,
+          -38.55
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "collider",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "collider",
+            "collider": {
+              "kind": "box",
+              "half_extents": [
+                0.24,
+                0.28,
+                0.1
+              ],
+              "offset": [
+                0,
+                0,
+                0
+              ],
+              "interaction": {
+                "sensor": true,
+                "layers": 2048,
+                "mask": 1024
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "forest-piece-2",
+      "name": "Forest Piece 2",
+      "transform": {
+        "position": [
+          -11.75,
+          1.2,
+          -38.55
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forgotten-forest/Bough2.glb",
+            "asset_id": "128a4409-f908-5dcb-88c6-357ee99435d4",
+            "mesh_index": 0,
+            "mesh_id": "8cbd3bb2-2b8e-5d9e-9994-924a2121d583"
+          }
+        }
+      ]
+    },
+    {
+      "key": "stand-base-2",
+      "name": "Stand Base 2",
+      "transform": {
+        "position": [
+          -11.75,
+          0,
+          -38.55
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forgotten-forest/Stump.glb",
+            "asset_id": "99d85e65-7375-5378-b739-008a4d29860b",
+            "mesh_index": 0,
+            "mesh_id": "c9597335-3e05-51fc-8a74-2571309018f1"
+          }
+        }
+      ]
+    },
+    {
+      "key": "forest-stand-3",
+      "name": "Forest Stand 3",
+      "transform": {
+        "position": [
+          -9.52,
+          1.2,
+          -38.84
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "collider",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "collider",
+            "collider": {
+              "kind": "box",
+              "half_extents": [
+                0.24,
+                0.28,
+                0.1
+              ],
+              "offset": [
+                0,
+                0,
+                0
+              ],
+              "interaction": {
+                "sensor": true,
+                "layers": 2048,
+                "mask": 1024
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "forest-piece-3",
+      "name": "Forest Piece 3",
+      "transform": {
+        "position": [
+          -9.52,
+          1.2,
+          -38.84
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forgotten-forest/Bough3.glb",
+            "asset_id": "25779f14-10d0-542e-af46-60b2b61486b3",
+            "mesh_index": 0,
+            "mesh_id": "6f131474-5226-5c8f-ab84-ed435fb18ce0"
+          }
+        }
+      ]
+    },
+    {
+      "key": "stand-base-3",
+      "name": "Stand Base 3",
+      "transform": {
+        "position": [
+          -9.52,
+          0,
+          -38.84
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forgotten-forest/Stump.glb",
+            "asset_id": "99d85e65-7375-5378-b739-008a4d29860b",
+            "mesh_index": 0,
+            "mesh_id": "c9597335-3e05-51fc-8a74-2571309018f1"
+          }
+        }
+      ]
     }
   ],
   "default_game_camera": "934d0b4f-a75a-54af-89f9-27f41183e2da",
@@ -43129,16 +42845,16 @@
         0.0
       ],
       "direction": [
-        -0.41,
-        -0.83,
-        -0.38
+        -0.395,
+        -0.736,
+        -0.55
       ],
       "color": [
         1,
-        0.88,
-        0.69
+        0.9,
+        0.73
       ],
-      "intensity": 1.7,
+      "intensity": 1.56,
       "range": 10.0
     }
   ],
@@ -43156,9 +42872,9 @@
         0.54
       ],
       "base_height": 1.5,
-      "density": 0.043,
+      "density": 0.036,
       "height_falloff": 0.18,
-      "start_distance": 5.0
+      "start_distance": 7.0
     }
   },
   "organization": {
@@ -43438,7 +43154,6 @@
       "grove-286": "plants",
       "grove-287": "rocks",
       "grove-288": "trees",
-      "grove-289": "trees",
       "grove-290": "trees",
       "grove-291": "trees",
       "grove-292": "trees",
@@ -43465,11 +43180,6 @@
       "grove-313": "trees",
       "grove-314": "rocks",
       "grove-315": "trees",
-      "grove-316": "trees",
-      "grove-317": "plants",
-      "grove-318": "plants",
-      "grove-319": "trees",
-      "grove-320": "trees",
       "grove-321": "trees",
       "grove-322": "trees",
       "grove-323": "trees",
@@ -43495,12 +43205,9 @@
       "grove-343": "rocks",
       "grove-344": "trees",
       "grove-345": "trees",
-      "grove-346": "plants",
-      "grove-347": "trees",
       "grove-348": "rocks",
       "grove-349": "rocks",
       "grove-350": "trees",
-      "grove-351": "plants",
       "grove-352": "rocks",
       "grove-353": "trees",
       "grove-354": "trees",
@@ -43525,8 +43232,6 @@
       "grove-373": "trees",
       "grove-374": "trees",
       "grove-375": "trees",
-      "grove-376": "trees",
-      "grove-377": "trees",
       "grove-378": "trees",
       "grove-379": "trees",
       "grove-380": "rocks",
@@ -43722,7 +43427,6 @@
       "grove-576": "trees",
       "grove-577": "trees",
       "grove-578": "trees",
-      "grove-580": "plants",
       "grove-581": "trees",
       "grove-582": "trees",
       "grove-583": "trees",
@@ -43767,7 +43471,6 @@
       "grove-622": "trees",
       "grove-623": "trees",
       "grove-624": "plants",
-      "grove-625": "trees",
       "grove-626": "trees",
       "grove-627": "rocks",
       "grove-628": "trees",
@@ -43798,8 +43501,6 @@
       "grove-653": "rocks",
       "grove-654": "rocks",
       "grove-655": "trees",
-      "grove-656": "trees",
-      "grove-657": "rocks",
       "grove-658": "trees",
       "grove-659": "trees",
       "grove-660": "trees",
@@ -43871,8 +43572,6 @@
       "grove-726": "plants",
       "grove-727": "trees",
       "grove-728": "trees",
-      "grove-729": "trees",
-      "grove-730": "rocks",
       "grove-731": "trees",
       "grove-732": "trees",
       "grove-733": "trees",
@@ -43897,8 +43596,6 @@
       "grove-752": "trees",
       "grove-753": "trees",
       "grove-754": "trees",
-      "grove-755": "trees",
-      "grove-756": "trees",
       "grove-757": "trees",
       "grove-758": "trees",
       "grove-759": "rocks",
@@ -43923,7 +43620,6 @@
       "grove-778": "trees",
       "grove-779": "plants",
       "grove-780": "trees",
-      "grove-781": "trees",
       "grove-782": "plants",
       "grove-783": "plants",
       "grove-784": "plants",
@@ -43946,10 +43642,6 @@
       "grove-801": "trees",
       "grove-802": "plants",
       "grove-803": "trees",
-      "grove-804": "plants",
-      "grove-805": "trees",
-      "grove-806": "trees",
-      "grove-807": "plants",
       "grove-808": "rocks",
       "grove-809": "rocks",
       "grove-810": "rocks",
@@ -43971,7 +43663,6 @@
       "grove-826": "trees",
       "grove-827": "trees",
       "grove-828": "trees",
-      "grove-829": "trees",
       "grove-830": "trees",
       "grove-831": "trees",
       "grove-832": "rocks",
@@ -44244,19 +43935,16 @@
       "fern-9": "plants",
       "fern-10": "plants",
       "fern-14": "plants",
-      "fern-15": "plants",
       "fern-23": "plants",
       "fern-24": "plants",
       "fern-25": "plants",
       "fern-26": "plants",
       "fern-28": "plants",
-      "fern-29": "plants",
       "fern-30": "plants",
       "fern-31": "plants",
       "fern-32": "plants",
       "fern-33": "plants",
       "fern-37": "plants",
-      "fern-38": "plants",
       "fern-39": "plants",
       "fern-42": "plants",
       "fern-43": "plants",
@@ -44302,7 +43990,6 @@
       "fern-131": "plants",
       "fern-132": "plants",
       "fern-135": "plants",
-      "fern-138": "plants",
       "fern-144": "plants",
       "fern-149": "plants",
       "fern-153": "plants",
@@ -44314,7 +44001,6 @@
       "fern-163": "plants",
       "fern-166": "plants",
       "fern-167": "plants",
-      "fern-169": "plants",
       "fern-172": "plants",
       "fern-173": "plants",
       "fern-174": "plants",
@@ -44360,7 +44046,23 @@
       "audio-staff-rock-2": "audio",
       "audio-staff-wood-0": "audio",
       "audio-staff-wood-1": "audio",
-      "audio-staff-wood-2": "audio"
+      "audio-staff-wood-2": "audio",
+      "memory-stone-0": "rocks",
+      "memory-stone-1": "rocks",
+      "memory-stone-2": "rocks",
+      "memory-stone-3": "rocks",
+      "memory-stone-4": "rocks",
+      "memory-stone-5": "rocks",
+      "memory-stone-6": "rocks",
+      "forest-stand-1": "world",
+      "forest-piece-1": "world",
+      "stand-base-1": "world",
+      "forest-stand-2": "world",
+      "forest-piece-2": "world",
+      "stand-base-2": "world",
+      "forest-stand-3": "world",
+      "forest-piece-3": "world",
+      "stand-base-3": "world"
     },
     "folders": [
       {

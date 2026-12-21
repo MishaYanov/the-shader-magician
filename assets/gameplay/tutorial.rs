@@ -45,15 +45,15 @@ fn tutorial_cue(g: &mut Game<'_>, m: &motor::Motion) {
 		5
 	} else if !m.grounded || g.get("chroma_unlocked") != 0 || g.get("valley_solved") != 0 {
 		0
-	} else if (x - 0.57).hypot(z - 106.93) < 1. {
+	} else if (x - 0.57).hypot(z - 68.93) < 1. {
 		1
-	} else if (96.0..104.5).contains(&z) && g.get("tutorial.read") == 0 {
+	} else if (60.0..66.5).contains(&z) && g.get("tutorial.read") == 0 {
 		5
-	} else if (82.4..89.).contains(&z) {
+	} else if (52.4..58.).contains(&z) {
 		2
-	} else if (52.2..59.).contains(&z) && g.get("motor.stance") == 0 {
+	} else if (36.2..41.).contains(&z) && g.get("motor.stance") == 0 {
 		3
-	} else if (20.0..31.).contains(&z) && !m.sprinting {
+	} else if (18.0..26.).contains(&z) && !m.sprinting {
 		4
 	} else {
 		0

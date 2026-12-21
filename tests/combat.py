@@ -24,6 +24,9 @@ def tracks():
     lethal = aim + stream(180)
     return {
         "alert_hit": aim + stream(6) + hold(14, "KeyC"),
+        # Dodge the locked charge, leave both spheres and wait for the return.
+        "escape": aim + stream(6) + hold(33, "ShiftLeft", "KeyW")
+                  + hold(150, "ShiftLeft", "KeyA") + hold(180),
         "retaliate": aim + stream(6) + hold(96, "KeyC"),
         "pursuit": aim + stream(6) + hold(320, "KeyC"),
         "first": aim + stream(60),
@@ -60,11 +63,22 @@ def check(name, report, entities):
     assert bool(v.get("deer.dead")) == killed, v
     assert bool(v.get("chroma_unlocked")) == (name != "death"), v
     # Crouching prevents detection until a shot connects. Only one hit per rush.
+    if solved or killed:
+        assert v["deer.ai.enabled"] == -1 and not v.get("deer.ai.sense"), v
+    if name in ("alert_hit", "retaliate", "pursuit", "stealth"):
+        assert v["deer.ai.contacts"] == v["deer.ai.sense"] == 3, v
+    if name == "escape":
+        x, _, z = position("1157fcff-355f-5dc2-98d9-b43c23e7b758")
+        assert v["deer.hp"] == 29 and v["player.hp"] == 100, v
+        assert not any(v.get(k) for k in ("deer.ai.contacts", "deer.ai.sense", "deer.provoked")), v
+        assert 2.85 <= x <= 7.03 and -5.66 <= z <= -1.64, (x, z)
+        assert v["deer.ai.mode"] in (0, 1, 8), v
+        return v
     if name == "pursuit":
         assert v["deer.hp"] == 29 and v["deer.provoked"] == 1, v
         assert v["player.hp"] == 70 and v["motor.stance"] > 900, v
         return v
-    expected_hp = {"alert_hit": 100, "stealth": 100, "death": 100, "spare": 70}
+    expected_hp = {"alert_hit": 100, "stealth": 100, "death": 100, "charge": 70, "spare": 85}
     assert v["player.hp"] == expected_hp.get(name, 85), v
     if name in ("alert_hit", "retaliate"):
         assert v["deer.hp"] == 29 and v["motor.stance"] > 900, v
@@ -75,7 +89,7 @@ def check(name, report, entities):
         return v
     if name == "death":
         x, _, z = report["camera_runtime"]["pose"]["position"]
-        assert abs(x - .57) < .1 and abs(z - 106.93) < .1, (x, z)
+        assert abs(x - .57) < .1 and abs(z - 68.93) < .1, (x, z)
         assert not v.get("chroma.sample") and v["player.mana"] == 100, v
         assert v["chroma.swatches"] == 3, "Losing Chroma should keep yellow and blue discoveries"
     if killed:
@@ -109,7 +123,10 @@ def check(name, report, entities):
     elif not solved:
         assert mist > 0 and shards > 0 and thin < -100 and trace < -100, (mist, shards, thin, trace)
     if solved:
-        assert v["garden.pose"] == (6 if killed else 5), v
+        if killed:
+            assert v["garden.pose"] == 6 and not v.get("garden.departure"), v
+        else:
+            assert v["garden.pose"] in (1, 2, 5) and v["garden.departure"] > 0, v
     else:
         assert v["deer.hp"] == 30 - damage, v
         assert v["player.mana"] == 100 - damage, v

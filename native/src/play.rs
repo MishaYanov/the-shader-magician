@@ -81,8 +81,16 @@ impl GameApp {
             self.clock.reset();
             return;
         }
-        self.update_keyboard_camera(delta_seconds);
-        let result = self.tick_play(delta_seconds);
+        if self.flow.spells.is_some() && self.available_spells().is_none() {
+            self.flow.spells = None;
+        }
+        let elapsed = if self.flow.spells.is_some() {
+            delta_seconds * 0.25
+        } else {
+            self.update_keyboard_camera(delta_seconds);
+            delta_seconds
+        };
+        let result = self.tick_play(elapsed);
         if result.is_ok() {
             self.expedition_checkpoint();
             self.save_project_checkpoint();

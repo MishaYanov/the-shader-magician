@@ -45,3 +45,8 @@ This supersedes deferred revival saves and the proposed repeatable ending. A pla
 ## D10
 
 **Confirmed 2026-12-17 · Painting and presentation.** Protect puzzle casts and permit temporary painting on selected surfaces. Give the player the last color choice. Use the [phase records](../data-contracts.md#campaign-phases) to retain the exact flower on the canvas, final page, sanctuary and menu. Compare both endings, including a mixed pigment. Check the grayscale player beside changing equipment, the original's seven shaders and the first natural sounds at the tree. These details connect the opening puzzle to the reunion without dialogue.
+
+
+## D11
+
+**Confirmed 2026-12-20 / Valley deer territory and restoration / M2 and M3.** The owner requested a visibly larger hostile patrol and for the living deer to leave the village after restoration. Use the existing northern flower-bed apron and the open gate to send the restored animal along the woodland road. The garden no longer serves as its resting location. Preserve the actual death site and the existing revival/life outcome. On cleared arrivals, reconstruct a living deer at the woodland destination from the persistent clearance and life flags. See the [revised area](../../.design/structure/areas/01-colorless-valley.md#deer-in-the-garden) and [verification](M3.md#work-log).

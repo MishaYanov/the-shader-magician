@@ -2533,9 +2533,9 @@
       "id": "8d5cba60-6cea-4928-bed2-f5ec35ed04fe",
       "path": "models/stillwind/Path.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "2df0829732262c0976ba9ef8b658bb1fdeda6b19cc281fd218510523d2336b2d",
-      "bytes": 11968,
+      "revision": 3,
+      "fingerprint": "d875d797eba6f737edd1bd0164d7271576cbe332b97e310f19a748884e81b3cc",
+      "bytes": 127164,
       "meshes": [
         {
           "index": 0,
@@ -2543,7 +2543,7 @@
           "primitives": 3,
           "identity": {
             "id": "9fdcaae9-b5a0-417c-a213-57239c7fa25a",
-            "geometry_sha256": "ed7518a4bd758f1c525683f6edf09fa4d372ac3d5247a4e57fec9edd1f6c3a87"
+            "geometry_sha256": "77a13cf93073a8d1c59eba6637281e8fb289e8c37fd7c4cacf217f35264f6ff9"
           }
         }
       ]
@@ -2837,9 +2837,9 @@
       "id": "7dec760f-70f8-4927-bc13-f595217dc306",
       "path": "models/stillwind/Square.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "270e95fdd0dddfcf128b8871b07fa7b56fc0ede82bdb6a7abac18cb7d570b8f2",
-      "bytes": 170632,
+      "revision": 2,
+      "fingerprint": "a6d7a6856f48653a17ffee3ff133ab1c15e7b61f0b8511f571cda93b88f756f9",
+      "bytes": 332636,
       "meshes": [
         {
           "index": 0,
@@ -2847,7 +2847,7 @@
           "primitives": 5,
           "identity": {
             "id": "771cc162-beac-46f0-910a-b9eeaac75e0d",
-            "geometry_sha256": "5dda99be7c3f22f6dcf818c209adcd099aff1e243dd3605faf7176ba6416c516"
+            "geometry_sha256": "cc4310aa8700b07cd62d8fbbf937cbed3121ef9a6304074d95de111d135e3469"
           }
         }
       ]
@@ -3586,9 +3586,9 @@
       "id": "9288441e-9b1e-439a-915d-e2ec60d2495b",
       "path": "models/forestwalk/Beam.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "5b876190ae5e06b15ab4eef98f0bb158eea09a4730589bd4f24afdb2d7cdd082",
-      "bytes": 252076,
+      "revision": 2,
+      "fingerprint": "62aa870a06b958004015edddab224313db50bc2bdb12cad4e8d35a71f4a4a9ea",
+      "bytes": 325928,
       "meshes": [
         {
           "index": 0,
@@ -3596,7 +3596,7 @@
           "primitives": 17,
           "identity": {
             "id": "37cd9467-6e03-452d-a24a-79c3942656e3",
-            "geometry_sha256": "6c3d497e36e6c4575616ff30738526396b7e88f942d5b4421eebf37659fd4820"
+            "geometry_sha256": "3571c955695b4ce2b8c57949aaaba382b0d124b7df0f607d8638abf4e345c922"
           }
         }
       ]
@@ -3605,9 +3605,9 @@
       "id": "7fa38e3d-1ea6-4996-a730-b396c24a9e04",
       "path": "models/forestwalk/Causeway.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "5b4fae922a7cf419ff33983c485b371c16c5cbaef9d7b068b5d0ea163a7d7d16",
-      "bytes": 267084,
+      "revision": 2,
+      "fingerprint": "b6f79a6b3accc9f87f8fd6554471dcfbe98518a1dd4a0748b7f26f33f97dfadd",
+      "bytes": 369388,
       "meshes": [
         {
           "index": 0,
@@ -3615,7 +3615,7 @@
           "primitives": 15,
           "identity": {
             "id": "afc6beeb-2aa6-49a5-9edd-4affb7066ab2",
-            "geometry_sha256": "96205f612883db07a1295c108f2d9f6f823a3b07c62687ec00cb591cd1382017"
+            "geometry_sha256": "12f297b0bab994a96d7b5d9be3e47367a43810c855b3a392daefa80c4b64a69e"
           }
         }
       ]
@@ -3624,9 +3624,9 @@
       "id": "6ec40123-c1cd-43fe-bd55-13f09efb02ce",
       "path": "models/forestwalk/Crossing.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "5f7e4484e8211e7f485e2b610808dea83ff3fecb9259b8c47b595a50f167fdf7",
-      "bytes": 132972,
+      "revision": 2,
+      "fingerprint": "198c7f514b729f66e8d191d320f53a6a4534fcfa502c5a1ac95f66516e819e1d",
+      "bytes": 200256,
       "meshes": [
         {
           "index": 0,
@@ -3634,7 +3634,7 @@
           "primitives": 17,
           "identity": {
             "id": "a022f159-ef2e-4750-9f2a-015e5552b6dd",
-            "geometry_sha256": "c8c7d04bb247377331ca0b237a8c380ebf33745c5355ad90735f75012a1bbc93"
+            "geometry_sha256": "66b6f74d69d747401b109ced2276c86f7e7df69c61d95fb4714a6a0d2addd5a7"
           }
         }
       ]
@@ -3985,9 +3985,9 @@
       "id": "1ff10481-4354-411e-8f7c-fbd82c47486a",
       "path": "models/forestwalk/Terrace.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "b0cb810ab29b7eefdbd6a52603e9738450203882f31442b943bcd129e96426cd",
-      "bytes": 131696,
+      "revision": 2,
+      "fingerprint": "84068875f57ed7bd842a4c6bf94f313f0a73bb3ef44a001d88257764adbf7b4e",
+      "bytes": 205700,
       "meshes": [
         {
           "index": 0,
@@ -3995,7 +3995,7 @@
           "primitives": 10,
           "identity": {
             "id": "431d2e22-471f-4988-9e87-37d83732878e",
-            "geometry_sha256": "2dbad10cdc7b6c0ff868196651c902adc07e1ff98a7d1c0a4d6c6de858529731"
+            "geometry_sha256": "82e51ae13e8e583ff68708c41e2f10ab1525023d2b7434711dc4b719801ff48f"
           }
         }
       ]
@@ -4821,9 +4821,9 @@
       "id": "d8ae9b33-06ec-4d2d-bfeb-b5eaf43551af",
       "path": "models/forestwalk/TrailFit.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "1070602b93dc7403fdf66ac6d6005b1cf03a31249865928cb515e9b82674ff32",
-      "bytes": 3399252,
+      "revision": 4,
+      "fingerprint": "1a9081ff96c6aec2a669998699cc9c9030c1e768488df398d59f5dabed7a5180",
+      "bytes": 4573684,
       "meshes": [
         {
           "index": 0,
@@ -4831,7 +4831,7 @@
           "primitives": 8,
           "identity": {
             "id": "ed437996-8503-4aa3-8351-ac2352e546f4",
-            "geometry_sha256": "69ed0cad13c93b1ea1b16e20a66c37dd68d170b481c54a35b9c3e4bf25504612"
+            "geometry_sha256": "306ea5a63e9c89d4331fff0a9f60037a660bc3b16fc3f314eba98f8305d5e9aa"
           }
         }
       ]
@@ -4881,9 +4881,9 @@
       "id": "c7d1e193-fd61-4ff9-ae49-0a02f2f86ec7",
       "path": "models/forestwalk/SanctuaryThreshold.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "a2444b3cd7b9f1e4d610cf2fe544f9a6403caf34ba2499843d99c65b8d97daa8",
-      "bytes": 1133344,
+      "revision": 2,
+      "fingerprint": "47c104fa55062f53706da4afd2e0e05f4931084c0b4b105e4c123df17595c89c",
+      "bytes": 1180896,
       "meshes": [
         {
           "index": 0,
@@ -4891,7 +4891,7 @@
           "primitives": 28,
           "identity": {
             "id": "d3e5acdb-c5ac-4e88-9b7b-308f3e535490",
-            "geometry_sha256": "3054b435448bafed52a5efe1ad268034d2149c0d4a7269e81d0a8452d264cde2"
+            "geometry_sha256": "a60ae2d9108fc9d85210e7ba86f588f8001cccdeb76c01be967e6a6c042eb427"
           }
         }
       ]
@@ -5023,9 +5023,9 @@
       "id": "63958f97-97a1-5a8a-ad98-76e99df75006",
       "path": "models/forgotten-forest/Earth.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "4eac210450d2fc094db34bcc1e67c3e8550712b5c8d4bda05ead014fc2dc8829",
-      "bytes": 47928,
+      "revision": 9,
+      "fingerprint": "069be4719807483a1168fb630d4572fa6591f9eda2b960a8af66e896fa038d99",
+      "bytes": 165920,
       "meshes": [
         {
           "name": "Earth",
@@ -5033,7 +5033,7 @@
           "primitives": 3,
           "identity": {
             "id": "859d6871-ca83-5b55-ba70-7a9e0fdd6182",
-            "geometry_sha256": "d4d75419adf1da923726c4f88f95a37f24b28f77ec21ca1731b15796ae05981a"
+            "geometry_sha256": "94ac15b264f332fae23b0a871e84e7988b2288c4f5d1ba999af4c1b7b68cbc31"
           }
         }
       ]
@@ -5042,9 +5042,9 @@
       "id": "609091cc-d160-513e-ba18-799b5a51c4b4",
       "path": "models/forgotten-forest/Shortcut.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "c4902e94eaf0cedcd0a404683e1cef826e7fff997470079c9730b7334001083b",
-      "bytes": 1828,
+      "revision": 3,
+      "fingerprint": "145a091e69f152224725bb414d7176b3896e23e39c3554988369022e48315350",
+      "bytes": 66724,
       "meshes": [
         {
           "name": "Shortcut",
@@ -5052,7 +5052,7 @@
           "primitives": 1,
           "identity": {
             "id": "c53d5237-815e-5530-9c99-0b93a6a1b68c",
-            "geometry_sha256": "823ec794ea9b62028d9610d313eabfeb018d935aa7c48ba7cca648e063b4c1f2"
+            "geometry_sha256": "5d544008dae3f8998847180dc15744afbe1fd07da1a268fe21432f8d1739bdc2"
           }
         }
       ]
@@ -5061,17 +5061,17 @@
       "id": "77d7e714-3036-559d-bf58-1fbabdec323c",
       "path": "models/forgotten-forest/Waypost.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "96dd60514da657ecbd7bca4d3026765e50cbb2f790d5e54890956444827be0e2",
-      "bytes": 6472,
+      "revision": 4,
+      "fingerprint": "b9d16a4847a87e94e2e01978c5e0412724ef3335a83cd9fe1b699df33a62982e",
+      "bytes": 135340,
       "meshes": [
         {
           "name": "Waypost",
           "index": 0,
-          "primitives": 2,
+          "primitives": 1,
           "identity": {
             "id": "1ab3ba4d-30f1-538e-b7ea-368413cbad77",
-            "geometry_sha256": "dd614c42204b5e2d348f49fa9fa5e21faefe90364983038ec3154213ab7c9b91"
+            "geometry_sha256": "7e62fee076ef9de7811673b146131d9bee16a804058b3586126b4f56956591e5"
           }
         }
       ]
@@ -5080,9 +5080,9 @@
       "id": "f6d7b239-6831-52ba-9ce6-e7ba68692431",
       "path": "models/forgotten-forest/CarvedPair.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "3adcd89d72be50c0c00ded34b7f4ade7f642d8e84d9b38ffa3c7a917a99e31b2",
-      "bytes": 14692,
+      "revision": 3,
+      "fingerprint": "416aaed3409a4eabb0972b3eb122657aff38c0f9c003e98f01bb1c322ecd97a7",
+      "bytes": 3529856,
       "meshes": [
         {
           "name": "CarvedPair",
@@ -5090,7 +5090,7 @@
           "primitives": 4,
           "identity": {
             "id": "98c71671-e4c3-5000-b367-ddce01ed217a",
-            "geometry_sha256": "3d9335bab9ad67cb5ef0302a4e9fc130721fe3c6e2b7a654b1cd564f1f8f2adb"
+            "geometry_sha256": "dc0436ebabd2edfd3b466c59c6a969323cdac3f72f82f028c55d0571f2604597"
           }
         }
       ]
@@ -5156,9 +5156,9 @@
       "id": "3d13afd4-7bc1-5c92-bf9c-e35e20f71d27",
       "path": "models/forgotten-forest/Paint.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "f24a7798007c2dd3e1f5e54fc7a0ce28b12b7afd285b3d38c863bf37fcaa1036",
-      "bytes": 1984,
+      "revision": 3,
+      "fingerprint": "fca314c0cbd2d563bca9d6f5cc6b229bad3dfb592f251cb20fd57f7c9cb3690f",
+      "bytes": 4112,
       "meshes": [
         {
           "name": "Paint",
@@ -5166,7 +5166,7 @@
           "primitives": 1,
           "identity": {
             "id": "8c7163c6-2991-597a-bfe6-c61d6214666d",
-            "geometry_sha256": "b45a2f92a25df5335e45bcdd85f346cc807d02b31dcb7ae0ce038b1a9d0ad2de"
+            "geometry_sha256": "f1c937daa757b4bbfd067b5ad57fab1eb23fce9e2e1d55974de0570d34c284bd"
           }
         }
       ]
@@ -5175,17 +5175,17 @@
       "id": "e5f80b3b-393a-5fad-bd15-d625bd3e5f8f",
       "path": "models/forgotten-forest/Branch0.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "447d12dc3723d83a47f25d38782e0d1239a63bea4ce0d54df4b1e92c8eedb04b",
-      "bytes": 1864,
+      "revision": 6,
+      "fingerprint": "093118254a2653763ffd0f1253bf0b38a1dff2bc4aaefea6b7f0cfbf20ed2305",
+      "bytes": 13632,
       "meshes": [
         {
           "name": "Branch0",
           "index": 0,
-          "primitives": 1,
+          "primitives": 2,
           "identity": {
             "id": "c1269736-103c-54c7-86ab-541af1cc2128",
-            "geometry_sha256": "1e370e1610df167a0a0cf4b9963cda915ce6a698883c9a00f1c405dd0b1f9f05"
+            "geometry_sha256": "585c34937eb50e3c62ff970d36de16f91dff17f30d9d9563d67845ed45490192"
           }
         }
       ]
@@ -5194,17 +5194,17 @@
       "id": "b8477129-f08d-5f25-a3bb-e597dc84012e",
       "path": "models/forgotten-forest/Branch1.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "4713fc435c0bb5bb4a67484cb32d1cdeedc58296a883571a029db57bd74ab76c",
-      "bytes": 1864,
+      "revision": 6,
+      "fingerprint": "e3e70acfbcc414cad3b071d68ed33930b1014f98e5f0f6c69f503ff947574f1d",
+      "bytes": 16064,
       "meshes": [
         {
           "name": "Branch1",
           "index": 0,
-          "primitives": 1,
+          "primitives": 2,
           "identity": {
             "id": "9e18589b-298b-564d-b82a-3c63e1668ba7",
-            "geometry_sha256": "2e0859d818d1035a815bf43f84d8c36b4c3eb58acc2e8efda30a6a1dd1f2a9bb"
+            "geometry_sha256": "6c0211bd9a6f6ace48e2ab3ff344e28f29767f5505f7ed8c47b9389f6d27c141"
           }
         }
       ]
@@ -5213,17 +5213,17 @@
       "id": "07bd03cf-6c44-5e0f-a4bd-1b027c8da66b",
       "path": "models/forgotten-forest/Branch2.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "54fd300f95e9bd57d69f92f01f963b972a1f3931bb47cc0300cd290186dce425",
-      "bytes": 1864,
+      "revision": 6,
+      "fingerprint": "fbe9cd604dd4599fc4a2e681265508c7dfa8714a140b39af26c055007073afca",
+      "bytes": 15308,
       "meshes": [
         {
           "name": "Branch2",
           "index": 0,
-          "primitives": 1,
+          "primitives": 2,
           "identity": {
             "id": "e3244dea-3591-5e0c-8464-5f979e2d6288",
-            "geometry_sha256": "1e370e1610df167a0a0cf4b9963cda915ce6a698883c9a00f1c405dd0b1f9f05"
+            "geometry_sha256": "9b31a5f2e81850f80f627666f9b213e29a48454067d919add659ca2216b4411f"
           }
         }
       ]
@@ -5232,17 +5232,17 @@
       "id": "f084411a-23bd-5ac5-a9d7-2c3782dbc25e",
       "path": "models/forgotten-forest/OldOak.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "b1b455af0e19685058f1b9002a8d42047cf9382ecca15e6eb06ab14c5fd9512e",
-      "bytes": 34012,
+      "revision": 2,
+      "fingerprint": "a513e3af3e405f1715b3ccb5f4a1f5e8dcbc1ff29d65f756a2b1e8b38c587534",
+      "bytes": 120712,
       "meshes": [
         {
           "name": "OldOak",
           "index": 0,
-          "primitives": 2,
+          "primitives": 1,
           "identity": {
             "id": "ac76c1ba-4ff5-5dc8-b903-1a72e36c3658",
-            "geometry_sha256": "de0f2f5cb2c391d363f6067ae71bfb8c4bcb530187779a021c3685d3281ed5bf"
+            "geometry_sha256": "b25b246f0e1d94f7e14ed732eea8ff341351a4d5b3c72cd8ec276a8d970f2f3f"
           }
         }
       ]
@@ -5251,9 +5251,9 @@
       "id": "e59ee557-cbe5-5f8d-9520-725a01bec9ad",
       "path": "models/forgotten-forest/Bark.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "e790bbef3af26d92bd01e76f6652efe9f47461251c7015bbe3976be0cd891e21",
-      "bytes": 44272,
+      "revision": 3,
+      "fingerprint": "6fd84929b0170743ff2ee3bd173b192c4f452a8fa610b599a9c700a92ed604a9",
+      "bytes": 196712,
       "meshes": [
         {
           "name": "Bark",
@@ -5261,7 +5261,7 @@
           "primitives": 2,
           "identity": {
             "id": "c5bed6c7-b051-537b-9a2d-1cb75ae777a4",
-            "geometry_sha256": "0c61c45cf4ab5fe04f9b108a4f58c505649e6f53e06c578951c521253603b12f"
+            "geometry_sha256": "48412c64ec99ea1f8250ba482322e7a9e03c943ad2febee943cdef809e0311cf"
           }
         }
       ]
@@ -5270,9 +5270,9 @@
       "id": "863aabb0-b92d-5d1b-a6ee-00e9b0c61ed1",
       "path": "models/forgotten-forest/Roots.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "46443bd22a29543667975051c59d2267cb2a02af2bb6a9762d3e183369563fde",
-      "bytes": 19720,
+      "revision": 2,
+      "fingerprint": "4567832313dc7758e131df8cd6c447b0728fd444e6f1f43a7291a325ff723581",
+      "bytes": 157828,
       "meshes": [
         {
           "name": "Roots",
@@ -5280,7 +5280,7 @@
           "primitives": 2,
           "identity": {
             "id": "6b4b378a-a2e5-54cf-bdf8-cc18e3df0313",
-            "geometry_sha256": "300e1713bdb99acdde4658bd3f74fd2da612d3d013818f31eefda51b20eeb579"
+            "geometry_sha256": "9b0490ae4f7784a0c92fce6f8ae4f26cf31e9f898b6c240aaf91ca6aef746a61"
           }
         }
       ]
@@ -5289,9 +5289,9 @@
       "id": "2b067bfb-09a8-5bf1-afda-882bd945eba7",
       "path": "models/forgotten-forest/Whistle.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "3d3d59802520394da18c101c111ec912cfc9d942532409150a8cda691c3448c1",
-      "bytes": 3792,
+      "revision": 2,
+      "fingerprint": "240c94d0a868564dbd8bd4b8ff526f80f3997bdea61b06c6b54402ac7f146c0d",
+      "bytes": 8200,
       "meshes": [
         {
           "name": "Whistle",
@@ -5299,7 +5299,7 @@
           "primitives": 2,
           "identity": {
             "id": "25876436-3bc5-5b5b-8177-17d69ca329d8",
-            "geometry_sha256": "33dc3996404289edb150832d902b76a7e18ed590cc02494d486a884e00da5511"
+            "geometry_sha256": "ad4cc7f577613939afd35585f506a55ebbe2ad2c09c25c07e72fde666c2d6158"
           }
         }
       ]
@@ -5308,17 +5308,17 @@
       "id": "99d85e65-7375-5378-b739-008a4d29860b",
       "path": "models/forgotten-forest/Stump.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "6a76acc183b79a305dd4e3e31bcf3d377ec6e5cbb81364f2d52b624014c7d1b1",
-      "bytes": 3472,
+      "revision": 2,
+      "fingerprint": "aa77e5038b6b89f88d78a01c298ada237b717d47853b2362b9c8224ac2978417",
+      "bytes": 58232,
       "meshes": [
         {
           "name": "Stump",
           "index": 0,
-          "primitives": 1,
+          "primitives": 2,
           "identity": {
             "id": "c9597335-3e05-51fc-8a74-2571309018f1",
-            "geometry_sha256": "36090e4a37f7aa5f433039ec50134777a8f1d62be76ec36ab2d8a169079cd7e9"
+            "geometry_sha256": "d7c269b2d6e7869f74886dd53f58a83aa6cd5ebd5368810dd113bb0c185c7cda"
           }
         }
       ]
@@ -5346,17 +5346,17 @@
       "id": "8eb86e27-8d63-5f3d-9a9c-547c52622159",
       "path": "models/forgotten-forest/Bay.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "9045e4b00c1423952a8d89280697f379c19e6d919947f1ac3d7bcd6b92995d08",
-      "bytes": 20372,
+      "revision": 2,
+      "fingerprint": "59cdc43d25c30b9ab6b7aa54ec9a121cbb74d5ae1aee32a45bf0c03212bd2f3d",
+      "bytes": 832292,
       "meshes": [
         {
           "name": "Bay",
           "index": 0,
-          "primitives": 2,
+          "primitives": 4,
           "identity": {
             "id": "947df9dc-d53b-5271-8b3c-e739f51573de",
-            "geometry_sha256": "c2eabc765df2aef360c362dbe93e5ae1999fd9f0b7456c93cfd3e8ed60db9767"
+            "geometry_sha256": "f924fd67713cad715c44f63ac65c9e8f3e61bcd624d6cab7e9fd0e283c565066"
           }
         }
       ]
@@ -5384,9 +5384,9 @@
       "id": "bc797ab7-a0a9-502e-b003-00b18c33a55d",
       "path": "models/hollow-mountains/Ridge01_10_10.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "01c0bb77eaabedd89fef5b140a91fc65e33a102753ea6454be7a83755bff5f7f",
-      "bytes": 1737844,
+      "revision": 4,
+      "fingerprint": "a881bd6d113d6cf22009ba9331cafba3a6b8b2fbcee4b6b9f45c583b83a2e333",
+      "bytes": 1756456,
       "meshes": [
         {
           "name": "Ridge01_10_10",
@@ -5394,7 +5394,7 @@
           "primitives": 12,
           "identity": {
             "id": "e74da550-01d0-5e1b-bea7-2d23fbfe051d",
-            "geometry_sha256": "b80518259d85befa59477a629ee90b996874e2688832f221478987116fe1cf1f"
+            "geometry_sha256": "841fd05402c0b752bc077312df4ae92524fddd08fe297ae73b89561704765713"
           }
         }
       ]
@@ -5403,9 +5403,9 @@
       "id": "9df67fea-db26-5ca4-8b86-0c3de3745d01",
       "path": "models/hollow-mountains/Ridge01_10_12.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "a96e9f152f1ae995e02cee80f9d58d6b3d9a689914f80abbef8d9addc4c6c516",
-      "bytes": 94004,
+      "revision": 4,
+      "fingerprint": "0db6cfedd46e76514e9bedb0ef6d34ba092f040c1d73836b44eac5ad760d3167",
+      "bytes": 112492,
       "meshes": [
         {
           "name": "Ridge01_10_12",
@@ -5413,7 +5413,7 @@
           "primitives": 6,
           "identity": {
             "id": "20bf13c1-81f3-59aa-88f8-824b0baf0176",
-            "geometry_sha256": "997a9c20795e233bc6443dc16a60f300257a96414bb2068ed754d79bb028f1a9"
+            "geometry_sha256": "762d9f5d120c2327ed8dbdac09ebd5dd426f288efe56e5afa93781354219ac1d"
           }
         }
       ]
@@ -5422,9 +5422,9 @@
       "id": "e711f497-ca6d-5f5f-b11d-3c58a290cbb7",
       "path": "models/hollow-mountains/Ridge01_9_13.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "7a694e38849ea4334aca438c969fff797724d1b391238a901f8fccd3fe8635e4",
-      "bytes": 38256,
+      "revision": 4,
+      "fingerprint": "be08a671697c5bda7b087587fc7ffff8f3e92f4ce1545e12148b0c4d1ffb5d3a",
+      "bytes": 56712,
       "meshes": [
         {
           "name": "Ridge01_9_13",
@@ -5432,7 +5432,7 @@
           "primitives": 4,
           "identity": {
             "id": "e48e1890-e5fa-56e4-9e6a-2cefe3f9192f",
-            "geometry_sha256": "ec6e00e1f8463f5e792188f171c4fd9800994241c4608fc562853c02ab84559d"
+            "geometry_sha256": "da4af3bd10e09177c5b79badc7ebb0d87aae7772a460dd43e29f92ebd9252f93"
           }
         }
       ]
@@ -5441,9 +5441,9 @@
       "id": "44558b5a-7e15-506a-8bd7-8da506933fc0",
       "path": "models/hollow-mountains/Ridge01_9_12.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "6b44fa0d16c18162e1e2e4a6cbc47b3a93eac0869ccf70504d98e13efafc879c",
-      "bytes": 558076,
+      "revision": 4,
+      "fingerprint": "8b6dc0dc1c28eba6dd5c6461efd1a570e1062bba231de69d4c92b0e1108f83fd",
+      "bytes": 557860,
       "meshes": [
         {
           "name": "Ridge01_9_12",
@@ -5451,7 +5451,7 @@
           "primitives": 11,
           "identity": {
             "id": "483c005f-0736-544f-b9a2-13591f9754fa",
-            "geometry_sha256": "9e0473769bba1cb06a0e84f2393d4dd25f8dedd1643490c3d79aa69712b4c461"
+            "geometry_sha256": "77bbb5672be9b2ae4c81ba8708e9f100f781a67b2080a6d091b4caa24a4517fa"
           }
         }
       ]
@@ -5460,9 +5460,9 @@
       "id": "503d951f-16e3-561e-93f2-36e4900b0844",
       "path": "models/hollow-mountains/Ridge01_9_11.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "a08ffed2fa70ee478531ec7886fba88341f9e29736fdf44a4ca24a3f72327db3",
-      "bytes": 142596,
+      "revision": 4,
+      "fingerprint": "f823ec863e43e40a87b269a35e271ae7f844b59e3afb47d17a67cc968d8eeeae",
+      "bytes": 161116,
       "meshes": [
         {
           "name": "Ridge01_9_11",
@@ -5470,7 +5470,7 @@
           "primitives": 7,
           "identity": {
             "id": "c22f45d8-81a2-5310-93ea-50e7603646e9",
-            "geometry_sha256": "c3411d3b9d0b839751ff21977c065447a1fc67e852f49c146ade0002e685af5b"
+            "geometry_sha256": "f4456724d15ffa2b63f173d8952b24dae66dc58fccbf2f00d95e0515fcd5cebf"
           }
         }
       ]
@@ -5479,9 +5479,9 @@
       "id": "ff0b2410-7c0e-5462-8d42-53fa9ba392ff",
       "path": "models/hollow-mountains/Ridge01_8_11.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "104bdc126f6f1b936beff4415bd18b1d64bce65010fb804f9b271c10cafee1b2",
-      "bytes": 489808,
+      "revision": 4,
+      "fingerprint": "2379bca0afcaa405dac297eba25f4869ab4f583476d582c99365de355bf730f9",
+      "bytes": 508388,
       "meshes": [
         {
           "name": "Ridge01_8_11",
@@ -5489,7 +5489,7 @@
           "primitives": 11,
           "identity": {
             "id": "7029ec2b-c55d-5990-8ae8-7048d46da592",
-            "geometry_sha256": "7809971d2e8befce15a4e0056edb4fd9849e6996f1e60ac8bf866c528f6c1cdc"
+            "geometry_sha256": "b5da3cd043a6facdf151dcaadf625ce490b164066eac2b1642b3a2f3230048e9"
           }
         }
       ]
@@ -5498,9 +5498,9 @@
       "id": "5e948e89-6811-5fb6-b796-5832f3be30e9",
       "path": "models/hollow-mountains/Ridge01_8_12.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "11e44ad9b6b8e49cdce95394edaad7a0814b947d5221547166e075c337884d3f",
-      "bytes": 130724,
+      "revision": 4,
+      "fingerprint": "74b7d05a382eafcde279fd6fec97b948af8614631c74f6bc7c27d717bc390c89",
+      "bytes": 149244,
       "meshes": [
         {
           "name": "Ridge01_8_12",
@@ -5508,7 +5508,7 @@
           "primitives": 8,
           "identity": {
             "id": "f009393e-4d10-5a35-906e-333aef9adec0",
-            "geometry_sha256": "513f97a207a68a97c53716c99d69455339a0358182216fd35dbcf71226f66303"
+            "geometry_sha256": "5cb26ec399ebe92f6939af5f10ce5013f52899ce3800bd426947ec3c3751473c"
           }
         }
       ]
@@ -5517,9 +5517,9 @@
       "id": "606e2891-e959-5f93-a54a-d363bb565311",
       "path": "models/hollow-mountains/Ridge01_10_11.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "5a397616b9821b45b40115d52d0b83125c440a050cf6ad54f80ed81c4ff1e367",
-      "bytes": 359760,
+      "revision": 4,
+      "fingerprint": "f1ea72425ed701bb521e9221fc60a292f4a8358279aa16d920193d0ad8ff8c1f",
+      "bytes": 378312,
       "meshes": [
         {
           "name": "Ridge01_10_11",
@@ -5527,7 +5527,7 @@
           "primitives": 8,
           "identity": {
             "id": "5a8391dc-aae0-5833-91ed-dd888a667ef8",
-            "geometry_sha256": "a581f84ad3e75749933859b7b275cbfb52f66471eeb7d68decd3e9afec17bf42"
+            "geometry_sha256": "2b449dc24a0672320789c291758c83d341db46783415fa14adc113272fe673b5"
           }
         }
       ]
@@ -5536,9 +5536,9 @@
       "id": "9f0f382a-bdb8-5d43-92a8-d245503c39cf",
       "path": "models/hollow-mountains/Ridge01_11_11.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "f5645ad4830e4113d14cc53ff2e62790ff3d7048f2404b16aa66a15460c03853",
-      "bytes": 92064,
+      "revision": 4,
+      "fingerprint": "b2920488e597d02f63f4dc50c721f1ca6ec3af9a09ad219564a8b60eb5fd4934",
+      "bytes": 110616,
       "meshes": [
         {
           "name": "Ridge01_11_11",
@@ -5546,7 +5546,7 @@
           "primitives": 7,
           "identity": {
             "id": "2a57436d-470f-500e-a52c-8295aab80d76",
-            "geometry_sha256": "b340dcbd6c42114582b088d29e5624b771b43ca37f4b9226e9a267ab1e52464b"
+            "geometry_sha256": "4fa729f7544f72cb91adb9addf1d58da5dc37e55a01ceb5814c69abb96ceecfd"
           }
         }
       ]
@@ -5555,9 +5555,9 @@
       "id": "56b6b209-6d8e-58a8-8577-614d9a69a3c4",
       "path": "models/hollow-mountains/Ridge01_11_10.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "fb1675202bb8f9f193443066a02f2c1d94e7c7a833063abe80ee722774b362cf",
-      "bytes": 233800,
+      "revision": 4,
+      "fingerprint": "462d60217c571f317539b6ad31f07180466421ef3811a2a8982caf152985e5ae",
+      "bytes": 252352,
       "meshes": [
         {
           "name": "Ridge01_11_10",
@@ -5565,7 +5565,7 @@
           "primitives": 9,
           "identity": {
             "id": "eca17abf-9e81-505a-baa1-6100d51fb15d",
-            "geometry_sha256": "38ac3c1f96bae3898ef9b5f31822265fb40dd9e28f5bf5d963ae35393a069054"
+            "geometry_sha256": "d189d93c90bf1987daffe6a08eb7c85c6c11de21ffc0962efa6f2085910aa0a3"
           }
         }
       ]
@@ -5574,9 +5574,9 @@
       "id": "ca09e665-287b-5a16-be19-9d4f3b6e49a2",
       "path": "models/hollow-mountains/Ridge01_9_10.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "21012f0f421b08775ff81265d3878bf659f899c0a71cedeca6728e99662ea180",
-      "bytes": 334052,
+      "revision": 4,
+      "fingerprint": "efd1646a10b8de60fbd1830cc4eccae8040c8efa3c09f2bb9be61c37e5ea109a",
+      "bytes": 352636,
       "meshes": [
         {
           "name": "Ridge01_9_10",
@@ -5584,7 +5584,7 @@
           "primitives": 11,
           "identity": {
             "id": "69cc7789-fd9e-5715-bd03-8de067097c6a",
-            "geometry_sha256": "71cd19f65efa0b741b0ae84cb52e3d95dd08f0924838e5808eb963f32a25b522"
+            "geometry_sha256": "84ea2a57f9a6f4ed5af9cd1eea46d68d2b05d190e88b2c614183ef7cba28bfde"
           }
         }
       ]
@@ -5593,9 +5593,9 @@
       "id": "2f6eb46b-0104-5f64-b945-67df8cbd3dad",
       "path": "models/hollow-mountains/Ridge01_8_10.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "d96d211fbabdc1bb14f180c346122f78375e8fc97d4af14d6f3d42f800d4d0f4",
-      "bytes": 427548,
+      "revision": 4,
+      "fingerprint": "7dcdcd095a33cbff555135787cc5f785bd7eb382e67d5fe5f1457f2a58a99f02",
+      "bytes": 446100,
       "meshes": [
         {
           "name": "Ridge01_8_10",
@@ -5603,7 +5603,7 @@
           "primitives": 8,
           "identity": {
             "id": "acfbcd0f-a7c8-51ed-88e2-9a205fbfa6c6",
-            "geometry_sha256": "7e0de1fe25a30a726b7511e1ab6bf3f812e9969f725b2afa5159ba726802ff2b"
+            "geometry_sha256": "43195e27027ea523755fdb01f14f1396e6e3b34c990b125ee519fed99b72e2a4"
           }
         }
       ]
@@ -5612,9 +5612,9 @@
       "id": "0e5f877b-15c3-56e9-a2bf-fe59a006e819",
       "path": "models/hollow-mountains/Ridge01_7_10.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "04997e3d5b97e00beb896f74625a26a18dd0b004b8d0540ca7cafcc42d833073",
-      "bytes": 99164,
+      "revision": 4,
+      "fingerprint": "05250aed50f7e307fb5aabb4c6c5f8e2721e782d4418e38eec84afdc8203309d",
+      "bytes": 117716,
       "meshes": [
         {
           "name": "Ridge01_7_10",
@@ -5622,7 +5622,7 @@
           "primitives": 9,
           "identity": {
             "id": "391bb210-cc40-510e-94e0-4e3dd9c35cd5",
-            "geometry_sha256": "a8f536598868c27cb430f53d56af2e8d929f0eff8db1e9b2f44d6bf1ad3d13c4"
+            "geometry_sha256": "9318733e1596dc3f0e9101f74a861ce3ce2c474a5d6a5483c9c269d98bb86a71"
           }
         }
       ]
@@ -5631,9 +5631,9 @@
       "id": "8bcb0549-dc9c-5447-88a8-31ba184ea877",
       "path": "models/hollow-mountains/Ridge01_8_9.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "9b897c98fa5195d2e58c6d4ef9d8910087de89f5af9f53f3c5cf5b8067c25bd8",
-      "bytes": 637560,
+      "revision": 4,
+      "fingerprint": "de6cf4102653337ed27f6509ef6155d9b2e6ff4d5126603fbfb7c8e4916b752f",
+      "bytes": 622880,
       "meshes": [
         {
           "name": "Ridge01_8_9",
@@ -5641,7 +5641,7 @@
           "primitives": 11,
           "identity": {
             "id": "2b20cc6b-f634-53cf-907d-db7972432145",
-            "geometry_sha256": "384d97ade643895d5f5a54c35822cbab59643bd36bcd6e0075f1d787e7bf440a"
+            "geometry_sha256": "7186aa1dd5c1bf60f4c5636f062442b3cff1e1eea03fc66fe317b02d4f78ffc8"
           }
         }
       ]
@@ -5650,9 +5650,9 @@
       "id": "8c7b1aa3-a9c9-55d7-943b-223d3af2bbae",
       "path": "models/hollow-mountains/Ridge01_7_9.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "6a5b4f6c9b4f441ee197ed7d62543e6f499f7df1e4063f46ffce26b176cdc6c8",
-      "bytes": 147796,
+      "revision": 4,
+      "fingerprint": "3a01fc6b2239d3c8484f3c0e35851f4a0f9186c81c1879477eccb910f7888a29",
+      "bytes": 166348,
       "meshes": [
         {
           "name": "Ridge01_7_9",
@@ -5660,7 +5660,7 @@
           "primitives": 10,
           "identity": {
             "id": "0d10b71b-2673-53fe-ba09-629865529bac",
-            "geometry_sha256": "dcaa8e1ce5c3b6cb35c20cd9a1b43e00a3f0a89ae7744d269ea493c9ba98e6dc"
+            "geometry_sha256": "7c503326b4a2addca254b6b7c2876494157ce570a6ec31bd5d4243ba2a88040a"
           }
         }
       ]
@@ -5669,17 +5669,17 @@
       "id": "4ea2da8b-da4e-5b93-8154-1878e409b267",
       "path": "models/hollow-mountains/Ridge01_9_9.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "b3fab8a4bcc567eb237f1b8e44d34b48a1f6b4157ec576d69325d2ad6fa706bd",
-      "bytes": 445928,
+      "revision": 4,
+      "fingerprint": "689c7e69c166a4ad7c59a32f8061079a39dd40746432471e8f7da233e1935650",
+      "bytes": 438524,
       "meshes": [
         {
           "name": "Ridge01_9_9",
           "index": 0,
-          "primitives": 10,
+          "primitives": 9,
           "identity": {
             "id": "2cf06f2c-37f4-5939-8f56-0aeb96d93e60",
-            "geometry_sha256": "f071a71f9c68f86eb100b4b4a1603fc9f3a6d44df30ec103e1b68a3d2af6f0f8"
+            "geometry_sha256": "b41165c1f9ae3d06cfc35ad94b9578d25c6939a2d7b671ec79f4306368fe209a"
           }
         }
       ]
@@ -5688,9 +5688,9 @@
       "id": "93db25b7-7a85-5265-8ef7-05f47eb1db8c",
       "path": "models/hollow-mountains/Ridge01_8_8.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "1dbacf2637d6f28af43c9f8177cb27c993d35e77d40b0f0b39a7cd70f1cda2c8",
-      "bytes": 176300,
+      "revision": 4,
+      "fingerprint": "40caa822f339135ef9804e6ce7c9460fe82d72ae56ee14ad26a3ea90027336d7",
+      "bytes": 194852,
       "meshes": [
         {
           "name": "Ridge01_8_8",
@@ -5698,7 +5698,7 @@
           "primitives": 7,
           "identity": {
             "id": "71ea698c-e0e6-5740-a568-9ae495139868",
-            "geometry_sha256": "aaa3e7dec5ef3c78df3125642cd7f136c72d58baa3bbd2276482cea276941d0e"
+            "geometry_sha256": "de644b5da5f02def5bcefe45a4ad22510b3cc2fef8e62019c922f463fc906af9"
           }
         }
       ]
@@ -5707,9 +5707,9 @@
       "id": "0002e1fd-fad9-57c2-8378-41496f93542d",
       "path": "models/hollow-mountains/Ridge01_11_8.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "269164ef089f589a0aa7cea2f2934fe5bf3e48fd210b09386ccf119626bc98b6",
-      "bytes": 278492,
+      "revision": 4,
+      "fingerprint": "7c93883eb8410b49a984813cc7f5d2bc4c0a6a2b265c4918c18868fee22015e2",
+      "bytes": 297044,
       "meshes": [
         {
           "name": "Ridge01_11_8",
@@ -5717,7 +5717,7 @@
           "primitives": 8,
           "identity": {
             "id": "13c4926a-4892-5735-8081-9caeaeb5c0a2",
-            "geometry_sha256": "3a5d1a5e0d40efcf309cf48eb425d9e9d37e8fbbd32ef14276f3ffc94ae5f369"
+            "geometry_sha256": "3ed0479cc7bae0d1adcac35bc74af6547b08f9045e505fac745629d9ea275ecc"
           }
         }
       ]
@@ -5726,9 +5726,9 @@
       "id": "3c6e0965-8274-5c12-95b4-2140be19f442",
       "path": "models/hollow-mountains/Ridge01_10_9.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "1c974b603420966800391af89a0f6fc23d8e5e81f71373844f7a47445d3089af",
-      "bytes": 103300,
+      "revision": 4,
+      "fingerprint": "072984329fdb63f0def2cccc3513823c8313b83342f7a3ea881ea35bcfd653ac",
+      "bytes": 121820,
       "meshes": [
         {
           "name": "Ridge01_10_9",
@@ -5736,7 +5736,7 @@
           "primitives": 8,
           "identity": {
             "id": "81a6f4eb-96d2-523d-a79a-1aa046bbae4e",
-            "geometry_sha256": "35bfa520522fba51439b93e9d3ff9c7264c364e2f7bcdbe3a44a23e34b71a087"
+            "geometry_sha256": "86520eec9e5126cb30327430f7dffcff3e425378851993e6e41f96f221065c51"
           }
         }
       ]
@@ -5745,9 +5745,9 @@
       "id": "8bc472f1-4993-5ada-b3d7-6741ba886edb",
       "path": "models/hollow-mountains/Ridge02_10_10.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "dda8f9f0ea6ddfeaf83e7d379d739347dc9e6543739ebf02dda7c6562ae8497c",
-      "bytes": 426900,
+      "revision": 4,
+      "fingerprint": "b0f27ea0b806355415ccb192338984de0920180cd9459426da7c5817cb2b6185",
+      "bytes": 445388,
       "meshes": [
         {
           "name": "Ridge02_10_10",
@@ -5755,7 +5755,7 @@
           "primitives": 6,
           "identity": {
             "id": "ef8d6906-9bef-53bf-8c47-453367821a24",
-            "geometry_sha256": "4dcdbaf94da55dd74d3d939b16e7087b78cc9ecbbf0f63570dedb9fcd22261a9"
+            "geometry_sha256": "31844bc8f0bd983b8471edf3d03fda2f13317e495fea029e7321fe22f9860f56"
           }
         }
       ]
@@ -5764,9 +5764,9 @@
       "id": "3fb61e3d-8846-5f3c-b0d3-fad5a39c3081",
       "path": "models/hollow-mountains/Ridge02_-5_4.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "fcac09ec3f9eac27bee306dde03ea55cb413cf700ca668dbea3b7aef0d12f626",
-      "bytes": 9432,
+      "revision": 4,
+      "fingerprint": "d71d0afff85fe1bbf94045283296a73007f2377e047b972f5634ccf55533b169",
+      "bytes": 27828,
       "meshes": [
         {
           "name": "Ridge02_-5_4",
@@ -5774,7 +5774,7 @@
           "primitives": 1,
           "identity": {
             "id": "af32e2f0-5c62-5e26-b8ef-96e79c652176",
-            "geometry_sha256": "4b7ed5e11f14a592fbef5596bca4c6a9149e9d1b87075eaa4b1d897eb0936721"
+            "geometry_sha256": "a4a42bd3687a4867f43070116187d94f5de99f952f01e17a9c39cff5a6029987"
           }
         }
       ]
@@ -5783,9 +5783,9 @@
       "id": "8f60dd7a-ad66-58eb-8d53-a3a1b4eb867a",
       "path": "models/hollow-mountains/Ridge02_-2_4.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "305b729050a5213a665f4694216fb97651f94eba590befc5821163dec8fe2c1c",
-      "bytes": 9436,
+      "revision": 4,
+      "fingerprint": "54f156aac658eb52cda7ede6659b344d3f8e058207767c15b95cb8a505bdd839",
+      "bytes": 27828,
       "meshes": [
         {
           "name": "Ridge02_-2_4",
@@ -5793,7 +5793,7 @@
           "primitives": 1,
           "identity": {
             "id": "af337c83-99de-5a2d-99d3-58c27b3b2243",
-            "geometry_sha256": "1a0465e4a0da5004e77c2d2eccde2cf120231d87b93901257f497d9283ebc481"
+            "geometry_sha256": "78d49a91647e979702dfe8c64efb1310460dea0d47683341f049b95e30d6351d"
           }
         }
       ]
@@ -5802,9 +5802,9 @@
       "id": "8f8da617-b4d5-5dde-ba56-a00d52e2a932",
       "path": "models/hollow-mountains/Ridge02_0_4.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "a384e1e969c54d1d9f49093d12d8043f7bae09537189c38ea3a0fbd6da9349f7",
-      "bytes": 9432,
+      "revision": 4,
+      "fingerprint": "1d8f7ed29e83ff4e4aa09c974c02d32fa11304c7024450806a6d26d0ed7db88f",
+      "bytes": 27828,
       "meshes": [
         {
           "name": "Ridge02_0_4",
@@ -5812,7 +5812,7 @@
           "primitives": 1,
           "identity": {
             "id": "2b8c5777-9db5-5045-a7d5-745f982c6d73",
-            "geometry_sha256": "503a095da9e001ea6506da7ece61e2366461ed12b03a9f4ceb020323f5da5332"
+            "geometry_sha256": "c5a5e22aef189eb01500105c4ba81088d682c154943a2ffd15e1176b9c29cd1d"
           }
         }
       ]
@@ -5821,9 +5821,9 @@
       "id": "c72875ef-f120-5e7b-acbb-2faf717afbac",
       "path": "models/hollow-mountains/Ridge02_2_4.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "e5bbbfad5663ec9d5e058d37865680fa402f79eb6e1f5d8e8e00b037ffefedc4",
-      "bytes": 9432,
+      "revision": 4,
+      "fingerprint": "b0d9cca1a891930f6c50886b2d23a3e934f284203cab4c78075b93a54527cf7a",
+      "bytes": 27828,
       "meshes": [
         {
           "name": "Ridge02_2_4",
@@ -5831,7 +5831,7 @@
           "primitives": 1,
           "identity": {
             "id": "46b47137-58eb-5573-95a4-67d489e2e491",
-            "geometry_sha256": "f450fcbb8b901f282521fd5ef9e963f77fb8a27239196cc03b11b18e66d4f924"
+            "geometry_sha256": "8532b1d80fdf323cf0060901b4640f9516b0f7f28909e88dcf8e57ba84c5c4b6"
           }
         }
       ]
@@ -5840,9 +5840,9 @@
       "id": "09657fd9-55d9-558e-a59b-b38dafe41a53",
       "path": "models/hollow-mountains/Ridge02_5_4.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "3766fbb08f4152dc1c2313b8a342d911a408c8bb0ecccf9f276e07f0be7ca1bf",
-      "bytes": 9432,
+      "revision": 4,
+      "fingerprint": "da77d1c14f096af96cc9d0e63f7eba8fae8402a6f085c73f8a3948600538a4f4",
+      "bytes": 27824,
       "meshes": [
         {
           "name": "Ridge02_5_4",
@@ -5850,7 +5850,7 @@
           "primitives": 1,
           "identity": {
             "id": "18d2b338-b943-565d-9bfb-225547205b84",
-            "geometry_sha256": "3acb552c6da3c78c414e9f8bdd5ce5ac8921d728ebc0b85a64e123d9bd5259fb"
+            "geometry_sha256": "5d3f75c1811c658e2d0aacc27a231824bfd07935aae2205aa3df774b8b4618a7"
           }
         }
       ]
@@ -5859,9 +5859,9 @@
       "id": "02854368-2d25-5c6e-b288-4a31242d618b",
       "path": "models/hollow-mountains/Ridge02_7_4.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "05aa862c4fd1a180a2d6fb4e46955da1ca26c999cb173d4d9e4a817ea2656588",
-      "bytes": 9432,
+      "revision": 4,
+      "fingerprint": "f1af7c5f579e97c08c80d024966c85feb7ccddb01ba30a7c1fc1cf4fb4940419",
+      "bytes": 27824,
       "meshes": [
         {
           "name": "Ridge02_7_4",
@@ -5869,7 +5869,7 @@
           "primitives": 1,
           "identity": {
             "id": "c92502d5-f60d-5b0e-a27e-ef43e27a7ea1",
-            "geometry_sha256": "a9fe5e1432520c1974c78b39a2e8a698f54c31c9c830561a5c19a5704c9c87dd"
+            "geometry_sha256": "fcc21d5a6ed9fd0263a08299497e428498e44bbf02f8476b6d63cdd1d69b15a7"
           }
         }
       ]
@@ -5878,9 +5878,9 @@
       "id": "f703d429-fa9f-55f6-9ad6-c84fda981356",
       "path": "models/hollow-mountains/Ridge02_10_4.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "db8352f7a3bf0be0c5d8340d8ad380768eae1899df986595d3bfe13f3ab5034b",
-      "bytes": 9436,
+      "revision": 4,
+      "fingerprint": "c1f72f311c85eed642137c3e2b950d007202dce7c5edb3ba5d60f3aed56e1ac1",
+      "bytes": 27828,
       "meshes": [
         {
           "name": "Ridge02_10_4",
@@ -5888,7 +5888,7 @@
           "primitives": 1,
           "identity": {
             "id": "f1d84b8e-99db-56d4-89a0-7f4865348bac",
-            "geometry_sha256": "47cceb7cae2c58a1f2519304b64aff0a0de8c5f23c3f0e436a6ab43648fd08be"
+            "geometry_sha256": "c6744e67420c0f0f6d3bc87dc8e0a26b58bc7aa4a730b7944ff0770b4e47d47f"
           }
         }
       ]
@@ -5897,9 +5897,9 @@
       "id": "294a93fc-cffd-553f-8e0d-6a17f4bfe8fe",
       "path": "models/hollow-mountains/Ridge02_12_4.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "f42ec33c8ab774d9b64d71b822d8fd5cbb5b485278e4e82be19394e7a545f8de",
-      "bytes": 9432,
+      "revision": 4,
+      "fingerprint": "5418ee572a3509893ccabedf5ef374b8d6fb08ba290da252d066ca0f34aabbbf",
+      "bytes": 27828,
       "meshes": [
         {
           "name": "Ridge02_12_4",
@@ -5907,7 +5907,7 @@
           "primitives": 1,
           "identity": {
             "id": "07fe35f0-afad-5ac3-96a3-47c905abe09e",
-            "geometry_sha256": "6e4fbc7ee421e07a01424fdee153b3207a008a781d24e6676b22bed97de86b39"
+            "geometry_sha256": "605aa64144469a7bb4e8cff3e97cf0345ba3497f4fd789fa6b3f19a0873f8427"
           }
         }
       ]
@@ -5916,9 +5916,9 @@
       "id": "5357d9bd-5495-51cc-97c9-ea3882e1750c",
       "path": "models/hollow-mountains/Ridge02_14_4.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "304c4ef4372f248ac19f0f7f95e4d73efc816e6b3bed6b61ebf5ab127d73737c",
-      "bytes": 9432,
+      "revision": 4,
+      "fingerprint": "13539717830f95c7e24e7d742cb3468ac28d1e19c8fb9980416e3b6197192b59",
+      "bytes": 27828,
       "meshes": [
         {
           "name": "Ridge02_14_4",
@@ -5926,7 +5926,7 @@
           "primitives": 1,
           "identity": {
             "id": "558f30f4-0ec4-5ce8-b573-0e62993e98db",
-            "geometry_sha256": "ea9f89e31aad6ee9a47e2f981fa03909e535416d458d516e45fa49579a169ae3"
+            "geometry_sha256": "f912c6c671e3fcd6241920046235f1cece73c50530597bd3d55c2baf042d7d1f"
           }
         }
       ]
@@ -5935,9 +5935,9 @@
       "id": "a027443a-3da7-5003-8737-bf65a99b9cb0",
       "path": "models/hollow-mountains/Ridge02_17_4.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "e609b1c0134742dd682b4b3a92ef8ed20765573d06bfbf2e312f4ed5b2599d54",
-      "bytes": 9432,
+      "revision": 4,
+      "fingerprint": "d70a01ae6da879811c7d8db15db8519aec6cc3d222aa0cfa20dca7315f82ca16",
+      "bytes": 27828,
       "meshes": [
         {
           "name": "Ridge02_17_4",
@@ -5945,7 +5945,7 @@
           "primitives": 1,
           "identity": {
             "id": "b69ca44a-ce93-5159-9f71-de6a8a04553a",
-            "geometry_sha256": "dc8333253212815611670451621c46bb831c68d1bb0d9835b530d2aa495e5ef8"
+            "geometry_sha256": "a0168f9d2479836ccd71ddfba33ec4f70371271bc2b3203c1abcb7e7ca3e996f"
           }
         }
       ]
@@ -5954,9 +5954,9 @@
       "id": "a3fe53b6-aa83-5a4f-8d40-89865a83eea8",
       "path": "models/hollow-mountains/Ridge02_19_4.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "5ff9e65d2c4cedf57924c90092580a4c2eb115e956293938a7c55002ca0b7d98",
-      "bytes": 9436,
+      "revision": 4,
+      "fingerprint": "78c34401217dae8a0e536cd022451de0afce539becbfd868864004b4349df8c1",
+      "bytes": 27828,
       "meshes": [
         {
           "name": "Ridge02_19_4",
@@ -5964,7 +5964,7 @@
           "primitives": 1,
           "identity": {
             "id": "c869e715-e6f6-5fa6-b6cc-930272d3669a",
-            "geometry_sha256": "6e561c242708996d654b19fc42820bae81f9886feb4665262961dce6cfb410cd"
+            "geometry_sha256": "00780ec5c95c8e0e3c0796d5f48457f19cda54d5058056cbcf507f2641a4dc34"
           }
         }
       ]
@@ -5973,9 +5973,9 @@
       "id": "a4b6a07c-4a70-571d-83a4-89ff18835903",
       "path": "models/hollow-mountains/Ridge02_21_4.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "d2d8f8285b2a508001c9b1d98c803fe9e5362d51fba76bb81cfc702d5253907b",
-      "bytes": 9436,
+      "revision": 4,
+      "fingerprint": "1d0b42609c3c9591654058f3826452ea0deccf2d9469481d33cae3ef6f9be450",
+      "bytes": 27828,
       "meshes": [
         {
           "name": "Ridge02_21_4",
@@ -5983,7 +5983,7 @@
           "primitives": 1,
           "identity": {
             "id": "73cc911a-e2b3-5bd5-a347-5f819bbee9c3",
-            "geometry_sha256": "61a703f1f2f8d6e2289e4c0373a331174d94acd249f7eb688a7e068817d8cf43"
+            "geometry_sha256": "23e92273f1e41ea7d1c97789f7e3f57a2d8918951494df53536246e3b1a32b43"
           }
         }
       ]
@@ -5992,9 +5992,9 @@
       "id": "369d219d-501a-5779-8e63-9cea16352ce6",
       "path": "models/hollow-mountains/Ridge02_24_4.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "9630301049a2cf18431b88689a3195a4ebfaa9986c05bc70d1e6bb933f23b9dd",
-      "bytes": 9436,
+      "revision": 4,
+      "fingerprint": "f587507b10158f86d5d652c621b6df09fcc9f59ddfe77d28edc613b9d1c74c00",
+      "bytes": 27832,
       "meshes": [
         {
           "name": "Ridge02_24_4",
@@ -6002,7 +6002,7 @@
           "primitives": 1,
           "identity": {
             "id": "a0ac7b19-4bde-55e1-a2f7-35e861e2d65e",
-            "geometry_sha256": "8e7989ff5f973972ea1cd3a2802d15b961192e55d2ed7ad49a179a3390cc2bbe"
+            "geometry_sha256": "72884a3815e74bf93d99355f45d738c1846e26d7455311d072a17911981e48c9"
           }
         }
       ]
@@ -6011,9 +6011,9 @@
       "id": "2f08345d-2262-5365-9553-2cfbcffc7773",
       "path": "models/hollow-mountains/Ridge02_10_12.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "61d5c8f730182b909c567e8e4c6b1e6d054ea7fe8de3aa102713eaad2b8e58e7",
-      "bytes": 64844,
+      "revision": 4,
+      "fingerprint": "5059a90b1f685a7da6bc7aefc3cb94f6432bef8404c4138c96c63f9a7454cc2d",
+      "bytes": 83268,
       "meshes": [
         {
           "name": "Ridge02_10_12",
@@ -6021,7 +6021,7 @@
           "primitives": 5,
           "identity": {
             "id": "8993857f-714f-51c5-9e4d-66dc5f3da279",
-            "geometry_sha256": "6ba95e2f67a0cab2746e3b6c0a4806c0ffde895a8916e17b40a377d991042be9"
+            "geometry_sha256": "ff43eae086e9fd2cd88539e47173bb630b57845fed3a8eb5f980a2805db4b31a"
           }
         }
       ]
@@ -6030,9 +6030,9 @@
       "id": "e8d885d0-7527-5b3d-9ab5-f369b521b23f",
       "path": "models/hollow-mountains/Ridge02_7_8.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "bbdc4cf91a1f28b6b388d960165b0eb444d28c36add3b2523b1f99a0238332a3",
-      "bytes": 120124,
+      "revision": 4,
+      "fingerprint": "2d6056de903cc1a22532157965102cb3f10af0a1966ba428eb9ffe0061b86e4c",
+      "bytes": 138584,
       "meshes": [
         {
           "name": "Ridge02_7_8",
@@ -6040,7 +6040,7 @@
           "primitives": 6,
           "identity": {
             "id": "5a5cfa57-b3b4-57f4-a9ad-799611a9059b",
-            "geometry_sha256": "86fb77cd646dc5a3ad2c22c4c307117fc89d159512bea83da6094dec0d682b40"
+            "geometry_sha256": "2f1d810450c1560df0f5a5f45a662dec8301b8eec081cab809a1310825417f23"
           }
         }
       ]
@@ -6049,9 +6049,9 @@
       "id": "770c0652-3630-5efb-b875-8e1848b12499",
       "path": "models/hollow-mountains/Ridge02_8_8.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "721aa6d1125fff517b3e92d5c5049f0b37719f9b9809cd37a2383e7a87d2bf36",
-      "bytes": 16208,
+      "revision": 4,
+      "fingerprint": "0645bc54da0b3803f9bf4195d429e9edee2ffcf482fd6d28bba31bf20a8e3ed3",
+      "bytes": 34600,
       "meshes": [
         {
           "name": "Ridge02_8_8",
@@ -6059,7 +6059,7 @@
           "primitives": 2,
           "identity": {
             "id": "f5537005-f5e9-58ae-80b4-126c7676889a",
-            "geometry_sha256": "23ab92974cea8d1007cb45e74acd7c2fbb79c72044e0084931eaf0f71480a938"
+            "geometry_sha256": "bd8db8d03b670274adafe90cb21eebfd67a114249e6d69627ad9a9756aecb5df"
           }
         }
       ]
@@ -6068,9 +6068,9 @@
       "id": "9dacde4f-3b2f-5364-8cff-2fd36d18dfb1",
       "path": "models/hollow-mountains/Ridge02_11_10.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "13c9d4d8d7c1cfd7ff0c50d895fd811b4594aa29b6b459869157fa6277cf8089",
-      "bytes": 125108,
+      "revision": 4,
+      "fingerprint": "0bc6067ac370022cc9d133c8b247a41c4bee30c199cc4d70c22fac2808eeef08",
+      "bytes": 143568,
       "meshes": [
         {
           "name": "Ridge02_11_10",
@@ -6078,7 +6078,7 @@
           "primitives": 6,
           "identity": {
             "id": "5b39f1ce-947e-5b12-832b-65242e7b121c",
-            "geometry_sha256": "fd35176f272a38acb96dc715a2cc1ec75ff1eda61314a8fd6b06da55f7ffb548"
+            "geometry_sha256": "a8a4805bbf4a5c43155b4a4cd07da6b9adbe68d8b77e7beb7df6940cf6f5e10d"
           }
         }
       ]
@@ -6087,9 +6087,9 @@
       "id": "2feb38eb-a9a2-58be-a6c2-1a2b1d477e0c",
       "path": "models/hollow-mountains/Ridge02_12_11.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "79266dac2fdaedba47adc6aab68d0fc480bbe59b7e0da569152b9e88609a58e6",
-      "bytes": 34152,
+      "revision": 4,
+      "fingerprint": "40c4b30d97da4068beb061a07a91e28ee79214180794144fb21bd918ce777116",
+      "bytes": 52580,
       "meshes": [
         {
           "name": "Ridge02_12_11",
@@ -6097,7 +6097,7 @@
           "primitives": 4,
           "identity": {
             "id": "618ee0de-9452-51fc-bb9c-279d3190b98b",
-            "geometry_sha256": "ed8a695b75c0ab550604d9c63625da2896322b361444e73c34fb0fa81695c961"
+            "geometry_sha256": "1660087d68b9b1f93c2af1392be57b6d475a03b6f83bd4da9fc723d6ad8cfa6a"
           }
         }
       ]
@@ -6106,9 +6106,9 @@
       "id": "06fd609f-43c5-5cf3-8836-88c137fb9c9f",
       "path": "models/hollow-mountains/Ridge02_7_12.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "566964e8bf863c2dd9969316db6fe1016becfb11c0609806680d47af228924cf",
-      "bytes": 79748,
+      "revision": 4,
+      "fingerprint": "7c1dd6397c36732fa69cf5d5064cd595f8f54c2121d0351d80669d2a84725b59",
+      "bytes": 98204,
       "meshes": [
         {
           "name": "Ridge02_7_12",
@@ -6116,7 +6116,7 @@
           "primitives": 6,
           "identity": {
             "id": "13a18bac-abfd-5496-b432-a9d9340dd6c3",
-            "geometry_sha256": "8daf52fbc42befb3fb0a8b5b2b080f93758a35a43674d506c0086e7cb39f0cfa"
+            "geometry_sha256": "a163ba5dda03e8145f69ec1f99d96c3916f7467beae732d16259f891d85a9d8e"
           }
         }
       ]
@@ -6125,9 +6125,9 @@
       "id": "9a0ad31b-9e3a-5aa7-9d3b-7f1bb2ce3792",
       "path": "models/hollow-mountains/Ridge02_11_13.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "d1630fa7222ece52135044bd7f32e513b47e6f265b6a81038749238566eafade",
-      "bytes": 23996,
+      "revision": 4,
+      "fingerprint": "6c2b36a33ab1e2317b55e9caec1ac54241f54f05f8fdf59b7fb3ce0fb5e53760",
+      "bytes": 42392,
       "meshes": [
         {
           "name": "Ridge02_11_13",
@@ -6135,7 +6135,7 @@
           "primitives": 2,
           "identity": {
             "id": "d8c0036e-6bf5-52d6-98db-5e1c3a6b6957",
-            "geometry_sha256": "6b1568ebe3562c76f7184f183f254289d57cd64f5a45fa04d2dae3c26f4c934b"
+            "geometry_sha256": "113f7e09276428d5165b98e79e4f95b6acd0dc04b085061bbcd7fa1ac680ecd9"
           }
         }
       ]
@@ -6144,9 +6144,9 @@
       "id": "5abec207-a510-58f1-a379-20c9d1975222",
       "path": "models/hollow-mountains/Ridge02_11_9.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "de5cb341c43d0aea5bb965b88072bcb033d37e648169fbf6b90624a461066b38",
-      "bytes": 177376,
+      "revision": 4,
+      "fingerprint": "5a364dba54556ca0778d006de607d7acfa755fd087d8ff34620c4e6cd90463a8",
+      "bytes": 195868,
       "meshes": [
         {
           "name": "Ridge02_11_9",
@@ -6154,7 +6154,7 @@
           "primitives": 7,
           "identity": {
             "id": "355b1c16-d6b9-5ab8-95a2-a409ea43d53b",
-            "geometry_sha256": "7b4177a05278ff55d62cf32d8bc97b3b652bd2c13abf74d0d35c7e5a5d3d03f8"
+            "geometry_sha256": "5b7281219995b2fc47b45b8df6d2c6df9e80fb0b76734cb8c0ab2cfd7d88d6aa"
           }
         }
       ]
@@ -6163,9 +6163,9 @@
       "id": "b2eebd84-5e18-5e06-be50-1043e601dd1b",
       "path": "models/hollow-mountains/Ridge02_10_7.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "ac39738913bd8a75f6bf79be5918758b7e2ed66eeba482dc12cca9b0e8f8a67e",
-      "bytes": 56188,
+      "revision": 4,
+      "fingerprint": "fe1f1fb4f9f4b72b08830eab2df8e9c1b1e034797d5117a75ddfdc406db7b862",
+      "bytes": 74612,
       "meshes": [
         {
           "name": "Ridge02_10_7",
@@ -6173,7 +6173,7 @@
           "primitives": 6,
           "identity": {
             "id": "156196f9-3b7b-5738-a39a-0a10c2e380f1",
-            "geometry_sha256": "99e4987a2ac06d5e6fb1d5c7957bd50706cd63f30479c5e9d51eab60fcb87065"
+            "geometry_sha256": "c3d3c74d8d77ceafa3568e5d29c9ec07421eb90d3587ab3bff9b79445bec201d"
           }
         }
       ]
@@ -6182,9 +6182,9 @@
       "id": "a80ea881-742f-5977-ae43-8cb7a65d67d2",
       "path": "models/hollow-mountains/Ridge02_9_7.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "7b4e6540e77c9e0eff83aa0705a7494536694e9d1eb3edd7f07ab14fa33ad098",
-      "bytes": 71944,
+      "revision": 4,
+      "fingerprint": "ce428cab05af8c3616d421a8039f5f62aa59251c2cb5f5e05ecde0f18b1a9b28",
+      "bytes": 90372,
       "meshes": [
         {
           "name": "Ridge02_9_7",
@@ -6192,7 +6192,7 @@
           "primitives": 6,
           "identity": {
             "id": "2c7e5003-33f7-5efe-8ee3-83de758a5c76",
-            "geometry_sha256": "7bd799b8ae6298b49fa50f92696a34127c1e5568b9da8bf08f5ca17f870d2554"
+            "geometry_sha256": "9c76ee2aef82307dd33a3d989e3043ce32e78184cb59d40c5423b2731fc496db"
           }
         }
       ]
@@ -6220,9 +6220,9 @@
       "id": "7a6eb49c-aeb1-5967-aeea-5b396f3ed25f",
       "path": "models/hollow-mountains/Ridge02_12_9.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "d1f935d7d21a52f30949dede293d75e54638cce1a428ad8d5838e88c309b668a",
-      "bytes": 75616,
+      "revision": 4,
+      "fingerprint": "5d222e2e36d1435169d616092a171d1b276635ccbf5270e014986e46022d1922",
+      "bytes": 94044,
       "meshes": [
         {
           "name": "Ridge02_12_9",
@@ -6230,7 +6230,7 @@
           "primitives": 5,
           "identity": {
             "id": "6d88b08a-828a-57bd-aeeb-69943ba0684e",
-            "geometry_sha256": "8546b7b250b92ba0eaa5171a0ae7213d633aa1dafc41f3e7f05d6379afc9717d"
+            "geometry_sha256": "04df4e7f28a9d608e8e63bac021e2d32f24fb35fc4e01e47efe8bb46cf44ef1d"
           }
         }
       ]
@@ -6239,9 +6239,9 @@
       "id": "c25016b6-0f25-5a5d-a74e-0bf66d8640bf",
       "path": "models/hollow-mountains/Ridge02_10_8.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "c184a0eb8da9d5e39d263189755b2747a51a5dbe02ec124f9e349309b7925d71",
-      "bytes": 65064,
+      "revision": 4,
+      "fingerprint": "410fca950b77384c8937517f39ccfbb8fd3804e3529e515c1eb93d6f63110e17",
+      "bytes": 83524,
       "meshes": [
         {
           "name": "Ridge02_10_8",
@@ -6249,7 +6249,7 @@
           "primitives": 7,
           "identity": {
             "id": "aa074962-f41f-55f1-8ec1-77a53c7fc212",
-            "geometry_sha256": "6f68a08f6aa139f1807dd2442a849c777053eb6a1ca6a4891e22334d2bcef5a1"
+            "geometry_sha256": "2ff3a6a4cb63a53dad419162ea302e3fecdfe9061def46696aba85e65f1d74cc"
           }
         }
       ]
@@ -6258,9 +6258,9 @@
       "id": "59297f23-28cf-547b-9231-2b80bdacf95e",
       "path": "models/hollow-mountains/Ridge02_8_12.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "1bbb0efb163063265d76035bfac56faf8f331f0ba3f8ab25ec23ac762b98fdc0",
-      "bytes": 71748,
+      "revision": 4,
+      "fingerprint": "8826f57f4eff18ac784c55849127b67e989df3b6cd029a09519becf2b44905e4",
+      "bytes": 90204,
       "meshes": [
         {
           "name": "Ridge02_8_12",
@@ -6268,7 +6268,7 @@
           "primitives": 6,
           "identity": {
             "id": "e451c4d3-e7d7-56fa-b610-011cb1cddeaf",
-            "geometry_sha256": "c71b1c629c5a26aa74babda21e2525934263beaebab3ebf8dafc56d1e5a37869"
+            "geometry_sha256": "a4341a95ffdaa534b523dfc8a808e64b4741f66bcf8723443d5e7d09cc8d2291"
           }
         }
       ]
@@ -6277,9 +6277,9 @@
       "id": "e4db1216-d90e-5bdd-b3c1-bd1a18cdf451",
       "path": "models/hollow-mountains/Ridge02_7_11.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "b6b11b2983e54065d5170162b14556dad004497eae9ac2940e543bd6c2a27a65",
-      "bytes": 60928,
+      "revision": 4,
+      "fingerprint": "37ef2587d0ff6a982aad95b05cdda07740f23da9e450f31ec3b836f746028bcb",
+      "bytes": 79384,
       "meshes": [
         {
           "name": "Ridge02_7_11",
@@ -6287,7 +6287,7 @@
           "primitives": 6,
           "identity": {
             "id": "0b484b5c-1301-560b-a7d1-02535cd0d5e6",
-            "geometry_sha256": "4ed5e1b55e2d262dfe82ed384e2b9f43cca67c76ed10cd2e54d6bd7239400ea7"
+            "geometry_sha256": "0050177ef7e755b2b0285140f94883a0bc052f7b66ad679a169c0e803b415901"
           }
         }
       ]
@@ -6296,9 +6296,9 @@
       "id": "6f5a8b89-99db-55f8-a1f6-df7c758d1efb",
       "path": "models/hollow-mountains/Ridge02_10_13.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "8425775e302a569428dc11b6aa4200f542b42befbbd96d57f6a66c9501639cb8",
-      "bytes": 64832,
+      "revision": 4,
+      "fingerprint": "250030211ba5c6660fb505f5fd84f1f2d4d881db767b57a5aea10d771201def2",
+      "bytes": 83228,
       "meshes": [
         {
           "name": "Ridge02_10_13",
@@ -6306,7 +6306,7 @@
           "primitives": 5,
           "identity": {
             "id": "3eed3097-9cc1-5f2e-82e2-905b65fe158f",
-            "geometry_sha256": "0eae7cf278e9100d2d77d689bfae8d5e0f2c3be0af75fc9bfb6b61af7082dd35"
+            "geometry_sha256": "5fb5dc27b93de647f2a70fcb5e1480e14b4f4edd30e7715ae4e994b24a5f83ff"
           }
         }
       ]
@@ -6315,9 +6315,9 @@
       "id": "ad719821-807e-54f6-a24f-4729c93c9619",
       "path": "models/hollow-mountains/Ridge02_7_7.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "06acc83fedb2958a071dfacc82d239c42b5b54b351c9bc426190e3b7e3daeee7",
-      "bytes": 64812,
+      "revision": 4,
+      "fingerprint": "1efad2cb1649924b5783f692a07893a3164d292f601cb5e3b3c7157a87115b46",
+      "bytes": 83240,
       "meshes": [
         {
           "name": "Ridge02_7_7",
@@ -6325,7 +6325,7 @@
           "primitives": 5,
           "identity": {
             "id": "9e60f9f4-bfaa-5856-941d-24cf4ad19433",
-            "geometry_sha256": "ed129972cfa87b463a1359bc77c6f56cf6016c84c630fa2c21ab40792c81a293"
+            "geometry_sha256": "5deabd3ffc3de16cac44db5bc75fd90f0e0b7eb15ff9d1472ed587bc8703b196"
           }
         }
       ]
@@ -6353,9 +6353,9 @@
       "id": "b404be27-987f-5dec-a1e4-889adc2ddb10",
       "path": "models/hollow-mountains/Ridge02_11_12.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "478700676174c7a251c59a52e98ed4058b65a4ab6f845c1307b77fba8e170616",
-      "bytes": 62892,
+      "revision": 4,
+      "fingerprint": "dc3caca496ad3c99f7a6d2c5a59b8bfb9ed169b6cd159e5fd9ec559a9b46824b",
+      "bytes": 81320,
       "meshes": [
         {
           "name": "Ridge02_11_12",
@@ -6363,7 +6363,7 @@
           "primitives": 5,
           "identity": {
             "id": "955ff36a-15d3-5514-a0a7-e00ea46e548e",
-            "geometry_sha256": "9823ec48dd4a2f9a0d6389cf0a87bba37ada807c9f555d8e91e8ed48389057e1"
+            "geometry_sha256": "13afdc5ce63dd72c0c7334107aa795e36423aa71e01dd0c67bb9ce958d95da7a"
           }
         }
       ]
@@ -6372,9 +6372,9 @@
       "id": "5f7eaef1-bccf-591e-a5bd-1779ab3be794",
       "path": "models/hollow-mountains/Ridge02_8_9.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "7cf2bc47c37ff96410dbae4e92ae6a4e434d289cb3c5e912761cd94ed8be7b8c",
-      "bytes": 34128,
+      "revision": 4,
+      "fingerprint": "b5ebbf3e6c9c588dd236efe33a00e727219af469b0ba83644a41abfdde9f9e03",
+      "bytes": 52556,
       "meshes": [
         {
           "name": "Ridge02_8_9",
@@ -6382,7 +6382,7 @@
           "primitives": 4,
           "identity": {
             "id": "7a5f0759-f37a-5284-a101-b9d6ba3697d8",
-            "geometry_sha256": "5c37c99dd5dcc420c6f1470909e7a08e8e61177017e3456e08c4b2c8617e9719"
+            "geometry_sha256": "27a7bc25b59529976f3f18982f28a7ddaa02e79bc2c399a2b1062c262c7e1efd"
           }
         }
       ]
@@ -6391,9 +6391,9 @@
       "id": "ce5bb748-de24-58fc-a17b-1a21df0e0d9a",
       "path": "models/hollow-mountains/Ridge02_10_11.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "c6867c4350d909a1db33e5b294f45be8c23268395c5bc37e59c4c1d1936fbf7c",
-      "bytes": 41284,
+      "revision": 4,
+      "fingerprint": "a1b020582c03ea9f5511d653902b833720ff293a5c39db25528c44a6d8e0f215",
+      "bytes": 59712,
       "meshes": [
         {
           "name": "Ridge02_10_11",
@@ -6401,7 +6401,7 @@
           "primitives": 5,
           "identity": {
             "id": "6f954e69-96ba-562e-bc4f-2f6eadf87bd1",
-            "geometry_sha256": "14c089f59de8909b8855e7923dc1c62ff42606cb8735d4992c24deaa1c0f26c3"
+            "geometry_sha256": "9fc9cccb5a0d3bd28111571810a69861b5f34e2fa3a2acb44197221240d371f4"
           }
         }
       ]
@@ -6410,9 +6410,9 @@
       "id": "89cd624d-64fa-5492-8417-11859e5d611c",
       "path": "models/hollow-mountains/Ridge02_11_8.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "1521c3ae09e06dab39f11587237f2b2c7072cca5c5fcfe7eb45405094971152b",
-      "bytes": 38240,
+      "revision": 4,
+      "fingerprint": "b796441d8e932e1f5b4da501c8f44b39f0622f0be46676daf1475bb85a3bb859",
+      "bytes": 56664,
       "meshes": [
         {
           "name": "Ridge02_11_8",
@@ -6420,7 +6420,7 @@
           "primitives": 5,
           "identity": {
             "id": "4b2071d0-51b0-5adc-9c10-4b7f7aedddc6",
-            "geometry_sha256": "d5cb9138f11245edcb76eba9d6a22b14e6967ad76e1acc435c46b099366215a2"
+            "geometry_sha256": "f81d4503fe6c6f11a7b41d3f8879c635b1419b308c22d5c59420f6c5397d7bee"
           }
         }
       ]
@@ -6429,9 +6429,9 @@
       "id": "950d2bf4-cace-5427-adbd-a4db00524832",
       "path": "models/hollow-mountains/Ridge02_11_11.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "1832e11d98d5e6b1c346a8aa7f028d17775c8bdac28ca7e94bccd4a9ffdfcc11",
-      "bytes": 57920,
+      "revision": 4,
+      "fingerprint": "9b6dfc3ec029d24641d56439fc7c7c913fcfec33fa6ec9a65b0fc40b00f844a8",
+      "bytes": 76380,
       "meshes": [
         {
           "name": "Ridge02_11_11",
@@ -6439,7 +6439,7 @@
           "primitives": 6,
           "identity": {
             "id": "311d7762-7898-5f8b-b88d-1f702d59133b",
-            "geometry_sha256": "eae8c6624fb45067b0f7603afb046382c1c23f18f63642a11801b650f7f9d336"
+            "geometry_sha256": "69bd62885f019f3bf3e9daffbee5f0abc63235f82f5dd59b31aab3a190b4c46d"
           }
         }
       ]
@@ -6448,9 +6448,9 @@
       "id": "2e197d4d-321c-5b60-be56-120659d5e7ae",
       "path": "models/hollow-mountains/Ridge02_7_10.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "2627231bb58246c8ebcbc792679588fdc372b707ec67701da75dc973693920e7",
-      "bytes": 22264,
+      "revision": 4,
+      "fingerprint": "8ac994b6a2dc4d983212ae90ec54c57ce16835a83ea694cd823574bb66f290f5",
+      "bytes": 40660,
       "meshes": [
         {
           "name": "Ridge02_7_10",
@@ -6458,7 +6458,7 @@
           "primitives": 2,
           "identity": {
             "id": "95be0674-c47c-5dcf-bd9e-57d2d9b8c84b",
-            "geometry_sha256": "c47ac0600eaae8f948f2c5a0a521166a41044c2e9c15872969630c8346d30261"
+            "geometry_sha256": "5ca7882cfd8a840c071d8a2c9e03c6015d42f5395c0df12ee199b7b2d751fe91"
           }
         }
       ]
@@ -6467,9 +6467,9 @@
       "id": "02c9cde0-e969-5d2e-ab2e-47a99ce744ce",
       "path": "models/hollow-mountains/Ridge02_9_12.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "6fff166a3ca1b9b763245d5ca4bb22e262a313450b640a2e008bd4ca6cfd0efb",
-      "bytes": 38248,
+      "revision": 4,
+      "fingerprint": "01fd72abfa7cc1ae99a61c241913bdf34fff4714504436558f642e6fd454688d",
+      "bytes": 56676,
       "meshes": [
         {
           "name": "Ridge02_9_12",
@@ -6477,7 +6477,7 @@
           "primitives": 5,
           "identity": {
             "id": "ad13cc99-ed29-5a07-85b9-fbd7cc3d4285",
-            "geometry_sha256": "888e04bb74c17b24c79734fcd4704f89f9090914d50de75451740e73cfe1a630"
+            "geometry_sha256": "62e6e8a6e6ef706e483e5281e6411b024faaa717f680704f8e1295e7084e0bd4"
           }
         }
       ]
@@ -6486,9 +6486,9 @@
       "id": "dcab6790-17cb-55d0-9769-fed26215dc2f",
       "path": "models/hollow-mountains/Ridge02_12_10.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "4f68b09896a4af7d277b7d9ddea365e818f15792e252dcf6f9dbd0aeb22a0bde",
-      "bytes": 39984,
+      "revision": 4,
+      "fingerprint": "52912d0d752216c0dee62957e4bcc2d2b06e1c3d7fc73f6a92ebd0f653aaf060",
+      "bytes": 58444,
       "meshes": [
         {
           "name": "Ridge02_12_10",
@@ -6496,7 +6496,7 @@
           "primitives": 4,
           "identity": {
             "id": "978b1f90-960a-5030-95a6-49d1fde2712c",
-            "geometry_sha256": "f6c7139e0ecf95ab803b24cdc0e698c08577519252e5ffa41211047ba3b5f459"
+            "geometry_sha256": "4347254814658001fdcb3576b4d6f658171b4008d6f0c3ddb45f26c8894b1090"
           }
         }
       ]
@@ -6505,9 +6505,9 @@
       "id": "105a5a6d-3c2f-5c90-acc9-c09a0caca0ef",
       "path": "models/hollow-mountains/Ridge02_8_11.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "663fe7aaf79a3cd8ead7220ee42d71360f29aa33bcd8d532fb78f6f6e1507ed8",
-      "bytes": 16212,
+      "revision": 4,
+      "fingerprint": "81946e0f22b63cb95557e3fdbb4f4d7b004a25a87513fa824dc7a91f09dc2594",
+      "bytes": 34604,
       "meshes": [
         {
           "name": "Ridge02_8_11",
@@ -6515,7 +6515,7 @@
           "primitives": 2,
           "identity": {
             "id": "8d4bff30-735e-5ef9-b328-2bac20cf722e",
-            "geometry_sha256": "db6f1822eb8ca8efa198f781114f2ef52555c7287897e19ee96c946b7f42c1ba"
+            "geometry_sha256": "03b962b800d6f980f644920ffd091687582a50634d686b0931cbc0149485f467"
           }
         }
       ]
@@ -6524,9 +6524,9 @@
       "id": "41bbafd3-70b8-5010-86b8-dc8981156c45",
       "path": "models/hollow-mountains/Ridge02_12_12.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "8b8b45db94027bc44c98e6da597d51ea5446ce720d2280111c0d1764a23c68f9",
-      "bytes": 31116,
+      "revision": 4,
+      "fingerprint": "06b92b8f59b60978546739129926aa9fd30289b19e987505ede1bf18e97ece9c",
+      "bytes": 49512,
       "meshes": [
         {
           "name": "Ridge02_12_12",
@@ -6534,7 +6534,7 @@
           "primitives": 3,
           "identity": {
             "id": "fc309a3a-f027-5cd3-b7a4-53071c8670bb",
-            "geometry_sha256": "c6fc52ab3462c042f7a892cdadb6c3a45b4b7e9d307380970150e56232b9c4f4"
+            "geometry_sha256": "029fcda6d013ae8fc0e8e1aeca7989cdb24cdd0e8da88e12044d86c989dbd55d"
           }
         }
       ]
@@ -6543,9 +6543,9 @@
       "id": "ec14ef4a-b188-568d-94ee-6f67fa8b1f97",
       "path": "models/hollow-mountains/Ridge02_10_9.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "76b96eb6ef5c6348defe82297050813d66125578b534bf1c33c9251e02395d7c",
-      "bytes": 56172,
+      "revision": 4,
+      "fingerprint": "82cf228405bad5ca7a6aab1e374f84eb4ebedca6353b24b696d8afc99e53c5a0",
+      "bytes": 74632,
       "meshes": [
         {
           "name": "Ridge02_10_9",
@@ -6553,7 +6553,7 @@
           "primitives": 6,
           "identity": {
             "id": "d03b3f07-d27c-5b5d-b4ae-c4a8cb19b688",
-            "geometry_sha256": "1016cf21e0a53ba0ee64f28da43726d1664fe359d50b2b3cacff56d596c935cd"
+            "geometry_sha256": "4cbc6bb3587dd846098c05b214f6278ac34abc8fe7b477ca6035903181771442"
           }
         }
       ]
@@ -6562,9 +6562,9 @@
       "id": "74ffd8b3-3567-58a8-82b8-f9bd3d42ed61",
       "path": "models/hollow-mountains/Ridge02_8_7.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "a375d62a4f781217a917e5d39b9f3df0db2e909523cee541d5e5239f356b261c",
-      "bytes": 41276,
+      "revision": 4,
+      "fingerprint": "18037eabcc65bc794871382151ce96c0ba2c72a30961aa88eee7e39a3d231c1e",
+      "bytes": 59704,
       "meshes": [
         {
           "name": "Ridge02_8_7",
@@ -6572,7 +6572,7 @@
           "primitives": 5,
           "identity": {
             "id": "1ba3c4a3-eb13-57c6-b1f6-21ba23c87d9f",
-            "geometry_sha256": "dde27e9d3acce41553ad421f67e11223a0401d3ec221df8de3c7668477558897"
+            "geometry_sha256": "73ef7f35b19047be036e1eb43ec7f2af14f1583e44958a2fc1d5ab59cc3c045d"
           }
         }
       ]
@@ -6581,9 +6581,9 @@
       "id": "83ec86c9-ef24-5d0b-8b8f-ff0a656da64e",
       "path": "models/hollow-mountains/Ridge02_9_13.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "309eaf8b5e897105a0b497afb291dcffbf1f2e310a36675810bcd89f60cb3033",
-      "bytes": 34152,
+      "revision": 4,
+      "fingerprint": "6fce3b082b6df6553a9f3d69e88b2c4f199b4e9b98cefdd465ca32f4da6c1817",
+      "bytes": 52580,
       "meshes": [
         {
           "name": "Ridge02_9_13",
@@ -6591,7 +6591,7 @@
           "primitives": 4,
           "identity": {
             "id": "7ff40803-4929-5421-b543-eb1b91f1b917",
-            "geometry_sha256": "928408414f7c472a8a7b2efe0e9db9ff84831f522b99644e00330b23287efb03"
+            "geometry_sha256": "79b2dcaf944a6c769e00df542c96d5fc1198150f6f7d0ee55a90f5e142d049b4"
           }
         }
       ]
@@ -7208,17 +7208,17 @@
       "id": "e86df6dd-0615-5dca-94d9-5b83b5812498",
       "path": "models/hollow-mountains/Ridge031_9_11.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "6982f373ffd8b0e4abdfbd91498c08d952ebe33c6254fa03b154c74611ec16c3",
-      "bytes": 162104,
+      "revision": 4,
+      "fingerprint": "1f951bf7bf362896ec54832795c24b5b23efa54fc62cde42f267234c4b43b76b",
+      "bytes": 126836,
       "meshes": [
         {
           "name": "Ridge031_9_11",
           "index": 0,
-          "primitives": 8,
+          "primitives": 5,
           "identity": {
             "id": "706f8333-7e1b-592b-beb6-c46cda3e9a7f",
-            "geometry_sha256": "edba0c3afe10f999c05f932239e1935e86f9a00822bc806743621b03b81d7488"
+            "geometry_sha256": "fa9a0ea6e1c2b930389ea3d74696981a7b378e9903ba30ce4152cb06639f3a8e"
           }
         }
       ]
@@ -7227,17 +7227,17 @@
       "id": "c4c05904-5d4e-5b0a-8110-9791566d24cb",
       "path": "models/hollow-mountains/Ridge031_10_11.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "174c8ab57ba5bc8e7800f781a88546d97b74d3afed28356954b2aa67970332a0",
-      "bytes": 131872,
+      "revision": 4,
+      "fingerprint": "c900206ce8628e617a8c1a074c0a4e3fc0ffd2b1ccd07614641eef424594f1bf",
+      "bytes": 96604,
       "meshes": [
         {
           "name": "Ridge031_10_11",
           "index": 0,
-          "primitives": 8,
+          "primitives": 5,
           "identity": {
             "id": "0f8f38ba-1308-5e5e-accd-e53d635e70ba",
-            "geometry_sha256": "5edd1db06155ca7778356c24d5a36f02e80daab18b1fb0a9d1fc2775d2825262"
+            "geometry_sha256": "e9cf07cf5007677660012b62f32ec732fdd75998b596700fe0dbdd976db62ce5"
           }
         }
       ]
@@ -7246,9 +7246,9 @@
       "id": "d39546c4-951f-5cd9-992e-7bda3685a558",
       "path": "models/hollow-mountains/Column0.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "5f444796933f3e9be6b558d1a03a1296f9ddf03f3f310563d9f3ecbe31c66662",
-      "bytes": 100532,
+      "revision": 3,
+      "fingerprint": "6ee4fe27b14990b0f4488fc1e871b6e014677e65d20378fda0a0821a30d6f219",
+      "bytes": 119024,
       "meshes": [
         {
           "name": "Column0",
@@ -7256,7 +7256,7 @@
           "primitives": 7,
           "identity": {
             "id": "a68da21e-73a6-513f-bc29-9f212e9aef45",
-            "geometry_sha256": "60a092c75c2f82b082dd49ed14a3fbf684b6eb4d749497d2d3af7082f2087e64"
+            "geometry_sha256": "d6f0b8affdb957ffe3dae0ec14858be81bc07b4f1ccfda86381a0dc6d4471205"
           }
         }
       ]
@@ -7284,9 +7284,9 @@
       "id": "4b5231ee-2a7c-593a-8fd2-5f9414a27f38",
       "path": "models/hollow-mountains/Column1.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "1bed068f63d49f5e92b9f3c19f555f47051cb46614127eab1dd6a36b5997e2b6",
-      "bytes": 100532,
+      "revision": 3,
+      "fingerprint": "06e1104abf15a9500297c89f6bae9f0b38775d28237492d74b4b4546da12f465",
+      "bytes": 119020,
       "meshes": [
         {
           "name": "Column1",
@@ -7294,7 +7294,7 @@
           "primitives": 7,
           "identity": {
             "id": "302179c8-8d6a-5a72-b63a-d3665f88fa13",
-            "geometry_sha256": "afd6ef21c9cd34e64aaac3bbb22537cd92f8a6533d729b0da8105101f1098ef7"
+            "geometry_sha256": "b9082c8a174f3148bd48a4cb6265b4d90bbf93c2a006157bfa7b7323271a73a0"
           }
         }
       ]
@@ -7322,9 +7322,9 @@
       "id": "44ce7fc3-fa06-589a-b899-1bf02f7d63c3",
       "path": "models/hollow-mountains/Column2.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "a71cb013a76e1bd37d937a328a89cdaff53210c7d7f7f28052915e9361881380",
-      "bytes": 100532,
+      "revision": 3,
+      "fingerprint": "6d601a0b741b5746c9a3a4f2762293d58ad6b2cc8ad81ff9769f8b515e302629",
+      "bytes": 119024,
       "meshes": [
         {
           "name": "Column2",
@@ -7332,7 +7332,7 @@
           "primitives": 7,
           "identity": {
             "id": "a540df06-bf60-5245-ba0c-606d36364963",
-            "geometry_sha256": "649c1a6d77e87fef8e050472e5dffd708567061d9de2e7af3077e87360bdf7ab"
+            "geometry_sha256": "20b89d81969617cfa96e94e119f74ad64e327db582998e88ec94cca600a019f2"
           }
         }
       ]
@@ -7360,17 +7360,17 @@
       "id": "43b3681e-9ea7-5b13-876b-764160796515",
       "path": "models/hollow-mountains/Ridge032_9_10.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "74200e51b7d307c4b1da6bc87f0d12e471ac8b5f69ee39f295683e8e20cc2adc",
-      "bytes": 147016,
+      "revision": 4,
+      "fingerprint": "524281020aeafb02867cb1365910b1861963f35fa1ccb897096672d9466ce7f2",
+      "bytes": 111740,
       "meshes": [
         {
           "name": "Ridge032_9_10",
           "index": 0,
-          "primitives": 8,
+          "primitives": 5,
           "identity": {
             "id": "0a0b3663-a9cc-5d42-b3de-1e494116044c",
-            "geometry_sha256": "5e554eb33d548dbadc71f23bdccc2b4a56a6fbc113f790c919a2a1a5e96c4826"
+            "geometry_sha256": "4329f6ee874c9a80c31fe96005b7500aca9f97cc5178fd9cf51d37b05c2f2efc"
           }
         }
       ]
@@ -7379,17 +7379,17 @@
       "id": "2a8f1141-6485-55bc-b7d6-b5c2e0c1d5d8",
       "path": "models/hollow-mountains/Ridge032_10_10.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "53047b068ba53dfc36532fd4f21dbcab81cf07e0827689394647c7d38bffb707",
-      "bytes": 147024,
+      "revision": 4,
+      "fingerprint": "a73a23dc397bf87619e46687d8c777592f512ddb7b31c2174e9f8ea075fd9697",
+      "bytes": 111744,
       "meshes": [
         {
           "name": "Ridge032_10_10",
           "index": 0,
-          "primitives": 8,
+          "primitives": 5,
           "identity": {
             "id": "869f6e15-cf9e-5ea9-b460-0c985c93f668",
-            "geometry_sha256": "449aa84191b04869d203218c42db61885658a6b3639d864cf364126f8304bbd0"
+            "geometry_sha256": "04e66eb11138f6e69c48e62b9967cc72bd047dcee111b0d17119f9007fc36566"
           }
         }
       ]
@@ -7398,9 +7398,9 @@
       "id": "72a9cac7-12a0-5050-a701-332137a50978",
       "path": "models/hollow-mountains/Column3.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "f1e75d34570ce3ecfe0713bc3adaa74c5298f33dfe69568f80342a16caef43d6",
-      "bytes": 100512,
+      "revision": 3,
+      "fingerprint": "bd1d02f3ee5d15a11340fe030b9e625b18934af0ba57223e54a5569fdc81630d",
+      "bytes": 119004,
       "meshes": [
         {
           "name": "Column3",
@@ -7408,7 +7408,7 @@
           "primitives": 7,
           "identity": {
             "id": "950a6c85-b5db-55c4-a8cb-16b8ea2a77b3",
-            "geometry_sha256": "8f769763046b7a14f76e466b90d634e6db060d86026c23f0370b74f00229d1e9"
+            "geometry_sha256": "94c7e41fd59a89ac81ffe65e1b1f71ca61dc105692ad802a4a8b8ba785db093b"
           }
         }
       ]
@@ -7436,9 +7436,9 @@
       "id": "8fc6132d-6264-5b38-8394-05bae6dabda5",
       "path": "models/hollow-mountains/Column4.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "5e9011d5e509260ab1e4963342bcb967f86e431f6b693426b379956acd8b4eec",
-      "bytes": 100512,
+      "revision": 3,
+      "fingerprint": "ab78724be49bac00960c736bffb4ed54334251952457a68ebffadd1ac0a001ec",
+      "bytes": 119000,
       "meshes": [
         {
           "name": "Column4",
@@ -7446,7 +7446,7 @@
           "primitives": 7,
           "identity": {
             "id": "3d35353a-8bc2-502d-a9e9-247635385513",
-            "geometry_sha256": "2a3075914a992bcff819bf990ea98e0de90bd554b126b634fc6a607094767085"
+            "geometry_sha256": "ede978cdb95bc64a8129225540d199638ae38db406c6e525918ca8803a37c6c0"
           }
         }
       ]
@@ -7474,9 +7474,9 @@
       "id": "869501fc-826a-50c0-9c95-235db937ae05",
       "path": "models/hollow-mountains/Column5.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "254b614dab6a28f2c9962902be31c43335fe6b5d4d1ef04c5569a82829ae594a",
-      "bytes": 100512,
+      "revision": 3,
+      "fingerprint": "734ac7694f343619f75a12af263327403d990c8f571f27fb2379d37053e645eb",
+      "bytes": 119000,
       "meshes": [
         {
           "name": "Column5",
@@ -7484,7 +7484,7 @@
           "primitives": 7,
           "identity": {
             "id": "17f4e818-9951-5165-b2cb-56da7280709f",
-            "geometry_sha256": "a440ddea682387fed9ce26d6d9575fbc971ebd00aa58a9801b2e3a4f556c7c7d"
+            "geometry_sha256": "2ac6dca1fb376eec4291058652d5ed3e454bd275ce4bce8a39a9df6fcb2b1310"
           }
         }
       ]
@@ -7512,9 +7512,9 @@
       "id": "0af0a771-171a-562d-a79b-a0ffe551dc67",
       "path": "models/hollow-mountains/Column6.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "baa71c0686eb39eb24b867885d170eab31f7d69f0dce618f7d1044ec5edb7d34",
-      "bytes": 100508,
+      "revision": 3,
+      "fingerprint": "6f95452546a7251cd56be654b301643dc1e994ec5dbb6ec98e8b266d332fb9bc",
+      "bytes": 119000,
       "meshes": [
         {
           "name": "Column6",
@@ -7522,7 +7522,7 @@
           "primitives": 7,
           "identity": {
             "id": "d44af27e-81e2-57ec-b4a0-5d21b51485c5",
-            "geometry_sha256": "97131ae58b6f6d666472e0729819d0ca8886567c225fd466087415158ebbe565"
+            "geometry_sha256": "22d161777f56758fdb815f16872530618c467bd22fab6c65168f06050a07e078"
           }
         }
       ]
@@ -7550,17 +7550,17 @@
       "id": "9dccc23a-d5c8-59c1-be30-93959d19b989",
       "path": "models/hollow-mountains/Ridge033_8_8.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "145d4a67d7833a795aaffec4b68ad1460f50c6941a6e6abef9c405dc237e7ce2",
-      "bytes": 146936,
+      "revision": 4,
+      "fingerprint": "40402b8ef940e6cdfadc63a377e64cb61667c434dbb9b48762061f30d033e111",
+      "bytes": 111676,
       "meshes": [
         {
           "name": "Ridge033_8_8",
           "index": 0,
-          "primitives": 8,
+          "primitives": 5,
           "identity": {
             "id": "45038798-3abb-5116-b489-ecf172e6a520",
-            "geometry_sha256": "1aa17c611c265a6eda71d00bf8fd94688eca3e7e3a01083da6282ac784a17aa8"
+            "geometry_sha256": "39f68dccb6f5a678b308f9ddf6d9b9c7150f84b8327b12f4a65bf405309de435"
           }
         }
       ]
@@ -7569,17 +7569,17 @@
       "id": "fb6c6aa2-e5f7-5b67-9352-16c841d50517",
       "path": "models/hollow-mountains/Ridge033_11_8.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "7137322370725ea4f3552413a34131356c29816468d6b49787c4701c35f14fb1",
-      "bytes": 146964,
+      "revision": 4,
+      "fingerprint": "2933e2d9ed98305084649ccde9cccb9764390e1d68aa2a3baa366d02c254d710",
+      "bytes": 111692,
       "meshes": [
         {
           "name": "Ridge033_11_8",
           "index": 0,
-          "primitives": 8,
+          "primitives": 5,
           "identity": {
             "id": "e59cb049-11c4-5797-a029-3d3c405bcaa0",
-            "geometry_sha256": "715a2117584192aa2518312ed333dd5c4b2abf1067225e740bc88d2d4470fdb7"
+            "geometry_sha256": "4316cb9285fe85dbf55441d6387c4d734472ea856b76577e1e0872416748cb9e"
           }
         }
       ]
@@ -7588,9 +7588,9 @@
       "id": "a0b4988b-c6a6-5167-ac97-ae2715defc52",
       "path": "models/hollow-mountains/Column7.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "6de803414e583a73bb7289dc7a6bf56f9c4084ea9d1ba1fc9e27584836991cc5",
-      "bytes": 100532,
+      "revision": 3,
+      "fingerprint": "b54f75f021d006e4a3dea660ef458ac0a450d9df1282b2afcc8ed91c18a8becc",
+      "bytes": 119024,
       "meshes": [
         {
           "name": "Column7",
@@ -7598,7 +7598,7 @@
           "primitives": 7,
           "identity": {
             "id": "16d85623-cda4-57da-b23b-cfdb42258b68",
-            "geometry_sha256": "df0ac4fd5c3af48f25e71cfd985373c13a0b0fbace80b4b74d9d7da5a29270a5"
+            "geometry_sha256": "2aacdb79070811c57d4dbf3f5b0b89f47d8ed904064236e5ee522e0816ddbb96"
           }
         }
       ]
@@ -7626,9 +7626,9 @@
       "id": "d68add40-f959-5fcc-a414-148ee68b98bd",
       "path": "models/hollow-mountains/Column8.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "97b33c306418e2663a9a9bffd1c8d76d90ebc7e72a443709851d93d9483dd08b",
-      "bytes": 100532,
+      "revision": 3,
+      "fingerprint": "2a1c4483816ea0b531c325dfa5b2dbc3b12b7a55b916a688d73205e396ebf501",
+      "bytes": 119024,
       "meshes": [
         {
           "name": "Column8",
@@ -7636,7 +7636,7 @@
           "primitives": 7,
           "identity": {
             "id": "ca261b72-e5c7-53cb-80ba-41ef84832070",
-            "geometry_sha256": "85cfb6007882a7e7c2b58c979b0499f3a933e7f90c9593b598fc5cd1f2c3d428"
+            "geometry_sha256": "efd598b075fd0861250d8a31db803b6bd5fb5a700294a8747a320c2ec005a8de"
           }
         }
       ]
@@ -7664,9 +7664,9 @@
       "id": "5d07bc5d-1599-5129-ad7a-2718a56c6d0d",
       "path": "models/hollow-mountains/Column9.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "ad6141017ca396aef60f75064129250f8ff84e3a1941a5a32f6abdf6db5ebd3d",
-      "bytes": 100532,
+      "revision": 3,
+      "fingerprint": "0948259276b3fb3eac472c0327c06e58b91affd790d3545114982959ec3f17f6",
+      "bytes": 119020,
       "meshes": [
         {
           "name": "Column9",
@@ -7674,7 +7674,7 @@
           "primitives": 7,
           "identity": {
             "id": "31f12f59-d7bf-5fb5-9ac5-917d7a5fbcc9",
-            "geometry_sha256": "74f6809630c873e6192d4571ca67ba381bf5f297ed313fd33c48a15d73398f94"
+            "geometry_sha256": "cf73c1d0eecca0354ae392858a3043ba014990086a4fb94be48e86f2ccd6353b"
           }
         }
       ]
@@ -7702,9 +7702,9 @@
       "id": "eeefd314-756f-590f-b90f-f1cecb8b7f66",
       "path": "models/hollow-mountains/Column10.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "4017a98049b2e256b02b7f041621f74584f8ac4639fbf53d8a77f3b071c36b6a",
-      "bytes": 100540,
+      "revision": 3,
+      "fingerprint": "39f434a92bab29531ddee6c5e29dfb431b27eb3e85c7c5c736f01bf3e00ac3b2",
+      "bytes": 119032,
       "meshes": [
         {
           "name": "Column10",
@@ -7712,7 +7712,7 @@
           "primitives": 7,
           "identity": {
             "id": "e2caf2c0-823e-5703-8667-b2c5e4f467f3",
-            "geometry_sha256": "b625759cbbe89113cc43d4faa7195c1c44b266a5472ffcae663c2936a3557c2a"
+            "geometry_sha256": "4050eb1992ba1f09014eba9a6aa3a8bb63b7266d79578b363b3bc8143dcf6f29"
           }
         }
       ]
@@ -7740,9 +7740,9 @@
       "id": "057744af-300c-5322-8339-118ce0d577a0",
       "path": "models/hollow-mountains/Column11.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "8c62ebbc8abbed9254c928d2ec16fa237881141755d899f130e87ba92d691196",
-      "bytes": 100536,
+      "revision": 3,
+      "fingerprint": "680610a793f618af4ce8c4a4a30b7e7c7cc110f51de2c71f15e14158029bccb5",
+      "bytes": 119024,
       "meshes": [
         {
           "name": "Column11",
@@ -7750,7 +7750,7 @@
           "primitives": 7,
           "identity": {
             "id": "7e0824ff-472b-5ed2-8c41-df09bba010ec",
-            "geometry_sha256": "b6008587af4a95761837911eb55cdc3d6ebd15aba6fef0d0b11465cff3853db6"
+            "geometry_sha256": "d226134063d3485671a36ac80dc64b8d9346071f48846adde186ccd813d86d3e"
           }
         }
       ]
@@ -7778,9 +7778,9 @@
       "id": "bed8341f-1947-550e-9c5b-7350e243f116",
       "path": "models/hollow-mountains/Column12.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "0db0a5539c533128e376e33d05b169a2dde6cdc5e9b0d54134fde887ce631d47",
-      "bytes": 100540,
+      "revision": 3,
+      "fingerprint": "c4ff0f99f8c37bbd6261e7dc4978f14e5100b5d551fbf150f9667aa558cc3944",
+      "bytes": 119032,
       "meshes": [
         {
           "name": "Column12",
@@ -7788,7 +7788,7 @@
           "primitives": 7,
           "identity": {
             "id": "af21389e-1568-5c4e-a714-9ed3939e102d",
-            "geometry_sha256": "85cfb6007882a7e7c2b58c979b0499f3a933e7f90c9593b598fc5cd1f2c3d428"
+            "geometry_sha256": "75cc9b9668a58ac79fd1482dbe3db02e059f8fc2f0a464e88ae784b73f930861"
           }
         }
       ]
@@ -7816,9 +7816,9 @@
       "id": "439e13d7-e4ff-5742-9a26-f3fa0e873772",
       "path": "models/hollow-mountains/Column13.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "7033a365aa69bed4380e3ac70ae68ec0521614453620f722fc7569e69cc65249",
-      "bytes": 100544,
+      "revision": 3,
+      "fingerprint": "70d8daefac9dd6079ef04978bd13ecfed0260bc451c34768537462795ebbe4f7",
+      "bytes": 119036,
       "meshes": [
         {
           "name": "Column13",
@@ -7826,7 +7826,7 @@
           "primitives": 7,
           "identity": {
             "id": "f1173177-e8eb-50ac-8190-a6375719a61b",
-            "geometry_sha256": "c83a7d7940e5b3f6bdd322646974be866f8ca4960f2a947193554fe95ecfcaef"
+            "geometry_sha256": "385ad58a28a01db0c80ff77667d3d69acd279750922308c4ba32f4ef50448c02"
           }
         }
       ]
@@ -7854,9 +7854,9 @@
       "id": "fd725825-5a9f-591b-9e2c-62d4a9416bdf",
       "path": "models/hollow-mountains/Ridge04_11_8.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "6adc0802bf180e684e28dadeb0b735df2d55fbeacb1ec03fbe6af5e9719eb86a",
-      "bytes": 627472,
+      "revision": 4,
+      "fingerprint": "4916e8fc92be7608def33992e2c25b97d055c3b1541b13d898aba6dae50a12c7",
+      "bytes": 544876,
       "meshes": [
         {
           "name": "Ridge04_11_8",
@@ -7864,7 +7864,7 @@
           "primitives": 9,
           "identity": {
             "id": "3ebc65a8-977f-579d-bf39-d4be5ec98359",
-            "geometry_sha256": "eaf491711aff8a7bfa5963032f86f13ff93337f3730e8f918d3553b360e5f3d7"
+            "geometry_sha256": "9c8b3d943c2f10bf586d6281e0f4bb75eff6b0d5e981459ca6b2fe86fab0477b"
           }
         }
       ]
@@ -7892,9 +7892,9 @@
       "id": "a8602dc9-a273-5d87-8ee6-e912d80b5f6f",
       "path": "models/hollow-mountains/Ridge04_11_7.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "38538e3710aae62f415ecfe156e75245820efaf09c1942df29f6b3409f68f524",
-      "bytes": 275264,
+      "revision": 4,
+      "fingerprint": "1596db86386d7848ac455ec49a5061e48725459c1355ce8ed022bd7f7d95a91a",
+      "bytes": 293784,
       "meshes": [
         {
           "name": "Ridge04_11_7",
@@ -7902,7 +7902,7 @@
           "primitives": 8,
           "identity": {
             "id": "281b2ad7-5e82-5dc9-aae1-b5465f2240f6",
-            "geometry_sha256": "a58dfe340de845ae4715922a82bde87c62ff7f002e84a770a27516d6d0cf3beb"
+            "geometry_sha256": "cbdf3dbab10894d94139367ff992c430e082514a3b2467a64b90a44afd624d02"
           }
         }
       ]
@@ -7911,9 +7911,9 @@
       "id": "8b685277-2e06-52d5-8399-a29f77f02362",
       "path": "models/hollow-mountains/Ridge04_10_7.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "ddb888d6732063a550489bbcca5be94e7ee3bc5397166c05a510ee95c65d3ab9",
-      "bytes": 34136,
+      "revision": 4,
+      "fingerprint": "12a9b047a075b7a6747fa0b15c5272d1f593bacc77631c7cfe2a113dd0d51142",
+      "bytes": 52560,
       "meshes": [
         {
           "name": "Ridge04_10_7",
@@ -7921,7 +7921,7 @@
           "primitives": 4,
           "identity": {
             "id": "29485913-0f56-502b-89de-7f3d69255344",
-            "geometry_sha256": "5d77f4c670fc9fd8b1c4e738efe9eee6efcfceb6f3b4d796c95db309ad519ef4"
+            "geometry_sha256": "4fffd77ce16ba285fa2c4815543b02a55a541618c8c9a871c21acb71d44ae061"
           }
         }
       ]
@@ -7930,9 +7930,9 @@
       "id": "6ce1d7d6-7180-5749-87d8-17ab46069ca5",
       "path": "models/hollow-mountains/Ridge04_12_7.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "cfa327a3992ef47c29d5cfa21cefec864737171264b04debfb79835a4927adcc",
-      "bytes": 64820,
+      "revision": 4,
+      "fingerprint": "b6b18f45b60e281ec87d834ef35df7f5c9bdbd088a67e16348427b6fda71470a",
+      "bytes": 83280,
       "meshes": [
         {
           "name": "Ridge04_12_7",
@@ -7940,7 +7940,7 @@
           "primitives": 5,
           "identity": {
             "id": "7241dd66-1c5c-5621-afbc-0c1bc6a2b649",
-            "geometry_sha256": "9d057ae7c9cf5a5a8d3b3fb6a309e43440b59ece7eea0c0d56cbcb7d8b2acf6a"
+            "geometry_sha256": "c71adb8588d832e7977c07f416f238fb89c8babb99da84e95dfca9bb3cfd5a05"
           }
         }
       ]
@@ -7949,9 +7949,9 @@
       "id": "e7a6bc0d-b639-56b9-aa33-6db8bedb3617",
       "path": "models/hollow-mountains/Ridge04_12_8.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "b30cbe4fbd14ecac6320bb6b6cd68f5b1d2df5d5ef9e10b84f1c87fa549f3272",
-      "bytes": 125104,
+      "revision": 4,
+      "fingerprint": "f1e05a82252ded1acf81510a6a3c17979ae24b6be0b95e38ec8f492ef332c43c",
+      "bytes": 143564,
       "meshes": [
         {
           "name": "Ridge04_12_8",
@@ -7959,7 +7959,7 @@
           "primitives": 6,
           "identity": {
             "id": "d7fbc559-5128-5748-b4fd-af81448fdc50",
-            "geometry_sha256": "46bec8803064f9a36294c123b121e07bb8eae4edfaac58200f2c1af97d169558"
+            "geometry_sha256": "7a5c2a7820fffb95119952a59ef93a1e2021a838dcf0edae372b76ab3ade81e5"
           }
         }
       ]
@@ -7968,17 +7968,17 @@
       "id": "b9533bbc-2154-50dd-b2a2-f6bfadcb8231",
       "path": "models/hollow-mountains/Ridge05_8_9.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "65471351699d0dd3fc676c331241d8afd82299fd73892ad7a1b8fbfac19b8c7a",
-      "bytes": 125492,
+      "revision": 4,
+      "fingerprint": "01d686d13b106b11a9003703d513b9853f1200f00f8aa1cb5002c86a43af9d0c",
+      "bytes": 72372,
       "meshes": [
         {
           "name": "Ridge05_8_9",
           "index": 0,
-          "primitives": 7,
+          "primitives": 3,
           "identity": {
             "id": "1d914e56-ffd0-5ee5-b41a-03acf86f312c",
-            "geometry_sha256": "80f0eb668bac563e9ba2f75c86d1302a23884560ef2aa910fa233725fffe9dd6"
+            "geometry_sha256": "988a90ff8352900069a7b1bd9bb8efe84a9e8f59982adee2c2ab05f9b56075df"
           }
         }
       ]
@@ -7987,17 +7987,17 @@
       "id": "091a8a41-d885-5556-829f-7b26d6414af7",
       "path": "models/hollow-mountains/Ridge05_9_9.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "a5b59ebb83886a62019001effa04f09d52c1e1a9fcbdcb8bdd8006699d1fb9f2",
-      "bytes": 60988,
+      "revision": 4,
+      "fingerprint": "76f090fa67f6aada0ae846b1c78f6e6711fa7fae0125717d17a3b8419b0a2ac0",
+      "bytes": 22720,
       "meshes": [
         {
           "name": "Ridge05_9_9",
           "index": 0,
-          "primitives": 4,
+          "primitives": 1,
           "identity": {
             "id": "5235e35a-849a-532a-8979-6b2c574e1a03",
-            "geometry_sha256": "b06ddfba651035a80cb8a33522ba64cd4e4e5d999c1acd55f22c9b20f563055f"
+            "geometry_sha256": "f206ab37932249b54536dc80d499c26bc72352ff2d317d8f197fcf88a43e4eb4"
           }
         }
       ]
@@ -8006,9 +8006,9 @@
       "id": "c02e256e-fe85-5463-b935-431cdc621ade",
       "path": "models/hollow-mountains/Ridge05_7_9.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "38d55183c1cebbd4df27a3a196456fe47f525e2985968b00a71a563b8a094d43",
-      "bytes": 45092,
+      "revision": 4,
+      "fingerprint": "f5b6c15bdb445dc3f10aaee5804d06190cf0d1a2ebf8600963ffdb67c73ad19f",
+      "bytes": 63516,
       "meshes": [
         {
           "name": "Ridge05_7_9",
@@ -8016,7 +8016,7 @@
           "primitives": 2,
           "identity": {
             "id": "5800ccd3-4d2d-5104-9d1b-1c13bc7969ad",
-            "geometry_sha256": "efb37e2c01853da3d881ee9c93db4c9fef41b5b8dcd5ab03599347cc0e9d8fbe"
+            "geometry_sha256": "bef80035f05020e802280db25051cc67d851429059da4593a7fb1fab47c25f39"
           }
         }
       ]
@@ -8044,9 +8044,9 @@
       "id": "82f6ee5d-b381-5496-9cbc-4639d529dd9d",
       "path": "models/hollow-mountains/Ridge06_9_10.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "0bb183d941761ce2b7ac6a4bb130efbd585240f33616e1a0c9b8039255aab3a1",
-      "bytes": 463216,
+      "revision": 4,
+      "fingerprint": "bdcbdf7a6c22b8b269ee6c1a11f0d56dfa926dafdabfd79e260a1e4b8f1ebc1d",
+      "bytes": 321832,
       "meshes": [
         {
           "name": "Ridge06_9_10",
@@ -8054,7 +8054,7 @@
           "primitives": 8,
           "identity": {
             "id": "f3f00107-62b0-51ef-ae62-5373b8a8b249",
-            "geometry_sha256": "4d5d63695564bfee1d7d4bb8c7ec8ce6fc8a50226540b774b3734f0017bb20ea"
+            "geometry_sha256": "a303d3ac518b24ac5e244f636fc3ebeb962bdbfe093baeab6238341da0b2cf14"
           }
         }
       ]
@@ -8063,9 +8063,9 @@
       "id": "34adf5ad-4b3b-541f-81e9-e9aa40d07d69",
       "path": "models/hollow-mountains/Ridge06_8_10.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "50469673aa6c9d2ee2f78f8642526c9fb5c0f0909bbb8dd1e0da13d3d993e146",
-      "bytes": 232312,
+      "revision": 4,
+      "fingerprint": "e5bc5e95c76ae768aab4841c0d38171bfa9696883929a8c8aafa8070731cbfc0",
+      "bytes": 131916,
       "meshes": [
         {
           "name": "Ridge06_8_10",
@@ -8073,7 +8073,7 @@
           "primitives": 6,
           "identity": {
             "id": "59c6f7bc-a881-5f72-befa-e9ea6d49d5ae",
-            "geometry_sha256": "b7b5b5e041b9921f4757eb4fd75cf806ea003ee54c803c1474fc48f88ff53ef6"
+            "geometry_sha256": "764c987276f47b2ac731f57070c6e84655dfea87f9e94627c803c5a0c9998bd2"
           }
         }
       ]
@@ -8082,9 +8082,9 @@
       "id": "87c9f41d-0b37-5daf-a93d-07f447ece8ed",
       "path": "models/hollow-mountains/Ridge06_9_9.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "81360d98e68c99f9fb6aa785a41a409143639f17924612ba4d09aefded65534f",
-      "bytes": 665588,
+      "revision": 4,
+      "fingerprint": "660cd68868c10b3a598deb56f64c50abc6681dc1979d2267cf1219f947129873",
+      "bytes": 461532,
       "meshes": [
         {
           "name": "Ridge06_9_9",
@@ -8092,7 +8092,7 @@
           "primitives": 7,
           "identity": {
             "id": "52c37691-fbc4-52f0-afb4-937614bf4f0a",
-            "geometry_sha256": "4760ee9c62d56afcea003419f467fa73990710b119a179a56b8a20ade4ee424c"
+            "geometry_sha256": "19061d8d58b85959560e1441f38115c38916c18a239919c3c41f1eae434c6ca0"
           }
         }
       ]
@@ -8101,9 +8101,9 @@
       "id": "9a1e4c1b-b16a-5f07-a66d-a7f932e240d7",
       "path": "models/hollow-mountains/Ridge06_10_10.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "f1d11fce6954b51e2f0232a08707961dd702ce325a0bb4953c71227b85b8550d",
-      "bytes": 12112,
+      "revision": 4,
+      "fingerprint": "5d2d5deaf89800c2c977df1768c5eab51deead7e8797bc8a56d79dee23e7a805",
+      "bytes": 30508,
       "meshes": [
         {
           "name": "Ridge06_10_10",
@@ -8111,7 +8111,7 @@
           "primitives": 1,
           "identity": {
             "id": "10a138eb-5588-51ab-b7e5-d7359fbbf1a5",
-            "geometry_sha256": "3c123f1335f0384d156656c72309fe6b0b0f97484faddbecb5b9cb80a1aff8b7"
+            "geometry_sha256": "c322808065bb85577d0442e10ad4369495961591287e5e5d23fc760e0ab66f08"
           }
         }
       ]
@@ -8120,9 +8120,9 @@
       "id": "e0510daf-ddb4-5a86-8e22-c5a3e4f0ac2c",
       "path": "models/hollow-mountains/Ridge06_10_9.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "c7a7c328cf6b36d6ca14014d6c0e9112473f6c5338987fef9589da2bf6fd0978",
-      "bytes": 107560,
+      "revision": 4,
+      "fingerprint": "0772f0c72ea343cd100f49188ec8eeb9a2836c665a4c4bb3ab1953331046dd6c",
+      "bytes": 98736,
       "meshes": [
         {
           "name": "Ridge06_10_9",
@@ -8130,7 +8130,7 @@
           "primitives": 3,
           "identity": {
             "id": "12a05a9d-abb3-5586-a46a-75c50b7f17f3",
-            "geometry_sha256": "2dc0acdf74febe866d6ac57e0c090c1e69ceb9a4e2a13ae06f00cd50e53406b6"
+            "geometry_sha256": "c97653f86153cf4bd3982713150e0b46945c194595e6e6a3429ff9e5e1e6bf4a"
           }
         }
       ]
@@ -8139,9 +8139,9 @@
       "id": "333a6c95-2878-5291-9833-eb3ff38c871f",
       "path": "models/hollow-mountains/Ridge07_10_12.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "ace756ae39ea83ff2a4999587a17ff6be1555fd297be6c853d382c8f4ab45b89",
-      "bytes": 424540,
+      "revision": 4,
+      "fingerprint": "af7de1be601755dfb815ea314e5692b7806742f1d2881572961e70f7e30f7f72",
+      "bytes": 437072,
       "meshes": [
         {
           "name": "Ridge07_10_12",
@@ -8149,7 +8149,7 @@
           "primitives": 11,
           "identity": {
             "id": "996d2bbb-7693-5261-bb27-3b6abe1b7bad",
-            "geometry_sha256": "7b6a4cf9649a0cdfc00f1fa881505b9eece9c75c4332c1eab3d1aa937f6539aa"
+            "geometry_sha256": "a4917961ee9947e7c67cb93ad303bdc4f35b9f0ed6ff580af1f58fe8e0064d8f"
           }
         }
       ]
@@ -8158,17 +8158,17 @@
       "id": "7bdf4126-9ff8-5f92-aab1-91556f19740b",
       "path": "models/hollow-mountains/Ridge07_10_11.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "70d166f072d62778bae32ee74ddbb2574eb65032d9b61e7fe505fae99f8cd6c0",
-      "bytes": 287872,
+      "revision": 4,
+      "fingerprint": "f696a41f49e8f3bb38253934e2909fc5a609e8c58e440573aecb72eb914e7015",
+      "bytes": 198516,
       "meshes": [
         {
           "name": "Ridge07_10_11",
           "index": 0,
-          "primitives": 13,
+          "primitives": 9,
           "identity": {
             "id": "57253200-bf16-57be-b1ca-7d47d278cf82",
-            "geometry_sha256": "dea1dee07edbecb8e6bc6267746b3d7010cfad0ef4f73c2e1aaed8773eb6af8f"
+            "geometry_sha256": "c6b66d0afd6d979080121fc86199ec6aca8e61a47f425b264b1a42989cb393ac"
           }
         }
       ]
@@ -8177,17 +8177,17 @@
       "id": "51f32704-02b8-5518-b1d2-4c7e18182e67",
       "path": "models/hollow-mountains/Ridge07_9_11.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "75dbe4400a7d920255594f4b376624d6ae1e7e97df20410a825e9ceead5b4ce3",
-      "bytes": 168712,
+      "revision": 4,
+      "fingerprint": "70520c2809f2989467237e2e33240c6707f05baa5ef50060ac8d41cfe58cb10d",
+      "bytes": 42376,
       "meshes": [
         {
           "name": "Ridge07_9_11",
           "index": 0,
-          "primitives": 6,
+          "primitives": 2,
           "identity": {
             "id": "9399b824-f188-513b-8fb2-470929631ee6",
-            "geometry_sha256": "590809d57eb62d56e176a4d8d20b8bc4da7b03e4df22f09ef952433a79906ab1"
+            "geometry_sha256": "fd83c6eda45fa3837acdebc3578d62d0313f89318dae987545a4b9d8334f6a89"
           }
         }
       ]
@@ -8196,17 +8196,17 @@
       "id": "4a097e6b-5fb6-5e51-86b2-998e586f02b5",
       "path": "models/hollow-mountains/Ridge07_9_12.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "d66311091d0cd38551a7d80673f77a2b0e894aafe38cd6ad3a88cb2326dff0bf",
-      "bytes": 70760,
+      "revision": 4,
+      "fingerprint": "04975075c9a6c74070ccdcb9496d97d7b445a6f13a0f53f4a3e7286e460fa415",
+      "bytes": 34496,
       "meshes": [
         {
           "name": "Ridge07_9_12",
           "index": 0,
-          "primitives": 5,
+          "primitives": 2,
           "identity": {
             "id": "cc2e6583-a4e9-5f9a-afdf-137fd131ccf3",
-            "geometry_sha256": "b548977cc4be81ab45bfcdc98a6a700591b3f43aa1fd841a2ef0b0d4ba97558d"
+            "geometry_sha256": "7b76b4db94275104e615c4aa1ab0d81fc42a83b8f09e8847f3e74f733f985cd7"
           }
         }
       ]
@@ -8234,17 +8234,17 @@
       "id": "4801378b-5c26-5ccb-94dc-c641e7a5f991",
       "path": "models/hollow-mountains/Ridge07_8_11.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "4a22ea1cbc114ab4cd0db3bbeecb17041cf3ccb3d4c22412cd2deedc605ec375",
-      "bytes": 172352,
+      "revision": 4,
+      "fingerprint": "697c41fb8a8b6c8dc77f7972f7ebc28c19ff7896896df68b7cf843eb0d9d5e12",
+      "bytes": 78232,
       "meshes": [
         {
           "name": "Ridge07_8_11",
           "index": 0,
-          "primitives": 5,
+          "primitives": 3,
           "identity": {
             "id": "be10d709-df2b-5681-8d38-134a5896faca",
-            "geometry_sha256": "7ef8fecab68de960f87441539831e77f1c0c54f4e3e5f0d8a42adfb39bc7d665"
+            "geometry_sha256": "72c0f5232fea3d84a96a5f7154bda3c5fdfa5869f4579e6b960ab9ca46df16eb"
           }
         }
       ]
@@ -8272,9 +8272,9 @@
       "id": "f4d71af0-9311-5123-85f3-30175b87c7b4",
       "path": "models/hollow-mountains/Ridge07_8_10.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "3565fb81bc1dee9417ce27f3c5ad2bca50d65cfb2f260b151d32fc630f575180",
-      "bytes": 22244,
+      "revision": 4,
+      "fingerprint": "a66f8fd6888ae224b37776507788a83d1f326cbb441a42b887fa5a0d97a183c2",
+      "bytes": 40640,
       "meshes": [
         {
           "name": "Ridge07_8_10",
@@ -8282,7 +8282,7 @@
           "primitives": 3,
           "identity": {
             "id": "55ab6ecb-b5da-56dd-9b86-a74f542eaec8",
-            "geometry_sha256": "478ffe8d7ffa518b8710b7bc0a72be3aeaeabfef5c2985e8af4af7a1986a8f70"
+            "geometry_sha256": "cd8e82504d96f2e6d1eeab118cedfc6ef31a0813350ba602110c45ee0fa11f89"
           }
         }
       ]
@@ -8291,9 +8291,9 @@
       "id": "944c1dea-9d2f-52a9-bd18-ed96a136a3df",
       "path": "models/hollow-mountains/Ridge07_10_10.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "491ae589628b3e5afe328364d7e4aef0ab19a48444ad602008e6f87f72e9789b",
-      "bytes": 22240,
+      "revision": 4,
+      "fingerprint": "957e6747362f40be587b9271f8b1bec4e81c3265ea2511ccbe74cb8b6741be56",
+      "bytes": 40636,
       "meshes": [
         {
           "name": "Ridge07_10_10",
@@ -8301,7 +8301,7 @@
           "primitives": 3,
           "identity": {
             "id": "20bac0b5-3b3b-52f9-8d8f-4f91f13e9e33",
-            "geometry_sha256": "bd25272f3e4cbab7cfd54f409ad109f9ba004c77ce4d7a7cc96c869ad3cc123f"
+            "geometry_sha256": "8790e516a4235ac75fb840bbf81949c2b3ef93edfd6a67b1e90af10d66d60dae"
           }
         }
       ]
@@ -8310,9 +8310,9 @@
       "id": "2d31ae1c-e514-55f1-a679-ec31287e1481",
       "path": "models/hollow-mountains/Ridge07_8_9.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "2240f0ef1d7485f54157aef7fb1b03fc1920a4eaa241ada98442cea57fb18a02",
-      "bytes": 22240,
+      "revision": 3,
+      "fingerprint": "6ff1c644a7a7c322f729147cd4dc646d008a7c8a7eea8d6666b072144c2805db",
+      "bytes": 40636,
       "meshes": [
         {
           "name": "Ridge07_8_9",
@@ -8320,7 +8320,7 @@
           "primitives": 3,
           "identity": {
             "id": "773145b0-ca87-5ac8-be65-ef2044abdc2c",
-            "geometry_sha256": "a79e4d7c882bbd4913b49907a953592e2a4301c9194e91451f614b7022008a4b"
+            "geometry_sha256": "dca0c1f0344d0dca18342695e8b651f84d8ceca5fd74299b6d78a3d25bb9ea00"
           }
         }
       ]
@@ -8329,17 +8329,17 @@
       "id": "df01ab6b-91df-5b5e-a809-fe7129fb650d",
       "path": "models/hollow-mountains/Ridge09_9_9.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "58a59388eb89392f8ab54e0fba0ffa202f5db3dc1e0018058306ddb28d87fe84",
-      "bytes": 63524,
+      "revision": 4,
+      "fingerprint": "321b96c3c5a9137831823a6d9f15605ee82a7356468299dde0d7d61c995b54db",
+      "bytes": 62796,
       "meshes": [
         {
           "name": "Ridge09_9_9",
           "index": 0,
-          "primitives": 5,
+          "primitives": 4,
           "identity": {
             "id": "ce2308aa-0e0e-5558-a268-27bc08ccd3ad",
-            "geometry_sha256": "7cf4833a7506f49fe953441007348952b2c4e8fb244f680c071e4fa97c9c9a64"
+            "geometry_sha256": "71b4377314b53504e81eafa1de0c4a1b8e93edbc3dda0b2e9408b84b0c74bf49"
           }
         }
       ]
@@ -8348,17 +8348,17 @@
       "id": "36076e3f-ffc2-5820-923a-f6622265c10c",
       "path": "models/hollow-mountains/Ridge09_8_9.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "15673005f7cbbed97c4c510d970d00f0076ae9f8790b5412e73416b76e06dffe",
-      "bytes": 131300,
+      "revision": 4,
+      "fingerprint": "4d47b865b4e27cbf6fc2cbfbba0643ec0be6cc72596be1ce1282d8d9726c63c9",
+      "bytes": 118520,
       "meshes": [
         {
           "name": "Ridge09_8_9",
           "index": 0,
-          "primitives": 6,
+          "primitives": 5,
           "identity": {
             "id": "ceea427b-2079-50aa-bd6e-4b01634585c9",
-            "geometry_sha256": "58076f701bf43585d20408135ed501a3edd4bd0d3eec184e2425cc6158a1f4fa"
+            "geometry_sha256": "12b8bebab03e7aa4d452d3a664a5eaa27799608d227d1571b1874654651028cc"
           }
         }
       ]
@@ -8367,9 +8367,9 @@
       "id": "8e4d5769-69f0-5627-a8c6-8a23a0ff00da",
       "path": "models/hollow-mountains/Ridge09_11_8.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "13ec797d5042cdc985decae62b8df817575fb0a174fb758af1fc21d2119ac39c",
-      "bytes": 162420,
+      "revision": 4,
+      "fingerprint": "db57711eb65d6c445bccc806b457240a4743ec263c529b2bca4d9d1d16534266",
+      "bytes": 177856,
       "meshes": [
         {
           "name": "Ridge09_11_8",
@@ -8377,7 +8377,7 @@
           "primitives": 7,
           "identity": {
             "id": "f9e752f4-e384-5133-a0d4-c22e06534359",
-            "geometry_sha256": "b58726eaf2cdb32df74dbd1d1a5d73de35ab63ed027578d1787f573f6cbe7a48"
+            "geometry_sha256": "820da64a8ed157b77d1f762cf88a5299215480c3990bcda3bddb9fbc3036bc86"
           }
         }
       ]
@@ -8386,9 +8386,9 @@
       "id": "6ad71279-0864-505c-a384-508d8b0a558d",
       "path": "models/hollow-mountains/Relief.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "2d2eafd21728e2e552a318a8c7f0f55ed2632e1ccd226c0be25d92699962c2f0",
-      "bytes": 3788,
+      "revision": 2,
+      "fingerprint": "d8306c4a67f55ddba8757c9188de8b001f07463847703c5d266b3591b31a96d7",
+      "bytes": 1844,
       "meshes": [
         {
           "name": "Relief",
@@ -8396,7 +8396,7 @@
           "primitives": 1,
           "identity": {
             "id": "f1dc2f60-3111-5ed7-9071-ffad23c199fa",
-            "geometry_sha256": "9627443c28d99c564ee21322029382c6440b5a2e467bf6b109a687b0195a718a"
+            "geometry_sha256": "ef9a5a30578a29c8d4616351c004446047c3110b10ccc7f162d469ee5a1c6fcc"
           }
         }
       ]
@@ -8405,17 +8405,17 @@
       "id": "c2c334fc-64fc-568d-a55e-d1540b9f209e",
       "path": "models/hollow-mountains/Ridge09_8_11.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "e871a0336ef816fd5f90cc0eeab9556bcdb7c53aa9f913e3a3ecb8d5318204c4",
-      "bytes": 117324,
+      "revision": 4,
+      "fingerprint": "042afdb838b94e70e5fe7b480057fecdb8660d64c11d5e8ebb8a946aa5701322",
+      "bytes": 97516,
       "meshes": [
         {
           "name": "Ridge09_8_11",
           "index": 0,
-          "primitives": 5,
+          "primitives": 3,
           "identity": {
             "id": "df2db3ea-2d4f-527a-9cf2-20bf503aa08d",
-            "geometry_sha256": "bc65e50325abf9a0dd5b747a5faa313a41a5a1a72898646e12dd17f890430363"
+            "geometry_sha256": "b35668997dc30919df219f120cf6bbcc1b3407103b5b8f6be6536ac63de9272b"
           }
         }
       ]
@@ -8424,17 +8424,17 @@
       "id": "bcd7a7e1-7778-5269-b3cc-57b284b53506",
       "path": "models/hollow-mountains/Ridge09_10_10.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "f2daa58dc6ce96a1b725b98f60af138aaa1f3de9c0e37b96dcf4d8e86a2d5c84",
-      "bytes": 81036,
+      "revision": 4,
+      "fingerprint": "f5b073949839118dfe3cc2c8a1928e84fa21ae2291838cbd57c9c955bb14a9d6",
+      "bytes": 61232,
       "meshes": [
         {
           "name": "Ridge09_10_10",
           "index": 0,
-          "primitives": 5,
+          "primitives": 3,
           "identity": {
             "id": "d32c3f62-bf18-57f7-a439-98eae02776d6",
-            "geometry_sha256": "7ad8bdbca901f821488e743dc6ac88ac5304ae07fcfb9a2c73b58fa839ee63ec"
+            "geometry_sha256": "e48d25eadc8f99d37f3990022da8925ba3839be9c7f87aa5f77a6e92470e543f"
           }
         }
       ]
@@ -8443,9 +8443,9 @@
       "id": "4aef80e0-58b1-513d-a2f8-55076b55c485",
       "path": "models/hollow-mountains/Ridge09_10_13.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "621cf7ee376bd97ada2ed30ea3e58b458711a1ed96ef14a67d8422eba8886da4",
-      "bytes": 4328,
+      "revision": 4,
+      "fingerprint": "4773e4ad5d271b3d10e0cdfe7a6899fcfb3fc0c12af8b8cd7c250859b48d4979",
+      "bytes": 22724,
       "meshes": [
         {
           "name": "Ridge09_10_13",
@@ -8453,7 +8453,7 @@
           "primitives": 1,
           "identity": {
             "id": "361f27c9-4f31-5b68-a599-e99897e4f74f",
-            "geometry_sha256": "83d2e920a484f631b4f1359ee51dc8dc9c6c00ec02fe8d4378eab6530c316462"
+            "geometry_sha256": "a3063307f536e2b17c9b4505d95bc8f568f9645422dd884ab3631dda09c8c093"
           }
         }
       ]
@@ -8462,9 +8462,9 @@
       "id": "1b787efb-29f8-50c0-94c4-577f7b13459d",
       "path": "models/hollow-mountains/Ridge09_9_13.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "02fb592fa87414068e870ada6667b8b80b1ef20dd23a9b6bffe25c1db9add298",
-      "bytes": 8416,
+      "revision": 4,
+      "fingerprint": "e0935ba63a18fdecbcfd3e1da477c430cba75d5cd97c419e43f583d18fcaed32",
+      "bytes": 26844,
       "meshes": [
         {
           "name": "Ridge09_9_13",
@@ -8472,7 +8472,7 @@
           "primitives": 2,
           "identity": {
             "id": "4044500b-b2eb-5d28-8d89-5d011ea00b0d",
-            "geometry_sha256": "31def7465e555bc0abd8c142ec9b3d238d49874a326fb11bc0217b77fcae4656"
+            "geometry_sha256": "402125b89a07150384af308457b19ddba618d4a7ca4c30eae649ded8035cb1f3"
           }
         }
       ]
@@ -8481,9 +8481,9 @@
       "id": "61e7dab1-cc70-5dd2-be3d-1a8e3461a9c3",
       "path": "models/hollow-mountains/Ridge09_9_12.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "8b32f472064b2d5311bcd21592502bfac61a7506bb50c1469861f86f9d94479d",
-      "bytes": 85116,
+      "revision": 4,
+      "fingerprint": "e695bf6352bf5d011d2abdb8e63b0609372b9888ae9f499840aa127c30d8a32a",
+      "bytes": 103576,
       "meshes": [
         {
           "name": "Ridge09_9_12",
@@ -8491,7 +8491,7 @@
           "primitives": 3,
           "identity": {
             "id": "ad4d3fe0-7052-5194-9842-465ea3c12344",
-            "geometry_sha256": "0f9141428f34aa1200827ba2c4595e1d398061b6c3f2954d4337a8e2bc8618e1"
+            "geometry_sha256": "eac53a6a8c22066f87b2657378026a09272de47164dee9c0b5387cac6890b2ab"
           }
         }
       ]
@@ -8500,9 +8500,9 @@
       "id": "d4216a51-8476-56fa-8943-07e8d3931bb3",
       "path": "models/hollow-mountains/Ridge09_10_12.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "8014f3169970b14dbb3253303c05e2c6cea2e17a2955c767066832fbe5fda981",
-      "bytes": 72944,
+      "revision": 4,
+      "fingerprint": "04a83b853aee30990cc7d2f408cb3303cc493fa14d6300375a7c97182062b088",
+      "bytes": 91368,
       "meshes": [
         {
           "name": "Ridge09_10_12",
@@ -8510,7 +8510,7 @@
           "primitives": 3,
           "identity": {
             "id": "c308e01a-1d89-55fb-b56e-bb440d7ff76a",
-            "geometry_sha256": "78fd395130c1d204d96e9c5374ef3011b32b586fc288167457ea2651cfa4872e"
+            "geometry_sha256": "a41429b91af2c45c2414df463eafec9081ea455126cdc349589d60fe86faa075"
           }
         }
       ]
@@ -8519,9 +8519,9 @@
       "id": "5a83b0bd-8b6e-5b7b-9eab-738f99eae109",
       "path": "models/hollow-mountains/Ridge09_8_12.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "76e2426e16bfd0e5424d3a94bfe28c59e72bdc277a6523201fa8787cfe4f9122",
-      "bytes": 14472,
+      "revision": 4,
+      "fingerprint": "2dd364134d1e9307cb89be866a93e296fa8e01f37692bd54993abd1455b8e7d3",
+      "bytes": 32900,
       "meshes": [
         {
           "name": "Ridge09_8_12",
@@ -8529,7 +8529,7 @@
           "primitives": 2,
           "identity": {
             "id": "9c7ab85c-2ba1-5914-8070-d07c15bdc5fd",
-            "geometry_sha256": "93eddc29de748b5c9c93dd3bb5cc9daa8ea44f22f54d965287b7d45ae5a52fe4"
+            "geometry_sha256": "ad8e5e110723190ba34cdb5db2549465be9a511d8c8bcf3ef1a457ac75c036cd"
           }
         }
       ]
@@ -8538,9 +8538,9 @@
       "id": "ef632d65-d537-59cb-adc9-5629cd422cb6",
       "path": "models/hollow-mountains/Ridge09_9_11.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "e751333858cb31792940dfa93901e75910c70f38c779b4a3b8c5a6217cc3673c",
-      "bytes": 18572,
+      "revision": 4,
+      "fingerprint": "2e7b2e6d96a63c564f9c6d4cb19671583216e07742035483ded679e655b6572b",
+      "bytes": 30968,
       "meshes": [
         {
           "name": "Ridge09_9_11",
@@ -8548,7 +8548,7 @@
           "primitives": 3,
           "identity": {
             "id": "e9a77bfb-320c-5132-bde3-f8cfcd3595e3",
-            "geometry_sha256": "a83b518347bc12f1b655e98e6f21cbea3dfb7f2091fe00da22e1276b45842bb2"
+            "geometry_sha256": "a15ad7dba9f0f6eed0ee843682ded5255a58a0c512c90fc20918faec21f3a39b"
           }
         }
       ]
@@ -8557,9 +8557,9 @@
       "id": "52dcec17-84b7-5ab8-bd88-dde142a8f55e",
       "path": "models/hollow-mountains/Ridge09_10_11.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "b3d9ad09d3a4374a578c2a0c1fd041876d40c8bfae31eec5ab376706877452b6",
-      "bytes": 51852,
+      "revision": 4,
+      "fingerprint": "3c6627875a1712a534e703e60fc3c073c88b831f90f5b299c928576c2277758e",
+      "bytes": 70312,
       "meshes": [
         {
           "name": "Ridge09_10_11",
@@ -8567,7 +8567,7 @@
           "primitives": 3,
           "identity": {
             "id": "49652bf1-8c4d-52e6-94d4-892b238cad88",
-            "geometry_sha256": "ff07d3124e3f77b69da1b739c1a6f7d6ebf13b603711e64cedae034f9939c80c"
+            "geometry_sha256": "4636905e0f820767217f2c7229ad66d8d9aad869cc1cd8b3c9b9865b8831e5a2"
           }
         }
       ]
@@ -8576,9 +8576,9 @@
       "id": "91124df8-f374-5112-ad96-63cb478e0761",
       "path": "models/hollow-mountains/Ridge09_11_11.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "0c14f3d040b51041fde25672cc99f0c9cfb5ee5692e00d923eb37595cd248904",
-      "bytes": 23552,
+      "revision": 4,
+      "fingerprint": "da7baf565acd23db800a94d637b1e83d0e7ef7e763b87fe03cff346ad3dbe56e",
+      "bytes": 41976,
       "meshes": [
         {
           "name": "Ridge09_11_11",
@@ -8586,7 +8586,7 @@
           "primitives": 2,
           "identity": {
             "id": "962ad6f6-ea1a-574f-b54d-c599a2c37e86",
-            "geometry_sha256": "a84d87beb3d7f81668d457d0eeefb8335da24a0c0188294f4c2e65654d89474f"
+            "geometry_sha256": "660846108e056f08e32cb1ffc3531fceec4c5c4b296256e6e2bf6d187b1fbff4"
           }
         }
       ]
@@ -8595,9 +8595,9 @@
       "id": "bdd9d227-68d4-585b-89a8-41c8c5256e8e",
       "path": "models/hollow-mountains/Ridge09_11_10.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "dcdfb607963c357ec5b44f5da96b88e2e0b62c2da9dd9ac16bdb97a9e1f988d3",
-      "bytes": 32624,
+      "revision": 4,
+      "fingerprint": "df207f8a21dc034897dcc2b2fe69c15cc8b0a69d7e7ed222e56cf60305d7f6e3",
+      "bytes": 51052,
       "meshes": [
         {
           "name": "Ridge09_11_10",
@@ -8605,7 +8605,7 @@
           "primitives": 2,
           "identity": {
             "id": "cc4181ff-21c8-5977-95c0-4c1e49cc6466",
-            "geometry_sha256": "9ebe41fe576a12eb229ac57645456751677c1d6141396826659c9a6be2d0532d"
+            "geometry_sha256": "998d8e9f5d5cae4f3d32b9faefb55326df17f02b9cfc0b30268583f7e662ab14"
           }
         }
       ]
@@ -8614,9 +8614,9 @@
       "id": "89bb77bd-c346-5e89-b470-eabcf5018d7f",
       "path": "models/hollow-mountains/Ridge09_9_10.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "3d08d492414e07a3989165d994670d307e681411cdca41fcea557e7344dc8f73",
-      "bytes": 29604,
+      "revision": 4,
+      "fingerprint": "cf5256c7409400498bb6617e491396f21cd36244cbf66868e9a2afa189de05be",
+      "bytes": 41976,
       "meshes": [
         {
           "name": "Ridge09_9_10",
@@ -8624,7 +8624,7 @@
           "primitives": 2,
           "identity": {
             "id": "88a88660-7098-561f-93e9-9a25f153dbac",
-            "geometry_sha256": "dbad55310ad13f8dea564989ff9c0980bbb4e579a97c636dee92763c8916c73b"
+            "geometry_sha256": "61b287b81c1ce8a22bd9f4108fdd1e1e1d3a495844cd57939f3440581febd145"
           }
         }
       ]
@@ -8633,9 +8633,9 @@
       "id": "c1ee7df6-866b-5247-bac9-b878e6a67ca7",
       "path": "models/hollow-mountains/Ridge09_8_10.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "ac39ea5f272ab63202301f3751b3ea21a16a11155babc7987a4c9fefd5191ab3",
-      "bytes": 79056,
+      "revision": 4,
+      "fingerprint": "287752c1992b85fa12252a4e7a4bebb03009d69f18c9ca3aba1330c4913cb6bd",
+      "bytes": 94488,
       "meshes": [
         {
           "name": "Ridge09_8_10",
@@ -8643,7 +8643,7 @@
           "primitives": 3,
           "identity": {
             "id": "d7604b7b-172b-594b-b59b-617ad3f9fc14",
-            "geometry_sha256": "dafa537ed6e3778b7703b49d3f9d25ec3930c4be7cb609fdfe69def4a9c2d983"
+            "geometry_sha256": "ebb326765f235cd9c36311474f458f7bcfc390d472853e6a7b52fe1b566c2b91"
           }
         }
       ]
@@ -8652,9 +8652,9 @@
       "id": "3375162a-d241-5046-9359-fb488c475110",
       "path": "models/hollow-mountains/Ridge09_7_10.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "4ca408c6bc23808929f45966dad9901df796bff22cca2d2517078bd92e1ca9ba",
-      "bytes": 17492,
+      "revision": 4,
+      "fingerprint": "5fd893fbfbca8d9191567a802a9e69f8c655402f3050b3030fb3e37d8b6a5811",
+      "bytes": 35916,
       "meshes": [
         {
           "name": "Ridge09_7_10",
@@ -8662,7 +8662,7 @@
           "primitives": 2,
           "identity": {
             "id": "490a4440-66b5-5b6d-83dd-7b7d84d165eb",
-            "geometry_sha256": "6ea0b0fa21e52e17507edd81141a96ffc77a7674089497301eee814d4829270f"
+            "geometry_sha256": "882f584a905b6f779247b33dded6e7138419c8fb6e7dce3884d9891733ee5fbc"
           }
         }
       ]
@@ -8671,9 +8671,9 @@
       "id": "ffc29d17-2ac0-5a9b-aa3d-4e271a11d9b7",
       "path": "models/hollow-mountains/Ridge09_7_9.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "514795574da7e477bd3426b03f08461ca7c790b90c499316b8cba54418fe5899",
-      "bytes": 27632,
+      "revision": 4,
+      "fingerprint": "5cca9875fae2f478334629e7d0239e995525a5f53a96b26d44121afc915bdb49",
+      "bytes": 43060,
       "meshes": [
         {
           "name": "Ridge09_7_9",
@@ -8681,7 +8681,7 @@
           "primitives": 3,
           "identity": {
             "id": "8cc918bb-fc38-5287-b396-6067a3dd3a87",
-            "geometry_sha256": "cec2406272992d01270ee33c9db7be22ab3e362c4cfec43c51522ced92b2b482"
+            "geometry_sha256": "a21a66ba839ad7091bf6541b68d5c2eeb0b7102c9c22490078efb53235d95f05"
           }
         }
       ]
@@ -8690,9 +8690,9 @@
       "id": "955dc701-c259-5b84-9d2a-da0d90d864dc",
       "path": "models/hollow-mountains/Ridge09_8_8.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "ef4de29e9cb6eec26aad68d7a4db3b7b154b74fd07bce6e379cfc2865011404b",
-      "bytes": 116032,
+      "revision": 4,
+      "fingerprint": "54f3d68bbd858d3b3524229038c902ca5358196c4191ff7ff2a855a77ae0cded",
+      "bytes": 131460,
       "meshes": [
         {
           "name": "Ridge09_8_8",
@@ -8700,7 +8700,7 @@
           "primitives": 6,
           "identity": {
             "id": "2576fc70-c47e-5b52-a004-7562d4270cd6",
-            "geometry_sha256": "dbf4136455073ef5f389547c219052f9b6ad9339dab20a4f6a5c194e0bc73354"
+            "geometry_sha256": "e2dcfc15d46ba62c8ffd989fb8ac64d04850c926281686e26a2227f1add42068"
           }
         }
       ]
@@ -8766,9 +8766,9 @@
       "id": "77dc9e17-9d9e-522d-a9b9-2840a3cd7f12",
       "path": "models/forgotten-forest/MountainPass.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "0a2ddabce8e487078229af85c36d7e91fe52cbcbce5e8b59487d36ec5aaa8423",
-      "bytes": 44264,
+      "revision": 2,
+      "fingerprint": "7925635f45211587231d999c135868a279b866ea380ce56deb7663d22e088553",
+      "bytes": 73228,
       "meshes": [
         {
           "name": "MountainPass",
@@ -8776,7 +8776,7 @@
           "primitives": 5,
           "identity": {
             "id": "2a74bd03-e533-53ad-9476-d3e6887bc4f2",
-            "geometry_sha256": "815dc81bc23fb4ded2ec9bfeca134e19d26e75d394156212e2ca23cc18b20454"
+            "geometry_sha256": "84e2186dbe7361eedc56e36c813e7d1bf6d5914c1a10d076cabd1b98019235df"
           }
         }
       ]
@@ -8996,6 +8996,272 @@
       "revision": 1,
       "fingerprint": "e39b31f83f80248b298f675f4944042f7caeaed52f75dca403b3766c019b371c",
       "bytes": 12204
+    },
+    {
+      "id": "5de869d7-4abd-5f88-9b8d-0d94abe7158f",
+      "path": "models/forgotten-forest/Relief.glb",
+      "kind": "model",
+      "revision": 3,
+      "fingerprint": "790091e428e1c002aca28297f7540259e1ce87e91846cdbf84eb48e68fdc6dbd",
+      "bytes": 22420,
+      "meshes": [
+        {
+          "name": "Relief",
+          "index": 0,
+          "primitives": 2,
+          "identity": {
+            "id": "5b08a71c-0523-5b3a-84ab-72928333825e",
+            "geometry_sha256": "de1fa8ab165bca34a81e196cd6b39e90778cf57b9725ff3753c9ef4ee0a69301"
+          }
+        }
+      ]
+    },
+    {
+      "id": "2a182038-deba-5b4d-8f87-dda3108f1f6a",
+      "path": "models/tutorial/chroma-flake.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "db7d96f19b37ff2c6e001d95657d3f35354c2041018fa38e662244869f5ca3eb",
+      "bytes": 2580,
+      "meshes": [
+        {
+          "name": "ChromaFlake",
+          "index": 0,
+          "primitives": 1,
+          "identity": {
+            "id": "2094bdd7-de57-51aa-b0f8-32be15b2535a",
+            "geometry_sha256": "0307e2c1264ecd19cd2d2070a901923ebd4999725a95c9618c26ee5e4bd974e5"
+          }
+        }
+      ]
+    },
+    {
+      "id": "90f0a911-19f3-5389-9e01-336e505df646",
+      "path": "models/forgotten-forest/Original.glb",
+      "kind": "model",
+      "revision": 2,
+      "fingerprint": "9ee42eb388b1d6f9b819686195d5845f33b00f2f8702b146eff5100224c9cf27",
+      "bytes": 16984,
+      "meshes": [
+        {
+          "name": "Original",
+          "index": 0,
+          "primitives": 2,
+          "identity": {
+            "id": "23a38655-16dd-5c7c-a63a-e715ce406ec6",
+            "geometry_sha256": "d2746e2e0e3226de7b8c120735d4c820c8bdda53d02b66d7e21c36ca8a5e35fc"
+          }
+        }
+      ]
+    },
+    {
+      "id": "9f34cc4b-12c5-55f3-b152-ca11fd717607",
+      "path": "models/forgotten-forest/Memory2.glb",
+      "kind": "model",
+      "revision": 2,
+      "fingerprint": "66ab01369ca8f0f439b7c20f672a4fa8d1d6c76964420231ee253c1ba0c95b6d",
+      "bytes": 56664,
+      "meshes": [
+        {
+          "name": "Memory2",
+          "index": 0,
+          "primitives": 3,
+          "identity": {
+            "id": "0f2efddd-0eed-5e1d-a6c4-6086ec561bc2",
+            "geometry_sha256": "adc4e835fde2013d99bec2d6fcb00d1ef770ab505e12d40a11036ebf8939628c"
+          }
+        }
+      ]
+    },
+    {
+      "id": "2c2f1493-88c8-57bb-9a3d-8bde8971c8cc",
+      "path": "models/forgotten-forest/Memory3.glb",
+      "kind": "model",
+      "revision": 2,
+      "fingerprint": "16b2fa879fc4737bca53ad6766bb9b28a191d95f2d5b35389c0c39371b808d25",
+      "bytes": 54228,
+      "meshes": [
+        {
+          "name": "Memory3",
+          "index": 0,
+          "primitives": 3,
+          "identity": {
+            "id": "6a85a56f-c6d6-5d53-a122-005d9bab05c7",
+            "geometry_sha256": "a94c5748d9bca337884e6a0a2ed862110a57f41ec6ad6b76b374d3d515d23a8a"
+          }
+        }
+      ]
+    },
+    {
+      "id": "8dd4f7a2-45fd-5e18-b79a-797e798beb80",
+      "path": "models/forgotten-forest/Memory1.glb",
+      "kind": "model",
+      "revision": 2,
+      "fingerprint": "c64ec0bf063178fd7a31647490055ec95711e608e3282ba70fcdc5501a7897f4",
+      "bytes": 54060,
+      "meshes": [
+        {
+          "name": "Memory1",
+          "index": 0,
+          "primitives": 3,
+          "identity": {
+            "id": "a481b649-0239-542a-a0fe-e264dc2822cc",
+            "geometry_sha256": "f50ca4919b5fb5b2595643db7eed66520bd2566cebb2da74d1bec91ff047a5cf"
+          }
+        }
+      ]
+    },
+    {
+      "id": "5a5d179d-e375-567b-9ad9-fd8e225c3136",
+      "path": "models/forgotten-forest/Memory13.glb",
+      "kind": "model",
+      "revision": 2,
+      "fingerprint": "9f64677609e545718857ed7a1fa2bd94a7399a8e81019b6f3ee272656df767d5",
+      "bytes": 56236,
+      "meshes": [
+        {
+          "name": "Memory13",
+          "index": 0,
+          "primitives": 4,
+          "identity": {
+            "id": "8581cf4b-5bca-502d-8e13-0883ed4a4541",
+            "geometry_sha256": "d6ddb6d81875b1aa9761739f3c223981ee1090ed63aa3133fe1b9667dc8eeac1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "8a47d68b-f6cb-5137-94f8-b4162d508317",
+      "path": "models/forgotten-forest/Memory31.glb",
+      "kind": "model",
+      "revision": 2,
+      "fingerprint": "53a8391702ffd2e7038f443de25872c1731fb4a6c9477cf35eb3106a43488eb8",
+      "bytes": 56224,
+      "meshes": [
+        {
+          "name": "Memory31",
+          "index": 0,
+          "primitives": 4,
+          "identity": {
+            "id": "baf1f0fd-6fde-586e-95c0-262ca8f5aee8",
+            "geometry_sha256": "e2fc2154c641aa1f7e5cc84d151c319b9a283db8cdd8574ea33a43ee8b0aaba8"
+          }
+        }
+      ]
+    },
+    {
+      "id": "760a103c-298a-508e-9c89-d0b5224ea766",
+      "path": "models/forgotten-forest/Socket1.glb",
+      "kind": "model",
+      "revision": 2,
+      "fingerprint": "756640f95359490c161bf32703337ba70d801214c18b820b2635c44362a7ae10",
+      "bytes": 4948,
+      "meshes": [
+        {
+          "name": "Socket1",
+          "index": 0,
+          "primitives": 1,
+          "identity": {
+            "id": "327a4c87-fa93-500b-85fd-d340a8882a4f",
+            "geometry_sha256": "142b91914ef61020e1eb74a57968aa8e6336d61cf5e8d28dc4c7e32c1d348ad0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "5892375c-5e29-5458-b1ff-adcc794739c0",
+      "path": "models/forgotten-forest/Bough1.glb",
+      "kind": "model",
+      "revision": 2,
+      "fingerprint": "ad336eaceffc438b4720d6c8e58e60f1e909b0fd393db55723fcae8bc061c626",
+      "bytes": 5872,
+      "meshes": [
+        {
+          "name": "Bough1",
+          "index": 0,
+          "primitives": 2,
+          "identity": {
+            "id": "1475747a-f7b1-56e6-b7ce-010c1730e348",
+            "geometry_sha256": "ec987750e6cfdecb3f71b42ec8f22d01dce59f28e1a2abee57fef50e0164056c"
+          }
+        }
+      ]
+    },
+    {
+      "id": "41d969e7-5935-5ab1-a4f9-9826582f99b4",
+      "path": "models/forgotten-forest/Socket2.glb",
+      "kind": "model",
+      "revision": 2,
+      "fingerprint": "b7816602c35f37d533b8a4e2f4de2698c7c8de6aa6c0da7350f3bd573bb2b05c",
+      "bytes": 4324,
+      "meshes": [
+        {
+          "name": "Socket2",
+          "index": 0,
+          "primitives": 1,
+          "identity": {
+            "id": "260e5a65-fcad-5407-864f-716c4f7a5bea",
+            "geometry_sha256": "3a4cba9c1572a082d41d4ef0f6f1a0c7e7611500e4448b0a26add899a29c8b99"
+          }
+        }
+      ]
+    },
+    {
+      "id": "128a4409-f908-5dcb-88c6-357ee99435d4",
+      "path": "models/forgotten-forest/Bough2.glb",
+      "kind": "model",
+      "revision": 2,
+      "fingerprint": "69e6201da09b676ea573b508eef0bff1fc47a699dff2a7b0eb71d566193bdc62",
+      "bytes": 8472,
+      "meshes": [
+        {
+          "name": "Bough2",
+          "index": 0,
+          "primitives": 2,
+          "identity": {
+            "id": "8cbd3bb2-2b8e-5d9e-9994-924a2121d583",
+            "geometry_sha256": "46c4f6ed9ac036f92aa2d92bc376b07b5c4ecb3ce377e3a143417ecbde7b9eae"
+          }
+        }
+      ]
+    },
+    {
+      "id": "9ad3a21b-8114-5c05-b8b7-38bb8ff7f592",
+      "path": "models/forgotten-forest/Socket3.glb",
+      "kind": "model",
+      "revision": 2,
+      "fingerprint": "02177155ac1fa323211da32e76cf67e7c35394ff46dc4d89f682a460f48fb574",
+      "bytes": 4324,
+      "meshes": [
+        {
+          "name": "Socket3",
+          "index": 0,
+          "primitives": 1,
+          "identity": {
+            "id": "58aed280-fd2c-50d5-953e-29a038628fd6",
+            "geometry_sha256": "3a4cba9c1572a082d41d4ef0f6f1a0c7e7611500e4448b0a26add899a29c8b99"
+          }
+        }
+      ]
+    },
+    {
+      "id": "25779f14-10d0-542e-af46-60b2b61486b3",
+      "path": "models/forgotten-forest/Bough3.glb",
+      "kind": "model",
+      "revision": 2,
+      "fingerprint": "ef811727a8d4fdec3f6711a97dc4186a5767a93636d554a6720f9f87b5fee08c",
+      "bytes": 6036,
+      "meshes": [
+        {
+          "name": "Bough3",
+          "index": 0,
+          "primitives": 2,
+          "identity": {
+            "id": "6f131474-5226-5c8f-ab84-ed435fb18ce0",
+            "geometry_sha256": "54d3c77b67023235c17b70937e06c287cdaf150bd5872f2652ab91673c357ca3"
+          }
+        }
+      ]
     }
   ]
 }

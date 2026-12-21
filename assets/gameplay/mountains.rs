@@ -1,5 +1,6 @@
 //! The stone crossings share one signed, fixed-width displacement rule.
 //! The authored column tops are the support surfaces for the script motor.
+use crate::encounter_ai::{self, Mode};
 use crate::{hands, inventory, motor, mountain_map::*, paint_fx};
 use engine_script_sdk::Game;
 
@@ -33,6 +34,9 @@ fn bank(_g: &Game<'_>, x: f32, z: f32) -> Option<usize> {
 }
 fn path(x: f32, z: f32) -> f32 {
 	let mut highest = VOID;
+	// Blender trail strips taper and rotate at joints. A partial footprint
+	// supports the player's feet without raising the centre of slopes.
+	let mut shoulder = VOID;
 	for &[a, b, w, d, h, yaw, grade] in FLOORS {
 		let dx = x - a;
 		let dz = z - b;
@@ -41,11 +45,14 @@ fn path(x: f32, z: f32) -> f32 {
 		}
 		let (s, c) = yaw.sin_cos();
 		let v = dx * s + dz * c;
-		if (dx * c - dz * s).abs() <= w + 0.04 && v.abs() <= d + 0.075 {
+		let u = (dx * c - dz * s).abs();
+		if u <= w + 0.04 && v.abs() <= d + 0.075 {
 			highest = highest.max(h + grade * v.clamp(-d, d));
+		} else if u <= w + 0.20 && v.abs() <= d + 0.15 {
+			shoulder = shoulder.max(h + grade * v.clamp(-d, d));
 		}
 	}
-	highest
+	if highest != VOID { highest } else { shoulder }
 }
 pub fn surface(g: &Game<'_>, x: f32, z: f32) -> f32 {
 	if let Some(i) = bank(g, x, z) {
@@ -68,7 +75,7 @@ pub fn contact_surface(x: f32, z: f32) -> crate::movement_audio::Surface {
 	}
 }
 
-pub fn clear(g: &Game<'_>, x: f32, z: f32, max: f32) -> bool {
+pub fn clear(g: &Game<'_>, from: [f32; 3], x: f32, z: f32, max: f32) -> bool {
 	if (x - GATE[0]).abs() < 4. && z < GATE[2] + 0.7 && g.get("mountain.solved") == 0 {
 		return false;
 	}
@@ -77,7 +84,13 @@ pub fn clear(g: &Game<'_>, x: f32, z: f32, max: f32) -> bool {
 			return false;
 		}
 	}
-	surface(g, x, z) <= max + 0.17
+	let floor = surface(g, x, z);
+	if floor == VOID {
+		// A missing floor is not a downhill step. Only walking off the
+		// moving bridge deck should enter the fall and bank-reset sequence.
+		return bank(g, from[0], from[2]).is_some();
+	}
+	floor <= max + 0.17
 }
 fn reset(g: &mut Game<'_>, group: usize) {
 	let (a, b) = SPANS[group];
@@ -130,17 +143,24 @@ pub fn target(g: &mut Game<'_>) -> i32 {
 	};
 	g.position("mountain-aim", [0., 0., -22. - d]);
 	g.position("combat-aim", [0., 0., -7.51 - d]);
-	let mut mask = g.get("mountain.aim");
+	// The level reference remains aimable from steep banks. The second
+	// sensor rides the moving deck so its actual top also accepts a cast.
+	let mut plane = g.get("mountain.plane");
+	let mut deck = g.get("mountain.deck");
 	for i in 0..14 {
-		let k = format!("mountain-target-{i}");
-		if g.exited(&k, "mountain-aim") {
-			mask &= !(1 << i);
-		}
-		if g.entered(&k, "mountain-aim") {
-			mask |= 1 << i;
+		for (kind, bits) in [("target", &mut plane), ("top", &mut deck)] {
+			let k = format!("mountain-{kind}-{i}");
+			if g.exited(&k, "mountain-aim") {
+				*bits &= !(1 << i);
+			}
+			if g.entered(&k, "mountain-aim") {
+				*bits |= 1 << i;
+			}
 		}
 	}
-	set(g, "mountain.aim", mask);
+	set(g, "mountain.plane", plane);
+	set(g, "mountain.deck", deck);
+	set(g, "mountain.aim", plane | deck);
 	if g.exited("mountain-goat", "combat-aim") {
 		set(g, "goat.aim", 0);
 	}
@@ -160,10 +180,62 @@ fn preview(g: &mut Game<'_>, m: &motor::Motion) {
 		&& !m.sprinting
 		&& g.get("mountain.moving") == 0
 		&& g.get("mountain.solved") == 0;
+	let plane = g.get("mountain.plane");
 	let mask = g.get("mountain.aim");
-	let center = (0..14)
-		.filter(|i| ready && mask & (1 << i) != 0)
-		.min_by_key(|&i| ((x - COLUMNS[i][0]).hypot(z - COLUMNS[i][1]) * 100.) as i32);
+	let aimed = (0..14)
+		.filter(|i| mask & (1 << i) != 0)
+		.min_by_key(|&i| {
+			let edge = SPANS.iter().any(|&(a,b)| i == a || i + 1 == b);
+			(edge, plane & (1 << i) == 0, ((x - COLUMNS[i][0]).hypot(z - COLUMNS[i][1]) * 100.) as i32)
+		});
+	let bank_side = RESET.iter().position(|p| (x-p[0]).hypot(z-p[2]) < 6.);
+	let nearby = bank_side.map(|n| n / 2).or_else(|| {
+		aimed.and_then(|i| SPANS.iter().position(|&(a,b)| a <= i && i < b))
+	});
+	let mut center = None;
+	let mut manual = 0;
+	let mut heights = 0;
+	let mut reverse = false;
+	if let Some(span) = nearby {
+		let (a,b) = SPANS[span];
+		reverse = x > (COLUMNS[a][0] + COLUMNS[b-1][0]) * 0.5;
+		for j in a..b {
+			heights |= (offset(g,j) + 1) << (2 * (j-a));
+		}
+		center = aimed.filter(|&i| a <= i && i < b);
+		// Arrow selection is local to the landing. A fresh mouse target
+		// returns control to the reticle without a separate mode switch.
+		if bank_side.is_some() && g.get("mountain.attack") == 1 && !hands::reading(g) {
+			let old = g.get("mountain.manual") as usize;
+			if old > a && old < b-1 && g.get("mountain.previous") == plane {
+				manual = old;
+			}
+			let step = g.pressed("terra_right") as i32 - g.pressed("terra_left") as i32;
+			if ready && step != 0 {
+				let dir = if reverse { -step } else { step };
+				let prev = if manual != 0 { manual } else { center.unwrap_or(if dir > 0 { a } else { b-1 }) };
+				manual = (prev as i32 + dir).clamp((a+1) as i32, (b-2) as i32) as usize;
+			}
+			if manual != 0 {
+				center = Some(manual);
+			}
+		}
+		// A level crossing stays clear for traversal. The reset stone
+		// restores its initial offsets and re-enables targeting.
+		if (a..b).all(|j| offset(g, j) == 0) && g.get("mountain.moving") == 0 {
+			center = None;
+			manual = 0;
+		}
+	}
+	set(g, "mountain.manual", manual as i32);
+	set(g, "mountain.previous", plane);
+	set(g, "mountain.near", nearby.map_or(0, |n| n as i32 + 1));
+	set(g, "mountain.sprinting", m.sprinting as i32);
+	set(g, "mountain.heights", heights);
+	set(g, "mountain.reverse", reverse as i32);
+	let center = center.filter(|_| ready);
+	let standing = center.is_some_and(|i| bank(g,x,z).is_some_and(|j| j.abs_diff(i) <= 1));
+	set(g, "mountain.standing", standing as i32);
 	let dir = g.get("mountain.direction");
 	let mut group = 0;
 	let mut invalid = false;
@@ -177,7 +249,7 @@ fn preview(g: &mut Game<'_>, m: &motor::Motion) {
 		if !edge {
 			visible = 7 << (i - 1);
 			invalid = (i - 1..=i + 1).any(|j| (offset(g, j) + dir).abs() > 1)
-				|| bank(g, x, z).is_some_and(|j| j.abs_diff(i) <= 1);
+				|| standing;
 			for j in i - 1..=i + 1 {
 				let [cx, cz, _, _, h] = COLUMNS[j];
 				let pos = [cx, h + LIFT * (offset(g, j) + dir) as f32 + 0.035, cz];
@@ -273,6 +345,9 @@ fn resources(g: &mut Game<'_>, m: &motor::Motion) {
 fn show_goat(g: &mut Game<'_>) {
 	let dead = g.get("goat.dead") == 1;
 	let solved = g.get("mountain.solved") == 1;
+	if dead || solved {
+		encounter_ai::deactivate(g, &encounter_ai::GOAT);
+	}
 	g.visible("mountain-goat", !dead);
 	g.visible("mountain-cloud", !solved && !dead);
 	g.visible("mountain-fallen", dead);
@@ -286,34 +361,59 @@ fn show_goat(g: &mut Game<'_>) {
 	}
 }
 
-fn set_goat(g: &mut Game<'_>, x: f32, z: f32) {
-	if (x - GOAT[0]).abs() > 2.7 || (z - GOAT[2]).abs() > 2.9 {
-		return;
+fn goat_clear(x: f32, z: f32) -> bool {
+	// Keep the hooves on the fixed cliff shelf even during a Terra shove.
+	(x - GOAT[0]).abs() <= 2.7
+		&& (z - GOAT[2]).abs() <= 2.9
+		&& [(0.34, 0.), (-0.34, 0.), (0., 0.34), (0., -0.34)]
+			.iter()
+			.all(|&(dx, dz)| path(x + dx, z + dz) != VOID)
+		&& path(x, z) != VOID
+}
+
+fn set_goat(g: &mut Game<'_>, x: f32, z: f32, lift: f32) {
+	let pos = [x, path(x, z) + lift, z];
+	if g.local_position("mountain-goat") != Some(pos) {
+		g.position("mountain-goat", pos);
 	}
-	let y = path(x, z);
-	if y == VOID {
-		return;
-	}
-	g.position("mountain-goat", [x, y, z]);
 	set(g, "goat.x", (x * 1000.) as i32);
 	set(g, "goat.z", (z * 1000.) as i32);
+}
+
+fn headbutt(g: &mut Game<'_>, m: &motor::Motion, [a, b]: [f32; 2]) {
+	let [x, eye, z] = m.eye;
+	let foot = eye - 1.64 + 0.62 * g.get("motor.stance") as f32 / 1000.;
+	if g.get("goat.hit") != 0
+		|| g.get("player.invuln") > 0
+		|| (x - a).hypot(z - b) >= 1.32
+		|| (foot - path(a, b)).abs() > 0.95
+	{
+		return;
+	}
+	let armor = g.get("forest.defend") == 1 && g.get("player.mana") >= 15;
+	if armor {
+		g.set("ward.absorbed", 15);
+		g.set("player.mana", g.get("player.mana") - 15);
+		set(g, "player.regen", -60);
+	}
+	g.set(
+		"player.hp",
+		g.get("player.hp") - if armor { 10 } else { 25 },
+	);
+	g.set("goat.hit", 1);
+	g.set("player.invuln", 48);
 }
 
 fn goat(g: &mut Game<'_>, m: &motor::Motion) {
 	if g.get("goat.dead") == 1 || g.get("mountain.solved") == 1 {
 		return;
 	}
-	let [x, _, z] = m.eye;
-	let [a, _, b] = g.local_position("mountain-goat").unwrap();
+	let [x, eye, z] = m.eye;
+	let actor @ [a, y, b] = g.local_position("mountain-goat").unwrap();
 	let d = (a - x).hypot(b - z).max(0.01);
-	if d > 14. {
-		return;
-	}
-	let u = (x - a) / d;
-	let v = (z - b) / d;
+	let provoked = g.get("stream.hit") == 1 && d <= 15.;
 	let mut hp = g.get("goat.hp");
-	let mut t = g.get("goat.charge");
-	if g.get("stream.hit") == 1 && g.get("stream.clock") % 6 == 0 {
+	if provoked && g.get("stream.clock") % 6 == 0 {
 		hp -= 1;
 		g.set("goat.hp", hp);
 		if hp == 0 {
@@ -323,18 +423,20 @@ fn goat(g: &mut Game<'_>, m: &motor::Motion) {
 		}
 	}
 	let phase = g.get("mountain.tick") as f32 * 0.1;
-	g.position(
-		"mountain-cloud",
-		[
-			0.18 * phase.sin(),
-			0.9 + 0.07 * phase.cos(),
-			0.14 * phase.cos(),
-		],
-	);
-	g.tint(
-		"mountain-cloud",
-		[0.34, 0.07, 0.57, 0.1 + 0.9 * hp as f32 / 50.],
-	);
+	if d <= 14. {
+		g.position(
+			"mountain-cloud",
+			[
+				0.18 * phase.sin(),
+				0.9 + 0.07 * phase.cos(),
+				0.14 * phase.cos(),
+			],
+		);
+		g.tint(
+			"mountain-cloud",
+			[0.34, 0.07, 0.57, 0.1 + 0.9 * hp as f32 / 50.],
+		);
+	}
 	if g.get("mountain.attack") == 1
 		&& g.get("goat.aim") == 1
 		&& g.get("mountain.aim") == 0
@@ -345,59 +447,56 @@ fn goat(g: &mut Game<'_>, m: &motor::Motion) {
 		let mana = g.get("player.mana");
 		if g.get("terra.cooldown") != 0 || mana < 20 {
 			set(g, "hud.reject", 15);
-			return;
+		} else {
+			g.set("player.mana", mana - 20);
+			set(g, "player.regen", -60);
+			g.set("terra.cooldown", 120);
+			encounter_ai::stagger(g, &encounter_ai::GOAT, 60);
+			set(g, "goat.dx", (2500. * (a - x) / d) as i32);
+			set(g, "goat.dz", (2500. * (b - z) / d) as i32);
 		}
-		g.set("player.mana", mana - 20);
-		set(g, "player.regen", -60);
-		g.set("terra.cooldown", 120);
-		set(g, "goat.charge", -60);
-		// Resolve a single short displacement per frame. An obstruction stops
-		// the push, while the full stagger timer continues.
-		set(g, "goat.dx", (-2500. * u) as i32);
-		set(g, "goat.dz", (-2500. * v) as i32);
-		return;
 	}
-	if t < -48 {
-		set_goat(
-			g,
-			a + g.get("goat.dx") as f32 / 10000.,
-			b + g.get("goat.dz") as f32 / 10000.,
-		);
-	}
-	if t == 0 {
-		if d > (if g.held("crouch") { 2.5 } else { 6. }) && g.get("stream.hit") == 0 {
-			return;
+	// Sight over the sloped path is separate from the sensor overlaps.
+	let sight = d <= 10.
+		&& (1..=8).all(|i| {
+			let t = i as f32 / 9.;
+			path(a + (x - a) * t, b + (z - b) * t) < y + 1. + (eye - y - 1.) * t
+		});
+	let step = encounter_ai::update(
+		g,
+		&encounter_ai::GOAT,
+		actor,
+		m,
+		sight,
+		provoked,
+		goat_clear,
+	);
+	let mut pos = step.pos;
+	if matches!(step.mode, Mode::Stagger) && g.get("terra.cooldown") > 108 {
+		// Twelve 25 cm steps. An obstruction ends the shove, not the stagger.
+		let nx = a + g.get("goat.dx") as f32 / 10000.;
+		let nz = b + g.get("goat.dz") as f32 / 10000.;
+		if goat_clear(nx, nz) {
+			pos = [nx, nz];
+		} else {
+			set(g, "goat.dx", 0);
+			set(g, "goat.dz", 0);
 		}
+	}
+	let lift = if matches!(step.mode, Mode::Warn) {
+		0.13 * (phase * 2.).sin().abs()
+	} else {
+		0.
+	};
+	if pos != [a, b] || lift != 0. || y != path(a, b) {
+		set_goat(g, pos[0], pos[1], lift);
+	}
+	if step.attack_started {
 		set(g, "goat.hit", 0);
 	}
-	if t == -1 {
-		t = 97;
+	if step.attack_active {
+		headbutt(g, m, pos);
 	}
-	if (1..=66).contains(&t) {
-		g.position(
-			"mountain-goat",
-			[a, path(a, b) + 0.13 * (phase * 2.).sin().abs(), b],
-		);
-	} else if (67..=96).contains(&t) {
-		if d < 1.32 && g.get("goat.hit") == 0 {
-			let armor = g.get("forest.defend") == 1 && g.get("player.mana") >= 15;
-			if armor {
-				g.set("player.mana", g.get("player.mana") - 15);
-				set(g, "player.regen", -60);
-			}
-			g.set(
-				"player.hp",
-				g.get("player.hp") - if armor { 10 } else { 25 },
-			);
-			g.set("goat.hit", 1);
-			g.set("player.invuln", 48);
-		} else if d > 0.85 {
-			set_goat(g, a + u * 0.1, b + v * 0.1);
-		}
-	} else if t > 145 {
-		set_goat(g, a + (GOAT[0] - a) * 0.08, b + (GOAT[2] - b) * 0.08);
-	}
-	set(g, "goat.charge", if t >= 216 { 0 } else { t + 1 });
 }
 
 fn opening(g: &mut Game<'_>, ticks: i32) {
@@ -452,6 +551,11 @@ fn arrive(g: &mut Game<'_>) {
 		"stream.splash",
 		"hud.movement",
 		"mountain.aim",
+		"mountain.plane",
+		"mountain.deck",
+		"mountain.previous",
+		"mountain.manual",
+		"mountain.near",
 		"mountain.tick",
 		"mountain.moving",
 		"mountain.preview",
@@ -462,7 +566,8 @@ fn arrive(g: &mut Game<'_>) {
 		"mountain.intro",
 		"terra.cooldown",
 		"goat.hit",
-		"goat.charge",
+		"goat.dx",
+		"goat.dz",
 		"goat.aim",
 	] {
 		set(g, k, 0);
@@ -485,7 +590,7 @@ fn arrive(g: &mut Game<'_>) {
 		set(g, "player.mana", 100);
 		set(g, "goat.hp", 50);
 		set(g, "goat.dead", 0);
-		set_goat(g, GOAT[0], GOAT[2]);
+		set_goat(g, GOAT[0], GOAT[2], 0.);
 		if !first {
 			let bag = g.get("mountain.bag");
 			set(g, STOCK[0], bag & 3);
@@ -493,6 +598,7 @@ fn arrive(g: &mut Game<'_>) {
 			set(g, "mountain.taken", bag >> 4);
 		}
 	}
+	encounter_ai::reset(g, &encounter_ai::GOAT, !solved);
 	set(g, "terra_unlocked", solved as i32);
 	set(g, "mountain.attack", solved as i32);
 	for group in 0..3 {
@@ -575,6 +681,7 @@ fn interact(g: &mut Game<'_>, m: &motor::Motion) {
 		match prompt {
 			4 => {
 				g.set("terra_unlocked", 1);
+				g.set("mountain.wheel_hint", 300);
 				g.visible("mountain-terra", false);
 				set(g, "mountain.attack", 1);
 			}
@@ -589,10 +696,8 @@ fn interact(g: &mut Game<'_>, m: &motor::Motion) {
 		}
 		set(g, "hud.interact", 0);
 	}
-	if !hands::reading(g) && g.get("terra_unlocked") == 1 {
-		if g.pressed("skip_intro") {
-			set(g, "mountain.attack", 1 - g.get("mountain.attack"));
-		}
+	hands::equip(g);
+	if !hands::reading(g) && g.get("terra_unlocked") == 1 && g.get("mountain.attack") == 1 {
 		if g.pressed("terra_up") {
 			set(g, "mountain.direction", 1);
 		}
@@ -651,7 +756,7 @@ pub fn step(g: &mut Game<'_>) -> Result<(), String> {
 		set(g, "mountain.safe_z", (z * 1000.) as i32);
 		set(g, "mountain.safe_y", (floor * 1000.) as i32);
 	}
-	for k in ["player.invuln", "terra.cooldown"] {
+	for k in ["player.invuln", "terra.cooldown", "mountain.wheel_hint"] {
 		if g.get(k) > 0 {
 			g.set(k, g.get(k) - 1);
 		}

@@ -199,6 +199,59 @@ def geometry(o):
         cache[key]=[(tri.material_index,[verts[i]for i in tri.vertices])for tri in data.loop_triangles]
     return cache[key]
 
+# Test the actual decimated Blender geometry against the travel lanes on both routes.
+from mathutils.bvhtree import BVHTree
+def corridor():
+    verts=[]
+    faces=[]
+    for x,z,w,d,y,a,s in floors:
+        h=len(verts)
+        for t in (.16,2.12):
+            for u,v in ((-1,-1),(1,-1),(1,1),(-1,1)):
+                p,q=u*min(w,1.38),v*d
+                verts.append((x+p*cos(a)+q*sin(a),-z+p*sin(a)-q*cos(a),y+t+s*q))
+        for face in ((0,1,2,3),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)):
+            faces.append([h+i for i in face])
+    return BVHTree.FromPolygons(verts,faces)
+walk=corridor()
+def overlaps(o,m):
+    tris=geometry(o)
+    mesh=BVHTree.FromPolygons([m@v for _,tri in tris for v in tri],[(i,i+1,i+2)for i in range(0,len(tris)*3,3)],all_triangles=True)
+    return bool(walk.overlap(mesh))
+
+# Keep each brass cap and crystal with its lamp. Preserve the summit framing.
+lamps=[game(o.matrix_world.translation) for o in bpy.data.objects
+       if o.name.startswith('post') and o.matrix_world.translation.y<26]
+
+def clear_lane(o,m,group):
+    x,y,z=game(m.translation)
+    name=o.name.split('.')[0]
+    if name=='barrel':
+        return False
+    if name in ('post','Block','gem') and any(hypot(x-a,z-b)<.04 for a,_,b in lamps):
+        return False
+    if group=='09' and name=='Banner':
+        z=game(m@o.data.vertices[0].co)[2]
+    if group=='09' and name in ('4','Banner') and min(abs(z-row) for row in (-11,25.3,11.4))<.3:
+        return False
+    # First gantry crosses the switchback. The remaining seven frame the mine.
+    if group=='06' and (o.name in ('beam','beam.001','beam.002','beam.003','beam.004','4.144','8.012','gem.024')
+                        or name=='4' and '4.152'<=o.name<='4.274'):
+        return False
+    # The two quarry crane platforms cut through the approaches.
+    if group=='07' and ('Block.307'<=o.name<='Block.320' or '4.345'<=o.name<='4.352'):
+        return False
+    if name in ('tree','slab','cliff','vertical') and overlaps(o,m):
+        if name in ('tree','slab') or group=='06' or o.name=='cliff.069':
+            return False
+        # Keep the rocky edge under the ribbon, with no wall breaking its surface.
+        for _ in range(12):
+            m.translation.z-=.25
+            if not overlaps(o,m):
+                return True
+        return False
+    return True
+
 chunks=defaultdict(list)
 centers={}
 heart=(5.6,5.77,40.73)
@@ -225,6 +278,8 @@ for coll in bpy.data.collections:
             region,center='Goat',goat
         elif group=='09' and o.name.startswith('Banner'):
             region,center='Relief',(0.,0.,0.)
+        if region.startswith(('Ridge','Relief')) and not clear_lane(o,m,group):
+            continue
         centers[region]=center
         materials=[]
         for slot in o.material_slots:
@@ -252,6 +307,7 @@ for name,faces in chunks.items():
         ce=obj('mountain-column-'+str(i),model,centers[name],interactive=True)
         box(ce,[w-.04,1,d-.04],[0,-1,0])
         box(obj('mountain-target-'+str(i),None,[a,h,b],interactive=True),[1.45,.11,2],layer=32768)
+        box(obj('mountain-top-'+str(i),None,[0,0,0],parent=ce['key'],interactive=True),[w-.18,.065,d-.13],layer=32768)
         glow=[]
         for s in [-1,1]:
             glow+=block(teal,0,.09,s*(d-.08),w-.06,.07,.06)

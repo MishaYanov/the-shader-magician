@@ -64,7 +64,7 @@ def main(engine, project, scratch, *selected):
             if name in ("page", "previous"):
                 assert values.get("fps.page", 0) == int(name == "page")
                 x, _, z = report["camera_runtime"]["pose"]["position"]
-                assert abs(x - .57) < .02 and abs(z - 106.93) < .02, "Page turn moved player"
+                assert abs(x - .57) < .02 and abs(z - 68.93) < .02, "Page turn moved player"
             assert values["player.mana"] == 100, "Free interactions consumed mana"
 
 
