@@ -128,6 +128,57 @@ impl Journey {
     }
 }
 
+// The script store has 128 slots. Even setting a key to zero occupies one.
+// On entry keep the journey and committed animal outcomes, never the old
+// scene's AI, movement, presentation or targeting scratch state.
+fn entrance(scene: &SceneId, progress: &Progress) -> Result<Checkpoint, String> {
+    let mut values = progress.values().clone();
+    values.retain(|key, _| {
+        matches!(
+            key.as_str(),
+            "journey.seed"
+                | "journey.arrived"
+                | "tutorial.read"
+                | "time_restored"
+                | "player.hp"
+                | "player.mana"
+                | "inventory.health"
+                | "inventory.mana"
+                | "chroma_unlocked"
+                | "textura_unlocked"
+                | "terra_unlocked"
+                | "chroma.swatches"
+                | "valley_solved"
+                | "valley.layout"
+                | "valley.bag"
+                | "valley.taken"
+                | "forest.visited"
+                | "forest.solved"
+                | "forest.bag"
+                | "forest.taken"
+                | "forest.whistle"
+                | "forest.original"
+                | "forest.tracings"
+                | "mountain.visited"
+                | "mountain.solved"
+                | "mountain.bag"
+                | "mountain.taken"
+                | "mountain.ear"
+                | "deer.dead"
+                | "deer.x"
+                | "deer.z"
+                | "horse.dead"
+                | "horse.fell_x"
+                | "horse.fell"
+                | "goat.dead"
+                | "goat.x"
+                | "goat.z"
+        )
+    });
+    let entry = serde_json::json!({"version":1, "scene":scene.as_str(), "values":values});
+    Checkpoint::decode(&serde_json::to_vec(&entry).map_err(|e| e.to_string())?, 1)
+}
+
 impl GameApp {
     pub(super) fn init_journey(&mut self) -> Result<(), String> {
         if !self.standalone_runtime
@@ -316,7 +367,11 @@ impl GameApp {
                     .pending_play_scene()
                     .cloned()
                     .ok_or("No pending travel")?;
-                self.install_play_scene(scene, false)
+                let progress = self
+                    .editor
+                    .play_progress::<Progress>()
+                    .ok_or("Missing journey state")?;
+                self.adopt_checkpoint(entrance(&scene, progress)?)
             }
             Action::Start => {
                 let scene = self
@@ -349,12 +404,13 @@ impl GameApp {
                     .as_deref()
                     .ok_or("No saved journey")?;
                 self.flow.inspect(save)?;
-                let entrance = if action == Action::Load {
+                let destination = if action == Action::Load {
                     self.flow.continue_from(save)?
                 } else {
                     save.clone()
                 };
-                self.adopt_checkpoint(entrance)
+                let scene = destination.scene().clone();
+                self.adopt_checkpoint(entrance(&scene, &destination.into_progress())?)
             }
             _ => Err("Unexpected journey transition".into()),
         }
@@ -565,6 +621,26 @@ impl GameApp {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn full_campaign_save_leaves_room_for_terra_on_entry() {
+        let mut values = serde_json::json!({
+            "mountain.visited":1, "forest.solved":1, "forest.whistle":1,
+            "valley_solved":1, "deer.dead":1, "deer.x":-123, "inventory.mana":2,
+            "mountain.bag":9, "journey.seed":21, "chroma.swatches":7
+        });
+        let kept = values.clone();
+        for i in 0..118 {
+            values[format!("horse.ai.old{i}")] = serde_json::json!(0);
+        }
+        let raw = serde_json::json!({"version":1,"scene":"ridge","values":values});
+        let save = Checkpoint::decode(raw.to_string().as_bytes(), 1).unwrap();
+        let scene = save.scene().clone();
+        let clean = entrance(&scene, &save.into_progress())
+            .unwrap()
+            .into_progress();
+        assert_eq!(serde_json::json!(clean.values()), kept);
+    }
 
     #[test]
     fn radial_shortcuts_consume_escape_but_pass_q_to_the_journal() {
