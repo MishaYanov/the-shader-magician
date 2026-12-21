@@ -16,6 +16,31 @@ pub(super) fn is_linked_package_entry(metadata: &std::fs::Metadata) -> bool {
     metadata.file_type().is_symlink()
 }
 
+// Each runtime tick shares one progress transaction across all its steps.
+// Give a busy combat or crossing step its own budget, sampling controls once.
+fn frame_slices(elapsed: f32, hz: u32, limit: u32) -> (f32, impl Iterator<Item = f64>) {
+    let step = 1.0 / f64::from(hz.max(1));
+    let first = elapsed.min(step as f32);
+    let mut remaining = f64::from(elapsed) - f64::from(first);
+    let rest = (1..limit).map_while(move |_| {
+        let slice = remaining.min(step);
+        remaining -= slice;
+        (slice > 0.0).then_some(slice)
+    });
+    (first, rest)
+}
+
+#[test]
+fn catch_up_preserves_fractional_time_and_respects_project_limit() {
+    for dt in [0., 0.008, 0.025, 0.05, 0.1, 0.25] {
+        let (first, rest) = frame_slices(dt, 60, 8);
+        let slices: Vec<_> = std::iter::once(f64::from(first)).chain(rest).collect();
+        assert!(slices.len() <= 8);
+        assert!(slices.iter().all(|&s| s <= f64::from(1.0_f32 / 60.0)));
+        assert!((slices.iter().sum::<f64>() - f64::from(dt).min(8. / 60.)).abs() < 1e-8);
+    }
+}
+
 impl GameApp {
     pub(super) fn update_player(&mut self, delta_seconds: f32) {
         if self.flow.modal() {
@@ -137,11 +162,15 @@ impl GameApp {
         let physical = self.physical_gamepad();
         let was_paused = self.editor.simulation_paused();
         let input = &self.input;
+        let (hz, limit) = self.project.as_ref().map_or((60, 1), |project| {
+            (project.fixed_hz, project.max_catchup_steps)
+        });
+        let (first, mut catch_up) = frame_slices(delta_seconds, hz, limit);
         let mut outcome = self.editor.update_play_with_draw(
             &mut self.scene,
             input,
             (pad, physical),
-            delta_seconds,
+            first,
             self.renderer.as_ref(),
         )?;
         let paused = self.editor.simulation_paused();
@@ -198,12 +227,17 @@ impl GameApp {
                 return result;
             }
             self.settle_play_resources(&outcome)?;
-            if outcome.pending_steps == 0 {
+            outcome = if outcome.pending_steps > 0 {
+                self.editor
+                    .drain_play_with_draw(&mut self.scene, self.renderer.as_ref())?
+            } else if !self.editor.simulation_paused()
+                && let Some(dt) = catch_up.next()
+            {
+                self.editor
+                    .tick_playtest_with_draw(&mut self.scene, dt, self.renderer.as_ref())?
+            } else {
                 break;
-            }
-            outcome = self
-                .editor
-                .drain_play_with_draw(&mut self.scene, self.renderer.as_ref())?;
+            };
         }
         Ok(())
     }
