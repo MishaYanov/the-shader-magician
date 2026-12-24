@@ -16,6 +16,11 @@ struct Config {
     new_game: SceneId,
     valley: Option<SceneId>,
     mountains: Option<SceneId>,
+    chapel: Option<SceneId>,
+    caverns: Option<SceneId>,
+    lake: Option<SceneId>,
+    city: Option<SceneId>,
+    heart: Option<SceneId>,
     forest: Option<SceneId>,
     levels: BTreeMap<String, String>,
     #[serde(default)]
@@ -44,6 +49,7 @@ pub(crate) struct Journey {
     loading: Option<(Action, String, Instant)>,
     saved: Option<String>,
     restored: bool,
+    pub(crate) flower: Option<[f32;3]>,
     error: Option<&'static str>,
     closing_book: bool,
     atlas_cursor: bool,
@@ -91,7 +97,18 @@ impl Journey {
     fn continue_from(&self, save: &Checkpoint) -> Result<Checkpoint, String> {
         let cfg = self.config.as_ref().ok_or("No journey")?;
         let progress = save.clone().into_progress();
+        if progress.values().get("journey.complete")==Some(&1) {
+            if progress.values().get("postgame.arrived")!=Some(&1) {
+                return entrance(cfg.valley.as_ref().unwrap_or(&cfg.new_game), &progress);
+            }
+            return Ok(save.clone());
+        }
         for (scene, visited) in [
+            (&cfg.heart, "heart.visited"),
+            (&cfg.city, "city.visited"),
+            (&cfg.lake, "lake.visited"),
+            (&cfg.caverns, "caverns.visited"),
+            (&cfg.chapel, "chapel.visited"),
             (&cfg.mountains, "mountain.visited"),
             (&cfg.forest, "forest.visited"),
         ] {
@@ -120,6 +137,8 @@ impl Journey {
             .get(self.continue_from(save)?.scene().as_str())
             .ok_or("Not a journey destination")?;
         self.saved = Some(label.clone());
+        let progress=save.clone().into_progress();
+        self.flower=progress.values().get("flower.rgb").map(|rgb|[16,8,0].map(|shift|((rgb>>shift)&255) as f32/255.));
         self.restored = cfg
             .restoration_key
             .as_ref()
@@ -140,6 +159,13 @@ fn entrance(scene: &SceneId, progress: &Progress) -> Result<Checkpoint, String> 
                 | "journey.arrived"
                 | "tutorial.read"
                 | "time_restored"
+                | "heart.visited"
+                | "journey.ticks"
+                | "journey.complete"
+                | "aeternum_unlocked"
+                | "ending.mask"
+                | "flower.rgb"
+                | "postgame.arrived"
                 | "player.hp"
                 | "player.mana"
                 | "inventory.health"
@@ -164,6 +190,27 @@ fn entrance(scene: &SceneId, progress: &Progress) -> Result<Checkpoint, String> 
                 | "mountain.bag"
                 | "mountain.taken"
                 | "mountain.ear"
+                | "chapel.visited"
+                | "chapel.solved"
+                | "chapel.chisel"
+                | "caverns.visited"
+                | "caverns.solved"
+                | "caverns.hourglass"
+                | "caverns.deaths"
+                | "velora.unlocked"
+                | "city.visited"
+                | "city.solved"
+                | "city.book"
+                | "city.taken"
+                | "ignis_unlocked"
+                | "lake.visited"
+                | "lake.solved"
+                | "lake.taken"
+                | "lake.float"
+                | "specula_unlocked"
+                | "specula.equipped"
+                | "lumina_unlocked"
+                | "lumina.equipped"
                 | "deer.dead"
                 | "deer.x"
                 | "deer.z"
@@ -201,7 +248,7 @@ impl GameApp {
         if !cfg.levels.contains_key(cfg.new_game.as_str()) || cfg.title.trim().is_empty() {
             return Err("Missing journey title or starting destination".into());
         }
-        for id in [&cfg.valley, &cfg.forest, &cfg.mountains]
+        for id in [&cfg.valley, &cfg.forest, &cfg.mountains, &cfg.chapel, &cfg.caverns, &cfg.lake, &cfg.city, &cfg.heart]
             .into_iter()
             .flatten()
         {
@@ -248,6 +295,9 @@ impl GameApp {
     }
 
     fn title_scene(&self) -> Result<SceneId, String> {
+        if self.flow.flower.is_some() && let Some(id)=self.flow.config.as_ref().and_then(|c|c.heart.clone()){
+            return Ok(id);
+        }
         if self.flow.restored
             && let Some(id) = self
                 .flow
@@ -263,6 +313,10 @@ impl GameApp {
             .ok_or("No project")?
             .startup_scene_id
             .clone())
+    }
+
+    pub(super) fn ending_finished(&self)->bool {
+        !self.flow.modal() && self.editor.play_progress::<Progress>().is_some_and(|p|p.values().get("heart.phase")==Some(&9))
     }
 
     pub(super) fn journey_action(&mut self, action: Action) {
@@ -287,7 +341,7 @@ impl GameApp {
                     .cloned()
                     .unwrap_or_else(|| cfg.title.clone()),
             ),
-            Action::Return if self.flow.paused => Some(cfg.title.clone()),
+            Action::Return if self.flow.paused || self.ending_finished() => Some(cfg.title.clone()),
             Action::Pause
                 if !self.flow.modal()
                     && self.scene_transition.is_none()
@@ -520,6 +574,7 @@ impl GameApp {
             return None;
         }
         let p = self.editor.play_progress::<Progress>()?;
+        if p.values().get("heart.active")==Some(&1) {return None;}
         crate::journey_hud::spells::Wheel::read(|k| p.values().get(k).copied().unwrap_or(0))
     }
 
@@ -536,7 +591,10 @@ impl GameApp {
             return true;
         }
         // These bindings are virtual one-tick commands, never physical shortcuts.
-        if matches!(key, PhysicalKey::Code(KeyCode::KeyX | KeyCode::KeyZ)) {
+        if matches!(
+            key,
+            PhysicalKey::Code(KeyCode::KeyX | KeyCode::KeyZ | KeyCode::KeyB | KeyCode::KeyV | KeyCode::KeyI | KeyCode::KeyN)
+        ) {
             return true;
         }
         if let Some(wheel) = self.flow.spells {
@@ -575,6 +633,9 @@ impl GameApp {
             if let Some(pending) = self.flow.wheel.take() {
                 self.input.release(pending);
             }
+            if self.city_view() {
+                self.release_city_pointer();
+            }
             self.input.suppress_held();
             self.editor.clear_play_input();
             self.flow.spells = Some(wheel);
@@ -594,6 +655,7 @@ impl GameApp {
                 return false;
             };
             let s = &self.journey_ui.settings;
+            if k == Key::C && self.editor.play_progress::<Progress>().is_some_and(|p|p.values().get("heart.active")==Some(&1)) { return false; }
             if !((k == Key::ShiftLeft && s.sprint_toggle) || (k == Key::C && s.crouch_toggle)) {
                 return false;
             }
@@ -637,6 +699,24 @@ mod tests {
     }
 
     #[test]
+    fn interrupted_reunion_keeps_losses_and_never_rewinds_the_run(){
+        let flow=Journey{config:Some(serde_json::from_str(r#"{"title":"A","new_game":"home","valley":"home","heart":"spire","levels":{"home":"Valley","spire":"Heart"}}"#).unwrap()),..Default::default()};
+        for mask in 0..8 {
+            let state=serde_json::json!({"version":1,"scene":"spire","values":{"heart.visited":1,"heart.phase":4,"heart.done":3,"time_restored":1,"ending.mask":mask,"aeternum_unlocked":1,"journey.ticks":8800,"horse.dead":(mask>>1)&1}});
+            let save=Checkpoint::decode(&serde_json::to_vec(&state).unwrap(),1).unwrap();
+            let resumed=flow.continue_from(&save).unwrap();
+            let entry=entrance(resumed.scene(),&resumed.clone().into_progress()).unwrap().into_progress();
+            assert_eq!(resumed.scene().as_str(),"spire");
+            assert_eq!(entry.values()["ending.mask"],mask);
+            assert_eq!(entry.values()["horse.dead"],(mask>>1)&1);
+            assert_eq!(entry.values()["time_restored"],1);
+            assert_eq!(entry.values()["journey.ticks"],8800);
+            assert!(!entry.values().contains_key("heart.phase"));
+            assert!(!entry.values().contains_key("heart.done"));
+        }
+    }
+
+    #[test]
     fn radial_shortcuts_consume_escape_but_pass_q_to_the_journal() {
         let mut app = GameApp::default();
         let wheel = crate::journey_hud::spells::Wheel::read(|key| {
@@ -655,6 +735,73 @@ mod tests {
         }
     }
 
+    #[test]
+    fn continue_keeps_lumina_and_revived_deer_after_valley_detour() {
+        let flow = Journey {
+            config: Some(serde_json::from_str(r#"{"title":"A","new_game":"valley","mountains":"ridge","chapel":"hill","levels":{"valley":"Valley","ridge":"Mountains","hill":"Chapel"}}"#).unwrap()),
+            ..Default::default()
+        };
+        let save=Checkpoint::decode(br#"{"version":1,"scene":"valley","values":{"mountain.visited":1,"chapel.visited":1,"chapel.solved":1,"lumina_unlocked":1,"lumina.equipped":1,"deer.dead":0,"lumina.channel":42}}"#,1).unwrap();
+        let next = flow.continue_from(&save).unwrap();
+        assert_eq!(next.scene().as_str(), "hill");
+        let restored = entrance(next.scene(), &next.clone().into_progress())
+            .unwrap()
+            .into_progress();
+        assert_eq!(restored.values()["deer.dead"], 0);
+        assert_eq!(restored.values()["lumina.equipped"], 1);
+        assert!(!restored.values().contains_key("lumina.channel"));
+    }
+    #[test]
+    fn city_continue_after_lake_revisit_preserves_unlocks_not_hazards() {
+        let flow = Journey {
+            config: Some(serde_json::from_str(r#"{"title":"A","new_game":"shore","city":"market","lake":"shore","levels":{"shore":"Lake","market":"City"}}"#).unwrap()),
+            ..Default::default()
+        };
+        let save = Checkpoint::decode(br#"{"version":1,"scene":"shore","values":{"lake.visited":1,"city.visited":1,"city.solved":1,"city.book":1,"city.taken":3,"ignis_unlocked":1,"city.active":1,"city.bull":2,"ignis.equipped":1}}"#, 1).unwrap();
+        let next = flow.continue_from(&save).unwrap();
+        assert_eq!(next.scene().as_str(), "market");
+        let entry = entrance(next.scene(), &next.clone().into_progress()).unwrap().into_progress();
+        for key in ["city.visited", "city.solved", "city.book", "ignis_unlocked"] {
+            assert_eq!(entry.values()[key], 1);
+        }
+        assert_eq!(entry.values()["city.taken"], 3);
+        for key in ["city.active", "city.bull", "ignis.equipped"] {
+            assert!(!entry.values().contains_key(key));
+        }
+    }
+    #[test]
+    fn lake_detour_retains_page_and_loot_but_resets_bells() {
+        let flow = Journey {
+            config: Some(serde_json::from_str(r#"{"title":"A","new_game":"geode","caverns":"geode","lake":"shore","levels":{"shore":"Lake","geode":"Caverns"}}"#).unwrap()),
+            ..Default::default()
+        };
+        let save = Checkpoint::decode(br#"{"version":1,"scene":"geode","values":{"caverns.visited":1,"lake.visited":1,"lake.float":1,"lake.taken":5,"specula_unlocked":1,"lake.bells":2,"lake.mirror":1}}"#, 1).unwrap();
+        let next = flow.continue_from(&save).unwrap();
+        assert_eq!(next.scene().as_str(), "shore");
+        let entry = entrance(next.scene(), &next.clone().into_progress()).unwrap().into_progress();
+        for key in ["lake.visited", "lake.float", "specula_unlocked"] {
+            assert_eq!(entry.values()[key], 1);
+        }
+        assert_eq!(entry.values()["lake.taken"], 5);
+        assert!(!entry.values().contains_key("lake.bells"));
+        assert!(!entry.values().contains_key("lake.mirror"));
+    }
+    #[test]
+    fn continue_from_detour_preserves_velora_and_drops_chase() {
+        let flow = Journey {
+            config: Some(serde_json::from_str(r#"{"title":"A","new_game":"hill","chapel":"hill","caverns":"geode","levels":{"hill":"Chapel","geode":"Caverns"}}"#).unwrap()),
+            ..Default::default()
+        };
+        let save = Checkpoint::decode(br#"{"version":1,"scene":"hill","values":{"chapel.visited":1,"caverns.visited":1,"caverns.solved":1,"velora.unlocked":1,"caverns.hourglass":1,"caverns.chase":3,"deer.dead":0}}"#, 1).unwrap();
+        let next = flow.continue_from(&save).unwrap();
+        assert_eq!(next.scene().as_str(), "geode");
+        let progress = entrance(next.scene(), &next.clone().into_progress()).unwrap().into_progress();
+        for key in ["caverns.solved", "velora.unlocked", "caverns.hourglass"] {
+            assert_eq!(progress.values()[key], 1);
+        }
+        assert_eq!(progress.values()["deer.dead"], 0);
+        assert!(!progress.values().contains_key("caverns.chase"));
+    }
     #[test]
     fn continue_prefers_included_mountain_entrance() {
         let flow = Journey {
@@ -725,3 +872,7 @@ mod tests {
         assert!(!flow.restored);
     }
 }
+
+#[cfg(test)]
+#[path = "campaign_walk.rs"]
+mod campaign_walk;

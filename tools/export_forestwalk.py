@@ -7,6 +7,7 @@ import subprocess
 import uuid
 import tempfile
 
+from null_animals import package as null_animals
 from chapter_selection import BuildPlan, CHAPTERS
 
 
@@ -61,6 +62,7 @@ def main():
             subprocess.run([args.compiler.resolve(strict=True), "--stage", manifest, stage], check=True)
             staged = stage / package.name
             plan.verify(staged)
+            null_animals.stage(plan, staged)
             shutil.copyfile(source / "assets/journey.json", staged / "assets/journey.json")
             shutil.copyfile(host, staged / "game.exe")
             if not args.release:

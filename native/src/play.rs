@@ -48,6 +48,7 @@ impl GameApp {
             return;
         }
         self.sync_atlas_cursor();
+        self.sync_city_pointer();
         self.close_pending_journal();
         if self.flow.hud() && self.input.is_held(Key::F13) != self.journey_ui.settings.reduce_motion
         {
@@ -87,6 +88,7 @@ impl GameApp {
         {
             self.expedition_checkpoint();
             self.save_project_checkpoint();
+            if self.ending_finished(){self.journey_action(flow::Action::Return);}
             return;
         }
         if !self.flow.enabled()
@@ -155,7 +157,7 @@ impl GameApp {
             }
             return result;
         }
-        if !self.recording_gameplay() && self.input.just_pressed(Key::Enter) {
+        if !self.recording_gameplay() && !self.city_view() && self.input.just_pressed(Key::Enter) {
             self.editor.skip_play_sequence();
         }
         let pad = self.logical_gamepad();
@@ -287,9 +289,27 @@ impl GameApp {
                 .get("audio.contact")
                 .copied()
                 .unwrap_or_default();
-            let onsets = self
-                .movement_audio
-                .consume(&owner, &document, contact, outcome.tick);
+            let value = |key: &str| progress.values().get(key).copied().unwrap_or(0);
+            let lake = (value("lake.active") == 1).then(|| crate::movement_audio::LakeAudio {
+                page: value("specula_unlocked") == 1,
+                bells: value("lake.bells"),
+                chime: value("lake.chime") == 1,
+                bolt: value("lake.bolt"),
+            });
+            let onsets = self.movement_audio.consume(
+                &owner,
+                &document,
+                contact,
+                progress
+                    .values()
+                    .get("chapel.active")
+                    .filter(|&&active| active == 1)
+                    .map(|_| progress.values().get("chapel.rays").copied().unwrap_or(0)),
+                lake,
+                crate::movement_audio::CityAudio::read(value),
+                crate::movement_audio::Hooves::read(value),
+                outcome.tick,
+            );
             self.scene_audio.queue_onsets(owner, onsets);
         }
         self.scene_audio.settle_sequences(&outcome.sequence_events);

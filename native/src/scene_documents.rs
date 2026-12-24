@@ -104,6 +104,7 @@ impl GameApp {
         }
         self.editor = editor;
         self.feedback_audio = audio;
+        self.null_skins = Default::default();
         self.asset_manager = Some(loaded.assets);
         self.camera = loaded.camera;
         self.project = Some(project);

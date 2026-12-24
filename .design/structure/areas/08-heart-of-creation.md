@@ -39,7 +39,11 @@ From the middle lane, the player can also shoot the first Echo, jump left at the
 
 [Early framing reference](08-heart-of-creation.png) · Use the two paths and the arch placement. The slide below supersedes the earlier pose and input caption.
 
-At the mirror, switch to a [continuous 2.5D runner](../controls.md#dark-mirror-camera). Both magicians advance automatically along curved, concentric paths until they touch the Heart together. Keep both visible and show the next obstacle on each path before the player must act. The player continues to control Null.
+At the mirror, switch to a [continuous 2.5D runner](../controls.md#dark-mirror-camera). Two equal upright wheels turn in parallel on one axle. Null runs inside the near wheel and the original inside the far wheel. The Heart hangs between the hubs. Each slatted floor rolls under its runner. Use one turn angle for the drums and keep the camera upright.
+
+[Wheel overview](../../../authoring/heart-of-creation/Wheels.png) · [Profile view](../../../authoring/heart-of-creation/WheelRun.png)
+
+Open wide enough to read both wheels. Then frame their lower arcs in profile, with Null below. Cut away the near hub and obstructing spokes. Hide slats for gaps and mount low arches on the inward side. Only hazards advance with the wheel. A jump follows gravity, and a slide lowers the player under the arch. Continue wheel motion during jumps. On the final pass, draw the wheels toward the center and bring the Heart down between the runners' hands. Keep both visible and show the next obstacle on each path before the player must act. The player continues to control Null.
 
 1. **Match.** Have both magicians jump matching gaps and then slide beneath matching arches. The other magician seems to be a hostile reflection.
 2. **Diverge.** Give each runner a different obstacle. The original jumps a gap while the player presses C to slide Null beneath an arch. At the next pair of obstacles, the player presses Space to jump the gap on the lower path while the original slides beneath the upper arch. Keep the runners on their own paths and frame both moves together.
@@ -58,6 +62,38 @@ Try slowing the run to 0.25× for the handoff. The original raises a prism with 
 This slowdown gives the player time to react. The world's environmental motion remains frozen. Both runners keep moving throughout the casts, even at quarter speed.
 
 See the [mirror sequence](../third-person-views.md#the-mirror-sequence) for a proposed input and animation pass. Keep Null on the lower path through the reveal. Test a single contextual action for clearing the two obstacles and a final, simultaneous reach for the Heart.
+
+## Encounter score for review
+
+Use the existing [24-second ascent](#the-three-lane-ascent) and a **two-minute mirror run** on a clean attempt. These timings are tuning targets in real seconds, including the slowdowns. The puzzle is deciding **what to leave intact**. From the stairs onward the player sees the same outstretched hand three times. At the landing it seems threatening. At the bridge it rebuilds what Null took. At the Heart it waits for the player.
+
+### From the city to the glass
+
+Frame the mirror between two halves of the clock tower. The split dial still reads 11:59. A strip of gold inlay runs up each stair lane. Missing stone interrupts the inlay well before the lip. Echoes cast a moving shadow on intact gold. These different silhouettes let the player distinguish a mandatory leap from an optional shot. At the foot, leave the spare wheel on the left and keep the last Atlas warning visible even if the arrival shot was skipped. F starts the existing lane chart.
+
+On the landing, return free movement and the stored spell pair. Let the gold strips meet on the mirror. The original takes one extra step after the player stops. Crossing the seam swings the camera toward the side. Follow the familiar colored book all the way onto the lower track. Never cut across the two actors or swap control.
+
+### Two parallel wheels
+
+| Elapsed | What happens | What the player discovers |
+| --- | --- | --- |
+| 0–18 s | Chroma draws a single line across the glass. Both tracks share a gap at 6 s and an arch at 13 s. Leave the first few strides clear. | Space and C move the lower runner. The upper figure seems to copy each gesture. |
+| 18–38 s | Textura reveals a low lintel below and a gap above. The original jumps while Null slides. After several clear strides, reverse the shapes. A first glancing hit knocks the hat askew and repeats the pair. | The gray runner responds to the player even when the other magician does the opposite. |
+| 38–60 s | Terra builds a bridge for the original. Give its leading edge the familiar fracture. A click pulls the stones back into Null’s staff. The original patiently rebuilds, then uses Velora to cross. Without a click, let him cross immediately and spend the spare beats on the view ahead. | Erasing the other magician’s work gets them nowhere. The bridge is safe to experiment with. |
+| 60–80 s | Lumina lights a strand between the two staffs. Specula bends it around the Heart onto a dark clamp. Terra lifts a prism until it jams against that clamp. Keep the prism gold and unbroken. Only the clamp carries a fracture. | Follow the light to find what is stopping the other runner. |
+| 80–100 s | Give the first two handoffs separate quarter-speed windows. LMB removes the clamp. The prism seats with a stone click. Ignis launches across the gap. A fresh LMB erases the screen in front of the fireball. | Deleting the right thing lets the other magician finish a spell. The fireball passes through the prism and lights both paths. |
+| 100–120 s | Draw the two lit rims together along the axle. The original puts the staff away and extends a bare hand. As the two palms align, a fresh LMB matches the reach. Keep both legs running until contact. | The same gesture that erased stone now completes the missing half of the opening. |
+
+### Timing, failure and the reveal
+
+- Drive both characters from one angular position. A quarter-speed interval lasting 1.5 real seconds advances the tracks by 0.375 seconds of ordinary running. Match both strides to the surface speed of the equal wheels. Hold the whole prism, projectile and barrier in frame during the exchange.
+- Close the particle ring on each valid beat. Open the clamp window when the prism catches, the barrier window on projectile release and the reach window when the palms turn inward. Give each 1.5 real seconds. Require release between clicks. A held button cannot solve the next beat. Avoid any text naming Null.
+- An early click sheds a few black grains. A missed clamp leaves the prism low. A missed barrier splashes fire against stone. A missed reach sends the hands past each other. Loop a short curved section back to the missed beat, keeping previous successes for this run. The world clock stays frozen throughout. Only a fatal fall or restart sends the player back to the stairs.
+- On contact, save the [animal outcome and Aeternum](../finale.md#working-ending-check) before any skip can run. Color reaches the gray hand. Cut to the original framing of the ancient tree. The swallow completes its suspended wingbeat before the wind arrives. Both endings share this shot. The player chooses the flower color at the bench.
+
+### First playable test
+
+Reuse a straight stair module, a curved track, an arch and a gap. Reuse the character rig for both runners, the city clock and the earlier spell effects. Script the partner. No new opponent AI or boss health bar. Test one full no-shot approach, one missed handoff of each kind, and a late fall. Ask a first-time player which figure they controlled and when they realized it. If they only understood at the final color change, lengthen the split before adding any explanation.
 
 ## The first moving second
 

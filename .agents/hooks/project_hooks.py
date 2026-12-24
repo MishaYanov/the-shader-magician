@@ -34,7 +34,7 @@ def file_list(*args):
 # Referenced by the shared catalog, licensed for local use separately.
 PRIVATE_ASSET = re.compile(
     r"assets/models/forgotten-forest/(?:Bark|Bay|Earth|OldOak|Roots|Shortcut|Stump|Waypost|Memory1|Memory2|Memory3|Memory13|Memory31)\.glb|"
-    r"assets/(?:models/(?:creatures|forestwalk|hollow-mountains|stillwind|tutorial|valley)/[\w.-]+\.glb|audio/magician/[\w.-]+\.wav)",
+    r"assets/(?:models/(?:caverns|chapel|city|encounters|gardens|heart|lake|null_animals|creatures|forestwalk|hollow-mountains|stillwind|tutorial|valley)/[\w.-]+\.glb|audio/magician/[\w.-]+\.wav)",
     re.IGNORECASE,
 )
 

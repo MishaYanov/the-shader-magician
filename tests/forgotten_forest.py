@@ -57,6 +57,9 @@ def reconstruct(mode):
 
 
 def play(engine,pkg,tmp,mode):
+    whole = mode == "pilgrimage"
+    if whole:
+        mode = "campaign"
     launch=valley_project(pkg/'project.json',tmp)
     cfg=json.loads((pkg/'assets/journey.json').read_bytes())
     if mode not in ('gate','journey','campaign','locked'):
@@ -132,6 +135,16 @@ def play(engine,pkg,tmp,mode):
             atlas=hold(2,"KeyQ")+hold(50)+hold(2,"KeyA")+hold(55)+hold(2,"Enter")+hold(90)
             if mode in ('return','roundtrip','journey'):actions+=atlas
             if mode in ('roundtrip','journey'):actions+=atlas
+    if whole:
+        import mountain_route, chapel_route
+        actions += mountain_route.route("buttons") + chapel_route.route("solve")
+        if json.loads((pkg/"assets/journey.json").read_bytes()).get("caverns"):
+            import cavern_route
+            actions += hold(50, "KeyW") + hold(40) + cavern_route.route("solve") + hold(100)
+        # Use the native game's entrance filter on travel. A raw editor replay
+        # retains all transient counters from every prior level.
+        Path(os.environ["MAGICIAN_TRACE"]).write_text(json.dumps(actions))
+        return
     replay=Path(tmp)/'route.json'
     replay.write_text(json.dumps(dict(schema_version=5,actions=[dict(type='command',command=dict(type='start_play'))]+actions)))
     proc=subprocess.run([engine,*launch,'--replay',replay,'--budget-ms','180000'],capture_output=True,timeout=210,env=dict(os.environ,TEMP=tmp,TMP=tmp))

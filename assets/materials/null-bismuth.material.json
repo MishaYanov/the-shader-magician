@@ -1,0 +1,191 @@
+{
+  "schema_version": 1,
+  "parameters": {
+    "depth": {
+      "type": "color",
+      "value": [
+        0.009,
+        0.001,
+        0.026,
+        1
+      ]
+    },
+    "rim": {
+      "type": "color",
+      "value": [
+        0.34,
+        0.05,
+        0.66,
+        1
+      ]
+    },
+    "lilac": {
+      "type": "color",
+      "value": [
+        0.61,
+        0.23,
+        1.0,
+        1
+      ]
+    },
+    "speed": {
+      "type": "float",
+      "value": -2.25
+    }
+  },
+  "shader_graph": {
+    "version": 2,
+    "nodes": [
+      {
+        "id": "phase",
+        "op": "u",
+        "position": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "id": "spacing",
+        "op": "float",
+        "position": {
+          "x": 0,
+          "y": 170
+        },
+        "value": 12.0
+      },
+      {
+        "id": "age",
+        "op": "time",
+        "position": {
+          "x": 0,
+          "y": 340
+        }
+      },
+      {
+        "id": "speed",
+        "op": "parameter",
+        "position": {
+          "x": 0,
+          "y": 510
+        },
+        "name": "speed"
+      },
+      {
+        "id": "growth",
+        "op": "multiply",
+        "position": {
+          "x": 240,
+          "y": 0
+        },
+        "a": "phase",
+        "b": "spacing"
+      },
+      {
+        "id": "drift",
+        "op": "multiply",
+        "position": {
+          "x": 240,
+          "y": 340
+        },
+        "a": "age",
+        "b": "speed"
+      },
+      {
+        "id": "sweep",
+        "op": "add",
+        "position": {
+          "x": 480,
+          "y": 170
+        },
+        "a": "growth",
+        "b": "drift"
+      },
+      {
+        "id": "light",
+        "op": "sine",
+        "position": {
+          "x": 720,
+          "y": 170
+        },
+        "input": "sweep"
+      },
+      {
+        "id": "shine",
+        "op": "clamp",
+        "position": {
+          "x": 960,
+          "y": 170
+        },
+        "input": "light"
+      },
+      {
+        "id": "edge",
+        "op": "v",
+        "position": {
+          "x": 960,
+          "y": 340
+        }
+      },
+      {
+        "id": "glint",
+        "op": "multiply",
+        "position": {
+          "x": 1200,
+          "y": 170
+        },
+        "a": "edge",
+        "b": "shine"
+      },
+      {
+        "id": "depth",
+        "op": "parameter",
+        "position": {
+          "x": 960,
+          "y": 680
+        },
+        "name": "depth"
+      },
+      {
+        "id": "rim",
+        "op": "parameter",
+        "position": {
+          "x": 960,
+          "y": 510
+        },
+        "name": "rim"
+      },
+      {
+        "id": "surface",
+        "op": "mix",
+        "position": {
+          "x": 1200,
+          "y": 510
+        },
+        "a": "depth",
+        "b": "rim",
+        "weight": "edge"
+      },
+      {
+        "id": "lilac",
+        "op": "parameter",
+        "position": {
+          "x": 1200,
+          "y": 0
+        },
+        "name": "lilac"
+      },
+      {
+        "id": "veins",
+        "op": "multiply",
+        "position": {
+          "x": 1440,
+          "y": 0
+        },
+        "a": "lilac",
+        "b": "glint"
+      }
+    ],
+    "base_color": "surface",
+    "emission": "veins"
+  }
+}

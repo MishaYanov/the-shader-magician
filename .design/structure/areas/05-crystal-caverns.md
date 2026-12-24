@@ -55,6 +55,6 @@ Cracks spread across a marked stretch of road before the tunneler breaks through
 
 ## Pace and return route
 
-Target a successful three-minute chase, roughly 45, 60 and 75 seconds across the sections. Allow the rest of the visit for safe practice, exploration and retries. Opening Q keeps the current crystal support until fresh movement input. The pursuit continues.
+Target about one minute from the giant waking until the player reaches safety below the final drop. The opening practice stretch is untimed. Six gold ridges break up the crystal runs with jumps. The second section adds three marked climber attacks. The third alternates five breach and climb warnings with less room to outrun the giant. Allow the rest of the visit for safe practice, exploration and retries. Opening Q keeps the current crystal support until fresh movement input. The pursuit continues.
 
 As translucency returns the giant settles into boulder stairs out of the lower shelf, the climber becomes a natural arch and the tunneler leaves an underground passage. Verify traversal in both directions without a chase.

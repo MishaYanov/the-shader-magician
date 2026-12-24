@@ -76,6 +76,7 @@ pub fn contact_surface(x: f32, z: f32) -> crate::movement_audio::Surface {
 }
 
 pub fn clear(g: &Game<'_>, from: [f32; 3], x: f32, z: f32, max: f32, walking: bool) -> bool {
+	if quarry_blocked(x,z,0.24) { return false; }
 	if (x - GATE[0]).abs() < 4. && z < GATE[2] + 0.7 && g.get("mountain.solved") == 0 {
 		return false;
 	}
@@ -98,6 +99,7 @@ pub fn clear(g: &Game<'_>, from: [f32; 3], x: f32, z: f32, max: f32, walking: bo
 	floor <= max + 0.17
 }
 fn reset(g: &mut Game<'_>, group: usize) {
+	set(g, "terra.settle", 0);
 	let (a, b) = SPANS[group];
 	for i in a..b {
 		let [x, z, _, _, h] = COLUMNS[i];
@@ -127,6 +129,7 @@ fn step_span(g: &mut Game<'_>) -> bool {
 	if count != 1 {
 		return false;
 	}
+	g.set("terra.settle", 24);
 	let group = SPANS.iter().position(|&(a, b)| i >= a && i < b).unwrap();
 	let (a, b) = SPANS[group];
 	let level = (a..b).all(|j| offset(g, j) == 0);
@@ -172,7 +175,8 @@ pub fn target(g: &mut Game<'_>) -> i32 {
 	if g.entered("mountain-goat", "combat-aim") {
 		set(g, "goat.aim", 1);
 	}
-	if g.get("goat.aim") == 1 && g.get("mountain.solved") == 0 && g.get("goat.dead") == 0 {
+	if g.get("goat.aim") == 1 && g.get("mountain.solved") == 0 && g.get("goat.dead") == 0
+		&& goat_sight(g.local_position("mountain-goat").unwrap(),g.local_position("walker").unwrap()) {
 		6
 	} else {
 		-1
@@ -337,7 +341,7 @@ fn drop_at(g: &Game<'_>, i: usize) -> [f32; 3] {
 fn resources(g: &mut Game<'_>, m: &motor::Motion) {
 	if g.get("stream.active") == 0 && g.get("player.mana") < 100 {
 		let t = g.get("player.regen") + 1;
-		if t >= 20 {
+		if t >= if g.get("chapel.visited") == 1 { 17 } else { 20 } {
 			g.set("player.mana", g.get("player.mana") + 1);
 			g.set("player.regen", 0);
 		} else {
@@ -369,7 +373,7 @@ fn resources(g: &mut Game<'_>, m: &motor::Motion) {
 	set(g, "inventory.near", near);
 }
 
-fn show_goat(g: &mut Game<'_>) {
+pub(crate) fn show_goat(g: &mut Game<'_>) {
 	let dead = g.get("goat.dead") == 1;
 	let solved = g.get("mountain.solved") == 1;
 	if dead || solved {
@@ -388,14 +392,38 @@ fn show_goat(g: &mut Game<'_>) {
 	}
 }
 
+// Plan-view bounds fitted to the exposed stones in Ridge01_7_9,
+// Ridge01_8_9 and Ridge09_7_9. The western walking route stays open.
+const QUARRY_STONES: [[f32; 3]; 5] = [
+	[-36.04, -3.34, 0.26],
+	[-35.40, -2.87, 0.31],
+	[-35.19, -2.06, 0.30],
+	[-36.32, -2.04, 0.47],
+	[-36.12, -1.21, 0.44],
+];
+
+fn quarry_blocked(x: f32, z: f32, radius: f32) -> bool {
+	QUARRY_STONES.iter().any(|&[a,b,r]| (x-a).hypot(z-b) < r+radius)
+}
+
+fn goat_sight([a,y,b]: [f32;3], [x,eye,z]: [f32;3]) -> bool {
+	let n = ((a-x).hypot(b-z)*10.).ceil() as i32;
+	n <= 150 && (1..n).all(|i| {
+		let t = i as f32/n as f32;
+		let (u,v) = (a+(x-a)*t,b+(z-b)*t);
+		!quarry_blocked(u,v,0.) && path(u,v) < y + 1. + (eye-y-1.)*t
+	})
+}
+
 fn goat_clear(x: f32, z: f32) -> bool {
 	// Keep the hooves on the fixed cliff shelf even during a Terra shove.
 	(x - GOAT[0]).abs() <= 2.7
 		&& (z - GOAT[2]).abs() <= 2.9
-		&& [(0.34, 0.), (-0.34, 0.), (0., 0.34), (0., -0.34)]
-			.iter()
-			.all(|&(dx, dz)| path(x + dx, z + dz) != VOID)
-		&& path(x, z) != VOID
+		&& !quarry_blocked(x,z,0.32)
+		// The rectangular quarry deck covers z through 0.90. Leave 0.34m
+		// for hooves, then follow the narrower centre of the approach ramp.
+		// Do not rescan all 440 floors for every routing sample.
+		&& (z <= 0.56 || (x + 38.0 - 0.65*z).abs() <= 1.4)
 }
 
 fn set_goat(g: &mut Game<'_>, x: f32, z: f32, lift: f32) {
@@ -435,10 +463,11 @@ fn goat(g: &mut Game<'_>, m: &motor::Motion) {
 	if g.get("goat.dead") == 1 || g.get("mountain.solved") == 1 {
 		return;
 	}
-	let [x, eye, z] = m.eye;
+	let [x, _, z] = m.eye;
 	let actor @ [a, y, b] = g.local_position("mountain-goat").unwrap();
 	let d = (a - x).hypot(b - z).max(0.01);
-	let provoked = g.get("stream.hit") == 1 && d <= 15.;
+	let sight = d <= 15. && goat_sight(actor,m.eye);
+	let provoked = g.get("stream.hit") == 1 && sight;
 	let mut hp = g.get("goat.hp");
 	if provoked && g.get("stream.clock") % 6 == 0 {
 		hp -= 1;
@@ -465,9 +494,11 @@ fn goat(g: &mut Game<'_>, m: &motor::Motion) {
 		);
 	}
 	if g.get("mountain.attack") == 1
+		&& sight
 		&& g.get("goat.aim") == 1
 		&& !selecting(g,x,z)
 		&& g.get("mountain.aim") == 0
+		&& !crate::chapel::holding(g)
 		&& g.pressed("cast")
 		&& !m.sprinting
 		&& !hands::reading(g)
@@ -484,12 +515,6 @@ fn goat(g: &mut Game<'_>, m: &motor::Motion) {
 			set(g, "goat.dz", (2500. * (b - z) / d) as i32);
 		}
 	}
-	// Sight over the sloped path is separate from the sensor overlaps.
-	let sight = d <= 10.
-		&& (1..=8).all(|i| {
-			let t = i as f32 / 9.;
-			path(a + (x - a) * t, b + (z - b) * t) < y + 1. + (eye - y - 1.) * t
-		});
 	let step = encounter_ai::update(
 		g,
 		&encounter_ai::GOAT,
@@ -523,7 +548,7 @@ fn goat(g: &mut Game<'_>, m: &motor::Motion) {
 		set(g, "goat.hit", 0);
 	}
 	if step.attack_active {
-		headbutt(g, m, pos);
+		headbutt(g, m, encounter_ai::contact([a,b],pos,m.eye));
 	}
 }
 
@@ -738,7 +763,7 @@ fn interact(g: &mut Game<'_>, m: &motor::Motion) {
 	} else if selecting(g,x,z) {
 		set(g, "mountain.lower_held", 1);
 	}
-	let defend = !m.sprinting && !hands::reading(g) && g.held("defend")
+	let defend = !crate::chapel::holding(g) && !m.sprinting && !hands::reading(g) && g.held("defend")
 		&& g.get("mountain.lower_held") == 0;
 	set(g, "forest.defend", defend as i32);
 	let style = g.get("mountain.attack") + 2 * (defend as i32);
@@ -790,7 +815,7 @@ pub fn step(g: &mut Game<'_>) -> Result<(), String> {
 		set(g, "mountain.safe_z", (z * 1000.) as i32);
 		set(g, "mountain.safe_y", (floor * 1000.) as i32);
 	}
-	for k in ["player.invuln", "terra.cooldown", "mountain.wheel_hint"] {
+	for k in ["player.invuln", "terra.cooldown", "mountain.wheel_hint", "terra.settle"] {
 		if g.get(k) > 0 {
 			g.set(k, g.get(k) - 1);
 		}
@@ -809,7 +834,14 @@ pub fn step(g: &mut Game<'_>) -> Result<(), String> {
 	}
 	if g.get("mountain.solved") == 1 && m.grounded && (x - GATE[0]).abs() < 2. && z < GATE[2] - 0.45
 	{
-		set(g, "mountain.exit", 1);
+		if crate::chapters::CHAPEL {
+			if g.get("player.hp") > 0 && !hands::reading(g) {
+				crate::inventory::commit(g);
+				g.travel(crate::CHAPEL);
+			}
+		} else {
+			set(g, "mountain.exit", 1);
+		}
 	}
 	Ok(())
 }

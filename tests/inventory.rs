@@ -1,7 +1,7 @@
 //! Run with rustc --edition 2024 --test tests/inventory.rs
 extern crate self as engine_script_sdk;
 use std::collections::BTreeMap;
-#[path = "../assets/gameplay/inventory.rs"]
+#[path = "../gameplay/player/inventory.rs"]
 mod inventory;
 mod hands {
 	pub fn reading(g: &crate::Game<'_>) -> bool {

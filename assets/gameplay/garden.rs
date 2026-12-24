@@ -74,6 +74,20 @@ pub fn arrive(g: &mut Game<'_>) {
 	feedback(g);
 }
 
+// The caller pays Lumina's cost and saves the resulting life state.
+pub fn revive(g: &mut Game<'_>) {
+	if g.get("valley_solved") != 1 || g.get("deer.dead") != 1 {
+		return;
+	}
+	g.set("deer.dead", 0);
+	g.set("deer.hp", 30);
+	g.set("deer.stun", 0);
+	g.set("garden.departure", 0);
+	g.position("deer-blood", [0., -120., 0.]);
+	g.visible(DEER, true);
+	pose(g, 0);
+}
+
 pub fn deactivate(g: &mut Game<'_>) {
 	encounter_ai::deactivate(g, &encounter_ai::DEER);
 	g.collision(DEER, false);
@@ -90,11 +104,11 @@ fn clear(x: f32, z: f32) -> bool {
 fn can_see(g: &Game<'_>, x: f32, z: f32, m: &Motion) -> bool {
 	let [px, _, pz] = m.eye;
 	if g.get("deer.ai.aggro") == 0 && g.get("stream.hit") == 0 {
-		// Crossing the courtyard and crouching at the red bucket stay safe.
+		// Crossing the courtyard stays safe. Stance is handled by perception.
 		let approach = (px - X).abs() < 1.95 && (-4.3..0.5).contains(&pz);
 		// Cover the full patrol loop, including the rear of the flower bed.
-		let behind_bed = !m.sprinting && clear(px, pz);
-		if (!approach && !behind_bed) || g.get("motor.stance") > 0 || g.held("crouch") {
+		let behind_bed = clear(px, pz);
+		if !approach && !behind_bed && (px-x).hypot(pz-z) >= 1.8 {
 			return false;
 		}
 	}
@@ -107,6 +121,7 @@ fn can_see(g: &Game<'_>, x: f32, z: f32, m: &Motion) -> bool {
 fn depart(g: &mut Game<'_>, x: f32, z: f32) {
 	let index = g.get("garden.departure").clamp(0, ARRIVED);
 	if index == ARRIVED {
+		encounter_ai::travel(g, &encounter_ai::DEER, 0.);
 		pose(g, 5);
 		return;
 	}
@@ -119,6 +134,7 @@ fn depart(g: &mut Game<'_>, x: f32, z: f32) {
 	};
 	let distance = (goal[0] - x).hypot(goal[1] - z);
 	let step = 1.65 * g.step_seconds();
+	encounter_ai::travel(g, &encounter_ai::DEER, distance.min(step));
 	if distance <= step {
 		g.position(DEER, [goal[0], 0.035, goal[1]]);
 		g.set("garden.departure", index + 1);
@@ -165,11 +181,12 @@ pub fn step(g: &mut Game<'_>, m: &Motion) {
 	feedback(g);
 	let [nx, nz] = action.pos;
 	let clip = match action.mode {
+		Mode::Idle if g.get("deer.ai.alert") == 0 => 5,
 		Mode::Warn => 3,
 		Mode::Attack => 4,
 		// GardenReturn faces -Z in Editor Play. The native renderer offsets
 		// its baked half-turn when it applies the brain's continuous heading.
-		Mode::Patrol | Mode::Investigate | Mode::Chase | Mode::Search | Mode::Return
+		Mode::Patrol | Mode::Investigate | Mode::Chase | Mode::Search | Mode::Return | Mode::Recover
 			if (nx - x).hypot(nz - z) > 0.0005 =>
 		{
 			if nz > z {
@@ -185,7 +202,8 @@ pub fn step(g: &mut Game<'_>, m: &Motion) {
 		g.set("deer.struck", 0);
 	}
 	if action.attack_active {
-		combat::charge(g, m, nx, nz);
+		let [cx, cz] = encounter_ai::contact([x,z], action.pos, m.eye);
+		combat::charge(g, m, cx, cz);
 	}
 	if action.pos != [x, z] {
 		g.position(DEER, [nx, 0.035, nz]);

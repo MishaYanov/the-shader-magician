@@ -99,11 +99,9 @@ def route(case):
     walk((-19.2,10.))
     if case in ("cliff","dodge","goat","armor","death","push","lethal","escape","repeat","corpse","warning"):
         walk((-24.63,9.3),(-31.48,6.51),(-35.22,3.7))
-        if case in ("armor","push","lethal","corpse"):
+        if case in ("push","lethal","corpse"):
             walk((-36.1,2.7))
-            aim(math.atan2(-37.25-x,z+.7), -.02)
-            if case=="armor":
-                return actions+hold(115,"MouseRight")
+            aim(math.atan2(-38.35-x,z+1.3), .09)
             if case=="push":
                 return actions+hold(8)+hold(2,"MouseLeft")+hold(5)
             actions += hold(2,"KeyZ")+hold(12)+hold(360,"MouseLeft")
@@ -111,8 +109,10 @@ def route(case):
                 return actions
             actions += hold(2,"KeyX")+hold(15)
         walk((-37.3,.9))
+        if case=="armor":
+            return actions+hold(115,"MouseRight")
         if case=="dodge":
-            return actions+hold(17)+hold(27,"ShiftLeft","KeyA")+hold(22)
+            return actions+hold(17)+hold(27,"ShiftLeft","KeyA")+hold(40)
         if case=="warning":
             return actions+hold(20)
         if case=="escape":
@@ -166,7 +166,13 @@ def play(engine, pkg, tmp, case):
     x,y,z = report["camera_runtime"]["pose"]["position"]
     print(case,(x,y,z),{k:v for k,v in values.items() if v and k.startswith(
           ("mountain","terra","hud","player","goat"))},flush=True)
-    assert report["play_scene_id"] == config["mountains"]
+    crossing = "chapel" in config and case in ("solve","buttons","cliff","corpse")
+    assert report["play_scene_id"] == config["chapel" if crossing else "mountains"]
+    if crossing:
+        assert values["chapel.visited"] == 1 and values["mountain.solved"] == 1
+        assert not values.get("mountain.active")
+        assert bool(values.get("goat.dead")) == (case == "corpse")
+        return
     if case=="death":
         assert values["goat.hp"]==50 and not values.get("goat.dead")
         assert z>54 and values["player.hp"]==100
@@ -204,8 +210,9 @@ def play(engine, pkg, tmp, case):
     if case=="escape":
         assert values.get("goat.ai.mode", 0) in (0,1)
         assert not values.get("goat.ai.aggro") and not values.get("goat.ai.contacts")
-        assert abs(values["goat.x"] + 37250) < 200
-        assert -2300 <= values["goat.z"] <= -500
+        # A returning goat rejoins the wider circuit on the quarry deck.
+        assert -38651 <= values["goat.x"] <= -37249
+        assert -2851 <= values["goat.z"] <= 151
     if case=="repeat":
         assert values["player.hp"]==50
     if case in ("lethal","corpse"):
@@ -232,7 +239,8 @@ def play(engine, pkg, tmp, case):
         if case!="bridge":
             assert values.get("mountain.exit")==1
         assert values["goat.ai.enabled"]==-1 and values["goat.hp"]==50
-        assert values["player.hp"]==(75 if case=="cliff" else 100) and values["player.mana"]==100
+        # Running cleanly through the cliff route beats the locked headbutt.
+        assert values["player.hp"]==100 and values["player.mana"]==100
 
 
 if __name__=="__main__":

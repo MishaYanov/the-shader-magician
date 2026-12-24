@@ -34,7 +34,8 @@ def route(case):
         "hit": hold(155),
         "armor": hold(155,"MouseRight"),
         "stream": hold(18,"MouseLeft"),
-        "lethal": hold(360,"MouseLeft"),
+        # A direct hit brakes in front of the player. Hold the original line.
+        "lethal": hold(312, "MouseLeft"),
         "retreat": hold(113,"ShiftLeft","KeyS") + hold(480),
         "death": hold(1900),
     }

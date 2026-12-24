@@ -54,6 +54,39 @@ pub(super) fn draw(c: &mut ScreenCanvas, large: bool, get: impl Fn(&str) -> i32)
                 line(c, prev, next, 2.5 * s, color);
                 prev = next;
             }
+            // A faceted canopy frames the view without covering the aiming ray.
+            let flare = if absorbed > 0 { pulse } else { 0. };
+            let at = |x: f32, y: f32| Vec2::new(640. + side * (x - 76. * flare), 360. + y);
+            let rim = if absorbed > 0 { [0.76, 1., 0.89] } else { JADE };
+            for flip in [-1., 1.] {
+                let seg = |x: f32, y: f32| at(x, y * flip);
+                let path = [
+                    seg(582., 0.),
+                    seg(561., 120.),
+                    seg(501., 227.),
+                    seg(374., 321.),
+                    seg(199., 366.),
+                ];
+                for edge in path.windows(2) {
+                    line(c, edge[0], edge[1], 4.5, [0.01, 0.19, 0.16]);
+                    line(c, edge[0], edge[1], 1.9 + 2. * flare, rim);
+                }
+                for (a, b, d) in [
+                    (path[0], path[1], seg(631., 79.)),
+                    (path[1], path[2], seg(586., 213.)),
+                    (path[2], path[3], seg(504., 339.)),
+                ] {
+                    let mid = (a + b) * 0.5;
+                    for (p, q) in [(a, d), (b, d), (d, mid.lerp(d, 0.42))] {
+                        line(c, p, q, 1.45, [0.14, 0.81, 0.58]);
+                    }
+                    let v = (b - a) * 0.13;
+                    let n = v.perp() * 0.48;
+                    for (p, q) in [(v, n), (n, -v), (-v, -n), (-n, v)] {
+                        line(c, mid + p, mid + q, 2., rim);
+                    }
+                }
+            }
             let inset = 12. + pulse * 22.;
             let mid = Vec2::new(640. + side * (640. - inset), 360.);
             for sign in [-1., 1.] {

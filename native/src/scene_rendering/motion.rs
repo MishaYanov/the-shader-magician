@@ -23,7 +23,7 @@ pub(super) fn projection(base: Mat4, aspect: f32, values: &BTreeMap<String, i32>
     let (zoom, roll) = if get("stream.active") == 1 {
         // Two complete harmonics of the wrapping 600-tick cast clock.
         let t = get("stream.clock") as f32 * TAU / 600.;
-        (0.0035 * (t * 54.).sin(), 0.0025 * (t * 41.).sin())
+        (0.006 * (t * 34.).sin(), 0.003 * (t * 27.).sin())
     } else {
         // The discrete paint shot releases on frame 12 of the 42-frame clip.
         let release = if pose == 11 {
@@ -31,7 +31,7 @@ pub(super) fn projection(base: Mat4, aspect: f32, values: &BTreeMap<String, i32>
         } else {
             pulse(12 - get("hud.release").clamp(0, 12), 12)
         };
-        (0.017 * release, -0.008 * release)
+        (0.028 * release, -0.012 * release)
     };
     let scale = 1. + (zoom - damage * 0.04).clamp(-0.03, 0.03);
     let angle = (roll + damage * 0.022).clamp(-0.015, 0.015);

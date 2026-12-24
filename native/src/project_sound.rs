@@ -106,6 +106,13 @@ impl ProjectSound {
         }
     }
 
+    pub(super) fn glide(&mut self, gain: u8) {
+        #[cfg(windows)]
+        if let Some(audio) = &mut self.audio { audio.glide(gain); }
+        #[cfg(not(windows))]
+        let _ = gain;
+    }
+
     pub(super) fn has_soundtrack(&self) -> bool {
         self.asset.is_some()
     }
@@ -260,6 +267,8 @@ mod winmm {
         playback: Playback,
         music_gain: Option<u8>,
         music: OutputLane,
+        wind: OutputLane,
+        wind_gain: u8,
         pub(super) preview: OutputLane,
     }
 
@@ -268,6 +277,8 @@ mod winmm {
             Self {
                 playback: Playback::default(),
                 music_gain: None,
+                wind: OutputLane::new("Velora", false),
+                wind_gain: 0,
                 music: OutputLane::new("soundtrack", false),
                 preview: OutputLane::new("audio-check preview", true),
             }
@@ -320,7 +331,38 @@ mod winmm {
             self.preview.with_output(WaveOutput::stop);
         }
 
+        pub(super) fn glide(&mut self, gain: u8) {
+            if gain == self.wind_gain {return;}
+            self.wind_gain = gain;
+            if gain == 0 {
+                self.wind.with_output(WaveOutput::stop);
+            } else {
+                static WIND: std::sync::OnceLock<Vec<u8>> = std::sync::OnceLock::new();
+                self.wind.play(WIND.get_or_init(wind_loop), gain, true);
+            }
+        }
         pub(super) fn stop_effect(&mut self) {}
+    }
+
+    // Two seconds of band-limited air with a quiet, pitched overtone.
+    // Crossfade the filtered noise into the same sample at the loop boundary.
+    fn wind_loop() -> Vec<u8> {
+        const N: usize = 32000;
+        const OVERLAP: usize = 1600;
+        let mut rng = 71_u32;
+        let (mut fast, mut slow) = (0.,0.);
+        let noise: Vec<_> = (0..N+OVERLAP).map(|_| {
+            rng = rng.wrapping_mul(1664525).wrapping_add(1013904223);
+            fast += 0.22 * (rng as i32 as f32 / 2147483648. - fast);
+            slow += 0.06 * (fast - slow);
+            fast - slow
+        }).collect();
+        (0..N).flat_map(|i| {
+            let angle = std::f32::consts::TAU * i as f32 / N as f32;
+            let blend = (i as f32 / OVERLAP as f32).min(1.);
+            let air = if i<OVERLAP {noise[i]*blend+noise[i+N]*(1.-blend)} else {noise[i]};
+            ((air * (2500.+450.*angle.sin()) + (angle*660.).sin()*95.) as i16).to_le_bytes()
+        }).collect()
     }
 
     pub(super) struct OutputLane {

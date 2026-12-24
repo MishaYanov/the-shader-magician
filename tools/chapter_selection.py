@@ -4,12 +4,19 @@ import json
 from pathlib import Path
 import shutil
 
+from sync_gameplay import sync
+
 
 # The order defines the START ordinal consumed by gameplay. Never reorder.
 CHAPTERS = {
     "valley": ("colorless-valley", "valley-retry"),
     "forest": ("forgotten-forest", "forest-retry"),
     "mountains": ("hollow-mountains", "mountain-retry"),
+    "chapel": ("chapel-of-light", "chapel-retry"),
+    "caverns": ("crystal-caverns", None),  # Capture resets in place.
+    "lake": ("mirror-lake", None),  # Falls restore safe footing locally.
+    "city": ("eternal-city", None),
+    "heart": ("heart-of-creation", None),
 }
 
 
@@ -34,6 +41,8 @@ def references(node):
             clip = node.get("settings", {}).get("clip")
             if clip:
                 yield clip["asset"], None
+        if node.get("sprite_asset_id"):
+            yield node["sprite_asset_id"], None
         if "asset_id" in node:
             yield node["asset_id"], node.get("model_path")
         if "script_id" in node and node["script_id"].startswith("asset."):
@@ -44,6 +53,7 @@ def references(node):
 
 class BuildPlan:
     def __init__(self, manifest, levels=None, start=None, release=False):
+        sync(manifest.parent)
         self.root = manifest.parent / "assets"
         self.project = project = json.loads(manifest.read_bytes())
         self.config = cfg = json.loads((self.root / "journey.json").read_bytes())
@@ -69,7 +79,9 @@ class BuildPlan:
         for key, (_, retry) in CHAPTERS.items():
             if key in chosen:
                 cfg[key] = available[key]
-                keep.update((available[key], by_path[f"scenes/{retry}.json"]))
+                keep.add(available[key])
+                if retry:
+                    keep.add(by_path[f"scenes/{retry}.json"])
             else:
                 cfg.pop(key, None)
         if full and "scenes/credits.json" in by_path:

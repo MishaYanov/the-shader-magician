@@ -1,0 +1,4713 @@
+{
+  "schema_version": 1,
+  "bindings": {},
+  "entities": [
+    {
+      "key": "heart-camera",
+      "name": "The final ascent",
+      "transform": {
+        "position": [
+          0,
+          1.68,
+          5.9
+        ],
+        "rotation": [
+          0.298,
+          0,
+          0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "components": [
+        {
+          "id": "camera",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "camera",
+            "settings": {
+              "lens": {
+                "near": 0.1,
+                "far": 112.0,
+                "vertical_fov": 0.8377580409572782
+              },
+              "rig": {
+                "mode": "fixed"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Magician eye",
+      "key": "walker",
+      "transform": {
+        "position": [
+          0,
+          1.68,
+          5.9
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": []
+    },
+    {
+      "key": "8104724e-6cd8-5087-a7f4-b2d7a330781d",
+      "name": "Twilight",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "sky",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "sky",
+            "settings": {
+              "zenith": [
+                0.008,
+                0.017,
+                0.062
+              ],
+              "horizon": [
+                0.046,
+                0.084,
+                0.133
+              ],
+              "yaw_degrees": 0.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-foot-grass-0",
+      "name": "Foot Grass 0",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "6e0da794-1002-51b3-b5e0-7c7da85c9127"
+              },
+              "gain": 0.34,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-foot-grass-1",
+      "name": "Foot Grass 1",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "c6b2321a-5ac9-5c03-a406-649803ead3ee"
+              },
+              "gain": 0.34,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-foot-grass-2",
+      "name": "Foot Grass 2",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "86ad268b-3ea9-5e58-a59f-ba8afc10c8ff"
+              },
+              "gain": 0.34,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-foot-road-0",
+      "name": "Foot Road 0",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "515660b4-b4b5-5f8e-9efb-118cf10da012"
+              },
+              "gain": 0.34,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-foot-road-1",
+      "name": "Foot Road 1",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "0d41ae96-d889-52cb-870b-08a9af581cb6"
+              },
+              "gain": 0.34,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-foot-road-2",
+      "name": "Foot Road 2",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "ad9f61f1-beb8-520f-b457-dcedd30b9eb2"
+              },
+              "gain": 0.34,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-foot-pavement-0",
+      "name": "Foot Pavement 0",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "adcabb0b-a46b-5496-b22d-51d657a523d6"
+              },
+              "gain": 0.34,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-foot-pavement-1",
+      "name": "Foot Pavement 1",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "049fe7f0-5169-5a5a-95e4-0dcb3d3e0615"
+              },
+              "gain": 0.34,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-foot-pavement-2",
+      "name": "Foot Pavement 2",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "9e2800a7-1b11-51d9-bc8b-eeb4c908b52e"
+              },
+              "gain": 0.34,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-foot-concrete-0",
+      "name": "Foot Concrete 0",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "14e6cd2f-cceb-54e7-b899-87d3978cc43a"
+              },
+              "gain": 0.34,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-foot-concrete-1",
+      "name": "Foot Concrete 1",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "c7bce055-2d70-5846-9fff-4c189831be71"
+              },
+              "gain": 0.34,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-foot-concrete-2",
+      "name": "Foot Concrete 2",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "250b15ba-0851-55c4-afb4-f87b90e8b5c4"
+              },
+              "gain": 0.34,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-foot-wood-0",
+      "name": "Foot Wood 0",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "3b98e03a-46f3-55c2-9573-dae244bcbb94"
+              },
+              "gain": 0.34,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-foot-wood-1",
+      "name": "Foot Wood 1",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "ddda8438-5f2e-523b-9dab-9a880fbcad2a"
+              },
+              "gain": 0.34,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-foot-wood-2",
+      "name": "Foot Wood 2",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "be4d8ede-34e7-5003-81e8-c8b29a9fee80"
+              },
+              "gain": 0.34,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-foot-rock-0",
+      "name": "Foot Rock 0",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "9d5a37dc-10f2-5730-8b16-9cdb5a01aa57"
+              },
+              "gain": 0.34,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-foot-rock-1",
+      "name": "Foot Rock 1",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "4402ed03-8555-57da-afbc-2c128829044e"
+              },
+              "gain": 0.34,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-foot-rock-2",
+      "name": "Foot Rock 2",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "c0564e78-abd3-5782-b022-8dad3b723b98"
+              },
+              "gain": 0.34,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-staff-grass-0",
+      "name": "Staff Grass 0",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "facf49e6-8fb9-5907-8949-e9ca2724a5c2"
+              },
+              "gain": 0.25,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-staff-grass-1",
+      "name": "Staff Grass 1",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "5cee9840-bc03-52e1-b4b9-093e6bdf650f"
+              },
+              "gain": 0.25,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-staff-grass-2",
+      "name": "Staff Grass 2",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "6ff00ce5-a98e-53ca-ae6a-7366b4536d19"
+              },
+              "gain": 0.25,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-staff-rock-0",
+      "name": "Staff Rock 0",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "aab8c202-d8d2-5399-9494-6d6afd01e291"
+              },
+              "gain": 0.25,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-staff-rock-1",
+      "name": "Staff Rock 1",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "bcaf0b08-3e0a-557f-bb26-a9d6869bff94"
+              },
+              "gain": 0.25,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-staff-rock-2",
+      "name": "Staff Rock 2",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "c0db1aa8-93b2-54bd-82b8-db8e2734ea04"
+              },
+              "gain": 0.25,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-staff-wood-0",
+      "name": "Staff Wood 0",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "f9ea7668-f0bb-548c-941e-d15c72cd7f25"
+              },
+              "gain": 0.25,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-staff-wood-1",
+      "name": "Staff Wood 1",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "1d3e2a90-bda0-5c6f-bb81-23990988cd6d"
+              },
+              "gain": 0.25,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-staff-wood-2",
+      "name": "Staff Wood 2",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "c34e6b91-ac75-5107-ab4d-4f788d2c46a5"
+              },
+              "gain": 0.25,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-lumina",
+      "name": "Lumina",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "5c5ad67e-a0a9-520c-8503-8369d6856050"
+              },
+              "gain": 0.3,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-transfer",
+      "name": "Transfer",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "3f218379-fecc-5d35-b77e-05041a607f36"
+              },
+              "gain": 0.19,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-dawn",
+      "name": "Dawn",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "4bf28f01-7ae4-527d-80a2-c91fa337b4d9"
+              },
+              "gain": 0.32,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-threshold",
+      "name": "Heart Threshold",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/heart/threshold.glb",
+            "asset_id": "08710a15-82e5-5832-a7ca-dae47ab1738e",
+            "mesh_index": 0,
+            "mesh_id": "89805b8e-7c04-5153-a1c3-a4be26e799c1"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-steps",
+      "name": "Heart Steps",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/heart/steps.glb",
+            "asset_id": "182b5547-72c8-5450-88b8-6923e742af2b",
+            "mesh_index": 0,
+            "mesh_id": "e668a73c-2632-5316-aff1-ca14dc821995"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-clock",
+      "name": "Heart Clock",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/heart/clock.glb",
+            "asset_id": "d898124d-0003-55f9-b5c5-3188ba901c97",
+            "mesh_index": 0,
+            "mesh_id": "8f648dfc-98ea-5a0e-8e3b-2b32f82ece53"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-mirror",
+      "name": "Heart Mirror",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/heart/mirror.glb",
+            "asset_id": "4608ecb7-9651-5226-bdc5-dbfc65d90090",
+            "mesh_index": 0,
+            "mesh_id": "eeb8b578-33b9-5a25-bf25-f23ed939084e"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-reflection",
+      "name": "Heart Reflection",
+      "transform": {
+        "position": [
+          0,
+          16,
+          -69.21
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/heart/reflection.glb",
+            "asset_id": "dfa00134-66e7-577b-9222-2fc85f288db5",
+            "mesh_index": 0,
+            "mesh_id": "a4950bb3-0a31-5ce6-9e99-d0f23d6d332a"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-city",
+      "name": "Heart City",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/heart/city.glb",
+            "asset_id": "0c31e9d1-709d-5805-a3dc-ccb56f639f9c",
+            "mesh_index": 0,
+            "mesh_id": "a1d2e4a7-c8bc-5adf-b9e9-7045bc51c806"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-echo-0",
+      "name": "Heart Echo 0",
+      "transform": {
+        "position": [
+          0,
+          -100,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/heart/echo.glb",
+            "asset_id": "a98a9203-5586-582f-8535-33156897a0a9",
+            "mesh_index": 0,
+            "mesh_id": "463ab970-ba32-5c1e-9535-cf36977cbbb5"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-echo-1",
+      "name": "Heart Echo 1",
+      "transform": {
+        "position": [
+          0,
+          -100,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/heart/echo.glb",
+            "asset_id": "a98a9203-5586-582f-8535-33156897a0a9",
+            "mesh_index": 0,
+            "mesh_id": "463ab970-ba32-5c1e-9535-cf36977cbbb5"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-echo-2",
+      "name": "Heart Echo 2",
+      "transform": {
+        "position": [
+          0,
+          -100,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/heart/echo.glb",
+            "asset_id": "a98a9203-5586-582f-8535-33156897a0a9",
+            "mesh_index": 0,
+            "mesh_id": "463ab970-ba32-5c1e-9535-cf36977cbbb5"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-echo-3",
+      "name": "Heart Echo 3",
+      "transform": {
+        "position": [
+          0,
+          -100,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/heart/echo.glb",
+            "asset_id": "a98a9203-5586-582f-8535-33156897a0a9",
+            "mesh_index": 0,
+            "mesh_id": "463ab970-ba32-5c1e-9535-cf36977cbbb5"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-echo-4",
+      "name": "Heart Echo 4",
+      "transform": {
+        "position": [
+          0,
+          -100,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/heart/echo.glb",
+            "asset_id": "a98a9203-5586-582f-8535-33156897a0a9",
+            "mesh_index": 0,
+            "mesh_id": "463ab970-ba32-5c1e-9535-cf36977cbbb5"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-echo-5",
+      "name": "Heart Echo 5",
+      "transform": {
+        "position": [
+          0,
+          -100,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/heart/echo.glb",
+            "asset_id": "a98a9203-5586-582f-8535-33156897a0a9",
+            "mesh_index": 0,
+            "mesh_id": "463ab970-ba32-5c1e-9535-cf36977cbbb5"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-echo-6",
+      "name": "Heart Echo 6",
+      "transform": {
+        "position": [
+          0,
+          -100,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/heart/echo.glb",
+            "asset_id": "a98a9203-5586-582f-8535-33156897a0a9",
+            "mesh_index": 0,
+            "mesh_id": "463ab970-ba32-5c1e-9535-cf36977cbbb5"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-echo-7",
+      "name": "Heart Echo 7",
+      "transform": {
+        "position": [
+          0,
+          -100,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/heart/echo.glb",
+            "asset_id": "a98a9203-5586-582f-8535-33156897a0a9",
+            "mesh_index": 0,
+            "mesh_id": "463ab970-ba32-5c1e-9535-cf36977cbbb5"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-echo-8",
+      "name": "Heart Echo 8",
+      "transform": {
+        "position": [
+          0,
+          -100,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/heart/echo.glb",
+            "asset_id": "a98a9203-5586-582f-8535-33156897a0a9",
+            "mesh_index": 0,
+            "mesh_id": "463ab970-ba32-5c1e-9535-cf36977cbbb5"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-echo-9",
+      "name": "Heart Echo 9",
+      "transform": {
+        "position": [
+          0,
+          -100,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/heart/echo.glb",
+            "asset_id": "a98a9203-5586-582f-8535-33156897a0a9",
+            "mesh_index": 0,
+            "mesh_id": "463ab970-ba32-5c1e-9535-cf36977cbbb5"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-echo-10",
+      "name": "Heart Echo 10",
+      "transform": {
+        "position": [
+          0,
+          -100,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/heart/echo.glb",
+            "asset_id": "a98a9203-5586-582f-8535-33156897a0a9",
+            "mesh_index": 0,
+            "mesh_id": "463ab970-ba32-5c1e-9535-cf36977cbbb5"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-vault",
+      "name": "Heart Vault",
+      "transform": {
+        "position": [
+          200,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/heart/vault.glb",
+            "asset_id": "90c37157-2047-55b6-af36-7da0b0116344",
+            "mesh_index": 0,
+            "mesh_id": "ebcf632b-16e9-5d11-a7a3-86b26a6a3c2b"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-spindle",
+      "name": "Heart Spindle",
+      "transform": {
+        "position": [
+          200,
+          5.6,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/heart/spindle.glb",
+            "asset_id": "a241311c-7477-5b56-8212-94e51d44e83f",
+            "mesh_index": 0,
+            "mesh_id": "b93f1f26-5ddb-54a8-8dd1-47790e7ef1b4"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-wheel-null",
+      "name": "Heart Wheel Null",
+      "transform": {
+        "position": [
+          200,
+          5.6,
+          6.8
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/heart/wheel-null.glb",
+            "asset_id": "8af2db41-b889-5c8c-b263-ba35c60ccd64",
+            "mesh_index": 0,
+            "mesh_id": "011e9b70-a93b-5a90-8cda-d31600c1bc2d"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-null",
+      "name": "Null",
+      "transform": {
+        "position": [
+          200,
+          0.17,
+          6.8
+        ],
+        "rotation": [
+          0,
+          1.5707963267948966,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "mesh_renderer",
+            "asset_id": "87ce7dca-225f-4455-ab2a-44029043109a",
+            "model_path": "models/magician/MagicianNull.glb",
+            "mesh_id": "9224b674-f4c5-4203-9543-b2dcb945864d",
+            "mesh_index": 0
+          }
+        },
+        {
+          "id": "animator",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "animator",
+            "settings": {
+              "asset_id": "9c649f64-5f5e-45e7-a6a0-10923b18fb52",
+              "binding": {
+                "kind": "imported",
+                "source": {
+                  "asset_id": "87ce7dca-225f-4455-ab2a-44029043109a",
+                  "expected_sha256": "02ac2d399a9cddf884f8457de7b64536e637aee531862f847fef7d754a67d54f",
+                  "scene_index": 0,
+                  "mesh_node": 53,
+                  "skin_index": 0
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-wheel-original",
+      "name": "Heart Wheel Original",
+      "transform": {
+        "position": [
+          200,
+          5.6,
+          -6.8
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/heart/wheel-original.glb",
+            "asset_id": "93c984fd-c87a-5041-81e2-e41aa1290c4d",
+            "mesh_index": 0,
+            "mesh_id": "f5a0c1e2-a928-5bde-8fa8-fac63bd18a1e"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-original",
+      "name": "Original",
+      "transform": {
+        "position": [
+          200,
+          0.17,
+          -6.8
+        ],
+        "rotation": [
+          0,
+          1.5707963267948966,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "mesh_renderer",
+            "asset_id": "97785a4b-75d7-4366-bd7a-3ae5ea3a9d8e",
+            "model_path": "models/magician/MagicianOriginal.glb",
+            "mesh_id": "9a712f71-c86d-4a24-ad5e-fd87c1978fa9",
+            "mesh_index": 0
+          }
+        },
+        {
+          "id": "animator",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "animator",
+            "settings": {
+              "asset_id": "3a2b87af-db43-5859-b5ba-32dc4209229e",
+              "binding": {
+                "kind": "imported",
+                "source": {
+                  "asset_id": "97785a4b-75d7-4366-bd7a-3ae5ea3a9d8e",
+                  "expected_sha256": "ed8a938b429046381c89dc410e09b7a5f45276c5535fa764036733ae311932db",
+                  "scene_index": 0,
+                  "mesh_node": 53,
+                  "skin_index": 0
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-arch-0",
+      "name": "Heart Arch 0",
+      "transform": {
+        "position": [
+          0,
+          -100,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/heart/arch.glb",
+            "asset_id": "669e149a-56cb-55f5-9afb-20b029c91dbb",
+            "mesh_index": 0,
+            "mesh_id": "41aed74e-5eb4-5733-920b-2e5baeedb2e7"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-arch-1",
+      "name": "Heart Arch 1",
+      "transform": {
+        "position": [
+          0,
+          -100,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/heart/arch.glb",
+            "asset_id": "669e149a-56cb-55f5-9afb-20b029c91dbb",
+            "mesh_index": 0,
+            "mesh_id": "41aed74e-5eb4-5733-920b-2e5baeedb2e7"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-gap-0",
+      "name": "Heart Gap 0",
+      "transform": {
+        "position": [
+          0,
+          -100,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/heart/gap.glb",
+            "asset_id": "02a20dbb-aefd-5e88-802e-5b5db1430f3a",
+            "mesh_index": 0,
+            "mesh_id": "d8314887-a77d-5eba-8645-fa9971aae416"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-gap-1",
+      "name": "Heart Gap 1",
+      "transform": {
+        "position": [
+          0,
+          -100,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/heart/gap.glb",
+            "asset_id": "02a20dbb-aefd-5e88-802e-5b5db1430f3a",
+            "mesh_index": 0,
+            "mesh_id": "d8314887-a77d-5eba-8645-fa9971aae416"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-prism",
+      "name": "Heart Prism",
+      "transform": {
+        "position": [
+          0,
+          -100,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/heart/prism.glb",
+            "asset_id": "dee1011f-8f86-5849-a1e1-276790db789f",
+            "mesh_index": 0,
+            "mesh_id": "ff46652e-b455-586a-903a-692fdc0d3b36"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-fire",
+      "name": "Heart Fire",
+      "transform": {
+        "position": [
+          0,
+          -100,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/heart/fire.glb",
+            "asset_id": "35b4df72-8796-50fa-8ef7-622f08cdc8fa",
+            "mesh_index": 0,
+            "mesh_id": "fd2a2026-08c7-5faa-9a11-921c209cb6d2"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-glow",
+      "name": "Heart Glow",
+      "transform": {
+        "position": [
+          0,
+          -100,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/heart/glow.glb",
+            "asset_id": "7c39e919-87d5-544a-a768-db2a5a0ae1e9",
+            "mesh_index": 0,
+            "mesh_id": "12b040fe-8ae6-5ed2-8121-3ec4850e18f2"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-bridge",
+      "name": "Heart Bridge",
+      "transform": {
+        "position": [
+          0,
+          -100,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/heart/bridge.glb",
+            "asset_id": "fa728c2f-7830-5f4b-b140-74f46de46cd9",
+            "mesh_index": 0,
+            "mesh_id": "89ff6efd-a501-54ee-aa08-751ba6dcb94b"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-barrier",
+      "name": "Heart Barrier",
+      "transform": {
+        "position": [
+          0,
+          -100,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/heart/barrier.glb",
+            "asset_id": "5116fb1c-f62c-541a-bd06-9a6e71f04e45",
+            "mesh_index": 0,
+            "mesh_id": "0bc6e946-f5d0-5cda-91c3-72ecab7161b8"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-clamp",
+      "name": "Heart Clamp",
+      "transform": {
+        "position": [
+          0,
+          -100,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/heart/clamp.glb",
+            "asset_id": "0c9b736a-e1ba-56a3-a3e5-35442ec053b2",
+            "mesh_index": 0,
+            "mesh_id": "31d7cf0e-5973-527a-9c32-5d5b1f840891"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-forest-floor",
+      "name": "Heart Forest Floor",
+      "transform": {
+        "position": [
+          407.8,
+          0,
+          41.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forgotten-forest/Earth.glb",
+            "asset_id": "63958f97-97a1-5a8a-ad98-76e99df75006",
+            "mesh_index": 0,
+            "mesh_id": "859d6871-ca83-5b55-ba70-7a9e0fdd6182"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-forest-oak",
+      "name": "Heart Forest Oak",
+      "transform": {
+        "position": [
+          400.0,
+          0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forgotten-forest/OldOak.glb",
+            "asset_id": "f084411a-23bd-5ac5-a9d7-2c3782dbc25e",
+            "mesh_index": 0,
+            "mesh_id": "ac76c1ba-4ff5-5dc8-b903-1a72e36c3658"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-ancient-crown",
+      "name": "Heart Ancient Crown",
+      "transform": {
+        "position": [
+          400.0,
+          0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0.46,
+          0
+        ],
+        "scale": [
+          1.15,
+          1.15,
+          1.15
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMTree06001.glb",
+            "asset_id": "e2eadba1-d648-447f-a6cd-0d46a08e53f0",
+            "mesh_index": 0,
+            "mesh_id": "d8e465d4-82bf-4162-869d-1c52fc2ca2d6"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-forest-detail",
+      "name": "Heart Forest Detail",
+      "transform": {
+        "position": [
+          400.0,
+          0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forgotten-forest/Bark.glb",
+            "asset_id": "e59ee557-cbe5-5f8d-9520-725a01bec9ad",
+            "mesh_index": 0,
+            "mesh_id": "c5bed6c7-b051-537b-9a2d-1cb75ae777a4"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-grove-367",
+      "name": "Heart Grove 367",
+      "transform": {
+        "position": [
+          384.3373957341759,
+          -0.034,
+          -12.607412276634193
+        ],
+        "rotation": [
+          0,
+          5.171759031001739,
+          0
+        ],
+        "scale": [
+          1.007819787109004,
+          1.007819787109004,
+          1.007819787109004
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMPineSmall1001.glb",
+            "asset_id": "d6f31604-475a-4d48-b5fb-af4bf33ec37a",
+            "mesh_index": 0,
+            "mesh_id": "edad87fd-608f-4cf0-85ee-01e41c155ac0"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-grove-368",
+      "name": "Heart Grove 368",
+      "transform": {
+        "position": [
+          384.50668280478146,
+          -0.034,
+          -9.698110882946423
+        ],
+        "rotation": [
+          0,
+          6.0378117808210225,
+          0
+        ],
+        "scale": [
+          1.1516750572256482,
+          1.1516750572256482,
+          1.1516750572256482
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMPineMedium1001.glb",
+            "asset_id": "56eb8869-2346-4ff6-a8ff-5274365b8c53",
+            "mesh_index": 0,
+            "mesh_id": "28beab42-2f50-475a-a95c-97ddc00bd158"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-grove-369",
+      "name": "Heart Grove 369",
+      "transform": {
+        "position": [
+          384.63469637231475,
+          -0.034,
+          -7.129009965852127
+        ],
+        "rotation": [
+          0,
+          6.203949127985458,
+          0
+        ],
+        "scale": [
+          0.3777003190992491,
+          0.3777003190992491,
+          0.3777003190992491
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMTree03001.glb",
+            "asset_id": "dffb4b3f-6edd-44aa-a853-806770d2ecf9",
+            "mesh_index": 0,
+            "mesh_id": "03622862-41da-403b-9e7c-c9109ec2ed73"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-grove-370",
+      "name": "Heart Grove 370",
+      "transform": {
+        "position": [
+          384.1940050377196,
+          -0.034,
+          -3.9752179306922244
+        ],
+        "rotation": [
+          0,
+          3.319332629920647,
+          0
+        ],
+        "scale": [
+          0.4661101940497193,
+          0.4661101940497193,
+          0.4661101940497193
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMTree01001.glb",
+            "asset_id": "fabc15df-8a69-4c8b-8b23-e8787cb93287",
+            "mesh_index": 0,
+            "mesh_id": "4cc9b81a-c0c5-4162-8533-1a80801d00b5"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-grove-371",
+      "name": "Heart Grove 371",
+      "transform": {
+        "position": [
+          384.7221454008543,
+          -0.034,
+          -0.15372196352768697
+        ],
+        "rotation": [
+          0,
+          1.9937176230523543,
+          0
+        ],
+        "scale": [
+          1.0664361280038008,
+          1.0664361280038008,
+          1.0664361280038008
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMPineMedium1001.glb",
+            "asset_id": "56eb8869-2346-4ff6-a8ff-5274365b8c53",
+            "mesh_index": 0,
+            "mesh_id": "28beab42-2f50-475a-a95c-97ddc00bd158"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-grove-372",
+      "name": "Heart Grove 372",
+      "transform": {
+        "position": [
+          384.03422672923705,
+          -0.034,
+          3.037481583049697
+        ],
+        "rotation": [
+          0,
+          3.42522782222825,
+          0
+        ],
+        "scale": [
+          1.0810688888719482,
+          1.0810688888719482,
+          1.0810688888719482
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMGrass01.glb",
+            "asset_id": "28a82fe2-a818-4e90-bcad-c493d3e84687",
+            "mesh_index": 0,
+            "mesh_id": "a46c7787-95f3-459b-9996-a827e40e6ccd"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-grove-391",
+      "name": "Heart Grove 391",
+      "transform": {
+        "position": [
+          385.94929001324726,
+          -0.034,
+          -13.335153143206853
+        ],
+        "rotation": [
+          0,
+          4.074403396159405,
+          0
+        ],
+        "scale": [
+          0.8889771604558585,
+          0.8889771604558585,
+          0.8889771604558585
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMPineMedium1001.glb",
+            "asset_id": "56eb8869-2346-4ff6-a8ff-5274365b8c53",
+            "mesh_index": 0,
+            "mesh_id": "28beab42-2f50-475a-a95c-97ddc00bd158"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-grove-392",
+      "name": "Heart Grove 392",
+      "transform": {
+        "position": [
+          387.31506290727174,
+          -0.034,
+          -9.25846289739907
+        ],
+        "rotation": [
+          0,
+          1.4041866828801222,
+          0
+        ],
+        "scale": [
+          0.9948257589471307,
+          0.9948257589471307,
+          0.9948257589471307
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMRock01001.glb",
+            "asset_id": "ebf0150c-650c-4f12-bfca-f6001787f11a",
+            "mesh_index": 0,
+            "mesh_id": "2d1e9436-4a53-49e6-9f13-f61eed5c40a5"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-grove-393",
+      "name": "Heart Grove 393",
+      "transform": {
+        "position": [
+          387.3750676257099,
+          -0.034,
+          -6.114543592554661
+        ],
+        "rotation": [
+          0,
+          3.62580447197463,
+          0
+        ],
+        "scale": [
+          0.4078948056934659,
+          0.4078948056934659,
+          0.4078948056934659
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMTree01001.glb",
+            "asset_id": "fabc15df-8a69-4c8b-8b23-e8787cb93287",
+            "mesh_index": 0,
+            "mesh_id": "4cc9b81a-c0c5-4162-8533-1a80801d00b5"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-grove-394",
+      "name": "Heart Grove 394",
+      "transform": {
+        "position": [
+          387.187890129069,
+          -0.034,
+          -2.9621289741360926
+        ],
+        "rotation": [
+          0,
+          4.0648981715004044,
+          0
+        ],
+        "scale": [
+          0.35589533801639917,
+          0.35589533801639917,
+          0.35589533801639917
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMTree06001.glb",
+            "asset_id": "e2eadba1-d648-447f-a6cd-0d46a08e53f0",
+            "mesh_index": 0,
+            "mesh_id": "d8e465d4-82bf-4162-869d-1c52fc2ca2d6"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-grove-395",
+      "name": "Heart Grove 395",
+      "transform": {
+        "position": [
+          387.6682447343327,
+          -0.034,
+          -0.37808005859877625
+        ],
+        "rotation": [
+          0,
+          2.8909448755398803,
+          0
+        ],
+        "scale": [
+          0.35870586888538075,
+          0.35870586888538075,
+          0.35870586888538075
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMTree06001.glb",
+            "asset_id": "e2eadba1-d648-447f-a6cd-0d46a08e53f0",
+            "mesh_index": 0,
+            "mesh_id": "d8e465d4-82bf-4162-869d-1c52fc2ca2d6"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-grove-396",
+      "name": "Heart Grove 396",
+      "transform": {
+        "position": [
+          387.60768122172374,
+          -0.034,
+          2.02317054066377
+        ],
+        "rotation": [
+          0,
+          1.5381657450934119,
+          0
+        ],
+        "scale": [
+          0.3366416589571412,
+          0.3366416589571412,
+          0.3366416589571412
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMTree03001.glb",
+            "asset_id": "dffb4b3f-6edd-44aa-a853-806770d2ecf9",
+            "mesh_index": 0,
+            "mesh_id": "03622862-41da-403b-9e7c-c9109ec2ed73"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-grove-417",
+      "name": "Heart Grove 417",
+      "transform": {
+        "position": [
+          389.61626057193286,
+          -0.034,
+          -12.721441483865796
+        ],
+        "rotation": [
+          0,
+          6.279218232459661,
+          0
+        ],
+        "scale": [
+          0.5472914502016608,
+          0.5472914502016608,
+          0.5472914502016608
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMTree01001.glb",
+            "asset_id": "fabc15df-8a69-4c8b-8b23-e8787cb93287",
+            "mesh_index": 0,
+            "mesh_id": "4cc9b81a-c0c5-4162-8533-1a80801d00b5"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-grove-418",
+      "name": "Heart Grove 418",
+      "transform": {
+        "position": [
+          390.078151348893,
+          -0.034,
+          -8.986182285226363
+        ],
+        "rotation": [
+          0,
+          4.87044452021457,
+          0
+        ],
+        "scale": [
+          1.02360453280715,
+          1.02360453280715,
+          1.02360453280715
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMPineMedium1001.glb",
+            "asset_id": "56eb8869-2346-4ff6-a8ff-5274365b8c53",
+            "mesh_index": 0,
+            "mesh_id": "28beab42-2f50-475a-a95c-97ddc00bd158"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-grove-419",
+      "name": "Heart Grove 419",
+      "transform": {
+        "position": [
+          390.574620545852,
+          -0.034,
+          -5.851471230438989
+        ],
+        "rotation": [
+          0,
+          3.9385569621742214,
+          0
+        ],
+        "scale": [
+          1.190718149994986,
+          1.190718149994986,
+          1.190718149994986
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMPineSmall1001.glb",
+            "asset_id": "d6f31604-475a-4d48-b5fb-af4bf33ec37a",
+            "mesh_index": 0,
+            "mesh_id": "edad87fd-608f-4cf0-85ee-01e41c155ac0"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-grove-420",
+      "name": "Heart Grove 420",
+      "transform": {
+        "position": [
+          390.6270987152956,
+          -0.034,
+          -3.7303153064151857
+        ],
+        "rotation": [
+          0,
+          3.9772512704795098,
+          0
+        ],
+        "scale": [
+          0.33530758750240464,
+          0.33530758750240464,
+          0.33530758750240464
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMTree01001.glb",
+            "asset_id": "fabc15df-8a69-4c8b-8b23-e8787cb93287",
+            "mesh_index": 0,
+            "mesh_id": "4cc9b81a-c0c5-4162-8533-1a80801d00b5"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-grove-421",
+      "name": "Heart Grove 421",
+      "transform": {
+        "position": [
+          390.6989982273518,
+          -0.034,
+          -1.4113868929948765
+        ],
+        "rotation": [
+          0,
+          3.7002568862858385,
+          0
+        ],
+        "scale": [
+          0.8774542806588262,
+          0.8774542806588262,
+          0.8774542806588262
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMRock01001.glb",
+            "asset_id": "ebf0150c-650c-4f12-bfca-f6001787f11a",
+            "mesh_index": 0,
+            "mesh_id": "2d1e9436-4a53-49e6-9f13-f61eed5c40a5"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-grove-422",
+      "name": "Heart Grove 422",
+      "transform": {
+        "position": [
+          390.12898494735026,
+          -0.034,
+          2.254338114094807
+        ],
+        "rotation": [
+          0,
+          4.356895491247878,
+          0
+        ],
+        "scale": [
+          1.1129219910825507,
+          1.1129219910825507,
+          1.1129219910825507
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMPineMedium1001.glb",
+            "asset_id": "56eb8869-2346-4ff6-a8ff-5274365b8c53",
+            "mesh_index": 0,
+            "mesh_id": "28beab42-2f50-475a-a95c-97ddc00bd158"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-grove-447",
+      "name": "Heart Grove 447",
+      "transform": {
+        "position": [
+          392.983435661898,
+          -0.034,
+          -12.915191566063065
+        ],
+        "rotation": [
+          0,
+          3.7898811338408627,
+          0
+        ],
+        "scale": [
+          0.9138230145743778,
+          0.9138230145743778,
+          0.9138230145743778
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMRock01001.glb",
+            "asset_id": "ebf0150c-650c-4f12-bfca-f6001787f11a",
+            "mesh_index": 0,
+            "mesh_id": "2d1e9436-4a53-49e6-9f13-f61eed5c40a5"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-grove-448",
+      "name": "Heart Grove 448",
+      "transform": {
+        "position": [
+          392.26712003846495,
+          -0.034,
+          -8.870935217491578
+        ],
+        "rotation": [
+          0,
+          3.4745608942213932,
+          0
+        ],
+        "scale": [
+          0.4711541941166646,
+          0.4711541941166646,
+          0.4711541941166646
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMTree06001.glb",
+            "asset_id": "e2eadba1-d648-447f-a6cd-0d46a08e53f0",
+            "mesh_index": 0,
+            "mesh_id": "d8e465d4-82bf-4162-869d-1c52fc2ca2d6"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-grove-449",
+      "name": "Heart Grove 449",
+      "transform": {
+        "position": [
+          391.86793124902124,
+          -0.034,
+          -6.060953799854616
+        ],
+        "rotation": [
+          0,
+          0.04650394800270183,
+          0
+        ],
+        "scale": [
+          1.1418091268375208,
+          1.1418091268375208,
+          1.1418091268375208
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMPineBig1001.glb",
+            "asset_id": "559b563c-f19d-4dcb-bfdc-eed7740dc9ab",
+            "mesh_index": 0,
+            "mesh_id": "93198b67-edb7-4c76-90f2-b8af8ef7860d"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-grove-450",
+      "name": "Heart Grove 450",
+      "transform": {
+        "position": [
+          393.1509436133233,
+          -0.034,
+          -2.61356420721107
+        ],
+        "rotation": [
+          0,
+          1.724154128616892,
+          0
+        ],
+        "scale": [
+          0.4021972884760855,
+          0.4021972884760855,
+          0.4021972884760855
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMTree06001.glb",
+            "asset_id": "e2eadba1-d648-447f-a6cd-0d46a08e53f0",
+            "mesh_index": 0,
+            "mesh_id": "d8e465d4-82bf-4162-869d-1c52fc2ca2d6"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-grove-451",
+      "name": "Heart Grove 451",
+      "transform": {
+        "position": [
+          393.5878155491561,
+          -0.034,
+          -0.09656894569820906
+        ],
+        "rotation": [
+          0,
+          1.3315581288935439,
+          0
+        ],
+        "scale": [
+          1.119266307142501,
+          1.119266307142501,
+          1.119266307142501
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMPineSmall1001.glb",
+            "asset_id": "d6f31604-475a-4d48-b5fb-af4bf33ec37a",
+            "mesh_index": 0,
+            "mesh_id": "edad87fd-608f-4cf0-85ee-01e41c155ac0"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-grove-452",
+      "name": "Heart Grove 452",
+      "transform": {
+        "position": [
+          392.8374095286633,
+          -0.034,
+          2.760971987797518
+        ],
+        "rotation": [
+          0,
+          0.6174748732449882,
+          0
+        ],
+        "scale": [
+          0.4451016587250323,
+          0.4451016587250323,
+          0.4451016587250323
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMTree06001.glb",
+            "asset_id": "e2eadba1-d648-447f-a6cd-0d46a08e53f0",
+            "mesh_index": 0,
+            "mesh_id": "d8e465d4-82bf-4162-869d-1c52fc2ca2d6"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-grove-453",
+      "name": "Heart Grove 453",
+      "transform": {
+        "position": [
+          391.82276710611916,
+          -0.034,
+          4.95611641450899
+        ],
+        "rotation": [
+          0,
+          1.4643471415869866,
+          0
+        ],
+        "scale": [
+          0.5070155886941277,
+          0.5070155886941277,
+          0.5070155886941277
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMTree06001.glb",
+            "asset_id": "e2eadba1-d648-447f-a6cd-0d46a08e53f0",
+            "mesh_index": 0,
+            "mesh_id": "d8e465d4-82bf-4162-869d-1c52fc2ca2d6"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-grove-478",
+      "name": "Heart Grove 478",
+      "transform": {
+        "position": [
+          395.814803637827,
+          -0.034,
+          -11.702537138972993
+        ],
+        "rotation": [
+          0,
+          3.5067298653928476,
+          0
+        ],
+        "scale": [
+          1.0655690487411653,
+          1.0655690487411653,
+          1.0655690487411653
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMPineSmall1001.glb",
+            "asset_id": "d6f31604-475a-4d48-b5fb-af4bf33ec37a",
+            "mesh_index": 0,
+            "mesh_id": "edad87fd-608f-4cf0-85ee-01e41c155ac0"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-grove-479",
+      "name": "Heart Grove 479",
+      "transform": {
+        "position": [
+          395.47647352021323,
+          -0.034,
+          -9.098017729465113
+        ],
+        "rotation": [
+          0,
+          4.706853826141076,
+          0
+        ],
+        "scale": [
+          1.1986358624289368,
+          1.1986358624289368,
+          1.1986358624289368
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMPineSmall1001.glb",
+            "asset_id": "d6f31604-475a-4d48-b5fb-af4bf33ec37a",
+            "mesh_index": 0,
+            "mesh_id": "edad87fd-608f-4cf0-85ee-01e41c155ac0"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-grove-481",
+      "name": "Heart Grove 481",
+      "transform": {
+        "position": [
+          395.18751021128855,
+          -0.034,
+          4.590519947964246
+        ],
+        "rotation": [
+          0,
+          6.07054178183349,
+          0
+        ],
+        "scale": [
+          0.47964124330282987,
+          0.47964124330282987,
+          0.47964124330282987
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMTree06001.glb",
+            "asset_id": "e2eadba1-d648-447f-a6cd-0d46a08e53f0",
+            "mesh_index": 0,
+            "mesh_id": "d8e465d4-82bf-4162-869d-1c52fc2ca2d6"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-grove-542",
+      "name": "Heart Grove 542",
+      "transform": {
+        "position": [
+          405.76649879063444,
+          -0.034,
+          -12.459364666381802
+        ],
+        "rotation": [
+          0,
+          0.027543457703394548,
+          0
+        ],
+        "scale": [
+          1.0677881880064468,
+          1.0677881880064468,
+          1.0677881880064468
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMPineBig1001.glb",
+            "asset_id": "559b563c-f19d-4dcb-bfdc-eed7740dc9ab",
+            "mesh_index": 0,
+            "mesh_id": "93198b67-edb7-4c76-90f2-b8af8ef7860d"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-grove-543",
+      "name": "Heart Grove 543",
+      "transform": {
+        "position": [
+          404.6977545504716,
+          -0.034,
+          -8.88661106901074
+        ],
+        "rotation": [
+          0,
+          1.9181118576569691,
+          0
+        ],
+        "scale": [
+          1.1439492122671748,
+          1.1439492122671748,
+          1.1439492122671748
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMPineSmall1001.glb",
+            "asset_id": "d6f31604-475a-4d48-b5fb-af4bf33ec37a",
+            "mesh_index": 0,
+            "mesh_id": "edad87fd-608f-4cf0-85ee-01e41c155ac0"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-grove-544",
+      "name": "Heart Grove 544",
+      "transform": {
+        "position": [
+          403.92520539487845,
+          -0.034,
+          -5.658859151622089
+        ],
+        "rotation": [
+          0,
+          2.400556052815352,
+          0
+        ],
+        "scale": [
+          0.3615886987796028,
+          0.3615886987796028,
+          0.3615886987796028
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMTree01001.glb",
+            "asset_id": "fabc15df-8a69-4c8b-8b23-e8787cb93287",
+            "mesh_index": 0,
+            "mesh_id": "4cc9b81a-c0c5-4162-8533-1a80801d00b5"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-grove-559",
+      "name": "Heart Grove 559",
+      "transform": {
+        "position": [
+          408.07089421266295,
+          -0.034,
+          -11.904093720480006
+        ],
+        "rotation": [
+          0,
+          1.7494244401239696,
+          0
+        ],
+        "scale": [
+          0.5340528802009732,
+          0.5340528802009732,
+          0.5340528802009732
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMTree01001.glb",
+            "asset_id": "fabc15df-8a69-4c8b-8b23-e8787cb93287",
+            "mesh_index": 0,
+            "mesh_id": "4cc9b81a-c0c5-4162-8533-1a80801d00b5"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-grove-560",
+      "name": "Heart Grove 560",
+      "transform": {
+        "position": [
+          407.45249309595164,
+          -0.034,
+          -9.702405434203541
+        ],
+        "rotation": [
+          0,
+          3.5277899302374274,
+          0
+        ],
+        "scale": [
+          1.0741955983453124,
+          1.0741955983453124,
+          1.0741955983453124
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMRock01001.glb",
+            "asset_id": "ebf0150c-650c-4f12-bfca-f6001787f11a",
+            "mesh_index": 0,
+            "mesh_id": "2d1e9436-4a53-49e6-9f13-f61eed5c40a5"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-grove-561",
+      "name": "Heart Grove 561",
+      "transform": {
+        "position": [
+          407.5466061537618,
+          -0.034,
+          -6.2877625733651925
+        ],
+        "rotation": [
+          0,
+          1.457767737859513,
+          0
+        ],
+        "scale": [
+          1.0327191139447336,
+          1.0327191139447336,
+          1.0327191139447336
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMPineMedium1001.glb",
+            "asset_id": "56eb8869-2346-4ff6-a8ff-5274365b8c53",
+            "mesh_index": 0,
+            "mesh_id": "28beab42-2f50-475a-a95c-97ddc00bd158"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-grove-562",
+      "name": "Heart Grove 562",
+      "transform": {
+        "position": [
+          407.9811552728698,
+          -0.034,
+          0.46077750912306925
+        ],
+        "rotation": [
+          0,
+          1.7232323134368797,
+          0
+        ],
+        "scale": [
+          0.8650736037989568,
+          0.8650736037989568,
+          0.8650736037989568
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMGrass01.glb",
+            "asset_id": "28a82fe2-a818-4e90-bcad-c493d3e84687",
+            "mesh_index": 0,
+            "mesh_id": "a46c7787-95f3-459b-9996-a827e40e6ccd"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-grove-563",
+      "name": "Heart Grove 563",
+      "transform": {
+        "position": [
+          407.37861323200457,
+          -0.034,
+          2.6233650097221712
+        ],
+        "rotation": [
+          0,
+          2.4134866158397092,
+          0
+        ],
+        "scale": [
+          1.1842873502615037,
+          1.1842873502615037,
+          1.1842873502615037
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMRock01001.glb",
+            "asset_id": "ebf0150c-650c-4f12-bfca-f6001787f11a",
+            "mesh_index": 0,
+            "mesh_id": "2d1e9436-4a53-49e6-9f13-f61eed5c40a5"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-grove-582",
+      "name": "Heart Grove 582",
+      "transform": {
+        "position": [
+          410.8490022753829,
+          -0.034,
+          -12.316907950416109
+        ],
+        "rotation": [
+          0,
+          4.058504199729636,
+          0
+        ],
+        "scale": [
+          1.2108328047147743,
+          1.2108328047147743,
+          1.2108328047147743
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMPineMedium1001.glb",
+            "asset_id": "56eb8869-2346-4ff6-a8ff-5274365b8c53",
+            "mesh_index": 0,
+            "mesh_id": "28beab42-2f50-475a-a95c-97ddc00bd158"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-grove-583",
+      "name": "Heart Grove 583",
+      "transform": {
+        "position": [
+          411.6484414461746,
+          -0.034,
+          -10.156475136205508
+        ],
+        "rotation": [
+          0,
+          4.892811096071339,
+          0
+        ],
+        "scale": [
+          1.125971012978462,
+          1.125971012978462,
+          1.125971012978462
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMPineSmall1001.glb",
+            "asset_id": "d6f31604-475a-4d48-b5fb-af4bf33ec37a",
+            "mesh_index": 0,
+            "mesh_id": "edad87fd-608f-4cf0-85ee-01e41c155ac0"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-grove-584",
+      "name": "Heart Grove 584",
+      "transform": {
+        "position": [
+          411.12475089862465,
+          -0.034,
+          -6.8258756917323495
+        ],
+        "rotation": [
+          0,
+          6.085304322279509,
+          0
+        ],
+        "scale": [
+          0.8127614209983373,
+          0.8127614209983373,
+          0.8127614209983373
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMRock01001.glb",
+            "asset_id": "ebf0150c-650c-4f12-bfca-f6001787f11a",
+            "mesh_index": 0,
+            "mesh_id": "2d1e9436-4a53-49e6-9f13-f61eed5c40a5"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-grove-585",
+      "name": "Heart Grove 585",
+      "transform": {
+        "position": [
+          410.47237361497633,
+          -0.034,
+          -4.179755536473678
+        ],
+        "rotation": [
+          0,
+          5.956961110197327,
+          0
+        ],
+        "scale": [
+          1.1874384819521344,
+          1.1874384819521344,
+          1.1874384819521344
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMGrass01.glb",
+            "asset_id": "28a82fe2-a818-4e90-bcad-c493d3e84687",
+            "mesh_index": 0,
+            "mesh_id": "a46c7787-95f3-459b-9996-a827e40e6ccd"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-grove-586",
+      "name": "Heart Grove 586",
+      "transform": {
+        "position": [
+          411.00544488088946,
+          -0.034,
+          2.760284165228299
+        ],
+        "rotation": [
+          0,
+          4.7403634568802655,
+          0
+        ],
+        "scale": [
+          1.1396921274104805,
+          1.1396921274104805,
+          1.1396921274104805
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMPineBig1001.glb",
+            "asset_id": "559b563c-f19d-4dcb-bfdc-eed7740dc9ab",
+            "mesh_index": 0,
+            "mesh_id": "93198b67-edb7-4c76-90f2-b8af8ef7860d"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-grove-587",
+      "name": "Heart Grove 587",
+      "transform": {
+        "position": [
+          411.63194866908674,
+          -0.034,
+          4.998452669892195
+        ],
+        "rotation": [
+          0,
+          0.8580153857338148,
+          0
+        ],
+        "scale": [
+          0.9452396932777869,
+          0.9452396932777869,
+          0.9452396932777869
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMPineSmall1001.glb",
+            "asset_id": "d6f31604-475a-4d48-b5fb-af4bf33ec37a",
+            "mesh_index": 0,
+            "mesh_id": "edad87fd-608f-4cf0-85ee-01e41c155ac0"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-grove-608",
+      "name": "Heart Grove 608",
+      "transform": {
+        "position": [
+          414.61435936842855,
+          -0.034,
+          -12.822527075835694
+        ],
+        "rotation": [
+          0,
+          4.263944777511568,
+          0
+        ],
+        "scale": [
+          0.3311906115250684,
+          0.3311906115250684,
+          0.3311906115250684
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMTree03001.glb",
+            "asset_id": "dffb4b3f-6edd-44aa-a853-806770d2ecf9",
+            "mesh_index": 0,
+            "mesh_id": "03622862-41da-403b-9e7c-c9109ec2ed73"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-grove-609",
+      "name": "Heart Grove 609",
+      "transform": {
+        "position": [
+          414.27154879524164,
+          -0.034,
+          -10.32037619672856
+        ],
+        "rotation": [
+          0,
+          4.85411051407789,
+          0
+        ],
+        "scale": [
+          1.1954342847834325,
+          1.1954342847834325,
+          1.1954342847834325
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMPineBig1001.glb",
+            "asset_id": "559b563c-f19d-4dcb-bfdc-eed7740dc9ab",
+            "mesh_index": 0,
+            "mesh_id": "93198b67-edb7-4c76-90f2-b8af8ef7860d"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-grove-610",
+      "name": "Heart Grove 610",
+      "transform": {
+        "position": [
+          414.1251018960544,
+          -0.034,
+          -5.88728074791932
+        ],
+        "rotation": [
+          0,
+          4.351837469208225,
+          0
+        ],
+        "scale": [
+          1.0817971180288513,
+          1.0817971180288513,
+          1.0817971180288513
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMPineMedium1001.glb",
+            "asset_id": "56eb8869-2346-4ff6-a8ff-5274365b8c53",
+            "mesh_index": 0,
+            "mesh_id": "28beab42-2f50-475a-a95c-97ddc00bd158"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-grove-611",
+      "name": "Heart Grove 611",
+      "transform": {
+        "position": [
+          414.0574050285884,
+          -0.034,
+          -3.9434878466625136
+        ],
+        "rotation": [
+          0,
+          3.019301446492118,
+          0
+        ],
+        "scale": [
+          0.5485329443406948,
+          0.5485329443406948,
+          0.5485329443406948
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMTree06001.glb",
+            "asset_id": "e2eadba1-d648-447f-a6cd-0d46a08e53f0",
+            "mesh_index": 0,
+            "mesh_id": "d8e465d4-82bf-4162-869d-1c52fc2ca2d6"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-grove-636",
+      "name": "Heart Grove 636",
+      "transform": {
+        "position": [
+          415.8669955984502,
+          -0.034,
+          -12.503272470597842
+        ],
+        "rotation": [
+          0,
+          0.516164633208169,
+          0
+        ],
+        "scale": [
+          0.38636070600116135,
+          0.38636070600116135,
+          0.38636070600116135
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMTree06001.glb",
+            "asset_id": "e2eadba1-d648-447f-a6cd-0d46a08e53f0",
+            "mesh_index": 0,
+            "mesh_id": "d8e465d4-82bf-4162-869d-1c52fc2ca2d6"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-fern-135",
+      "name": "Heart Fern 135",
+      "transform": {
+        "position": [
+          406.3278866980852,
+          -0.01,
+          0.3231176274244518
+        ],
+        "rotation": [
+          0,
+          2.2557910500249165,
+          0
+        ],
+        "scale": [
+          0.7112627774983304,
+          0.7112627774983304,
+          0.7112627774983304
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMGrass01.glb",
+            "asset_id": "28a82fe2-a818-4e90-bcad-c493d3e84687",
+            "mesh_index": 0,
+            "mesh_id": "a46c7787-95f3-459b-9996-a827e40e6ccd"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-fern-166",
+      "name": "Heart Fern 166",
+      "transform": {
+        "position": [
+          405.93079555629214,
+          -0.01,
+          0.24420140211512376
+        ],
+        "rotation": [
+          0,
+          0.30204403217263953,
+          0
+        ],
+        "scale": [
+          0.5209080498023694,
+          0.5209080498023694,
+          0.5209080498023694
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMGrass01.glb",
+            "asset_id": "28a82fe2-a818-4e90-bcad-c493d3e84687",
+            "mesh_index": 0,
+            "mesh_id": "a46c7787-95f3-459b-9996-a827e40e6ccd"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-bird",
+      "name": "Heart Bird",
+      "transform": {
+        "position": [
+          0,
+          -100,
+          0
+        ],
+        "rotation": [
+          0,
+          0.48,
+          0
+        ],
+        "scale": [
+          0.82,
+          0.82,
+          0.82
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/stillwind/Seagull2.glb",
+            "asset_id": "2d4e1937-7da1-4af1-abad-408dcccaa50e",
+            "mesh_index": 0,
+            "mesh_id": "88f8951d-d883-4f1a-a784-7e2537810987"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-leaf",
+      "name": "Heart Leaf",
+      "transform": {
+        "position": [
+          0,
+          -100,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/heart/leaf.glb",
+            "asset_id": "067987b7-632e-5e32-b834-dd3e74913896",
+            "mesh_index": 0,
+            "mesh_id": "49f3c340-e7b6-5875-9c5e-ab5704b11978"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-pool",
+      "name": "Heart Pool",
+      "transform": {
+        "position": [
+          401,
+          0,
+          4.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/heart/pool.glb",
+            "asset_id": "0ea889a9-5a3b-551f-b917-94dd633e0397",
+            "mesh_index": 0,
+            "mesh_id": "b8c3583c-3f39-5e69-9b64-86ce768c9777"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-ripple",
+      "name": "Heart Ripple",
+      "transform": {
+        "position": [
+          0,
+          -100,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/heart/ripple.glb",
+            "asset_id": "bcb5125a-2d3a-5550-8dd6-cbf2cff3758f",
+            "mesh_index": 0,
+            "mesh_id": "fc6c187b-d9dc-5720-8d93-e3e7438ac3f8"
+          }
+        }
+      ]
+    }
+  ],
+  "default_game_camera": "heart-camera",
+  "lights": [
+    {
+      "key": "directional-light",
+      "name": "Last watch",
+      "kind": "directional",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "direction": [
+        -0.49,
+        -0.84,
+        -0.28
+      ],
+      "color": [
+        0.79,
+        0.85,
+        1
+      ],
+      "intensity": 0.85,
+      "range": 10.0
+    }
+  ],
+  "environment": {
+    "active_sky": "8104724e-6cd8-5087-a7f4-b2d7a330781d",
+    "ambient_linear": [
+      0.37,
+      0.42,
+      0.56
+    ],
+    "fog": {
+      "color_linear": [
+        0.053,
+        0.085,
+        0.143
+      ],
+      "base_height": 6.0,
+      "density": 0.018,
+      "height_falloff": 0.006,
+      "start_distance": 38.0
+    }
+  },
+  "organization": {
+    "root_membership": {
+      "heart-camera": "player",
+      "walker": "player",
+      "8104724e-6cd8-5087-a7f4-b2d7a330781d": "world",
+      "audio-foot-grass-0": "audio",
+      "audio-foot-grass-1": "audio",
+      "audio-foot-grass-2": "audio",
+      "audio-foot-road-0": "audio",
+      "audio-foot-road-1": "audio",
+      "audio-foot-road-2": "audio",
+      "audio-foot-pavement-0": "audio",
+      "audio-foot-pavement-1": "audio",
+      "audio-foot-pavement-2": "audio",
+      "audio-foot-concrete-0": "audio",
+      "audio-foot-concrete-1": "audio",
+      "audio-foot-concrete-2": "audio",
+      "audio-foot-wood-0": "audio",
+      "audio-foot-wood-1": "audio",
+      "audio-foot-wood-2": "audio",
+      "audio-foot-rock-0": "audio",
+      "audio-foot-rock-1": "audio",
+      "audio-foot-rock-2": "audio",
+      "audio-staff-grass-0": "audio",
+      "audio-staff-grass-1": "audio",
+      "audio-staff-grass-2": "audio",
+      "audio-staff-rock-0": "audio",
+      "audio-staff-rock-1": "audio",
+      "audio-staff-rock-2": "audio",
+      "audio-staff-wood-0": "audio",
+      "audio-staff-wood-1": "audio",
+      "audio-staff-wood-2": "audio",
+      "audio-lumina": "audio",
+      "audio-transfer": "audio",
+      "audio-dawn": "audio",
+      "heart-threshold": "world",
+      "heart-steps": "world",
+      "heart-clock": "world",
+      "heart-mirror": "world",
+      "heart-reflection": "world",
+      "heart-city": "buildings",
+      "heart-echo-0": "monsters",
+      "heart-echo-1": "monsters",
+      "heart-echo-2": "monsters",
+      "heart-echo-3": "monsters",
+      "heart-echo-4": "monsters",
+      "heart-echo-5": "monsters",
+      "heart-echo-6": "monsters",
+      "heart-echo-7": "monsters",
+      "heart-echo-8": "monsters",
+      "heart-echo-9": "monsters",
+      "heart-echo-10": "monsters",
+      "heart-vault": "world",
+      "heart-spindle": "world",
+      "heart-wheel-null": "world",
+      "heart-null": "player",
+      "heart-wheel-original": "world",
+      "heart-original": "player",
+      "heart-arch-0": "world",
+      "heart-arch-1": "world",
+      "heart-gap-0": "world",
+      "heart-gap-1": "world",
+      "heart-prism": "world",
+      "heart-fire": "world",
+      "heart-glow": "world",
+      "heart-bridge": "world",
+      "heart-barrier": "world",
+      "heart-clamp": "world",
+      "heart-forest-floor": "trees",
+      "heart-forest-oak": "trees",
+      "heart-ancient-crown": "trees",
+      "heart-forest-detail": "trees",
+      "heart-grove-367": "trees",
+      "heart-grove-368": "trees",
+      "heart-grove-369": "trees",
+      "heart-grove-370": "trees",
+      "heart-grove-371": "trees",
+      "heart-grove-372": "trees",
+      "heart-grove-391": "trees",
+      "heart-grove-392": "trees",
+      "heart-grove-393": "trees",
+      "heart-grove-394": "trees",
+      "heart-grove-395": "trees",
+      "heart-grove-396": "trees",
+      "heart-grove-417": "trees",
+      "heart-grove-418": "trees",
+      "heart-grove-419": "trees",
+      "heart-grove-420": "trees",
+      "heart-grove-421": "trees",
+      "heart-grove-422": "trees",
+      "heart-grove-447": "trees",
+      "heart-grove-448": "trees",
+      "heart-grove-449": "trees",
+      "heart-grove-450": "trees",
+      "heart-grove-451": "trees",
+      "heart-grove-452": "trees",
+      "heart-grove-453": "trees",
+      "heart-grove-478": "trees",
+      "heart-grove-479": "trees",
+      "heart-grove-481": "trees",
+      "heart-grove-542": "trees",
+      "heart-grove-543": "trees",
+      "heart-grove-544": "trees",
+      "heart-grove-559": "trees",
+      "heart-grove-560": "trees",
+      "heart-grove-561": "trees",
+      "heart-grove-562": "trees",
+      "heart-grove-563": "trees",
+      "heart-grove-582": "trees",
+      "heart-grove-583": "trees",
+      "heart-grove-584": "trees",
+      "heart-grove-585": "trees",
+      "heart-grove-586": "trees",
+      "heart-grove-587": "trees",
+      "heart-grove-608": "trees",
+      "heart-grove-609": "trees",
+      "heart-grove-610": "trees",
+      "heart-grove-611": "trees",
+      "heart-grove-636": "trees",
+      "heart-fern-135": "trees",
+      "heart-fern-166": "trees",
+      "heart-bird": "trees",
+      "heart-leaf": "world",
+      "heart-pool": "world",
+      "heart-ripple": "world"
+    },
+    "folders": [
+      {
+        "id": "world",
+        "name": "World"
+      },
+      {
+        "id": "buildings",
+        "name": "Buildings"
+      },
+      {
+        "id": "player",
+        "name": "Player"
+      },
+      {
+        "id": "monsters",
+        "name": "Monsters"
+      },
+      {
+        "id": "trees",
+        "name": "Trees",
+        "parent": "world"
+      },
+      {
+        "id": "rocks",
+        "name": "Rocks",
+        "parent": "world"
+      },
+      {
+        "id": "plants",
+        "name": "Plants",
+        "parent": "world"
+      },
+      {
+        "id": "audio",
+        "name": "Audio"
+      }
+    ]
+  }
+}

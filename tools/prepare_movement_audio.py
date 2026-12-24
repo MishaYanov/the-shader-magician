@@ -29,7 +29,7 @@ STAFF = {
     "rock": [1.68, 5.04, 8.02],
     "wood": [1.52, 5.60, 7.96],
 }
-MAPS = ("colorless-valley", "forgotten-forest", "hollow-mountains")
+MAPS = ("colorless-valley", "forgotten-forest", "hollow-mountains", "chapel-of-light")
 TITLES = ("main", "restored-title")
 
 
@@ -120,6 +120,15 @@ def main():
                 record = write_wave(key, data)
                 records.append(record)
                 effects.append(source_entity(key, record, .34 if category=="foot" else .25))
+    hill = []
+    for key, master, length, gain in [
+        ("audio-lumina", "Magic-Fantasy-Shimmer_FANT133.wav", 1.8, .3),
+        ("audio-transfer", "Magic-Wand-Upward-Motion_TTX031607.wav", .74, .19),
+        ("audio-dawn", "OrchestraBellsMagi MA030103.wav", 4.2, .32),
+    ]:
+        record = write_wave(key, pcm(envelope(read_clip(master, 0, length), .015, length*.28), .63))
+        records.append(record)
+        hill.append(source_entity(key, record, gain))
     catalog_path = ASSETS / "asset-catalog.json"
     catalog = read_json(catalog_path)
     existing = {r["path"]:r for r in catalog["assets"]}
@@ -141,8 +150,12 @@ def main():
         file = ASSETS / "scenes" / (name + ".json")
         scene = read_json(file)
         cues = effects if name in MAPS else []
+        if name == "chapel-of-light":
+            cues = effects + hill
         keys = {cue["key"] for cue in cues} | {"audio-exploration"}
+        order = {e["key"]: i for i, e in enumerate(scene["entities"])}
         scene["entities"] = [e for e in scene["entities"] if e["key"] not in keys] + cues
+        scene["entities"].sort(key=lambda e: order.get(e["key"], len(order)))
         organization = scene.get("organization")
         if organization is not None:
             folders = organization.setdefault("folders", [])

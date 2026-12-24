@@ -1,0 +1,4794 @@
+{
+  "schema_version": 1,
+  "bindings": {},
+  "entities": [
+    {
+      "key": "934d0b4f-a75a-54af-89f9-27f41183e2da",
+      "name": "Geode tracking camera",
+      "transform": {
+        "position": [
+          2.0,
+          3.1,
+          23.0
+        ],
+        "rotation": [
+          -0.083,
+          0,
+          0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "components": [
+        {
+          "id": "camera",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "camera",
+            "settings": {
+              "lens": {
+                "near": 0.1,
+                "far": 112.0,
+                "vertical_fov": 0.59,
+                "projection": {
+                  "mode": "orthographic",
+                  "vertical_height": 11.65
+                }
+              },
+              "rig": {
+                "mode": "fixed"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Magician eye",
+      "key": "walker",
+      "transform": {
+        "position": [
+          1,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": []
+    },
+    {
+      "key": "8104724e-6cd8-5087-a7f4-b2d7a330781d",
+      "name": "Village twilight",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "sky",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "sky",
+            "settings": {
+              "zenith": [
+                0.015,
+                0.038,
+                0.09
+              ],
+              "horizon": [
+                0.025,
+                0.165,
+                0.285
+              ],
+              "yaw_degrees": 0.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-land-1",
+      "name": "Cavern Land 1",
+      "transform": {
+        "position": [
+          -6,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/land-1.glb",
+            "asset_id": "ce10bd3c-7886-57bd-a37a-2925cb819483",
+            "mesh_index": 0,
+            "mesh_id": "59f2fc8a-5e76-5806-9d25-69b330bb3769"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-land0",
+      "name": "Cavern Land0",
+      "transform": {
+        "position": [
+          6,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/land0.glb",
+            "asset_id": "ddbd7350-4ea3-5c8c-a659-3e287bb54254",
+            "mesh_index": 0,
+            "mesh_id": "61d642c5-dba5-5189-b012-630cabb9ba6b"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-land1",
+      "name": "Cavern Land1",
+      "transform": {
+        "position": [
+          18,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/land1.glb",
+            "asset_id": "f153c04b-ed07-5aa0-b7a7-abbe4feefd85",
+            "mesh_index": 0,
+            "mesh_id": "de9b2c9d-9a5c-569a-a87d-ec90acab9bc5"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-land2",
+      "name": "Cavern Land2",
+      "transform": {
+        "position": [
+          30,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/land2.glb",
+            "asset_id": "6e596d23-4cbe-52d3-bbc7-512fc815113e",
+            "mesh_index": 0,
+            "mesh_id": "321de839-1171-5609-a72f-65742dc00a4a"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-land3",
+      "name": "Cavern Land3",
+      "transform": {
+        "position": [
+          42,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/land3.glb",
+            "asset_id": "73374ff1-babf-5faf-b625-737fdd167b0d",
+            "mesh_index": 0,
+            "mesh_id": "cd7ffa82-e1c0-5cd7-88d9-390cda7c48e8"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-land4",
+      "name": "Cavern Land4",
+      "transform": {
+        "position": [
+          54,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/land4.glb",
+            "asset_id": "2fa7932b-f463-51fd-928f-658ed1a9db42",
+            "mesh_index": 0,
+            "mesh_id": "2fa8ea67-4914-5902-b93e-8e575e59accf"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-land24",
+      "name": "Cavern Land24",
+      "transform": {
+        "position": [
+          294,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/land24.glb",
+            "asset_id": "40ca7a45-c07e-527d-ac56-1c656a66fa15",
+            "mesh_index": 0,
+            "mesh_id": "cfb5a76c-048a-5643-8752-f7f64bda9a43"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-land25",
+      "name": "Cavern Land25",
+      "transform": {
+        "position": [
+          306,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/land25.glb",
+            "asset_id": "7e1e0a84-8c93-5b6c-abd9-070bd4fb5a09",
+            "mesh_index": 0,
+            "mesh_id": "409d09b2-d0be-53c4-89ef-2b050493bd90"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-land5",
+      "name": "Cavern Land5",
+      "transform": {
+        "position": [
+          66,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/land5.glb",
+            "asset_id": "e85a146d-0901-50cf-9983-19e92e67b973",
+            "mesh_index": 0,
+            "mesh_id": "a5ac6ec6-460b-50a0-99c4-b60b666be626"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-land6",
+      "name": "Cavern Land6",
+      "transform": {
+        "position": [
+          78,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/land6.glb",
+            "asset_id": "f851fa2a-9fa0-582f-b482-23c285fac22e",
+            "mesh_index": 0,
+            "mesh_id": "26389cf7-d472-5683-8348-2f94089f33ad"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-land7",
+      "name": "Cavern Land7",
+      "transform": {
+        "position": [
+          90,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/land7.glb",
+            "asset_id": "0ce05bd3-1483-5457-9318-0012620b78a8",
+            "mesh_index": 0,
+            "mesh_id": "d46581bf-310f-5d97-8f35-db6c7bf9294c"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-land8",
+      "name": "Cavern Land8",
+      "transform": {
+        "position": [
+          102,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/land8.glb",
+            "asset_id": "eba06499-6197-5bb0-8324-75c8aba36ddc",
+            "mesh_index": 0,
+            "mesh_id": "4b73489b-063a-5fdd-889f-87d974cf0dc8"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-land9",
+      "name": "Cavern Land9",
+      "transform": {
+        "position": [
+          114,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/land9.glb",
+            "asset_id": "6ce2a08c-2ac6-5371-961d-b892f17229a8",
+            "mesh_index": 0,
+            "mesh_id": "9d94b8e7-a8b3-5be8-b9e8-045a364f25c2"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-land10",
+      "name": "Cavern Land10",
+      "transform": {
+        "position": [
+          126,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/land10.glb",
+            "asset_id": "78ac5dd5-eb97-5e9c-887b-dcf927e69df1",
+            "mesh_index": 0,
+            "mesh_id": "f4537f2d-4797-5b39-a709-5523e5e02cc3"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-land11",
+      "name": "Cavern Land11",
+      "transform": {
+        "position": [
+          138,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/land11.glb",
+            "asset_id": "489f4075-8fc5-5f21-a668-aec071d09f6b",
+            "mesh_index": 0,
+            "mesh_id": "99415f38-88fd-5c36-9af1-51d7c2bc0213"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-land12",
+      "name": "Cavern Land12",
+      "transform": {
+        "position": [
+          150,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/land12.glb",
+            "asset_id": "a6923595-3d5e-554a-93e5-41fb16fd729f",
+            "mesh_index": 0,
+            "mesh_id": "a966977e-2f0a-58b6-9639-25578ae04a37"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-land13",
+      "name": "Cavern Land13",
+      "transform": {
+        "position": [
+          162,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/land13.glb",
+            "asset_id": "1639906b-3f34-5342-b9db-59e6c3cd72f4",
+            "mesh_index": 0,
+            "mesh_id": "f6e957ed-4aad-5e24-afc7-2f7d912a1975"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-land14",
+      "name": "Cavern Land14",
+      "transform": {
+        "position": [
+          174,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/land14.glb",
+            "asset_id": "a96db4ac-4297-59d3-8bbe-4d7b4c23e07c",
+            "mesh_index": 0,
+            "mesh_id": "54ea8e09-9057-5fbb-8012-a992e8cc2381"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-land15",
+      "name": "Cavern Land15",
+      "transform": {
+        "position": [
+          186,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/land15.glb",
+            "asset_id": "70b0adb5-9305-5f41-99e6-176960880a4c",
+            "mesh_index": 0,
+            "mesh_id": "44365515-e447-5a33-b587-1ed32c184e1c"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-land16",
+      "name": "Cavern Land16",
+      "transform": {
+        "position": [
+          198,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/land16.glb",
+            "asset_id": "68d94600-8705-5b72-8716-dcb2e552e2d6",
+            "mesh_index": 0,
+            "mesh_id": "e7ffa02e-d496-5855-8fc3-9ee6e79fc76c"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-land17",
+      "name": "Cavern Land17",
+      "transform": {
+        "position": [
+          210,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/land17.glb",
+            "asset_id": "b3151007-87f6-5f5e-83f6-c00e5482dd87",
+            "mesh_index": 0,
+            "mesh_id": "29fbe93c-7d1a-5798-8800-9f16d8f579a5"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-land18",
+      "name": "Cavern Land18",
+      "transform": {
+        "position": [
+          222,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/land18.glb",
+            "asset_id": "5ea8d02a-2dde-5c97-8f8e-b58bee0c9ebb",
+            "mesh_index": 0,
+            "mesh_id": "42a17f23-dc28-5b26-bf9c-68c444d29c5e"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-land19",
+      "name": "Cavern Land19",
+      "transform": {
+        "position": [
+          234,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/land19.glb",
+            "asset_id": "8bc61aa7-4e0c-5095-a873-14f419949b4d",
+            "mesh_index": 0,
+            "mesh_id": "05149202-e7fc-51b0-b64d-042ed26bac6c"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-land20",
+      "name": "Cavern Land20",
+      "transform": {
+        "position": [
+          246,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/land20.glb",
+            "asset_id": "0915e18d-0900-5b80-b2ed-796fe4b0d8ad",
+            "mesh_index": 0,
+            "mesh_id": "255f2f89-d6eb-5768-8a1b-4b623ed3197a"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-land21",
+      "name": "Cavern Land21",
+      "transform": {
+        "position": [
+          258,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/land21.glb",
+            "asset_id": "d9d1aac3-3914-556b-8c1f-b1214b814a5a",
+            "mesh_index": 0,
+            "mesh_id": "f710d814-9e35-5d64-9523-a40013069daf"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-land22",
+      "name": "Cavern Land22",
+      "transform": {
+        "position": [
+          270,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/land22.glb",
+            "asset_id": "764a230a-1103-504b-9b29-2e68db010f05",
+            "mesh_index": 0,
+            "mesh_id": "d19cbd3d-aa8a-5733-aab1-f666d5616fb5"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-land23",
+      "name": "Cavern Land23",
+      "transform": {
+        "position": [
+          282,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/land23.glb",
+            "asset_id": "c06c7928-ec4b-5e7b-a2a2-e48dfb6169ce",
+            "mesh_index": 0,
+            "mesh_id": "57562ccf-ebdc-578d-b2f9-cebc33b7f0a7"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-geode-2",
+      "name": "Cavern Geode 2",
+      "transform": {
+        "position": [
+          -18,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/geode-2.glb",
+            "asset_id": "705ba7f1-0ad7-5ca0-9ae3-feb935c26b92",
+            "mesh_index": 0,
+            "mesh_id": "b3d6fbb8-2aed-502c-b181-b639444678c9"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-geode-1",
+      "name": "Cavern Geode 1",
+      "transform": {
+        "position": [
+          -6,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/geode-1.glb",
+            "asset_id": "6bd1c0fe-9768-5ce8-a74e-df7ae91fcb72",
+            "mesh_index": 0,
+            "mesh_id": "cf98fa9d-64cf-51b3-b7f9-44d1bec86ccc"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-geode0",
+      "name": "Cavern Geode0",
+      "transform": {
+        "position": [
+          6,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/geode0.glb",
+            "asset_id": "6915d51b-9ced-51d1-85ed-c531258f7ae2",
+            "mesh_index": 0,
+            "mesh_id": "4c644bfb-5f31-5627-9da6-b88d56f03eb4"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-geode1",
+      "name": "Cavern Geode1",
+      "transform": {
+        "position": [
+          18,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/geode1.glb",
+            "asset_id": "193fb13a-5bce-53e4-805c-cd1469d1f3bb",
+            "mesh_index": 0,
+            "mesh_id": "b9fc26ef-d380-5de9-8637-ea3a7d7cdb64"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-geode2",
+      "name": "Cavern Geode2",
+      "transform": {
+        "position": [
+          30,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/geode2.glb",
+            "asset_id": "d224c093-4440-59ff-8a47-641b5d998d72",
+            "mesh_index": 0,
+            "mesh_id": "ca4d9658-28d1-5314-af74-fa4a790fd4f8"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-geode3",
+      "name": "Cavern Geode3",
+      "transform": {
+        "position": [
+          42,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/geode3.glb",
+            "asset_id": "f88aa619-8cce-5b53-aabb-1263abe930d2",
+            "mesh_index": 0,
+            "mesh_id": "d33af4ab-376a-5601-a298-3a29793f114e"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-geode4",
+      "name": "Cavern Geode4",
+      "transform": {
+        "position": [
+          54,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/geode4.glb",
+            "asset_id": "240ae142-0e0c-561d-8c28-aa03fc010a92",
+            "mesh_index": 0,
+            "mesh_id": "b803ba09-7157-5e48-80ba-2b75f9a5269d"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-geode5",
+      "name": "Cavern Geode5",
+      "transform": {
+        "position": [
+          66,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/geode5.glb",
+            "asset_id": "c63045db-6913-5587-b6e1-cb92f9b452aa",
+            "mesh_index": 0,
+            "mesh_id": "d3ec2164-a88b-543e-ad35-3e56259fb04a"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-geode6",
+      "name": "Cavern Geode6",
+      "transform": {
+        "position": [
+          78,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/geode6.glb",
+            "asset_id": "d24b368d-412f-5abe-afdd-09fe80424c86",
+            "mesh_index": 0,
+            "mesh_id": "401f9f9c-3133-5999-9b04-93ae7c918c22"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-geode7",
+      "name": "Cavern Geode7",
+      "transform": {
+        "position": [
+          90,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/geode7.glb",
+            "asset_id": "bfa903eb-e7ec-577a-bc7d-a7bbe6827f8c",
+            "mesh_index": 0,
+            "mesh_id": "7f7d3aac-43a2-5831-a142-0cd193a12622"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-geode8",
+      "name": "Cavern Geode8",
+      "transform": {
+        "position": [
+          102,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/geode8.glb",
+            "asset_id": "bc7e2f11-6204-503c-ba78-7f61c9eabafb",
+            "mesh_index": 0,
+            "mesh_id": "c6104305-0486-5cf8-8dbb-dddc4063ea68"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-geode22",
+      "name": "Cavern Geode22",
+      "transform": {
+        "position": [
+          270,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/geode22.glb",
+            "asset_id": "de55c8a9-380c-5886-a550-218bcf550532",
+            "mesh_index": 0,
+            "mesh_id": "ead09f73-3bfc-5394-97d0-3ac7ca597d03"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-geode23",
+      "name": "Cavern Geode23",
+      "transform": {
+        "position": [
+          282,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/geode23.glb",
+            "asset_id": "1d3b0734-eb25-535a-8363-c1545f2e6a17",
+            "mesh_index": 0,
+            "mesh_id": "ecd42e3d-0d22-54f6-9a7f-5d61465f657d"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-geode24",
+      "name": "Cavern Geode24",
+      "transform": {
+        "position": [
+          294,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/geode24.glb",
+            "asset_id": "7ac45367-502d-57b6-8b9c-ec84cde2145a",
+            "mesh_index": 0,
+            "mesh_id": "02d8fa64-f1ca-513b-a5a6-5c4e8474d9b2"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-geode25",
+      "name": "Cavern Geode25",
+      "transform": {
+        "position": [
+          306,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/geode25.glb",
+            "asset_id": "ede4ac27-01b4-5c56-ad93-967975bc119d",
+            "mesh_index": 0,
+            "mesh_id": "4797051e-f032-5ccf-ab18-1d6e34312057"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-geode26",
+      "name": "Cavern Geode26",
+      "transform": {
+        "position": [
+          318,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/geode26.glb",
+            "asset_id": "32c42010-2a5d-518e-a312-281dcab69fa3",
+            "mesh_index": 0,
+            "mesh_id": "5af8fae1-ccc5-5ef9-a5d7-2713e09c1248"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-geode27",
+      "name": "Cavern Geode27",
+      "transform": {
+        "position": [
+          330,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/geode27.glb",
+            "asset_id": "e07b8fdd-1ddd-5ba0-acd4-60b20e345c36",
+            "mesh_index": 0,
+            "mesh_id": "bb6d539d-3bee-52f8-9d46-4f540cfda6b4"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-geode-3",
+      "name": "Cavern Geode 3",
+      "transform": {
+        "position": [
+          -30,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/geode-3.glb",
+            "asset_id": "1edc8185-3774-541b-950c-eea364a85336",
+            "mesh_index": 0,
+            "mesh_id": "793aea14-8037-5c5a-8aef-9f5425923575"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-geode12",
+      "name": "Cavern Geode12",
+      "transform": {
+        "position": [
+          150,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/geode12.glb",
+            "asset_id": "615d4ead-f5ec-5f6c-94bc-e69769c8686b",
+            "mesh_index": 0,
+            "mesh_id": "32fcd374-c470-5a4e-adad-3d5ca6690e28"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-geode15",
+      "name": "Cavern Geode15",
+      "transform": {
+        "position": [
+          186,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/geode15.glb",
+            "asset_id": "eec9d180-71c2-55fa-86f8-69c0e7a84c9e",
+            "mesh_index": 0,
+            "mesh_id": "9adcbde8-7011-5ed2-8519-6b5a96b94e96"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-geode9",
+      "name": "Cavern Geode9",
+      "transform": {
+        "position": [
+          114,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/geode9.glb",
+            "asset_id": "37d809fd-7422-555f-b2ed-0fd5e8384393",
+            "mesh_index": 0,
+            "mesh_id": "7a369121-96d7-50d3-9c13-25b45e55f260"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-geode16",
+      "name": "Cavern Geode16",
+      "transform": {
+        "position": [
+          198,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/geode16.glb",
+            "asset_id": "eb6069a1-027a-5e1a-a11f-c05ca7bad0c7",
+            "mesh_index": 0,
+            "mesh_id": "32b555bf-e2a2-5b89-9512-5f7b55becdd7"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-geode10",
+      "name": "Cavern Geode10",
+      "transform": {
+        "position": [
+          126,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/geode10.glb",
+            "asset_id": "4ddfe46d-d73c-5210-9243-14a9a5da623d",
+            "mesh_index": 0,
+            "mesh_id": "ad2d2724-09b7-556d-92e9-3194a8aa4ad0"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-geode17",
+      "name": "Cavern Geode17",
+      "transform": {
+        "position": [
+          210,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/geode17.glb",
+            "asset_id": "2faa99a0-0290-5351-95d2-15016810f0e3",
+            "mesh_index": 0,
+            "mesh_id": "b0741b10-3975-5e17-a60a-3325001b6e53"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-geode11",
+      "name": "Cavern Geode11",
+      "transform": {
+        "position": [
+          138,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/geode11.glb",
+            "asset_id": "9e3905a8-068d-54a9-8a1e-46c95743f1df",
+            "mesh_index": 0,
+            "mesh_id": "6b11f420-21c2-5ccd-adbc-18dbb4b12005"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-geode18",
+      "name": "Cavern Geode18",
+      "transform": {
+        "position": [
+          222,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/geode18.glb",
+            "asset_id": "a62a84ad-3c6c-511b-9581-8cebed3359dc",
+            "mesh_index": 0,
+            "mesh_id": "05024930-42f2-5003-b037-fa881e0784e7"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-geode19",
+      "name": "Cavern Geode19",
+      "transform": {
+        "position": [
+          234,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/geode19.glb",
+            "asset_id": "9c466ba0-7b6f-57ff-b5ed-97f7e0e94d16",
+            "mesh_index": 0,
+            "mesh_id": "4fe1a8c0-ac78-5d27-8253-79f4c4934160"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-geode13",
+      "name": "Cavern Geode13",
+      "transform": {
+        "position": [
+          162,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/geode13.glb",
+            "asset_id": "d82c1205-4919-5775-987c-181ac5e22663",
+            "mesh_index": 0,
+            "mesh_id": "0a766245-4637-51fb-a751-05087d8ef6dc"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-geode20",
+      "name": "Cavern Geode20",
+      "transform": {
+        "position": [
+          246,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/geode20.glb",
+            "asset_id": "7127c23c-062f-57ab-b97b-10769a31340f",
+            "mesh_index": 0,
+            "mesh_id": "5b92a531-c945-5399-b2b1-2e78720213a3"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-geode14",
+      "name": "Cavern Geode14",
+      "transform": {
+        "position": [
+          174,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/geode14.glb",
+            "asset_id": "f750c9d7-3f9b-5227-8b0f-50ecf234a630",
+            "mesh_index": 0,
+            "mesh_id": "d48346b9-91a9-5f4f-99e6-7a3b735d73bb"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-geode21",
+      "name": "Cavern Geode21",
+      "transform": {
+        "position": [
+          258,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/geode21.glb",
+            "asset_id": "7b05514c-6b46-5eaa-a1da-feddf8a8f03b",
+            "mesh_index": 0,
+            "mesh_id": "15af385a-fb5c-5e49-b851-fa96962de8fc"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-ore-1",
+      "name": "Cavern Ore 1",
+      "transform": {
+        "position": [
+          -6,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/ore-1.glb",
+            "asset_id": "9445a76e-47de-59fb-b34c-05fb9fa31d40",
+            "mesh_index": 0,
+            "mesh_id": "dce2b42f-22fb-5c8d-9df3-01d6c1afcb28"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-ore0",
+      "name": "Cavern Ore0",
+      "transform": {
+        "position": [
+          6,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/ore0.glb",
+            "asset_id": "8072042b-c9f4-544e-b8cc-b7f8b1d65503",
+            "mesh_index": 0,
+            "mesh_id": "027a5bcf-5e48-597d-bf93-90b0729986c1"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-ore1",
+      "name": "Cavern Ore1",
+      "transform": {
+        "position": [
+          18,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/ore1.glb",
+            "asset_id": "c4fd2590-9149-5e92-94f3-816b1d3335d7",
+            "mesh_index": 0,
+            "mesh_id": "c8e9e1cf-eea5-5435-8cc2-a9d4a8c374af"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-ore2",
+      "name": "Cavern Ore2",
+      "transform": {
+        "position": [
+          30,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/ore2.glb",
+            "asset_id": "c6b2c8d1-0141-5dd6-9066-c88fe5a35ade",
+            "mesh_index": 0,
+            "mesh_id": "29c826c3-d158-5cbe-bc75-eb6afa283192"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-ore3",
+      "name": "Cavern Ore3",
+      "transform": {
+        "position": [
+          42,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/ore3.glb",
+            "asset_id": "1f423fd0-4fac-5dab-ba1a-b41d62b1a580",
+            "mesh_index": 0,
+            "mesh_id": "83d39075-ca23-5fba-9d8a-a21d371fd499"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-ore4",
+      "name": "Cavern Ore4",
+      "transform": {
+        "position": [
+          54,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/ore4.glb",
+            "asset_id": "b201a605-8a1e-5edb-b0b6-27ce84ccea0e",
+            "mesh_index": 0,
+            "mesh_id": "6861edb7-724b-506b-aefd-9d58989a34ac"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-ore5",
+      "name": "Cavern Ore5",
+      "transform": {
+        "position": [
+          66,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/ore5.glb",
+            "asset_id": "d95ea1fb-91fc-5909-8f81-dfc52956142c",
+            "mesh_index": 0,
+            "mesh_id": "50807cad-ce03-54f9-9d1f-dc1e57291f33"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-ore6",
+      "name": "Cavern Ore6",
+      "transform": {
+        "position": [
+          78,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/ore6.glb",
+            "asset_id": "ede8adb8-6410-509c-b78e-994d792b2355",
+            "mesh_index": 0,
+            "mesh_id": "84206dce-6251-53e3-9984-e3412052830f"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-ore7",
+      "name": "Cavern Ore7",
+      "transform": {
+        "position": [
+          90,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/ore7.glb",
+            "asset_id": "d855a7c1-5f5f-5720-a7f1-a5d5a7059e5a",
+            "mesh_index": 0,
+            "mesh_id": "e55549ce-cdc1-540b-a2d9-bbb9cfd9190a"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-ore8",
+      "name": "Cavern Ore8",
+      "transform": {
+        "position": [
+          102,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/ore8.glb",
+            "asset_id": "45c11f69-c4bc-5ac5-8e6d-77d19e83271c",
+            "mesh_index": 0,
+            "mesh_id": "33d28b3b-6b4b-5ac6-b248-3e39d6305800"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-ore22",
+      "name": "Cavern Ore22",
+      "transform": {
+        "position": [
+          270,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/ore22.glb",
+            "asset_id": "183ff048-c0e8-5fa0-8754-aec9e0410548",
+            "mesh_index": 0,
+            "mesh_id": "010032b9-37bd-5bae-8b60-8d90967bfac9"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-ore9",
+      "name": "Cavern Ore9",
+      "transform": {
+        "position": [
+          114,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/ore9.glb",
+            "asset_id": "d7a40722-0fc9-557d-a614-d24b8338a64c",
+            "mesh_index": 0,
+            "mesh_id": "7d72c567-792a-5e70-83d5-3489b4fa7c06"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-ore23",
+      "name": "Cavern Ore23",
+      "transform": {
+        "position": [
+          282,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/ore23.glb",
+            "asset_id": "83b39773-92ad-5624-9d4f-e93c921e0917",
+            "mesh_index": 0,
+            "mesh_id": "09708d1b-0282-5187-bd33-5f5d970fb013"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-ore24",
+      "name": "Cavern Ore24",
+      "transform": {
+        "position": [
+          294,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/ore24.glb",
+            "asset_id": "b1cfcfa5-84f6-5951-bd68-ba7ab9dc969a",
+            "mesh_index": 0,
+            "mesh_id": "09d0d533-dff0-56bd-8e75-ccecffa1ebcf"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-ore25",
+      "name": "Cavern Ore25",
+      "transform": {
+        "position": [
+          306,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/ore25.glb",
+            "asset_id": "5f98b7c1-5cd4-5383-abe6-6ca4f5a6b039",
+            "mesh_index": 0,
+            "mesh_id": "d7cdd2b2-6510-5712-8393-757c888d1c9e"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-ore15",
+      "name": "Cavern Ore15",
+      "transform": {
+        "position": [
+          186,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/ore15.glb",
+            "asset_id": "b835dc6b-da2d-5b89-bc7a-928c3128b3d5",
+            "mesh_index": 0,
+            "mesh_id": "5ba44906-f77d-57f3-b248-71109cd9614c"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-ore16",
+      "name": "Cavern Ore16",
+      "transform": {
+        "position": [
+          198,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/ore16.glb",
+            "asset_id": "c4d1e7e1-dad3-5a67-ae25-09ab2e2264b8",
+            "mesh_index": 0,
+            "mesh_id": "c8d118f1-8a26-5738-8519-49fb9094c728"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-ore10",
+      "name": "Cavern Ore10",
+      "transform": {
+        "position": [
+          126,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/ore10.glb",
+            "asset_id": "fdea291a-4724-59fc-b4d9-9ba71dbdf9f6",
+            "mesh_index": 0,
+            "mesh_id": "71469442-043f-5fc3-93ed-29b20d8d902c"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-ore17",
+      "name": "Cavern Ore17",
+      "transform": {
+        "position": [
+          210,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/ore17.glb",
+            "asset_id": "662c9cd7-cea7-5518-b158-974a1575bc59",
+            "mesh_index": 0,
+            "mesh_id": "883dfb66-a1a1-51c7-b019-63de14ebc498"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-ore11",
+      "name": "Cavern Ore11",
+      "transform": {
+        "position": [
+          138,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/ore11.glb",
+            "asset_id": "893a95d7-6dfb-5b4e-9849-75e9525eb3f1",
+            "mesh_index": 0,
+            "mesh_id": "e6cf65a4-c82d-5b45-97f8-9cd02b89b330"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-ore18",
+      "name": "Cavern Ore18",
+      "transform": {
+        "position": [
+          222,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/ore18.glb",
+            "asset_id": "10812f62-6f00-5826-8fe2-5ecdd466b76d",
+            "mesh_index": 0,
+            "mesh_id": "e72f7fc1-fa12-516a-ae6c-f42403a397f5"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-ore12",
+      "name": "Cavern Ore12",
+      "transform": {
+        "position": [
+          150,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/ore12.glb",
+            "asset_id": "cc5ed384-aa63-59b7-81d0-13c7b71937b6",
+            "mesh_index": 0,
+            "mesh_id": "83c610bb-8cf6-572f-a7f1-0c782f374a37"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-ore19",
+      "name": "Cavern Ore19",
+      "transform": {
+        "position": [
+          234,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/ore19.glb",
+            "asset_id": "5799c4a0-332a-5b86-a258-db415ab577d4",
+            "mesh_index": 0,
+            "mesh_id": "d462ddf8-46e9-5c93-a282-f9ff012c70d3"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-ore13",
+      "name": "Cavern Ore13",
+      "transform": {
+        "position": [
+          162,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/ore13.glb",
+            "asset_id": "69469b76-604a-54e6-b75e-73ef8fd6e797",
+            "mesh_index": 0,
+            "mesh_id": "4640fb10-2a37-515c-b0b1-789e9f7d69db"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-ore20",
+      "name": "Cavern Ore20",
+      "transform": {
+        "position": [
+          246,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/ore20.glb",
+            "asset_id": "af6a1ee2-c731-5568-ab7a-93074b71b6f2",
+            "mesh_index": 0,
+            "mesh_id": "40171bfd-8814-57b8-a520-96098f7bbf69"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-ore14",
+      "name": "Cavern Ore14",
+      "transform": {
+        "position": [
+          174,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/ore14.glb",
+            "asset_id": "1d80be87-4183-5015-b8ab-68801ba5f2d3",
+            "mesh_index": 0,
+            "mesh_id": "bce3380a-1920-58dd-89b7-77588a83abd7"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-ore21",
+      "name": "Cavern Ore21",
+      "transform": {
+        "position": [
+          258,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/ore21.glb",
+            "asset_id": "cdb878d8-bb8c-53a7-9cf3-a6d4e3c96129",
+            "mesh_index": 0,
+            "mesh_id": "81292cde-7705-5234-9ad1-bb4ffc25a092"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-prism0",
+      "name": "Cavern Prism0",
+      "transform": {
+        "position": [
+          6,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/prism0.glb",
+            "asset_id": "ed275330-00a1-5b2c-80ff-8fa3d67c7d86",
+            "mesh_index": 0,
+            "mesh_id": "6f9bb78b-550f-5d41-adf1-fca8bdaf6a74"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-prism1",
+      "name": "Cavern Prism1",
+      "transform": {
+        "position": [
+          18,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/prism1.glb",
+            "asset_id": "445f6349-8cc2-54f6-a808-3bc567a325cd",
+            "mesh_index": 0,
+            "mesh_id": "4420cc43-338b-5ef3-aeee-e8547f86665d"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-prism3",
+      "name": "Cavern Prism3",
+      "transform": {
+        "position": [
+          42,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/prism3.glb",
+            "asset_id": "351b4f93-088a-57fb-ac8e-00f3c4343c10",
+            "mesh_index": 0,
+            "mesh_id": "e7994631-b6de-5032-9f22-c49a1912510e"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-prism4",
+      "name": "Cavern Prism4",
+      "transform": {
+        "position": [
+          54,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/prism4.glb",
+            "asset_id": "7dac2948-7d03-52a3-adbc-9a73c0899ebb",
+            "mesh_index": 0,
+            "mesh_id": "3d8d41d2-9922-5dcc-a85f-f6203630de8e"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-prism2",
+      "name": "Cavern Prism2",
+      "transform": {
+        "position": [
+          30,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/prism2.glb",
+            "asset_id": "e755c061-4c62-5987-aca7-8555bdc559b8",
+            "mesh_index": 0,
+            "mesh_id": "b37f8926-8fe4-5239-8863-715e170fd900"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-prism5",
+      "name": "Cavern Prism5",
+      "transform": {
+        "position": [
+          66,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/prism5.glb",
+            "asset_id": "0bc07cff-86b3-54bc-bd69-e7216ff4ba8c",
+            "mesh_index": 0,
+            "mesh_id": "d221e62f-357b-5bc6-9bea-31f129ab310c"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-prism6",
+      "name": "Cavern Prism6",
+      "transform": {
+        "position": [
+          78,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/prism6.glb",
+            "asset_id": "f4c691c2-8e46-5cd0-83cc-624eb6ee6661",
+            "mesh_index": 0,
+            "mesh_id": "877a4024-60d5-59ee-9f57-26460462dc53"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-prism7",
+      "name": "Cavern Prism7",
+      "transform": {
+        "position": [
+          90,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/prism7.glb",
+            "asset_id": "1a832b2a-cfe2-5d6e-8b80-f91e928497db",
+            "mesh_index": 0,
+            "mesh_id": "b13f8d79-eb87-57ea-bb0e-be0978533657"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-prism9",
+      "name": "Cavern Prism9",
+      "transform": {
+        "position": [
+          114,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/prism9.glb",
+            "asset_id": "b8bd1c75-2d3a-5b64-9322-48f9365b22f4",
+            "mesh_index": 0,
+            "mesh_id": "c4cec8f4-0517-524a-878b-ea15779606da"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-prism10",
+      "name": "Cavern Prism10",
+      "transform": {
+        "position": [
+          126,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/prism10.glb",
+            "asset_id": "602c48c9-5623-53e6-a0e6-dcba48948980",
+            "mesh_index": 0,
+            "mesh_id": "6796bb04-e385-5f97-9a07-c0435ed885cb"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-prism11",
+      "name": "Cavern Prism11",
+      "transform": {
+        "position": [
+          138,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/prism11.glb",
+            "asset_id": "5f3b45d1-2c99-5127-b48d-bd85708f642d",
+            "mesh_index": 0,
+            "mesh_id": "f49e9711-15f2-532c-a6b3-05634560a851"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-prism12",
+      "name": "Cavern Prism12",
+      "transform": {
+        "position": [
+          150,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/prism12.glb",
+            "asset_id": "826c33f7-c75e-5aaf-81dc-2ab0bac5a12d",
+            "mesh_index": 0,
+            "mesh_id": "352c8307-096e-55ee-b1cf-3cae42960bb9"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-prism13",
+      "name": "Cavern Prism13",
+      "transform": {
+        "position": [
+          162,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/prism13.glb",
+            "asset_id": "5409d07a-76c4-597a-8554-7f2f95187553",
+            "mesh_index": 0,
+            "mesh_id": "38e97613-851a-53b9-9b56-7aa634c437eb"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-prism14",
+      "name": "Cavern Prism14",
+      "transform": {
+        "position": [
+          174,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/prism14.glb",
+            "asset_id": "0fc31131-8ddb-5d05-9959-7e41d162e80f",
+            "mesh_index": 0,
+            "mesh_id": "13fd51e6-b043-5d41-9f91-b7eda1c004d6"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-prism15",
+      "name": "Cavern Prism15",
+      "transform": {
+        "position": [
+          186,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/prism15.glb",
+            "asset_id": "1dec74c6-45d0-5bc5-a903-163c816edc83",
+            "mesh_index": 0,
+            "mesh_id": "43eb3820-2ab9-580f-95ac-666f3f629d53"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-prism16",
+      "name": "Cavern Prism16",
+      "transform": {
+        "position": [
+          198,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/prism16.glb",
+            "asset_id": "abf52676-535e-5f3d-9ee0-edb75c116e91",
+            "mesh_index": 0,
+            "mesh_id": "1b9c6a2a-ab7d-54e0-baf5-9ae81d0b8e7b"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-prism17",
+      "name": "Cavern Prism17",
+      "transform": {
+        "position": [
+          210,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/prism17.glb",
+            "asset_id": "5fa9537f-b3a0-5c45-8ce0-e2dc7544630d",
+            "mesh_index": 0,
+            "mesh_id": "fb4cd5e5-b4b5-5c23-94d2-5c59aacd18b5"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-prism18",
+      "name": "Cavern Prism18",
+      "transform": {
+        "position": [
+          222,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/prism18.glb",
+            "asset_id": "d6afe80c-7c3d-59fc-8f6e-1d8c48725746",
+            "mesh_index": 0,
+            "mesh_id": "803fb22d-3fdc-5f66-ae8c-0b60efcbeff4"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-prism19",
+      "name": "Cavern Prism19",
+      "transform": {
+        "position": [
+          234,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/prism19.glb",
+            "asset_id": "79ab75ab-af5e-5f14-9fdf-2ed95c19e9ce",
+            "mesh_index": 0,
+            "mesh_id": "dcdfe5dc-16b8-5bda-803b-1c9f369f0e1d"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-prism20",
+      "name": "Cavern Prism20",
+      "transform": {
+        "position": [
+          246,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/prism20.glb",
+            "asset_id": "4d7906fb-0534-5aed-b1a1-fe9a76a79ad0",
+            "mesh_index": 0,
+            "mesh_id": "48a6992d-9316-5375-9f52-1096491be71b"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-prism21",
+      "name": "Cavern Prism21",
+      "transform": {
+        "position": [
+          258,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/prism21.glb",
+            "asset_id": "5bfe622f-f166-5cf4-b6fb-bf8665a454d8",
+            "mesh_index": 0,
+            "mesh_id": "5dc8c377-7df2-51ad-a8c4-7b1aec662284"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-prism22",
+      "name": "Cavern Prism22",
+      "transform": {
+        "position": [
+          270,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/prism22.glb",
+            "asset_id": "9fb845bb-48ae-55dc-bc4b-8e2353f2b4b7",
+            "mesh_index": 0,
+            "mesh_id": "b578707d-63c8-531d-8bec-1e57a9fb6d2a"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-exit25",
+      "name": "Cavern Exit25",
+      "transform": {
+        "position": [
+          306,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/exit25.glb",
+            "asset_id": "af3c5390-93e1-5fea-9bac-918b1b4207ee",
+            "mesh_index": 0,
+            "mesh_id": "121d969b-059e-58ca-a710-1a8e4c0311a2"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-exit24",
+      "name": "Cavern Exit24",
+      "transform": {
+        "position": [
+          294,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/exit24.glb",
+            "asset_id": "e80d8333-2c96-5aa6-a463-4d473971c47a",
+            "mesh_index": 0,
+            "mesh_id": "42efe70b-d9c7-5c5a-a1d1-ea1da2994926"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-studio",
+      "name": "Cavern Studio",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/studio.glb",
+            "asset_id": "96499d57-206e-52cf-8d0a-863a37e5c6d0",
+            "mesh_index": 0,
+            "mesh_id": "8783a046-4041-5ab6-92a4-54584cd9dbf2"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-sand",
+      "name": "Cavern Sand",
+      "transform": {
+        "position": [
+          25.3,
+          1,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/sand.glb",
+            "asset_id": "3a7baeda-d591-5838-a218-c73139f2ef85",
+            "mesh_index": 0,
+            "mesh_id": "64464681-ef4d-5a2c-b6ac-7a63cdae4146"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-stone",
+      "name": "Cavern Stone",
+      "transform": {
+        "position": [
+          3.8,
+          1.85,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/stone.glb",
+            "asset_id": "cc4ed00b-8f64-52b3-87c9-6711bbb521c5",
+            "mesh_index": 0,
+            "mesh_id": "a949a241-35bd-5b06-bcd8-1187f9b735a9"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-giant",
+      "name": "Cavern Giant",
+      "transform": {
+        "position": [
+          0,
+          -120,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/giant.glb",
+            "asset_id": "ad8ff421-132f-54a8-ab53-a786f5957786",
+            "mesh_index": 0,
+            "mesh_id": "33423e2e-cf29-5c61-9ae0-d2a8bf333371"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-climber",
+      "name": "Cavern Climber",
+      "transform": {
+        "position": [
+          0,
+          -120,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/climber.glb",
+            "asset_id": "d50c8f69-513c-57b5-89a8-787655c96d42",
+            "mesh_index": 0,
+            "mesh_id": "0ea7ca73-ee1d-59d9-838a-56c16b242b7b"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-worm",
+      "name": "Cavern Worm",
+      "transform": {
+        "position": [
+          0,
+          -120,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/worm.glb",
+            "asset_id": "fecd0ea4-b588-5678-a1fd-c2d1a6e5ffb8",
+            "mesh_index": 0,
+            "mesh_id": "1889cd1e-910b-501b-9ead-6c2ea2068b88"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-crack",
+      "name": "Cavern Crack",
+      "transform": {
+        "position": [
+          0,
+          -120,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/crack.glb",
+            "asset_id": "d4060951-30ae-5600-8d3a-00eabe3dd831",
+            "mesh_index": 0,
+            "mesh_id": "a71c0774-363f-5076-942b-e5b55b2f2d86"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-drop",
+      "name": "Cavern Drop",
+      "transform": {
+        "position": [
+          282,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/drop.glb",
+            "asset_id": "3cdf8302-46be-557a-9c79-8018e8a5c918",
+            "mesh_index": 0,
+            "mesh_id": "3e76f891-7354-5342-8764-981c09a448e2"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-step",
+      "name": "Cavern Step",
+      "transform": {
+        "position": [
+          0,
+          -120,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/step.glb",
+            "asset_id": "f35fc350-2924-5fc9-9c6c-b897522ef801",
+            "mesh_index": 0,
+            "mesh_id": "3a86686b-23cc-53f1-90d3-d0e804f78a80"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-arch",
+      "name": "Cavern Arch",
+      "transform": {
+        "position": [
+          0,
+          -120,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/arch.glb",
+            "asset_id": "925c5ba5-ca0d-52f9-99b5-ad4b26e02e11",
+            "mesh_index": 0,
+            "mesh_id": "8b8a53ce-03d2-5284-8552-7a00eb6034d0"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-tunnel",
+      "name": "Cavern Tunnel",
+      "transform": {
+        "position": [
+          0,
+          -120,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/caverns/tunnel.glb",
+            "asset_id": "b9488556-6926-52ec-8518-07d616ed4d46",
+            "mesh_index": 0,
+            "mesh_id": "60b1d7bc-2de7-5709-877d-3ba9c3fad845"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-eye",
+      "name": "cavern-eye",
+      "transform": {
+        "position": [
+          1,
+          2,
+          1.4
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "light",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "light",
+            "settings": {
+              "kind": "point",
+              "color": [
+                1,
+                0.74,
+                0.43
+              ],
+              "intensity": 5,
+              "range": 4
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-spark",
+      "name": "cavern-spark",
+      "transform": {
+        "position": [
+          3.8,
+          2,
+          1
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "light",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "light",
+            "settings": {
+              "kind": "point",
+              "color": [
+                0.15,
+                0.8,
+                1
+              ],
+              "intensity": 6,
+              "range": 4
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-rim",
+      "name": "cavern-rim",
+      "transform": {
+        "position": [
+          1,
+          2,
+          -1.8
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "light",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "light",
+            "settings": {
+              "kind": "point",
+              "color": [
+                0.25,
+                0.72,
+                1
+              ],
+              "intensity": 6,
+              "range": 4
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-mark",
+      "name": "cavern-mark",
+      "transform": {
+        "position": [
+          0,
+          -120,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "light",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "light",
+            "settings": {
+              "kind": "point",
+              "color": [
+                1,
+                0.03,
+                0.15
+              ],
+              "intensity": 9,
+              "range": 4
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "air-radiance",
+      "name": "Atmosphere radiance",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "air",
+          "schema_version": 1,
+          "enabled": false,
+          "data": {
+            "kind": "particle_emitter",
+            "settings": {
+              "rate_per_second": 1.0,
+              "lifetime_seconds": 1.0,
+              "speed": 0.0,
+              "spread_degrees": 0.0,
+              "gravity": 0.0,
+              "size": 1.0,
+              "color": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "seed": 1,
+              "sprite_asset_id": "eda269a4-36fe-48bb-94db-444b86a5bf71",
+              "sprite_blend": "alpha"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "cavern-hero",
+      "name": "Magician | Velora",
+      "transform": {
+        "position": [
+          1,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          1.5707963,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "mesh_renderer",
+            "asset_id": "87ce7dca-225f-4455-ab2a-44029043109a",
+            "model_path": "models/magician/MagicianNull.glb",
+            "mesh_id": "9224b674-f4c5-4203-9543-b2dcb945864d",
+            "mesh_index": 0
+          }
+        },
+        {
+          "id": "animator",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "animator",
+            "settings": {
+              "asset_id": "9c649f64-5f5e-45e7-a6a0-10923b18fb52",
+              "binding": {
+                "kind": "imported",
+                "source": {
+                  "asset_id": "87ce7dca-225f-4455-ab2a-44029043109a",
+                  "expected_sha256": "02ac2d399a9cddf884f8457de7b64536e637aee531862f847fef7d754a67d54f",
+                  "scene_index": 0,
+                  "mesh_node": 53,
+                  "skin_index": 0
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "default_game_camera": "934d0b4f-a75a-54af-89f9-27f41183e2da",
+  "lights": [
+    {
+      "key": "directional-light",
+      "name": "Directional Light",
+      "kind": "directional",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "direction": [
+        -0.41,
+        -0.83,
+        -0.38
+      ],
+      "color": [
+        0.62,
+        0.83,
+        1
+      ],
+      "intensity": 1.15,
+      "range": 10.0
+    }
+  ],
+  "environment": {
+    "active_sky": "8104724e-6cd8-5087-a7f4-b2d7a330781d",
+    "ambient_linear": [
+      0.29,
+      0.36,
+      0.56
+    ],
+    "fog": {
+      "color_linear": [
+        0.02,
+        0.155,
+        0.255
+      ],
+      "base_height": 8.0,
+      "density": 0.024,
+      "height_falloff": 0.016,
+      "start_distance": 27.0
+    }
+  },
+  "organization": {
+    "root_membership": {
+      "934d0b4f-a75a-54af-89f9-27f41183e2da": "player",
+      "walker": "player",
+      "8104724e-6cd8-5087-a7f4-b2d7a330781d": "world",
+      "cavern-land-1": "world",
+      "cavern-land0": "world",
+      "cavern-land1": "world",
+      "cavern-land2": "world",
+      "cavern-land3": "world",
+      "cavern-land4": "world",
+      "cavern-land24": "world",
+      "cavern-land25": "world",
+      "cavern-land5": "world",
+      "cavern-land6": "world",
+      "cavern-land7": "world",
+      "cavern-land8": "world",
+      "cavern-land9": "world",
+      "cavern-land10": "world",
+      "cavern-land11": "world",
+      "cavern-land12": "world",
+      "cavern-land13": "world",
+      "cavern-land14": "world",
+      "cavern-land15": "world",
+      "cavern-land16": "world",
+      "cavern-land17": "world",
+      "cavern-land18": "world",
+      "cavern-land19": "world",
+      "cavern-land20": "world",
+      "cavern-land21": "world",
+      "cavern-land22": "world",
+      "cavern-land23": "world",
+      "cavern-geode-2": "world",
+      "cavern-geode-1": "world",
+      "cavern-geode0": "world",
+      "cavern-geode1": "world",
+      "cavern-geode2": "world",
+      "cavern-geode3": "world",
+      "cavern-geode4": "world",
+      "cavern-geode5": "world",
+      "cavern-geode6": "world",
+      "cavern-geode7": "world",
+      "cavern-geode8": "world",
+      "cavern-geode22": "world",
+      "cavern-geode23": "world",
+      "cavern-geode24": "world",
+      "cavern-geode25": "world",
+      "cavern-geode26": "world",
+      "cavern-geode27": "world",
+      "cavern-geode-3": "world",
+      "cavern-geode12": "world",
+      "cavern-geode15": "world",
+      "cavern-geode9": "world",
+      "cavern-geode16": "world",
+      "cavern-geode10": "world",
+      "cavern-geode17": "world",
+      "cavern-geode11": "world",
+      "cavern-geode18": "world",
+      "cavern-geode19": "world",
+      "cavern-geode13": "world",
+      "cavern-geode20": "world",
+      "cavern-geode14": "world",
+      "cavern-geode21": "world",
+      "cavern-ore-1": "world",
+      "cavern-ore0": "world",
+      "cavern-ore1": "world",
+      "cavern-ore2": "world",
+      "cavern-ore3": "world",
+      "cavern-ore4": "world",
+      "cavern-ore5": "world",
+      "cavern-ore6": "world",
+      "cavern-ore7": "world",
+      "cavern-ore8": "world",
+      "cavern-ore22": "world",
+      "cavern-ore9": "world",
+      "cavern-ore23": "world",
+      "cavern-ore24": "world",
+      "cavern-ore25": "world",
+      "cavern-ore15": "world",
+      "cavern-ore16": "world",
+      "cavern-ore10": "world",
+      "cavern-ore17": "world",
+      "cavern-ore11": "world",
+      "cavern-ore18": "world",
+      "cavern-ore12": "world",
+      "cavern-ore19": "world",
+      "cavern-ore13": "world",
+      "cavern-ore20": "world",
+      "cavern-ore14": "world",
+      "cavern-ore21": "world",
+      "cavern-prism0": "world",
+      "cavern-prism1": "world",
+      "cavern-prism3": "world",
+      "cavern-prism4": "world",
+      "cavern-prism2": "world",
+      "cavern-prism5": "world",
+      "cavern-prism6": "world",
+      "cavern-prism7": "world",
+      "cavern-prism9": "world",
+      "cavern-prism10": "world",
+      "cavern-prism11": "world",
+      "cavern-prism12": "world",
+      "cavern-prism13": "world",
+      "cavern-prism14": "world",
+      "cavern-prism15": "world",
+      "cavern-prism16": "world",
+      "cavern-prism17": "world",
+      "cavern-prism18": "world",
+      "cavern-prism19": "world",
+      "cavern-prism20": "world",
+      "cavern-prism21": "world",
+      "cavern-prism22": "world",
+      "cavern-exit25": "world",
+      "cavern-exit24": "world",
+      "cavern-studio": "world",
+      "cavern-sand": "world",
+      "cavern-stone": "world",
+      "cavern-giant": "monsters",
+      "cavern-climber": "monsters",
+      "cavern-worm": "monsters",
+      "cavern-crack": "monsters",
+      "cavern-drop": "world",
+      "cavern-step": "world",
+      "cavern-arch": "world",
+      "cavern-tunnel": "world",
+      "cavern-eye": "world",
+      "cavern-spark": "world",
+      "cavern-rim": "world",
+      "cavern-mark": "world",
+      "air-radiance": "world",
+      "cavern-hero": "player"
+    },
+    "folders": [
+      {
+        "id": "world",
+        "name": "World"
+      },
+      {
+        "id": "buildings",
+        "name": "Buildings"
+      },
+      {
+        "id": "player",
+        "name": "Player"
+      },
+      {
+        "id": "monsters",
+        "name": "Monsters"
+      },
+      {
+        "id": "trees",
+        "name": "Trees",
+        "parent": "world"
+      },
+      {
+        "id": "rocks",
+        "name": "Rocks",
+        "parent": "world"
+      },
+      {
+        "id": "plants",
+        "name": "Plants",
+        "parent": "world"
+      }
+    ]
+  }
+}

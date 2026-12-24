@@ -38,7 +38,8 @@ pub fn update(
 		_ => 1250,
 	};
 	let old = g.get("audio.distance");
-	if !grounded || (distance < 0.001 && !landed) {
+	let gliding = sprinting && g.get("velora.unlocked") == 1;
+	if (!grounded || gliding || distance < 0.001) && !landed {
 		if old != 0 {
 			g.set("audio.distance", 0);
 		}
@@ -57,7 +58,7 @@ pub fn update(
 		&& !crate::hands::reading(g)
 		&& !g.held("cast")
 		&& !g.held("defend")
-		&& !matches!(g.get("fps.pose"), 11 | 14);
+		&& !matches!(g.get("fps.pose"), 11 | 14..=21);
 	g.set(
 		"audio.contact",
 		(serial << 6) | ((staff as i32) << 5) | (pace << 3) | surface as i32,

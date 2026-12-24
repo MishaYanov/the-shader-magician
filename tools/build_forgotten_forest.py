@@ -316,7 +316,7 @@ for key,val in [('CABIN',cabin),('TREE',tree),('HORSE',[-23.5,-4.9])]:rs+=table(
 rs+=table('FORKS','[[f32; 2]; 3]',forks)+table('SIGILS','[[f32; 3]; 3]',sigils)
 for key,values in [('PATH',lines),('SHORTCUT',[shortcut])]:
     rs+=f'pub const {key}: &[[f32; 4]] = &[\n'+''.join('    '+str(row)+',\n' for row in segments(values))+'];\n'
-(root/'gameplay/forest_map2.rs').write_text(rs)
+(root.parent/'gameplay/areas/forgotten-forest/forest_map2.rs').write_text(rs)
 
 floor=block((.105,.19,.061),0,-.32,0,66,.30,66)
 floor+=trail(lines,sand)

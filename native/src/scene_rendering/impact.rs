@@ -18,6 +18,7 @@ pub(super) struct Stream {
     camera: Mat4,
     tick: f32,
     dye: [f32; 4],
+    animal: Option<(Vec3, f32)>,
 }
 
 impl Stream {
@@ -49,14 +50,47 @@ impl Stream {
         for i in 0..5 {
             hidden.insert(EntityKey::new(format!("paint-tail-{i}")).ok()?);
         }
+        // Gameplay owns damage and line of sight. End the visible beam
+        // at the near side of the confirmed target, before the wall behind it.
+        let animal = if state.get("stream.hit") == Some(&1) {
+            [
+                (
+                    "deer.ai.enabled",
+                    "1157fcff-355f-5dc2-98d9-b43c23e7b758",
+                    1.0,
+                    0.48,
+                ),
+                ("horse.ai.enabled", "forest-horse", 1.25, 0.65),
+                ("goat.ai.enabled", "mountain-goat", 0.8, 0.45),
+            ]
+            .into_iter()
+            .find_map(|(active, key, h, r)| {
+                if state.get(active) != Some(&1) {
+                    return None;
+                }
+                let p = scene
+                    .world_matrix(scene.entity_by_key(&EntityKey::new(key).ok()?)?)
+                    .ok()?
+                    .w_axis
+                    .truncate();
+                Some((p + Vec3::Y * h, r))
+            })
+        } else {
+            None
+        };
         Some(Self {
+            animal,
             camera,
             dye,
             tick: state.get("stream.clock").copied().unwrap_or_default() as f32,
         })
     }
 
-    pub(super) fn append<'a>(&self, scene: &'a Scene, objects: &mut Vec<RenderObject<'a>>) {
+    pub(super) fn append<'a>(
+        &self,
+        scene: &'a Scene,
+        objects: &mut Vec<RenderObject<'a>>,
+    ) -> Option<super::immersion::Contact> {
         let eye = self.camera.w_axis.truncate();
         let forward = -self.camera.z_axis.truncate().normalize();
         let mut distance = REACH;
@@ -88,6 +122,14 @@ impl Stream {
             };
             distance = d;
             normal = Some(if n.dot(forward) > 0. { -n } else { n });
+        }
+        if let Some((center, r)) = self.animal {
+            let along = (center - eye).dot(forward);
+            let d = (along - r).max(0.28);
+            if along > 0. && d < distance {
+                distance = d;
+                normal = Some(-forward);
+            }
         }
         let mut draw = |key: &str, pose: Mat4, tint: [f32; 4]| {
             let Some(id) = scene.entity_by_key(&EntityKey::new(key).unwrap()) else {
@@ -132,7 +174,7 @@ impl Stream {
                 self.dye,
             );
         }
-        let Some(n) = normal else { return };
+        let n = normal?;
         let extent = (distance * 0.19).clamp(0.26, 1.7);
         let point = eye + forward * distance + n * (0.012 * extent);
         let tangent = n.any_orthonormal_vector();
@@ -165,6 +207,7 @@ impl Stream {
                 tint,
             );
         }
+        Some((point, [self.dye[0], self.dye[1], self.dye[2]], n))
     }
 }
 

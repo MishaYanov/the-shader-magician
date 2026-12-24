@@ -8,6 +8,38 @@
 
 **Local asset intake · 2026-12-17.** Five Hivemind packs are available locally. See the [M0 record](M0.md#work-log) for conversion results, rights checks and the Editor test still due.
 
+**Encounter pass · 2026-12-23.** Local seven-map build Encounter-Campaign from ee8c37a plus working changes, 645 assets and 14 LOD chains. Full simulation replay reached the City ending with all animals alive. The standalone Valley and City replays were inspected separately. See [M2](M2.md), [M4](M4.md), [M5](M5.md) and the [encounter review](../../.design/structure/encounter-revision.md). The Heart remains a Blender preview. No release or milestone sign-off.
+
+**Null material · 2026-12-23.** Local Null-Bismuth build on ee8c37a plus the existing game work, 647 assets and 14 LOD chains. See [M2](M2.md) for the deer replay and material controls and [M4](M4.md) for the horse and goat. No published release.
+
+### 2026-12-23 · Fitted Null crystals
+
+Null-Mantle fits crystals to the animated deer, horse and goat with outer purple mist. The packaged deer replay completed 2,172 ticks. See M2 and M4.
+
+### 2026-12-23 · Null animal skins and particles
+
+The game-only Null-Drift build uses the approved floating fragments on the deer, horse, goat and bull. See [M2](M2.md), [M4](M4.md) and [M5](M5.md). Gameplay sources now live under [gameplay](../../gameplay) by chapter or subject. Run `python -B tools/sync_gameplay.py --write` after editing. Exports check the editor copies and refuse to package stale scripts.
+
+### 2026-12-23 · Immersion and chapter replay checks
+
+The local Immersion package covers the seven playable chapters. The standalone player adds reactive movement, magic, light, weather and illustrated spell memories. See [M2](M2.md), [M3](M3.md), [M4](M4.md) and [M5](M5.md). A fresh campaign replay reached the Eternal City ending with all three animals alive. Sound and the finale remain separate.
+
+### 2026-12-23 · Spellpower presentation pass
+
+The local Spellpower build adds crystal and shaft auras, stronger release feedback and impact effects. See [M3](M3.md). The new save profile has its own seven chapter recordings. No balance, sound or save schema changes.
+
+### 2026-12-23 · Ward and Bloom
+
+Local Ward and Bloom build with Textura and Lumina feedback. See [M3](M3.md). The QA checkpoint used to record the spells stays outside the playable build.
+
+### 2026-12-24 · Heart of Creation and epilogue
+
+The local eight-region campaign and separate Heart start are in `build/Heart-of-Creation`. Each uses a fresh profile. See [the encounter and painting](M6.md#work-log) and [post-game verification](M7.md#work-log).
+
+### 2026-12-24 - Windows 0.2.0
+
+See [M8](M8.md#work-log) for the distribution build, hash and test limits.
+
 ## Milestone board
 
 This table owns the current status and assignee for each game milestone. Open the ID for its handoff, or the title for the full acceptance checklist. Suggested teams in the briefs are available roles. A dash means unassigned.
@@ -18,11 +50,11 @@ This table owns the current status and assignee for each game milestone. Open th
 | [M1](M1.md) | [Movement, camera, staff and book](../engine/m1-magician.md) | Waiting | — | [M0](M0.md), [B](../engine/b-input-and-clocks.md), [C](../engine/c-target-queries.md), [D](../engine/d-movement-and-camera.md) | Walk the sanctuary road and control both hands. [ForestWalk movement, low rock traversal, Grimoire, vegetation presets, Valley 1024, shared Null material and game-owned host, Chroma, animated hands, movement and LOD checks](M1.md#work-log). |
 | [M2](M2.md) | [Colorless Valley vertical slice](../engine/m2-valley.md) | Waiting | — | [M1](M1.md), [E](../engine/e-entrance-saves.md), [F](../engine/f-ui-and-accessibility.md), [G](../engine/g-restoration.md), [I](../engine/i-audio-lifecycle.md) | Restore the village, travel, return and reload. [Slow-frame combat check, compact trail and deer retaliation](M2.md#work-log). |
 | [M3](M3.md) | [Shared spells, combat and animal restoration](../engine/m3-spells-and-animals.md) | Active | Codex | [M2](M2.md) | Reuse the village systems across spells, animals and saves. [Shared Nullborn AI and sensor verification](M3.md#work-log). |
-| [M4](M4.md) | [Forest, mountains and chapel](../engine/m4-forest-to-chapel.md) | Active | Codex | [M3](M3.md) | Solve three new regions and return for a lost animal. [Mountain fog, forest pollen and Terra crossing checks, Missing Branch playtests, Split Crown clearance and Chapel ground studies](M4.md#work-log). |
-| [M5](M5.md) | [Caverns, lake and city](../engine/m5-caverns-to-city.md) | Waiting | — | [M4](M4.md), [H](../engine/h-reflected-targets.md) | Finish three different camera and encounter sequences. |
-| [M6](M6.md) | [The Heart and both endings](../engine/m6-heart-and-endings.md) | Waiting | — | [M5](M5.md) | Complete the run and earn each ending. |
-| [M7](M7.md) | [Menus, Continue and restored-world travel](../engine/m7-menus-and-postgame.md) | Waiting | — | [M6](M6.md) | Resume after completion and visit a moving world. [Title and Valley HUD](M7.md#work-log). |
-| [M8](M8.md) | [Polish and release candidate](../engine/m8-release.md) | Waiting | — | [M7](M7.md), [J](../engine/j-host-parity.md) | Deliver a verified build and test record. |
+| [M4](M4.md) | [Forest, mountains and chapel](../engine/m4-forest-to-chapel.md) | Active | Codex | [M3](M3.md) | Solve three new regions and return for a lost animal. [Four-region atmosphere, campaign replay and animal revival checks](M4.md#work-log). |
+| [M5](M5.md) | [Caverns, lake and city](../engine/m5-caverns-to-city.md) | Active | Codex | [M4](M4.md), [H](../engine/h-reflected-targets.md) | Finish three different camera and encounter sequences. [Seven playable chapters and Foundry perimeter update](M5.md#work-log). |
+| [M6](M6.md) | [The Heart and both endings](../engine/m6-heart-and-endings.md) | Review | Codex | [M5](M5.md) | [Review the twin-wheel replay and both outcomes](M6.md#work-log). |
+| [M7](M7.md) | [Menus, Continue and restored-world travel](../engine/m7-menus-and-postgame.md) | Review | Codex | [M6](M6.md) | [Check the completed menu and revisit flow](M7.md#work-log) on a fresh launch. |
+| [M8](M8.md) | [Polish and release candidate](../engine/m8-release.md) | Waiting | — | [M7](M7.md), [J](../engine/j-host-parity.md) | Deliver a verified build and test record. [Hybrid GPU alpha check](M8.md#work-log) awaits laptop confirmation. |
 
 ## How to move work forward
 

@@ -178,7 +178,7 @@ for name,row in [('TERRA',[5.6,2.04,42.9]),('GOAT',[-37.25,10.26,-.7]),('EAR',[8
     rs+=f'pub const {name}: [f32;3] = {fmt(row)};\n'
 for name,ty,rows in [('POTIONS','[[f32;3];3]',[[-17,7.61,10],[-26,3.8,34],[-29.3,8.38,7.6]]),('RESET','[[f32;3];6]',resets),('COLUMNS','&[[f32;5]]',columns),('FLOORS','&[[f32;7]]',floors)]:
     rs+=f'pub const {name}: {ty} = '+('&' if ty.startswith('&') else '')+'[\n'+''.join('    '+fmt(row)+',\n' for row in rows)+'];\n'
-(root/'gameplay/mountain_map.rs').write_text(rs)
+(root.parent/'gameplay/areas/hollow-mountains/mountain_map.rs').write_text(rs)
 
 # Bake repeating rock sources once, then group transformed triangles by district.
 cache={}
@@ -333,6 +333,8 @@ for key,model in [('mountain-hp','HealthPotion'),('mountain-mana','ManaPotion')]
 probe=obj('mountain-aim',None,[0,0,-22],parent=camera,interactive=True)
 box(probe,[.03,.03,21.99],layer=16384)
 probe['components'][0]['data']['collider'].update(kind='oriented_box')
+from suspended_gravel import populate
+populate(sc, catalog, columns)
 for path,data in [(stage/'catalog.json',assets),(stage/'objects.json',objects),(root/'scenes/hollow-mountains.json',sc)]:
     path.write_text(json.dumps(data,indent=2,ensure_ascii=False)+'\n',encoding='utf8',newline='\n')
 print(len(entities),'objects,',len(assets),'models',objects)

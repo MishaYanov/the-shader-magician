@@ -1,3 +1,6 @@
 # The catalog fingerprints the exact source bytes.
 assets/animations/*.animator.json -text whitespace=cr-at-eol
 assets/scripts/*.rs text eol=lf
+assets/materials/*.material.json -text whitespace=cr-at-eol
+assets/gameplay/*.rs text eol=lf
+gameplay/**/*.rs text eol=lf

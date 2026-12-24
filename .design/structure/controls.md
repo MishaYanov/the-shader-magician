@@ -87,7 +87,7 @@ Approach the mirror in first person. On the proposed three-lane stairs, A and D 
 
 **Working slide.** Tap C on the ground to drop into a feet-first slide. Keep forward speed and lower the collision shape as soon as the slide begins. Try 0.6 seconds of game time. Return directly to a running stride once the slide ends and there is headroom. Holding C cannot chain slides. After the first split, leave enough clear track for Null to regain his stride and jump the next gap while the original slides.
 
-**Timing.** Keep both runners at the same angle around the Heart. The outer runner covers more ground in the same time. Test the [paired actions](third-person-views.md#the-mirror-sequence) at quarter speed, with one contextual LMB action and no need to open the wheel. The camera follows the shared turn.
+**Timing.** Use two equal upright wheels with synchronized rotation. Both runners move at the same surface speed. Test the [paired actions](third-person-views.md#the-mirror-sequence) at quarter speed, with one contextual LMB action and no need to open the wheel. The camera holds both lower arcs in view.
 
 ## Working movement model
 

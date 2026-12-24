@@ -2,9 +2,10 @@ use crate::{PALETTE, SEALS, motor::Motion};
 use engine_script_sdk::Game;
 
 pub const HANDS: &str = "2803b04b-7407-583a-b9eb-a1a3983672e6";
-const POSES: [&str; 15] = [
+const POSES: [&str; 22] = [
 	"idle", "walk", "sprint", "jump", "leap", "fall", "land", "open", "read", "close", "page",
 	"cast", "tuck", "previous", "channel",
+	"lift", "lower", "heal", "revive", "ward", "reflect", "hover",
 ];
 const PAINT: [&str; 3] = [
 	"4540322f-db60-53f4-ab2a-e1ceb803a315",
@@ -19,7 +20,7 @@ pub fn reading(g: &Game<'_>) -> bool {
 fn target(g: &mut Game<'_>, m: &Motion) -> i32 {
 	// Camera-only rotations do not wake the trigger tracker. Dither the probe
 	// by a tenth of a millimetre so stationary aiming also refreshes contacts.
-	if g.get("chroma_unlocked") == 1 && g.get("valley_solved") == 0 {
+	if g.get("chroma_unlocked") == 1 && (g.get("valley_solved") == 0 || g.get("deer.dead") == 1) {
 		let z = if g.local_position("chroma-aim").unwrap()[2] < -2.15 {
 			-2.15
 		} else {
@@ -66,11 +67,22 @@ fn paint(g: &mut Game<'_>, hit: i32) {
 	}
 }
 
-// Native wheel releases emit explicit, idempotent choices. Textura is the
-// only defense in the shipped chapters and stays equipped across attacks.
+// Native wheel releases emit explicit, idempotent choices. Attack and
+// defense selections remain independent.
 pub fn equip(g: &mut Game<'_>) {
 	if reading(g) || g.get("terra_unlocked") != 1 {
 		return;
+	}
+	if g.scene() == crate::LAKE && g.get("specula_unlocked") == 1 {
+		if g.pressed("equip_specula") {
+			g.set("specula.equipped", 1);
+			g.set("lumina.equipped", 0);
+		} else if g.pressed("equip_textura") || g.pressed("equip_lumina") {
+			g.set("specula.equipped", 0);
+		}
+	}
+	if g.get("lumina_unlocked") == 1 && (g.pressed("equip_lumina") || g.pressed("equip_textura")) {
+		g.set("lumina.equipped", g.pressed("equip_lumina") as i32);
 	}
 	if g.pressed("equip_chroma") || g.pressed("equip_terra") {
 		let attack = g.pressed("equip_terra") as i32;
@@ -82,7 +94,7 @@ pub fn equip(g: &mut Game<'_>) {
 
 pub fn update(g: &mut Game<'_>, m: &Motion) {
 	let mountain = g.scene() == crate::MOUNTAINS;
-	if !mountain {
+	if !mountain && g.scene() != crate::LAKE && g.scene() != crate::CHAPEL {
 		equip(g);
 	}
 	let terra = g.get("terra_unlocked") == 1 && g.get("mountain.attack") == 1;
@@ -93,7 +105,10 @@ pub fn update(g: &mut Game<'_>, m: &Motion) {
 		g.set("fps.terra", terra as i32);
 		g.set("fps.region", g.get("forest.active"));
 	}
-	let hit = if mountain {
+	let mirror = crate::lake::holding(g);
+	let hit = if g.scene() == crate::LAKE {
+		if crate::lake::target(g).is_some() { 6 } else { -1 }
+	} else if g.scene() == crate::CHAPEL { -1 } else if mountain {
 		crate::mountains::target(g)
 	} else if g.scene() == crate::FOREST {
 		let hit = crate::forgotten::target(g);
@@ -126,13 +141,13 @@ pub fn update(g: &mut Game<'_>, m: &Motion) {
 	{
 		g.set("hud.reject", 14);
 	}
-	let old = g.get("fps.pose").clamp(0, 14);
+	let old = g.get("fps.pose").clamp(0, POSES.len() as i32 - 1);
 	let left = g.get("fps.left");
 	let (next, ticks) = if g.pressed("journal") && old != 11 && !matches!(old, 7 | 9 | 10 | 13) {
 		if old == 8 { (9, 38) } else { (7, 46) }
 	} else if old == 8 && (g.pressed("page_left") ^ g.pressed("page_right")) {
 		let back = g.pressed("page_left");
-		let pages = if g.get("forest.visited") == 1 { 4 } else { 3 };
+		let pages = if g.get("journey.complete")==1 {6} else if g.get("lumina_unlocked") == 1 { 5 } else if g.get("forest.visited") == 1 { 4 } else { 3 };
 		g.set(
 			"fps.page",
 			(g.get("fps.page") + if back { pages - 1 } else { 1 }) % pages,
@@ -142,6 +157,18 @@ pub fn update(g: &mut Game<'_>, m: &Motion) {
 		(old, left - 1)
 	} else if matches!(old, 7 | 8 | 10 | 13) {
 		(8, 0)
+	} else if mirror && !m.sprinting {
+		(20, 0)
+	} else if crate::chapel::holding(g) && !m.sprinting {
+		(if g.get("lumina.mode") == 3 { 18 } else { 17 }, 0)
+	} else if mountain && g.get("mountain.moving") > 0 {
+		// The bridge accepts the input after this update. Follow the actual
+		// accepted movement, including a lower while RMB remains held.
+		(if g.get("mountain.delta") < 0 { 16 } else { 15 }, 0)
+	} else if g.get("textura_unlocked") == 1 && g.held("defend") && !m.sprinting
+		&& (!mountain || g.get("mountain.lower_held") == 0)
+	{
+		(19, 0)
 	} else if !terra && g.scene() == crate::FOREST && hit == 0 && !m.sprinting && g.pressed("cast") {
 		crate::forgotten::paint(g);
 		(11, 42)
@@ -154,9 +181,11 @@ pub fn update(g: &mut Game<'_>, m: &Motion) {
 		crate::paint_fx::fire(g, hit);
 		paint(g, hit);
 		(11, 42)
-	} else if terra && !m.sprinting && (g.pressed("cast") ||
-		(mountain && g.pressed("defend") && crate::mountains::selecting(g,m.eye[0],m.eye[2]))) {
-		(11, 14)
+	} else if terra && !m.sprinting && g.pressed("cast")
+		&& !(mountain && crate::mountains::selecting(g, m.eye[0], m.eye[2])) {
+		(15, 22)
+	} else if old == 15 && left > 1 && !m.sprinting && (!m.moving || left > 8) {
+		(15, left - 1)
 	} else if !terra && !m.sprinting && crate::stream::channel(g, hit) {
 		(14, 0)
 	} else if !m.grounded {
@@ -174,14 +203,16 @@ pub fn update(g: &mut Game<'_>, m: &Motion) {
 		(6, 13)
 	} else if old == 6 && left > 1 {
 		(6, left - 1)
+	} else if m.blocked {
+		(12, 0)
 	} else if m.moving {
-		(if m.sprinting { 2 } else { 1 }, 0)
-	} else if m.blocked || g.get("motor.stance") > 0 {
+		(if !m.sprinting { 1 } else if g.get("velora.unlocked") == 1 { 21 } else { 2 }, 0)
+	} else if g.get("motor.stance") > 0 {
 		(12, 0)
 	} else {
 		(0, 0)
 	};
-	if next != 14 {
+	if next != 14 || mirror || crate::chapel::holding(g) {
 		crate::stream::stop(g);
 	}
 	if ticks != left {
@@ -196,11 +227,12 @@ pub fn update(g: &mut Game<'_>, m: &Motion) {
 		}
 	}
 	ward_feedback(g, m);
+	crate::chapel::channel(g, m);
 }
 
 // Holding the ward is free. Damage resolution alone spends mana.
 fn ward_feedback(g: &mut Game<'_>, m: &Motion) {
-	let held = g.held("defend") && (g.scene() != crate::MOUNTAINS || g.get("forest.defend") == 1);
+	let held = !crate::lake::holding(g) && !crate::chapel::holding(g) && g.held("defend") && (g.scene() != crate::MOUNTAINS || g.get("forest.defend") == 1);
 	let known = g.get("textura_unlocked") == 1;
 	let active = held && known && !m.sprinting && !reading(g);
 	if g.scene() != crate::FOREST && g.scene() != crate::MOUNTAINS

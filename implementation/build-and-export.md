@@ -112,7 +112,7 @@ python -B tools/export_forestwalk.py $compiler $exportParent --dry-run
 python -B tools/export_forestwalk.py $compiler $exportParent --levels mountains --start mountains
 ```
 
-Choose one or more of `valley`, `forest` and `mountains` after `--levels`. Start defaults to the earliest included map. Each test package keeps its title screens and the selected retry scenes, filters assets and LOD chains, and receives a fresh save ID. The source project stays intact. A missing next chapter ends the playable route. Use adjacent chapters to test road transitions. The stable `--release` profile requires all chapters and a Valley start.
+Choose one or more of `valley`, `forest`, `mountains`, `chapel`, `caverns`, `lake` and `city` after `--levels`. Use `--levels city --start city` for the Eternal City alone or `--levels lake city --start lake` for the approach from Mirror Lake. Start defaults to the earliest included map. Each test package keeps its title screens and the selected retry scenes, filters assets and LOD chains, and receives a fresh save ID. The source project stays intact. A missing next chapter ends the playable route. Use adjacent chapters to test road transitions. The stable `--release` profile requires all chapters and a Valley start.
 
 ## Package verification
 

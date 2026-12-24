@@ -4,6 +4,24 @@
 use engine_script_sdk::{Game, Gameplay, export_gameplay};
 mod bindings;
 mod chapters;
+mod cavern_course;
+mod cavern_motion;
+mod caverns;
+const CAVERNS: &str = "8e27ffaf-80b2-4246-9b8e-a5e20d66adcf";
+mod heart;
+mod run;
+mod painting;
+const HEART: &str = "3bcc7424-6421-5eb4-b6b4-6a788c14f768";
+mod city;
+mod city_aim;
+const CITY: &str = "fd94bb67-c207-4d27-ada0-7b66316288a4";
+mod lake;
+mod lake_route;
+const LAKE: &str = "319ced26-f74a-4b3e-8f35-4aac7102797e";
+mod chapel;
+mod chapel_map;
+const CHAPEL: &str = "86f09d8d-792b-4314-b152-23f6f044e679";
+const CHAPEL_RETRY: &str = "52da6579-00d1-44af-95f7-996fc001cfcc";
 mod combat;
 mod encounter_ai;
 mod mountain_map;
@@ -152,6 +170,20 @@ struct Magician;
 
 impl Gameplay for Magician {
 	fn enter(g: &mut Game<'_>) -> Result<(), String> {
+		if g.scene() == HEART { return heart::enter(g); }
+		if g.scene() == CITY {
+			return city::init(g);
+		}
+		if g.scene() == LAKE {
+			g.position("lake-aim", [0., 0., -16.99]);
+			return Ok(());
+		}
+		if g.scene() == CAVERNS {
+			return caverns::init(g);
+		}
+		if g.scene() == CHAPEL {
+			return chapel::enter(g);
+		}
 		if g.scene() == MOUNTAINS {
 			return mountains::enter(g);
 		}
@@ -161,7 +193,13 @@ impl Gameplay for Magician {
 		if g.scene() != VALLEY {
 			return Ok(());
 		}
-		tutorial::enter(g);
+		if g.get("journey.complete")==1 {
+            let rgb=g.get("flower.rgb");
+            let ch=|shift:u32| ((rgb>>shift)&255) as f32/255.;
+            g.position("last-flower",[1.64,18.22,65.45]);
+            g.tint("last-flower",[ch(16),ch(8),ch(0),1.]);
+        }
+        tutorial::enter(g);
 		inventory::enter(g);
 		let solved = g.get("valley_solved") == 1;
 		let radius = if solved { END } else { 0.0 };
@@ -187,6 +225,44 @@ impl Gameplay for Magician {
 	}
 
 	fn update(g: &mut Game<'_>) -> Result<(), String> {
+        if g.get("journey.complete")==1 && g.get("postgame.arrived")==0 && g.get("heart.phase")==0 {
+            // Each region commits its own entrance after restoring its local state.
+            g.set("postgame.arrived",1);
+        }
+        if g.get("time_restored")==0 {g.set("journey.ticks",g.get("journey.ticks").saturating_add(1));}
+        if g.scene()==HEART {return heart::step(g);}
+		if g.scene() == CITY {
+			if !passage::atlas(g) {
+				city::step(g)?;
+			}
+			return Ok(());
+		}
+		if g.scene() == LAKE {
+			if !passage::atlas(g) {
+				lake::step(g)?;
+			}
+			return Ok(());
+		}
+		if g.scene() == CAVERNS {
+			if g.get("caverns.solved") == 1 && passage::atlas(g) {
+				return Ok(());
+			}
+			return caverns::step(g);
+		}
+		if g.scene() == CHAPEL_RETRY {
+			g.travel(CHAPEL);
+			return Ok(());
+		}
+		if g.scene() == CHAPEL {
+			if !passage::chapel_exit(g)? {
+				chapel::step(g)?;
+			}
+			return Ok(());
+		}
+		if g.get("chapel.active") != 0 {
+			chapel::reset_channel(g);
+			g.set("chapel.active", 0);
+		}
 		if g.scene() == MOUNTAIN_RETRY {
 			g.travel(MOUNTAINS);
 			return Ok(());

@@ -40,3 +40,14 @@ __pycache__/
 /assets/models/forgotten-forest/Memory3.glb
 /assets/models/forgotten-forest/Memory13.glb
 /assets/models/forgotten-forest/Memory31.glb
+
+# Pack-derived campaign meshes and packed source scenes stay local.
+/authoring/crystal-caverns/*.blend*
+/assets/models/caverns/*.glb
+/assets/models/chapel/*.glb
+/assets/models/city/*.glb
+/assets/models/encounters/*.glb
+/assets/models/gardens/*.glb
+/assets/models/heart/*.glb
+/assets/models/lake/*.glb
+/assets/models/null_animals/*.glb

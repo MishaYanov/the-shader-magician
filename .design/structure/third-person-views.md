@@ -43,7 +43,7 @@ Use a fixed overhead view of the [streets](areas/07-eternal-city.md), tilted sli
 
 Approach the [dark mirror](areas/08-heart-of-creation.md) in first person. As the view passes through the glass, keep the player's staff in sight until its owner is clearly on the lower, nearer path. Let the book drift into its usual corner. The original magician occupies the upper, farther path. These positions stay fixed until the reunion. Keep the names out of the gameplay HUD so the player can discover the truth.
 
-**Working camera.** Show the runners in profile with enough elevation to separate the paths. Keep the next obstacles visible together. The view turns with the runners as the world curves past them. Maintain a shared angle around the Heart, with longer strides on the outer path. Keep corresponding obstacles at matching angles. Neither runner should cross the other's silhouette during a decision.
+**Working camera.** Show the runners in profile with enough elevation to separate the paths. Keep the next obstacles visible together. Keep the horizon fixed while the two parallel wheels rotate underfoot. Clear the foreground spokes from the far runner and hide the near axle in the gameplay shot. Keep corresponding obstacles at matching angles. Neither runner should cross the other's silhouette during a decision.
 
 **Continuous runner.** Both paths carry the magicians forward from the mirror to the reunion. Space jumps and C triggers a [forward slide](controls.md#dark-mirror-camera). Keep the camera moving with their shared progress, steady through the height change. Casting and reaching never break stride.
 

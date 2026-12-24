@@ -23,6 +23,8 @@ pub fn channel(g: &mut Game<'_>, hit: i32) -> bool {
 	let ready = g.get("chroma_unlocked") == 1
 		&& mana > 0
 		&& (g.scene() == crate::FOREST
+			|| g.scene() == crate::CHAPEL
+			|| g.scene() == crate::LAKE
 			|| g.scene() == crate::MOUNTAINS
 			|| g.get("valley_solved") == 0
 			|| g.local_position(crate::WAVE).unwrap()[0] >= 40.);
@@ -46,6 +48,7 @@ pub fn channel(g: &mut Game<'_>, hit: i32) -> bool {
 		(hit == 6
 			&& (g.scene() == crate::FOREST
 				|| g.scene() == crate::MOUNTAINS
+				|| g.scene() == crate::LAKE
 				|| g.get("deer.dead") == 0)) as i32,
 	);
 	true
@@ -122,7 +125,9 @@ pub fn draw(g: &mut Game<'_>) {
 		);
 	}
 	if g.get("stream.hit") == 1 {
-		let [dx, _, dz] = g
+		let [dx, _, dz] = if g.scene() == crate::LAKE {
+			crate::lake_route::ECHOES[crate::lake::target(g).unwrap_or(0)]
+		} else { g
 			.local_position(if g.scene() == crate::MOUNTAINS {
 				"mountain-goat"
 			} else if g.scene() == crate::FOREST {
@@ -130,7 +135,7 @@ pub fn draw(g: &mut Game<'_>) {
 			} else {
 				DEER
 			})
-			.unwrap();
+			.unwrap() };
 		let [px, py, pz] = g.local_position("walker").unwrap();
 		let dist = (dx - px).hypot(dz - pz).max(0.01);
 		for (i, key) in SPARKS.into_iter().enumerate() {
@@ -142,7 +147,7 @@ pub fn draw(g: &mut Game<'_>) {
 				key,
 				[
 					dx + (px - dx) * drift + r * angle.cos(),
-					py.clamp(0.8, 1.55) + r * angle.sin() + u * (1. - 1.35 * u),
+					(if g.scene() == crate::LAKE { 2.4 } else { py.clamp(0.8, 1.55) }) + r * angle.sin() + u * (1. - 1.35 * u),
 					dz + (pz - dz) * drift + r * angle.sin(),
 				],
 			);

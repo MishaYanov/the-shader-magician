@@ -2,8 +2,19 @@ pub(super) mod foliage;
 pub(super) mod forest_surface;
 mod impact;
 mod pollen;
+mod ambience;
+mod dawn;
+mod highlands;
+mod grove;
+mod geode;
+mod lake;
+pub(crate) mod null_fx;
+mod city;
 mod animal_motion;
+mod heart;
+pub(crate) mod cavern_actor;
 mod motion;
+pub(crate) mod immersion;
 
 use super::*;
 use renderer::ui::{ScreenOverlay, ScreenOverlayLayout};
@@ -182,31 +193,6 @@ impl GameApp {
             }
         }
         let aspect = game_rect.map_or(width as f32 / height as f32, GameContentRect::aspect);
-        let mut view_projection = self.camera.view_projection(aspect)?;
-        if self.flow.hud()
-            && !self.flow.modal()
-            && !self.journey_ui.settings.reduce_motion
-            && !self.editor.simulation_paused()
-            && self.editor.play_first_person_active()
-            && self.scene_transition.is_none()
-            && let Some(progress) = self
-                .editor
-                .play_progress::<engine_gameplay_catalog::project_gameplay::Progress>()
-        {
-            view_projection = motion::projection(view_projection, aspect, progress.values());
-        }
-        let camera_uniform = CameraUniform::from_view_projection(view_projection);
-
-        if let Some(scene_id) = self.editor.play_scene_id()
-            && let Some(progress) = self.editor.play_progress::<engine_gameplay_catalog::project_gameplay::Progress>()
-        {
-            animal_motion::apply(&mut self.scene, scene_id.as_str(), progress.values());
-        }
-
-        let sky = expedition.map(engine_gameplay_catalog::expedition_environment::sky);
-        let environment_profile = self.editor.play_environment().or(sky.as_ref());
-        self.scene
-            .apply_renderer_lights_at(renderer, environment_profile)?;
         let exposure_key = {
             use std::hash::{Hash, Hasher};
             let mut hash = std::hash::DefaultHasher::new();
@@ -217,6 +203,50 @@ impl GameApp {
             }
             hash.finish()
         };
+        if let Some(id)=self.editor.play_scene_id()
+            && let Some(progress)=self.editor.play_progress::<engine_gameplay_catalog::project_gameplay::Progress>() {
+            self.immersion.update(&mut self.scene,id.as_str(),exposure_key,progress.values(),self.camera.position.into(),
+                self.camera.forward().into(),weather.elapsed_seconds as f32,self.journey_ui.settings.reduce_motion);
+        }
+        if let Some(p) = self.editor.play_progress::<engine_gameplay_catalog::project_gameplay::Progress>() && p.values().get("heart.active")==Some(&1){
+            heart::stage(&mut self.scene,&mut self.camera,p.values())?;
+        }
+        if self.flow.title() && self.flow.flower.is_some() {
+            self.camera.position=[402.,2.2,13.];
+            self.camera.pitch=0.25;
+            self.camera.yaw=-0.42;
+        }
+        let mut view_projection = self.camera.view_projection(aspect)?;
+        // Portable recordings bypass the title flow. Keep the gameplay
+        // camera and Grimoire visible when reviewing recorded inputs.
+        let journey_replay = replaying_playtest && self.editor.play_progress::<engine_gameplay_catalog::project_gameplay::Progress>().is_some();
+        if (self.flow.hud() || journey_replay)
+            && !self.flow.modal()
+            && !self.journey_ui.settings.reduce_motion
+            && !self.editor.simulation_paused()
+            && self.editor.play_first_person_active()
+            && self.scene_transition.is_none()
+            && let Some(progress) = self
+                .editor
+                .play_progress::<engine_gameplay_catalog::project_gameplay::Progress>()
+        {
+            view_projection = motion::projection(view_projection, aspect, progress.values());
+            view_projection = self.immersion.lens(view_projection,aspect,progress.values().get("fps.pose").copied().unwrap_or(0));
+        }
+        let camera_uniform = CameraUniform::from_view_projection(view_projection);
+
+        if let Some(scene_id) = self.editor.play_scene_id()
+            && let Some(progress) = self.editor.play_progress::<engine_gameplay_catalog::project_gameplay::Progress>()
+        {
+            city::pose(&mut self.scene, scene_id.as_str(), progress.values());
+            animal_motion::apply(&mut self.scene, scene_id.as_str(), progress.values());
+            self.cavern_blend.apply(&mut self.scene, scene_id.as_str(), progress.values())?;
+        }
+
+        let sky = expedition.map(engine_gameplay_catalog::expedition_environment::sky);
+        let environment_profile = self.editor.play_environment().or(sky.as_ref());
+        self.scene
+            .apply_renderer_lights_at(renderer, environment_profile)?;
         self.scene.apply_renderer_exposure(renderer, exposure_key)?;
         if self.flow.enabled() && self.journey_ui.settings.brightness != 50 {
             let compensation_ev = (f32::from(self.journey_ui.settings.brightness) - 50.) / 25.;
@@ -229,13 +259,23 @@ impl GameApp {
             .apply_renderer_probe_grid(renderer, self.asset_manager.as_mut())?;
         self.scene
             .apply_renderer_atmosphere_at(renderer, environment_profile)?;
+        let region = self.editor.play_scene_id().and_then(|id| {
+            let progress = self.editor.play_progress::<engine_gameplay_catalog::project_gameplay::Progress>()?;
+            ambience::Region::new(id.as_str(), progress.values(), &self.scene,
+                self.journey_ui.settings.low_graphics, self.journey_ui.settings.reduce_motion)
+        });
+        let daylight = region.as_ref().and_then(|area| {
+            Some(area.sky(self.scene.sky_settings()?, self.scene.environment()))
+        });
         runtime::scene::Scene::configure_sky_at(
             renderer,
             self.asset_manager.as_mut(),
-            self.scene.sky_settings(),
-            self.scene.environment(),
+            daylight.as_ref().map(|d| &d.0).or_else(|| self.scene.sky_settings()),
+            daylight.as_ref().map_or_else(||self.scene.environment(),|d|&d.1),
             environment_profile,
         )?;
+        // The reflected frustum can contain geometry above the main view.
+        let at_lake = self.editor.play_scene_id().is_some_and(|id| id.as_str()==lake::ID);
         let mut visibility = if self.tools.culling {
             RenderVisibility::from_camera(renderer, &camera_uniform, None)?
         } else {
@@ -257,17 +297,15 @@ impl GameApp {
             .editor
             .play_progress::<engine_gameplay_catalog::project_gameplay::Progress>()
             .and_then(|p| impact::Stream::prepare(&self.scene, &mut visibility, p.values()));
+        if let Some(id) = self.editor.play_scene_id() {
+            self.null_skins.prepare(id.as_str(), self.asset_manager.as_mut(), renderer)?;
+            null_fx::prepare(&mut visibility, id.as_str());
+        }
         self.particle_samples.clear();
         self.particle_samples.extend(self.editor.play_particles());
-        if self.editor.play_scene_id().is_some_and(|id| id.as_str() == forest_surface::FOREST) {
-            pollen::append(
-                &mut self.particle_samples,
-                self.camera.position.into(),
-                view_projection,
-                weather.elapsed_seconds,
-                self.journey_ui.settings.low_graphics,
-                self.journey_ui.settings.reduce_motion,
-            );
+        if let Some(region) = region {
+            region.append(&mut self.particle_samples, self.camera.position.into(),
+                view_projection, weather.elapsed_seconds);
         }
         if let Some(progress) = expedition {
             engine_gameplay_catalog::expedition_environment::rain(
@@ -277,13 +315,6 @@ impl GameApp {
                 &mut self.particle_samples,
             );
         }
-        ParticleDraw::prepare(
-            &mut self.particle_draw,
-            renderer,
-            &camera_uniform,
-            &self.particle_samples,
-            self.asset_manager.as_mut(),
-        )?;
         let world = self.editor.play_scene_id();
         let lods = self
             .project
@@ -369,14 +400,58 @@ impl GameApp {
         } else {
             self.forest_surfaces.clear();
         }
-        if let Some(stream) = stream {
+        if at_lake && let Some(progress) = self.editor.play_progress::<engine_gameplay_catalog::project_gameplay::Progress>() {
             let start = objects.len();
-            stream.append(&self.scene, &mut objects);
+            lake::reflected_view(&self.scene, &mut objects, view_projection)?;
+            lake::append(&self.scene, &mut objects, progress.values(), self.camera.position.into(),
+                view_projection, if self.journey_ui.settings.reduce_motion {0.} else {weather.elapsed_seconds as f32});
             for object in &objects[start..] {
                 stats.draw_calls += 1;
                 stats.triangles += object.index_range().len() / 3;
             }
         }
+        let mut contact=None;
+        if let Some(stream) = stream {
+            let start = objects.len();
+            contact=stream.append(&self.scene, &mut objects);
+            for object in &objects[start..] {
+                stats.draw_calls += 1;
+                stats.triangles += object.index_range().len() / 3;
+            }
+        }
+        if let Some(id) = self.editor.play_scene_id()
+            && let Some(progress) = self.editor.play_progress::<engine_gameplay_catalog::project_gameplay::Progress>()
+        {
+            let start = objects.len();
+            let limit = (self.particle_samples.len() + 66).min(engine_core::particles::MAX_PARTICLES);
+            let mut fog = ambience::Frame {
+                out: &mut self.particle_samples, eye: self.camera.position.into(), vp: view_projection,
+                t: weather.elapsed_seconds as f32, low: self.journey_ui.settings.low_graphics,
+                reduced: self.journey_ui.settings.reduce_motion, wave: 0., state: progress.values(), limit
+            };
+            self.null_skins.apply(&self.scene, progress.values(), &mut objects, if self.journey_ui.settings.reduce_motion {0.} else {weather.elapsed_seconds as f32});
+            self.null_fx.append(&self.scene, &self.null_skins, &mut objects, &mut fog, id.as_str(), progress.values(),
+                self.camera.position.into(), weather.elapsed_seconds as f32,
+                self.journey_ui.settings.reduce_motion, self.journey_ui.settings.low_graphics);
+            let mut lights=self.scene.renderer_lights();
+            let authored=lights.len();
+            self.immersion.draw(&self.scene,&mut objects,&mut fog,contact,&mut lights);
+            if environment_profile.is_none() && self.scene.environment().lighting.as_ref().is_none_or(|l|l.local_shadow_light.is_none())
+                && (lights.len()!=authored || authored==16) {
+                renderer.set_lights(&lights)?;
+            }
+            for object in &objects[start..] {
+                stats.draw_calls += 1;
+                stats.triangles += object.index_range().len() / 3;
+            }
+        }
+        ParticleDraw::prepare(
+            &mut self.particle_draw,
+            renderer,
+            &camera_uniform,
+            &self.particle_samples,
+            self.asset_manager.as_mut(),
+        )?;
         for object in self.particle_draw.iter().flat_map(ParticleDraw::objects) {
             stats.draw_calls += 1;
             stats.triangles += object.index_range().len() / 3;
@@ -454,7 +529,7 @@ impl GameApp {
             }
         }
         objects.extend(self.authored_ui.objects());
-        if self.flow.enabled()
+        if (self.flow.enabled() || journey_replay)
             && let Some(rect) = game_rect
         {
             #[cfg(windows)]
@@ -464,7 +539,7 @@ impl GameApp {
             let mut canvas = renderer::ui::ScreenCanvas::new([1280., 720.]);
             if let Some(wheel) = self.flow.spells.as_ref() {
                 wheel.draw(&mut canvas, self.journey_ui.settings.large, &objects, &camera_uniform);
-            } else if self.flow.hud() && !self.flow.modal() {
+            } else if (self.flow.hud() || journey_replay) && !self.flow.modal() {
                 crate::journey_hud::draw(
                     &self.editor,
                     &mut canvas,

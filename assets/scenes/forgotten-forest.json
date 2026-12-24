@@ -217,7 +217,7 @@
     },
     {
       "key": "2803b04b-7407-583a-b9eb-a1a3983672e6",
-      "name": "Magician â€¢ staff and Grimoire",
+      "name": "Magician • staff and Grimoire",
       "components": [
         {
           "id": "mesh",
@@ -2360,10 +2360,10 @@
           "schema_version": 1,
           "data": {
             "kind": "mesh_renderer",
-            "model_path": "models/forgotten-forest/Bay.glb",
-            "asset_id": "8eb86e27-8d63-5f3d-9a9c-547c52622159",
+            "model_path": "models/encounters/Bay.glb",
+            "asset_id": "b3f9c7e8-2c13-54be-8fa1-7b76f088b063",
             "mesh_index": 0,
-            "mesh_id": "947df9dc-d53b-5271-8b3c-e739f51573de"
+            "mesh_id": "22e385b6-9c7b-5e44-9274-1a4987430b0f"
           }
         },
         {
@@ -2388,6 +2388,27 @@
                 "sensor": true,
                 "layers": 8192,
                 "mask": 4096
+              }
+            }
+          }
+        },
+        {
+          "id": "animator",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "animator",
+            "settings": {
+              "asset_id": "e8b915e0-16b7-50eb-8802-ad91ed0b0d22",
+              "binding": {
+                "kind": "imported",
+                "source": {
+                  "asset_id": "b3f9c7e8-2c13-54be-8fa1-7b76f088b063",
+                  "expected_sha256": "7541b3d02aa710b42ee12a9c7553ee9dbb2040211136eb1a398864336d56580e",
+                  "scene_index": 0,
+                  "mesh_node": 0,
+                  "skin_index": 0
+                }
               }
             }
           }
@@ -2425,6 +2446,32 @@
             "asset_id": "8eb86e27-8d63-5f3d-9a9c-547c52622159",
             "mesh_index": 0,
             "mesh_id": "947df9dc-d53b-5271-8b3c-e739f51573de"
+          }
+        },
+        {
+          "id": "collider",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "collider",
+            "collider": {
+              "kind": "box",
+              "half_extents": [
+                0.84,
+                0.5,
+                1.05
+              ],
+              "offset": [
+                0,
+                0,
+                0
+              ],
+              "interaction": {
+                "sensor": true,
+                "layers": 8192,
+                "mask": 4096
+              }
+            }
           }
         }
       ]
@@ -42831,6 +42878,142 @@
           }
         }
       ]
+    },
+    {
+      "key": "lumina-light",
+      "name": "Lumina Light",
+      "parent": "934d0b4f-a75a-54af-89f9-27f41183e2da",
+      "transform": {
+        "position": [
+          0,
+          0,
+          -0.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "light",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "light",
+            "settings": {
+              "kind": "point",
+              "color": [
+                1,
+                0.84,
+                0.47
+              ],
+              "intensity": 0.0,
+              "range": 5.8
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "air-radiance",
+      "name": "Atmosphere radiance",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "air",
+          "schema_version": 1,
+          "enabled": false,
+          "data": {
+            "kind": "particle_emitter",
+            "settings": {
+              "rate_per_second": 1.0,
+              "lifetime_seconds": 1.0,
+              "speed": 0.0,
+              "spread_degrees": 0.0,
+              "gravity": 0.0,
+              "size": 1.0,
+              "color": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "seed": 1,
+              "sprite_asset_id": "eda269a4-36fe-48bb-94db-444b86a5bf71",
+              "sprite_blend": "alpha"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "air-vapour",
+      "name": "Atmosphere vapour",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "air",
+          "schema_version": 1,
+          "enabled": false,
+          "data": {
+            "kind": "particle_emitter",
+            "settings": {
+              "rate_per_second": 1.0,
+              "lifetime_seconds": 1.0,
+              "speed": 0.0,
+              "spread_degrees": 0.0,
+              "gravity": 0.0,
+              "size": 1.0,
+              "color": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "seed": 1,
+              "sprite_asset_id": "ab567cce-fb74-4475-b5fa-c3cd0415e3e3",
+              "sprite_blend": "alpha"
+            }
+          }
+        }
+      ]
     }
   ],
   "default_game_camera": "934d0b4f-a75a-54af-89f9-27f41183e2da",
@@ -44062,7 +44245,9 @@
       "stand-base-2": "world",
       "forest-stand-3": "world",
       "forest-piece-3": "world",
-      "stand-base-3": "world"
+      "stand-base-3": "world",
+      "air-radiance": "world",
+      "air-vapour": "world"
     },
     "folders": [
       {

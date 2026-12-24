@@ -241,6 +241,118 @@
         "clip_index": 29
       },
       "looping": true
+    },
+    {
+      "id": "lift",
+      "name": "Terra Lift",
+      "clip": {
+        "kind": "imported",
+        "source": {
+          "asset_id": "495cadf1-8ac0-457b-a271-d8ee400056b0",
+          "expected_sha256": "0f1fa28811bba85c2d11b460b9d770ce1cd9edc606edf7060690e6b80847a79a",
+          "scene_index": 0,
+          "mesh_node": 35,
+          "skin_index": 0
+        },
+        "clip_index": 17
+      },
+      "looping": false
+    },
+    {
+      "id": "lower",
+      "name": "Terra Lower",
+      "clip": {
+        "kind": "imported",
+        "source": {
+          "asset_id": "495cadf1-8ac0-457b-a271-d8ee400056b0",
+          "expected_sha256": "0f1fa28811bba85c2d11b460b9d770ce1cd9edc606edf7060690e6b80847a79a",
+          "scene_index": 0,
+          "mesh_node": 35,
+          "skin_index": 0
+        },
+        "clip_index": 18
+      },
+      "looping": false
+    },
+    {
+      "id": "heal",
+      "name": "Lumina Heal",
+      "clip": {
+        "kind": "imported",
+        "source": {
+          "asset_id": "495cadf1-8ac0-457b-a271-d8ee400056b0",
+          "expected_sha256": "0f1fa28811bba85c2d11b460b9d770ce1cd9edc606edf7060690e6b80847a79a",
+          "scene_index": 0,
+          "mesh_node": 35,
+          "skin_index": 0
+        },
+        "clip_index": 9
+      },
+      "looping": true
+    },
+    {
+      "id": "revive",
+      "name": "Lumina Revive",
+      "clip": {
+        "kind": "imported",
+        "source": {
+          "asset_id": "495cadf1-8ac0-457b-a271-d8ee400056b0",
+          "expected_sha256": "0f1fa28811bba85c2d11b460b9d770ce1cd9edc606edf7060690e6b80847a79a",
+          "scene_index": 0,
+          "mesh_node": 35,
+          "skin_index": 0
+        },
+        "clip_index": 10
+      },
+      "looping": true
+    },
+    {
+      "id": "ward",
+      "name": "Textura Ward",
+      "clip": {
+        "kind": "imported",
+        "source": {
+          "asset_id": "495cadf1-8ac0-457b-a271-d8ee400056b0",
+          "expected_sha256": "0f1fa28811bba85c2d11b460b9d770ce1cd9edc606edf7060690e6b80847a79a",
+          "scene_index": 0,
+          "mesh_node": 35,
+          "skin_index": 0
+        },
+        "clip_index": 19
+      },
+      "looping": true
+    },
+    {
+      "id": "reflect",
+      "name": "Specula Reflect",
+      "clip": {
+        "kind": "imported",
+        "source": {
+          "asset_id": "495cadf1-8ac0-457b-a271-d8ee400056b0",
+          "expected_sha256": "0f1fa28811bba85c2d11b460b9d770ce1cd9edc606edf7060690e6b80847a79a",
+          "scene_index": 0,
+          "mesh_node": 35,
+          "skin_index": 0
+        },
+        "clip_index": 14
+      },
+      "looping": true
+    },
+    {
+      "id": "hover",
+      "name": "Velora Hover",
+      "clip": {
+        "kind": "imported",
+        "source": {
+          "asset_id": "495cadf1-8ac0-457b-a271-d8ee400056b0",
+          "expected_sha256": "0f1fa28811bba85c2d11b460b9d770ce1cd9edc606edf7060690e6b80847a79a",
+          "scene_index": 0,
+          "mesh_node": 35,
+          "skin_index": 0
+        },
+        "clip_index": 20
+      },
+      "looping": true
     }
   ],
   "parameters": [
@@ -363,6 +475,62 @@
         "kind": "boolean",
         "default": false
       }
+    },
+    {
+      "id": "lift",
+      "name": "Terra Lift",
+      "source": {
+        "kind": "boolean",
+        "default": false
+      }
+    },
+    {
+      "id": "lower",
+      "name": "Terra Lower",
+      "source": {
+        "kind": "boolean",
+        "default": false
+      }
+    },
+    {
+      "id": "heal",
+      "name": "Lumina Heal",
+      "source": {
+        "kind": "boolean",
+        "default": false
+      }
+    },
+    {
+      "id": "revive",
+      "name": "Lumina Revive",
+      "source": {
+        "kind": "boolean",
+        "default": false
+      }
+    },
+    {
+      "id": "ward",
+      "name": "Textura Ward",
+      "source": {
+        "kind": "boolean",
+        "default": false
+      }
+    },
+    {
+      "id": "reflect",
+      "name": "Specula Reflect",
+      "source": {
+        "kind": "boolean",
+        "default": false
+      }
+    },
+    {
+      "id": "hover",
+      "name": "Velora Hover",
+      "source": {
+        "kind": "boolean",
+        "default": false
+      }
     }
   ],
   "transitions": [
@@ -397,7 +565,7 @@
         "parameter": "jump",
         "value": true
       },
-      "blend_ticks": 4
+      "blend_ticks": 6
     },
     {
       "id": "idle_leap",
@@ -408,7 +576,7 @@
         "parameter": "leap",
         "value": true
       },
-      "blend_ticks": 4
+      "blend_ticks": 6
     },
     {
       "id": "idle_fall",
@@ -430,7 +598,7 @@
         "parameter": "land",
         "value": true
       },
-      "blend_ticks": 4
+      "blend_ticks": 3
     },
     {
       "id": "idle_open",
@@ -485,7 +653,7 @@
         "parameter": "cast",
         "value": true
       },
-      "blend_ticks": 4
+      "blend_ticks": 3
     },
     {
       "id": "idle_tuck",
@@ -499,12 +667,100 @@
       "blend_ticks": 6
     },
     {
-      "id": "walk_idle",
-      "from": "walk",
-      "to": "idle",
+      "id": "idle_previous",
+      "from": "idle",
+      "to": "previous",
       "condition": {
         "kind": "bool",
-        "parameter": "idle",
+        "parameter": "previous",
+        "value": true
+      },
+      "blend_ticks": 6
+    },
+    {
+      "id": "idle_channel",
+      "from": "idle",
+      "to": "channel",
+      "condition": {
+        "kind": "bool",
+        "parameter": "channel",
+        "value": true
+      },
+      "blend_ticks": 3
+    },
+    {
+      "id": "idle_lift",
+      "from": "idle",
+      "to": "lift",
+      "condition": {
+        "kind": "bool",
+        "parameter": "lift",
+        "value": true
+      },
+      "blend_ticks": 3
+    },
+    {
+      "id": "idle_lower",
+      "from": "idle",
+      "to": "lower",
+      "condition": {
+        "kind": "bool",
+        "parameter": "lower",
+        "value": true
+      },
+      "blend_ticks": 3
+    },
+    {
+      "id": "idle_heal",
+      "from": "idle",
+      "to": "heal",
+      "condition": {
+        "kind": "bool",
+        "parameter": "heal",
+        "value": true
+      },
+      "blend_ticks": 6
+    },
+    {
+      "id": "idle_revive",
+      "from": "idle",
+      "to": "revive",
+      "condition": {
+        "kind": "bool",
+        "parameter": "revive",
+        "value": true
+      },
+      "blend_ticks": 6
+    },
+    {
+      "id": "idle_ward",
+      "from": "idle",
+      "to": "ward",
+      "condition": {
+        "kind": "bool",
+        "parameter": "ward",
+        "value": true
+      },
+      "blend_ticks": 3
+    },
+    {
+      "id": "idle_reflect",
+      "from": "idle",
+      "to": "reflect",
+      "condition": {
+        "kind": "bool",
+        "parameter": "reflect",
+        "value": true
+      },
+      "blend_ticks": 3
+    },
+    {
+      "id": "idle_hover",
+      "from": "idle",
+      "to": "hover",
+      "condition": {
+        "kind": "bool",
+        "parameter": "hover",
         "value": true
       },
       "blend_ticks": 6
@@ -529,7 +785,7 @@
         "parameter": "jump",
         "value": true
       },
-      "blend_ticks": 4
+      "blend_ticks": 6
     },
     {
       "id": "walk_leap",
@@ -540,7 +796,7 @@
         "parameter": "leap",
         "value": true
       },
-      "blend_ticks": 4
+      "blend_ticks": 6
     },
     {
       "id": "walk_fall",
@@ -562,7 +818,7 @@
         "parameter": "land",
         "value": true
       },
-      "blend_ticks": 4
+      "blend_ticks": 3
     },
     {
       "id": "walk_open",
@@ -576,39 +832,6 @@
       "blend_ticks": 6
     },
     {
-      "id": "walk_read",
-      "from": "walk",
-      "to": "read",
-      "condition": {
-        "kind": "bool",
-        "parameter": "read",
-        "value": true
-      },
-      "blend_ticks": 6
-    },
-    {
-      "id": "walk_close",
-      "from": "walk",
-      "to": "close",
-      "condition": {
-        "kind": "bool",
-        "parameter": "close",
-        "value": true
-      },
-      "blend_ticks": 6
-    },
-    {
-      "id": "walk_page",
-      "from": "walk",
-      "to": "page",
-      "condition": {
-        "kind": "bool",
-        "parameter": "page",
-        "value": true
-      },
-      "blend_ticks": 6
-    },
-    {
       "id": "walk_cast",
       "from": "walk",
       "to": "cast",
@@ -617,7 +840,7 @@
         "parameter": "cast",
         "value": true
       },
-      "blend_ticks": 4
+      "blend_ticks": 3
     },
     {
       "id": "walk_tuck",
@@ -631,15 +854,103 @@
       "blend_ticks": 6
     },
     {
-      "id": "sprint_idle",
-      "from": "sprint",
-      "to": "idle",
+      "id": "walk_channel",
+      "from": "walk",
+      "to": "channel",
       "condition": {
         "kind": "bool",
-        "parameter": "idle",
+        "parameter": "channel",
+        "value": true
+      },
+      "blend_ticks": 3
+    },
+    {
+      "id": "walk_lift",
+      "from": "walk",
+      "to": "lift",
+      "condition": {
+        "kind": "bool",
+        "parameter": "lift",
+        "value": true
+      },
+      "blend_ticks": 3
+    },
+    {
+      "id": "walk_lower",
+      "from": "walk",
+      "to": "lower",
+      "condition": {
+        "kind": "bool",
+        "parameter": "lower",
+        "value": true
+      },
+      "blend_ticks": 3
+    },
+    {
+      "id": "walk_heal",
+      "from": "walk",
+      "to": "heal",
+      "condition": {
+        "kind": "bool",
+        "parameter": "heal",
         "value": true
       },
       "blend_ticks": 6
+    },
+    {
+      "id": "walk_revive",
+      "from": "walk",
+      "to": "revive",
+      "condition": {
+        "kind": "bool",
+        "parameter": "revive",
+        "value": true
+      },
+      "blend_ticks": 6
+    },
+    {
+      "id": "walk_ward",
+      "from": "walk",
+      "to": "ward",
+      "condition": {
+        "kind": "bool",
+        "parameter": "ward",
+        "value": true
+      },
+      "blend_ticks": 3
+    },
+    {
+      "id": "walk_reflect",
+      "from": "walk",
+      "to": "reflect",
+      "condition": {
+        "kind": "bool",
+        "parameter": "reflect",
+        "value": true
+      },
+      "blend_ticks": 3
+    },
+    {
+      "id": "walk_hover",
+      "from": "walk",
+      "to": "hover",
+      "condition": {
+        "kind": "bool",
+        "parameter": "hover",
+        "value": true
+      },
+      "blend_ticks": 6
+    },
+    {
+      "id": "walk_idle",
+      "from": "walk",
+      "to": "idle",
+      "condition": {
+        "kind": "bool",
+        "parameter": "walk",
+        "value": false
+      },
+      "blend_ticks": 5
     },
     {
       "id": "sprint_walk",
@@ -661,7 +972,7 @@
         "parameter": "jump",
         "value": true
       },
-      "blend_ticks": 4
+      "blend_ticks": 6
     },
     {
       "id": "sprint_leap",
@@ -672,7 +983,7 @@
         "parameter": "leap",
         "value": true
       },
-      "blend_ticks": 4
+      "blend_ticks": 6
     },
     {
       "id": "sprint_fall",
@@ -694,7 +1005,7 @@
         "parameter": "land",
         "value": true
       },
-      "blend_ticks": 4
+      "blend_ticks": 3
     },
     {
       "id": "sprint_open",
@@ -708,39 +1019,6 @@
       "blend_ticks": 6
     },
     {
-      "id": "sprint_read",
-      "from": "sprint",
-      "to": "read",
-      "condition": {
-        "kind": "bool",
-        "parameter": "read",
-        "value": true
-      },
-      "blend_ticks": 6
-    },
-    {
-      "id": "sprint_close",
-      "from": "sprint",
-      "to": "close",
-      "condition": {
-        "kind": "bool",
-        "parameter": "close",
-        "value": true
-      },
-      "blend_ticks": 6
-    },
-    {
-      "id": "sprint_page",
-      "from": "sprint",
-      "to": "page",
-      "condition": {
-        "kind": "bool",
-        "parameter": "page",
-        "value": true
-      },
-      "blend_ticks": 6
-    },
-    {
       "id": "sprint_cast",
       "from": "sprint",
       "to": "cast",
@@ -749,7 +1027,7 @@
         "parameter": "cast",
         "value": true
       },
-      "blend_ticks": 4
+      "blend_ticks": 3
     },
     {
       "id": "sprint_tuck",
@@ -763,48 +1041,103 @@
       "blend_ticks": 6
     },
     {
-      "id": "jump_idle",
-      "from": "jump",
+      "id": "sprint_channel",
+      "from": "sprint",
+      "to": "channel",
+      "condition": {
+        "kind": "bool",
+        "parameter": "channel",
+        "value": true
+      },
+      "blend_ticks": 3
+    },
+    {
+      "id": "sprint_lift",
+      "from": "sprint",
+      "to": "lift",
+      "condition": {
+        "kind": "bool",
+        "parameter": "lift",
+        "value": true
+      },
+      "blend_ticks": 3
+    },
+    {
+      "id": "sprint_lower",
+      "from": "sprint",
+      "to": "lower",
+      "condition": {
+        "kind": "bool",
+        "parameter": "lower",
+        "value": true
+      },
+      "blend_ticks": 3
+    },
+    {
+      "id": "sprint_heal",
+      "from": "sprint",
+      "to": "heal",
+      "condition": {
+        "kind": "bool",
+        "parameter": "heal",
+        "value": true
+      },
+      "blend_ticks": 6
+    },
+    {
+      "id": "sprint_revive",
+      "from": "sprint",
+      "to": "revive",
+      "condition": {
+        "kind": "bool",
+        "parameter": "revive",
+        "value": true
+      },
+      "blend_ticks": 6
+    },
+    {
+      "id": "sprint_ward",
+      "from": "sprint",
+      "to": "ward",
+      "condition": {
+        "kind": "bool",
+        "parameter": "ward",
+        "value": true
+      },
+      "blend_ticks": 3
+    },
+    {
+      "id": "sprint_reflect",
+      "from": "sprint",
+      "to": "reflect",
+      "condition": {
+        "kind": "bool",
+        "parameter": "reflect",
+        "value": true
+      },
+      "blend_ticks": 3
+    },
+    {
+      "id": "sprint_hover",
+      "from": "sprint",
+      "to": "hover",
+      "condition": {
+        "kind": "bool",
+        "parameter": "hover",
+        "value": true
+      },
+      "blend_ticks": 6
+    },
+    {
+      "id": "sprint_idle",
+      "from": "sprint",
       "to": "idle",
       "condition": {
         "kind": "bool",
-        "parameter": "idle",
-        "value": true
-      },
-      "blend_ticks": 6
-    },
-    {
-      "id": "jump_walk",
-      "from": "jump",
-      "to": "walk",
-      "condition": {
-        "kind": "bool",
-        "parameter": "walk",
-        "value": true
-      },
-      "blend_ticks": 6
-    },
-    {
-      "id": "jump_sprint",
-      "from": "jump",
-      "to": "sprint",
-      "condition": {
-        "kind": "bool",
         "parameter": "sprint",
-        "value": true
+        "value": false
       },
-      "blend_ticks": 6
-    },
-    {
-      "id": "jump_leap",
-      "from": "jump",
-      "to": "leap",
-      "condition": {
-        "kind": "bool",
-        "parameter": "leap",
-        "value": true
-      },
-      "blend_ticks": 4
+      "blend_ticks": 5
     },
     {
       "id": "jump_fall",
@@ -826,7 +1159,7 @@
         "parameter": "land",
         "value": true
       },
-      "blend_ticks": 4
+      "blend_ticks": 3
     },
     {
       "id": "jump_open",
@@ -840,39 +1173,6 @@
       "blend_ticks": 6
     },
     {
-      "id": "jump_read",
-      "from": "jump",
-      "to": "read",
-      "condition": {
-        "kind": "bool",
-        "parameter": "read",
-        "value": true
-      },
-      "blend_ticks": 6
-    },
-    {
-      "id": "jump_close",
-      "from": "jump",
-      "to": "close",
-      "condition": {
-        "kind": "bool",
-        "parameter": "close",
-        "value": true
-      },
-      "blend_ticks": 6
-    },
-    {
-      "id": "jump_page",
-      "from": "jump",
-      "to": "page",
-      "condition": {
-        "kind": "bool",
-        "parameter": "page",
-        "value": true
-      },
-      "blend_ticks": 6
-    },
-    {
       "id": "jump_cast",
       "from": "jump",
       "to": "cast",
@@ -881,62 +1181,95 @@
         "parameter": "cast",
         "value": true
       },
-      "blend_ticks": 4
+      "blend_ticks": 3
     },
     {
-      "id": "jump_tuck",
+      "id": "jump_channel",
       "from": "jump",
-      "to": "tuck",
+      "to": "channel",
       "condition": {
         "kind": "bool",
-        "parameter": "tuck",
+        "parameter": "channel",
+        "value": true
+      },
+      "blend_ticks": 3
+    },
+    {
+      "id": "jump_lift",
+      "from": "jump",
+      "to": "lift",
+      "condition": {
+        "kind": "bool",
+        "parameter": "lift",
+        "value": true
+      },
+      "blend_ticks": 3
+    },
+    {
+      "id": "jump_lower",
+      "from": "jump",
+      "to": "lower",
+      "condition": {
+        "kind": "bool",
+        "parameter": "lower",
+        "value": true
+      },
+      "blend_ticks": 3
+    },
+    {
+      "id": "jump_heal",
+      "from": "jump",
+      "to": "heal",
+      "condition": {
+        "kind": "bool",
+        "parameter": "heal",
         "value": true
       },
       "blend_ticks": 6
     },
     {
-      "id": "leap_idle",
-      "from": "leap",
+      "id": "jump_revive",
+      "from": "jump",
+      "to": "revive",
+      "condition": {
+        "kind": "bool",
+        "parameter": "revive",
+        "value": true
+      },
+      "blend_ticks": 6
+    },
+    {
+      "id": "jump_ward",
+      "from": "jump",
+      "to": "ward",
+      "condition": {
+        "kind": "bool",
+        "parameter": "ward",
+        "value": true
+      },
+      "blend_ticks": 3
+    },
+    {
+      "id": "jump_reflect",
+      "from": "jump",
+      "to": "reflect",
+      "condition": {
+        "kind": "bool",
+        "parameter": "reflect",
+        "value": true
+      },
+      "blend_ticks": 3
+    },
+    {
+      "id": "jump_idle",
+      "from": "jump",
       "to": "idle",
       "condition": {
         "kind": "bool",
-        "parameter": "idle",
-        "value": true
-      },
-      "blend_ticks": 6
-    },
-    {
-      "id": "leap_walk",
-      "from": "leap",
-      "to": "walk",
-      "condition": {
-        "kind": "bool",
-        "parameter": "walk",
-        "value": true
-      },
-      "blend_ticks": 6
-    },
-    {
-      "id": "leap_sprint",
-      "from": "leap",
-      "to": "sprint",
-      "condition": {
-        "kind": "bool",
-        "parameter": "sprint",
-        "value": true
-      },
-      "blend_ticks": 6
-    },
-    {
-      "id": "leap_jump",
-      "from": "leap",
-      "to": "jump",
-      "condition": {
-        "kind": "bool",
         "parameter": "jump",
-        "value": true
+        "value": false
       },
-      "blend_ticks": 4
+      "blend_ticks": 5
     },
     {
       "id": "leap_fall",
@@ -958,7 +1291,7 @@
         "parameter": "land",
         "value": true
       },
-      "blend_ticks": 4
+      "blend_ticks": 3
     },
     {
       "id": "leap_open",
@@ -972,39 +1305,6 @@
       "blend_ticks": 6
     },
     {
-      "id": "leap_read",
-      "from": "leap",
-      "to": "read",
-      "condition": {
-        "kind": "bool",
-        "parameter": "read",
-        "value": true
-      },
-      "blend_ticks": 6
-    },
-    {
-      "id": "leap_close",
-      "from": "leap",
-      "to": "close",
-      "condition": {
-        "kind": "bool",
-        "parameter": "close",
-        "value": true
-      },
-      "blend_ticks": 6
-    },
-    {
-      "id": "leap_page",
-      "from": "leap",
-      "to": "page",
-      "condition": {
-        "kind": "bool",
-        "parameter": "page",
-        "value": true
-      },
-      "blend_ticks": 6
-    },
-    {
       "id": "leap_cast",
       "from": "leap",
       "to": "cast",
@@ -1013,73 +1313,95 @@
         "parameter": "cast",
         "value": true
       },
-      "blend_ticks": 4
+      "blend_ticks": 3
     },
     {
-      "id": "leap_tuck",
+      "id": "leap_channel",
       "from": "leap",
-      "to": "tuck",
+      "to": "channel",
       "condition": {
         "kind": "bool",
-        "parameter": "tuck",
+        "parameter": "channel",
+        "value": true
+      },
+      "blend_ticks": 3
+    },
+    {
+      "id": "leap_lift",
+      "from": "leap",
+      "to": "lift",
+      "condition": {
+        "kind": "bool",
+        "parameter": "lift",
+        "value": true
+      },
+      "blend_ticks": 3
+    },
+    {
+      "id": "leap_lower",
+      "from": "leap",
+      "to": "lower",
+      "condition": {
+        "kind": "bool",
+        "parameter": "lower",
+        "value": true
+      },
+      "blend_ticks": 3
+    },
+    {
+      "id": "leap_heal",
+      "from": "leap",
+      "to": "heal",
+      "condition": {
+        "kind": "bool",
+        "parameter": "heal",
         "value": true
       },
       "blend_ticks": 6
     },
     {
-      "id": "fall_idle",
-      "from": "fall",
+      "id": "leap_revive",
+      "from": "leap",
+      "to": "revive",
+      "condition": {
+        "kind": "bool",
+        "parameter": "revive",
+        "value": true
+      },
+      "blend_ticks": 6
+    },
+    {
+      "id": "leap_ward",
+      "from": "leap",
+      "to": "ward",
+      "condition": {
+        "kind": "bool",
+        "parameter": "ward",
+        "value": true
+      },
+      "blend_ticks": 3
+    },
+    {
+      "id": "leap_reflect",
+      "from": "leap",
+      "to": "reflect",
+      "condition": {
+        "kind": "bool",
+        "parameter": "reflect",
+        "value": true
+      },
+      "blend_ticks": 3
+    },
+    {
+      "id": "leap_idle",
+      "from": "leap",
       "to": "idle",
       "condition": {
         "kind": "bool",
-        "parameter": "idle",
-        "value": true
-      },
-      "blend_ticks": 6
-    },
-    {
-      "id": "fall_walk",
-      "from": "fall",
-      "to": "walk",
-      "condition": {
-        "kind": "bool",
-        "parameter": "walk",
-        "value": true
-      },
-      "blend_ticks": 6
-    },
-    {
-      "id": "fall_sprint",
-      "from": "fall",
-      "to": "sprint",
-      "condition": {
-        "kind": "bool",
-        "parameter": "sprint",
-        "value": true
-      },
-      "blend_ticks": 6
-    },
-    {
-      "id": "fall_jump",
-      "from": "fall",
-      "to": "jump",
-      "condition": {
-        "kind": "bool",
-        "parameter": "jump",
-        "value": true
-      },
-      "blend_ticks": 4
-    },
-    {
-      "id": "fall_leap",
-      "from": "fall",
-      "to": "leap",
-      "condition": {
-        "kind": "bool",
         "parameter": "leap",
-        "value": true
+        "value": false
       },
-      "blend_ticks": 4
+      "blend_ticks": 5
     },
     {
       "id": "fall_land",
@@ -1090,7 +1412,7 @@
         "parameter": "land",
         "value": true
       },
-      "blend_ticks": 4
+      "blend_ticks": 3
     },
     {
       "id": "fall_open",
@@ -1104,39 +1426,6 @@
       "blend_ticks": 6
     },
     {
-      "id": "fall_read",
-      "from": "fall",
-      "to": "read",
-      "condition": {
-        "kind": "bool",
-        "parameter": "read",
-        "value": true
-      },
-      "blend_ticks": 6
-    },
-    {
-      "id": "fall_close",
-      "from": "fall",
-      "to": "close",
-      "condition": {
-        "kind": "bool",
-        "parameter": "close",
-        "value": true
-      },
-      "blend_ticks": 6
-    },
-    {
-      "id": "fall_page",
-      "from": "fall",
-      "to": "page",
-      "condition": {
-        "kind": "bool",
-        "parameter": "page",
-        "value": true
-      },
-      "blend_ticks": 6
-    },
-    {
       "id": "fall_cast",
       "from": "fall",
       "to": "cast",
@@ -1145,29 +1434,95 @@
         "parameter": "cast",
         "value": true
       },
-      "blend_ticks": 4
+      "blend_ticks": 3
     },
     {
-      "id": "fall_tuck",
+      "id": "fall_channel",
       "from": "fall",
-      "to": "tuck",
+      "to": "channel",
       "condition": {
         "kind": "bool",
-        "parameter": "tuck",
+        "parameter": "channel",
+        "value": true
+      },
+      "blend_ticks": 3
+    },
+    {
+      "id": "fall_lift",
+      "from": "fall",
+      "to": "lift",
+      "condition": {
+        "kind": "bool",
+        "parameter": "lift",
+        "value": true
+      },
+      "blend_ticks": 3
+    },
+    {
+      "id": "fall_lower",
+      "from": "fall",
+      "to": "lower",
+      "condition": {
+        "kind": "bool",
+        "parameter": "lower",
+        "value": true
+      },
+      "blend_ticks": 3
+    },
+    {
+      "id": "fall_heal",
+      "from": "fall",
+      "to": "heal",
+      "condition": {
+        "kind": "bool",
+        "parameter": "heal",
         "value": true
       },
       "blend_ticks": 6
     },
     {
-      "id": "land_idle",
-      "from": "land",
+      "id": "fall_revive",
+      "from": "fall",
+      "to": "revive",
+      "condition": {
+        "kind": "bool",
+        "parameter": "revive",
+        "value": true
+      },
+      "blend_ticks": 6
+    },
+    {
+      "id": "fall_ward",
+      "from": "fall",
+      "to": "ward",
+      "condition": {
+        "kind": "bool",
+        "parameter": "ward",
+        "value": true
+      },
+      "blend_ticks": 3
+    },
+    {
+      "id": "fall_reflect",
+      "from": "fall",
+      "to": "reflect",
+      "condition": {
+        "kind": "bool",
+        "parameter": "reflect",
+        "value": true
+      },
+      "blend_ticks": 3
+    },
+    {
+      "id": "fall_idle",
+      "from": "fall",
       "to": "idle",
       "condition": {
         "kind": "bool",
-        "parameter": "idle",
-        "value": true
+        "parameter": "fall",
+        "value": false
       },
-      "blend_ticks": 6
+      "blend_ticks": 5
     },
     {
       "id": "land_walk",
@@ -1200,7 +1555,7 @@
         "parameter": "jump",
         "value": true
       },
-      "blend_ticks": 4
+      "blend_ticks": 6
     },
     {
       "id": "land_leap",
@@ -1211,7 +1566,7 @@
         "parameter": "leap",
         "value": true
       },
-      "blend_ticks": 4
+      "blend_ticks": 6
     },
     {
       "id": "land_fall",
@@ -1236,39 +1591,6 @@
       "blend_ticks": 6
     },
     {
-      "id": "land_read",
-      "from": "land",
-      "to": "read",
-      "condition": {
-        "kind": "bool",
-        "parameter": "read",
-        "value": true
-      },
-      "blend_ticks": 6
-    },
-    {
-      "id": "land_close",
-      "from": "land",
-      "to": "close",
-      "condition": {
-        "kind": "bool",
-        "parameter": "close",
-        "value": true
-      },
-      "blend_ticks": 6
-    },
-    {
-      "id": "land_page",
-      "from": "land",
-      "to": "page",
-      "condition": {
-        "kind": "bool",
-        "parameter": "page",
-        "value": true
-      },
-      "blend_ticks": 6
-    },
-    {
       "id": "land_cast",
       "from": "land",
       "to": "cast",
@@ -1277,7 +1599,7 @@
         "parameter": "cast",
         "value": true
       },
-      "blend_ticks": 4
+      "blend_ticks": 3
     },
     {
       "id": "land_tuck",
@@ -1291,81 +1613,103 @@
       "blend_ticks": 6
     },
     {
-      "id": "open_idle",
-      "from": "open",
+      "id": "land_channel",
+      "from": "land",
+      "to": "channel",
+      "condition": {
+        "kind": "bool",
+        "parameter": "channel",
+        "value": true
+      },
+      "blend_ticks": 3
+    },
+    {
+      "id": "land_lift",
+      "from": "land",
+      "to": "lift",
+      "condition": {
+        "kind": "bool",
+        "parameter": "lift",
+        "value": true
+      },
+      "blend_ticks": 3
+    },
+    {
+      "id": "land_lower",
+      "from": "land",
+      "to": "lower",
+      "condition": {
+        "kind": "bool",
+        "parameter": "lower",
+        "value": true
+      },
+      "blend_ticks": 3
+    },
+    {
+      "id": "land_heal",
+      "from": "land",
+      "to": "heal",
+      "condition": {
+        "kind": "bool",
+        "parameter": "heal",
+        "value": true
+      },
+      "blend_ticks": 6
+    },
+    {
+      "id": "land_revive",
+      "from": "land",
+      "to": "revive",
+      "condition": {
+        "kind": "bool",
+        "parameter": "revive",
+        "value": true
+      },
+      "blend_ticks": 6
+    },
+    {
+      "id": "land_ward",
+      "from": "land",
+      "to": "ward",
+      "condition": {
+        "kind": "bool",
+        "parameter": "ward",
+        "value": true
+      },
+      "blend_ticks": 3
+    },
+    {
+      "id": "land_reflect",
+      "from": "land",
+      "to": "reflect",
+      "condition": {
+        "kind": "bool",
+        "parameter": "reflect",
+        "value": true
+      },
+      "blend_ticks": 3
+    },
+    {
+      "id": "land_hover",
+      "from": "land",
+      "to": "hover",
+      "condition": {
+        "kind": "bool",
+        "parameter": "hover",
+        "value": true
+      },
+      "blend_ticks": 6
+    },
+    {
+      "id": "land_idle",
+      "from": "land",
       "to": "idle",
       "condition": {
         "kind": "bool",
-        "parameter": "idle",
-        "value": true
-      },
-      "blend_ticks": 6
-    },
-    {
-      "id": "open_walk",
-      "from": "open",
-      "to": "walk",
-      "condition": {
-        "kind": "bool",
-        "parameter": "walk",
-        "value": true
-      },
-      "blend_ticks": 6
-    },
-    {
-      "id": "open_sprint",
-      "from": "open",
-      "to": "sprint",
-      "condition": {
-        "kind": "bool",
-        "parameter": "sprint",
-        "value": true
-      },
-      "blend_ticks": 6
-    },
-    {
-      "id": "open_jump",
-      "from": "open",
-      "to": "jump",
-      "condition": {
-        "kind": "bool",
-        "parameter": "jump",
-        "value": true
-      },
-      "blend_ticks": 4
-    },
-    {
-      "id": "open_leap",
-      "from": "open",
-      "to": "leap",
-      "condition": {
-        "kind": "bool",
-        "parameter": "leap",
-        "value": true
-      },
-      "blend_ticks": 4
-    },
-    {
-      "id": "open_fall",
-      "from": "open",
-      "to": "fall",
-      "condition": {
-        "kind": "bool",
-        "parameter": "fall",
-        "value": true
-      },
-      "blend_ticks": 6
-    },
-    {
-      "id": "open_land",
-      "from": "open",
-      "to": "land",
-      "condition": {
-        "kind": "bool",
         "parameter": "land",
-        "value": true
+        "value": false
       },
-      "blend_ticks": 4
+      "blend_ticks": 5
     },
     {
       "id": "open_read",
@@ -1401,103 +1745,26 @@
       "blend_ticks": 6
     },
     {
-      "id": "open_cast",
+      "id": "open_previous",
       "from": "open",
-      "to": "cast",
+      "to": "previous",
       "condition": {
         "kind": "bool",
-        "parameter": "cast",
-        "value": true
-      },
-      "blend_ticks": 4
-    },
-    {
-      "id": "open_tuck",
-      "from": "open",
-      "to": "tuck",
-      "condition": {
-        "kind": "bool",
-        "parameter": "tuck",
+        "parameter": "previous",
         "value": true
       },
       "blend_ticks": 6
     },
     {
-      "id": "read_idle",
-      "from": "read",
+      "id": "open_idle",
+      "from": "open",
       "to": "idle",
       "condition": {
         "kind": "bool",
-        "parameter": "idle",
-        "value": true
+        "parameter": "open",
+        "value": false
       },
-      "blend_ticks": 6
-    },
-    {
-      "id": "read_walk",
-      "from": "read",
-      "to": "walk",
-      "condition": {
-        "kind": "bool",
-        "parameter": "walk",
-        "value": true
-      },
-      "blend_ticks": 6
-    },
-    {
-      "id": "read_sprint",
-      "from": "read",
-      "to": "sprint",
-      "condition": {
-        "kind": "bool",
-        "parameter": "sprint",
-        "value": true
-      },
-      "blend_ticks": 6
-    },
-    {
-      "id": "read_jump",
-      "from": "read",
-      "to": "jump",
-      "condition": {
-        "kind": "bool",
-        "parameter": "jump",
-        "value": true
-      },
-      "blend_ticks": 4
-    },
-    {
-      "id": "read_leap",
-      "from": "read",
-      "to": "leap",
-      "condition": {
-        "kind": "bool",
-        "parameter": "leap",
-        "value": true
-      },
-      "blend_ticks": 4
-    },
-    {
-      "id": "read_fall",
-      "from": "read",
-      "to": "fall",
-      "condition": {
-        "kind": "bool",
-        "parameter": "fall",
-        "value": true
-      },
-      "blend_ticks": 6
-    },
-    {
-      "id": "read_land",
-      "from": "read",
-      "to": "land",
-      "condition": {
-        "kind": "bool",
-        "parameter": "land",
-        "value": true
-      },
-      "blend_ticks": 4
+      "blend_ticks": 5
     },
     {
       "id": "read_open",
@@ -1533,103 +1800,26 @@
       "blend_ticks": 6
     },
     {
-      "id": "read_cast",
+      "id": "read_previous",
       "from": "read",
-      "to": "cast",
+      "to": "previous",
       "condition": {
         "kind": "bool",
-        "parameter": "cast",
-        "value": true
-      },
-      "blend_ticks": 4
-    },
-    {
-      "id": "read_tuck",
-      "from": "read",
-      "to": "tuck",
-      "condition": {
-        "kind": "bool",
-        "parameter": "tuck",
+        "parameter": "previous",
         "value": true
       },
       "blend_ticks": 6
     },
     {
-      "id": "close_idle",
-      "from": "close",
+      "id": "read_idle",
+      "from": "read",
       "to": "idle",
       "condition": {
         "kind": "bool",
-        "parameter": "idle",
-        "value": true
+        "parameter": "read",
+        "value": false
       },
-      "blend_ticks": 6
-    },
-    {
-      "id": "close_walk",
-      "from": "close",
-      "to": "walk",
-      "condition": {
-        "kind": "bool",
-        "parameter": "walk",
-        "value": true
-      },
-      "blend_ticks": 6
-    },
-    {
-      "id": "close_sprint",
-      "from": "close",
-      "to": "sprint",
-      "condition": {
-        "kind": "bool",
-        "parameter": "sprint",
-        "value": true
-      },
-      "blend_ticks": 6
-    },
-    {
-      "id": "close_jump",
-      "from": "close",
-      "to": "jump",
-      "condition": {
-        "kind": "bool",
-        "parameter": "jump",
-        "value": true
-      },
-      "blend_ticks": 4
-    },
-    {
-      "id": "close_leap",
-      "from": "close",
-      "to": "leap",
-      "condition": {
-        "kind": "bool",
-        "parameter": "leap",
-        "value": true
-      },
-      "blend_ticks": 4
-    },
-    {
-      "id": "close_fall",
-      "from": "close",
-      "to": "fall",
-      "condition": {
-        "kind": "bool",
-        "parameter": "fall",
-        "value": true
-      },
-      "blend_ticks": 6
-    },
-    {
-      "id": "close_land",
-      "from": "close",
-      "to": "land",
-      "condition": {
-        "kind": "bool",
-        "parameter": "land",
-        "value": true
-      },
-      "blend_ticks": 4
+      "blend_ticks": 5
     },
     {
       "id": "close_open",
@@ -1665,103 +1855,26 @@
       "blend_ticks": 6
     },
     {
-      "id": "close_cast",
+      "id": "close_previous",
       "from": "close",
-      "to": "cast",
+      "to": "previous",
       "condition": {
         "kind": "bool",
-        "parameter": "cast",
-        "value": true
-      },
-      "blend_ticks": 4
-    },
-    {
-      "id": "close_tuck",
-      "from": "close",
-      "to": "tuck",
-      "condition": {
-        "kind": "bool",
-        "parameter": "tuck",
+        "parameter": "previous",
         "value": true
       },
       "blend_ticks": 6
     },
     {
-      "id": "page_idle",
-      "from": "page",
+      "id": "close_idle",
+      "from": "close",
       "to": "idle",
       "condition": {
         "kind": "bool",
-        "parameter": "idle",
-        "value": true
+        "parameter": "close",
+        "value": false
       },
-      "blend_ticks": 6
-    },
-    {
-      "id": "page_walk",
-      "from": "page",
-      "to": "walk",
-      "condition": {
-        "kind": "bool",
-        "parameter": "walk",
-        "value": true
-      },
-      "blend_ticks": 6
-    },
-    {
-      "id": "page_sprint",
-      "from": "page",
-      "to": "sprint",
-      "condition": {
-        "kind": "bool",
-        "parameter": "sprint",
-        "value": true
-      },
-      "blend_ticks": 6
-    },
-    {
-      "id": "page_jump",
-      "from": "page",
-      "to": "jump",
-      "condition": {
-        "kind": "bool",
-        "parameter": "jump",
-        "value": true
-      },
-      "blend_ticks": 4
-    },
-    {
-      "id": "page_leap",
-      "from": "page",
-      "to": "leap",
-      "condition": {
-        "kind": "bool",
-        "parameter": "leap",
-        "value": true
-      },
-      "blend_ticks": 4
-    },
-    {
-      "id": "page_fall",
-      "from": "page",
-      "to": "fall",
-      "condition": {
-        "kind": "bool",
-        "parameter": "fall",
-        "value": true
-      },
-      "blend_ticks": 6
-    },
-    {
-      "id": "page_land",
-      "from": "page",
-      "to": "land",
-      "condition": {
-        "kind": "bool",
-        "parameter": "land",
-        "value": true
-      },
-      "blend_ticks": 4
+      "blend_ticks": 5
     },
     {
       "id": "page_open",
@@ -1797,37 +1910,26 @@
       "blend_ticks": 6
     },
     {
-      "id": "page_cast",
+      "id": "page_previous",
       "from": "page",
-      "to": "cast",
+      "to": "previous",
       "condition": {
         "kind": "bool",
-        "parameter": "cast",
-        "value": true
-      },
-      "blend_ticks": 4
-    },
-    {
-      "id": "page_tuck",
-      "from": "page",
-      "to": "tuck",
-      "condition": {
-        "kind": "bool",
-        "parameter": "tuck",
+        "parameter": "previous",
         "value": true
       },
       "blend_ticks": 6
     },
     {
-      "id": "cast_idle",
-      "from": "cast",
+      "id": "page_idle",
+      "from": "page",
       "to": "idle",
       "condition": {
         "kind": "bool",
-        "parameter": "idle",
-        "value": true
+        "parameter": "page",
+        "value": false
       },
-      "blend_ticks": 6
+      "blend_ticks": 5
     },
     {
       "id": "cast_walk",
@@ -1860,18 +1962,7 @@
         "parameter": "jump",
         "value": true
       },
-      "blend_ticks": 4
-    },
-    {
-      "id": "cast_leap",
-      "from": "cast",
-      "to": "leap",
-      "condition": {
-        "kind": "bool",
-        "parameter": "leap",
-        "value": true
-      },
-      "blend_ticks": 4
+      "blend_ticks": 6
     },
     {
       "id": "cast_fall",
@@ -1885,56 +1976,12 @@
       "blend_ticks": 6
     },
     {
-      "id": "cast_land",
-      "from": "cast",
-      "to": "land",
-      "condition": {
-        "kind": "bool",
-        "parameter": "land",
-        "value": true
-      },
-      "blend_ticks": 4
-    },
-    {
       "id": "cast_open",
       "from": "cast",
       "to": "open",
       "condition": {
         "kind": "bool",
         "parameter": "open",
-        "value": true
-      },
-      "blend_ticks": 6
-    },
-    {
-      "id": "cast_read",
-      "from": "cast",
-      "to": "read",
-      "condition": {
-        "kind": "bool",
-        "parameter": "read",
-        "value": true
-      },
-      "blend_ticks": 6
-    },
-    {
-      "id": "cast_close",
-      "from": "cast",
-      "to": "close",
-      "condition": {
-        "kind": "bool",
-        "parameter": "close",
-        "value": true
-      },
-      "blend_ticks": 6
-    },
-    {
-      "id": "cast_page",
-      "from": "cast",
-      "to": "page",
-      "condition": {
-        "kind": "bool",
-        "parameter": "page",
         "value": true
       },
       "blend_ticks": 6
@@ -1951,15 +1998,48 @@
       "blend_ticks": 6
     },
     {
-      "id": "tuck_idle",
-      "from": "tuck",
-      "to": "idle",
+      "id": "cast_lift",
+      "from": "cast",
+      "to": "lift",
       "condition": {
         "kind": "bool",
-        "parameter": "idle",
+        "parameter": "lift",
+        "value": true
+      },
+      "blend_ticks": 3
+    },
+    {
+      "id": "cast_lower",
+      "from": "cast",
+      "to": "lower",
+      "condition": {
+        "kind": "bool",
+        "parameter": "lower",
+        "value": true
+      },
+      "blend_ticks": 3
+    },
+    {
+      "id": "cast_hover",
+      "from": "cast",
+      "to": "hover",
+      "condition": {
+        "kind": "bool",
+        "parameter": "hover",
         "value": true
       },
       "blend_ticks": 6
+    },
+    {
+      "id": "cast_idle",
+      "from": "cast",
+      "to": "idle",
+      "condition": {
+        "kind": "bool",
+        "parameter": "cast",
+        "value": false
+      },
+      "blend_ticks": 5
     },
     {
       "id": "tuck_walk",
@@ -1992,7 +2072,7 @@
         "parameter": "jump",
         "value": true
       },
-      "blend_ticks": 4
+      "blend_ticks": 6
     },
     {
       "id": "tuck_leap",
@@ -2003,7 +2083,7 @@
         "parameter": "leap",
         "value": true
       },
-      "blend_ticks": 4
+      "blend_ticks": 6
     },
     {
       "id": "tuck_fall",
@@ -2025,7 +2105,7 @@
         "parameter": "land",
         "value": true
       },
-      "blend_ticks": 4
+      "blend_ticks": 3
     },
     {
       "id": "tuck_open",
@@ -2039,39 +2119,6 @@
       "blend_ticks": 6
     },
     {
-      "id": "tuck_read",
-      "from": "tuck",
-      "to": "read",
-      "condition": {
-        "kind": "bool",
-        "parameter": "read",
-        "value": true
-      },
-      "blend_ticks": 6
-    },
-    {
-      "id": "tuck_close",
-      "from": "tuck",
-      "to": "close",
-      "condition": {
-        "kind": "bool",
-        "parameter": "close",
-        "value": true
-      },
-      "blend_ticks": 6
-    },
-    {
-      "id": "tuck_page",
-      "from": "tuck",
-      "to": "page",
-      "condition": {
-        "kind": "bool",
-        "parameter": "page",
-        "value": true
-      },
-      "blend_ticks": 6
-    },
-    {
       "id": "tuck_cast",
       "from": "tuck",
       "to": "cast",
@@ -2080,159 +2127,104 @@
         "parameter": "cast",
         "value": true
       },
-      "blend_ticks": 4
+      "blend_ticks": 3
     },
     {
-      "id": "previous_idle",
-      "from": "previous",
+      "id": "tuck_channel",
+      "from": "tuck",
+      "to": "channel",
+      "condition": {
+        "kind": "bool",
+        "parameter": "channel",
+        "value": true
+      },
+      "blend_ticks": 3
+    },
+    {
+      "id": "tuck_lift",
+      "from": "tuck",
+      "to": "lift",
+      "condition": {
+        "kind": "bool",
+        "parameter": "lift",
+        "value": true
+      },
+      "blend_ticks": 3
+    },
+    {
+      "id": "tuck_lower",
+      "from": "tuck",
+      "to": "lower",
+      "condition": {
+        "kind": "bool",
+        "parameter": "lower",
+        "value": true
+      },
+      "blend_ticks": 3
+    },
+    {
+      "id": "tuck_heal",
+      "from": "tuck",
+      "to": "heal",
+      "condition": {
+        "kind": "bool",
+        "parameter": "heal",
+        "value": true
+      },
+      "blend_ticks": 6
+    },
+    {
+      "id": "tuck_revive",
+      "from": "tuck",
+      "to": "revive",
+      "condition": {
+        "kind": "bool",
+        "parameter": "revive",
+        "value": true
+      },
+      "blend_ticks": 6
+    },
+    {
+      "id": "tuck_ward",
+      "from": "tuck",
+      "to": "ward",
+      "condition": {
+        "kind": "bool",
+        "parameter": "ward",
+        "value": true
+      },
+      "blend_ticks": 3
+    },
+    {
+      "id": "tuck_reflect",
+      "from": "tuck",
+      "to": "reflect",
+      "condition": {
+        "kind": "bool",
+        "parameter": "reflect",
+        "value": true
+      },
+      "blend_ticks": 3
+    },
+    {
+      "id": "tuck_hover",
+      "from": "tuck",
+      "to": "hover",
+      "condition": {
+        "kind": "bool",
+        "parameter": "hover",
+        "value": true
+      },
+      "blend_ticks": 6
+    },
+    {
+      "id": "tuck_idle",
+      "from": "tuck",
       "to": "idle",
       "condition": {
         "kind": "bool",
-        "parameter": "idle",
-        "value": true
-      },
-      "blend_ticks": 5
-    },
-    {
-      "id": "idle_previous",
-      "from": "idle",
-      "to": "previous",
-      "condition": {
-        "kind": "bool",
-        "parameter": "previous",
-        "value": true
-      },
-      "blend_ticks": 5
-    },
-    {
-      "id": "previous_walk",
-      "from": "previous",
-      "to": "walk",
-      "condition": {
-        "kind": "bool",
-        "parameter": "walk",
-        "value": true
-      },
-      "blend_ticks": 5
-    },
-    {
-      "id": "walk_previous",
-      "from": "walk",
-      "to": "previous",
-      "condition": {
-        "kind": "bool",
-        "parameter": "previous",
-        "value": true
-      },
-      "blend_ticks": 5
-    },
-    {
-      "id": "previous_sprint",
-      "from": "previous",
-      "to": "sprint",
-      "condition": {
-        "kind": "bool",
-        "parameter": "sprint",
-        "value": true
-      },
-      "blend_ticks": 5
-    },
-    {
-      "id": "sprint_previous",
-      "from": "sprint",
-      "to": "previous",
-      "condition": {
-        "kind": "bool",
-        "parameter": "previous",
-        "value": true
-      },
-      "blend_ticks": 5
-    },
-    {
-      "id": "previous_jump",
-      "from": "previous",
-      "to": "jump",
-      "condition": {
-        "kind": "bool",
-        "parameter": "jump",
-        "value": true
-      },
-      "blend_ticks": 5
-    },
-    {
-      "id": "jump_previous",
-      "from": "jump",
-      "to": "previous",
-      "condition": {
-        "kind": "bool",
-        "parameter": "previous",
-        "value": true
-      },
-      "blend_ticks": 5
-    },
-    {
-      "id": "previous_leap",
-      "from": "previous",
-      "to": "leap",
-      "condition": {
-        "kind": "bool",
-        "parameter": "leap",
-        "value": true
-      },
-      "blend_ticks": 5
-    },
-    {
-      "id": "leap_previous",
-      "from": "leap",
-      "to": "previous",
-      "condition": {
-        "kind": "bool",
-        "parameter": "previous",
-        "value": true
-      },
-      "blend_ticks": 5
-    },
-    {
-      "id": "previous_fall",
-      "from": "previous",
-      "to": "fall",
-      "condition": {
-        "kind": "bool",
-        "parameter": "fall",
-        "value": true
-      },
-      "blend_ticks": 5
-    },
-    {
-      "id": "fall_previous",
-      "from": "fall",
-      "to": "previous",
-      "condition": {
-        "kind": "bool",
-        "parameter": "previous",
-        "value": true
-      },
-      "blend_ticks": 5
-    },
-    {
-      "id": "previous_land",
-      "from": "previous",
-      "to": "land",
-      "condition": {
-        "kind": "bool",
-        "parameter": "land",
-        "value": true
-      },
-      "blend_ticks": 5
-    },
-    {
-      "id": "land_previous",
-      "from": "land",
-      "to": "previous",
-      "condition": {
-        "kind": "bool",
-        "parameter": "previous",
-        "value": true
+        "parameter": "tuck",
+        "value": false
       },
       "blend_ticks": 5
     },
@@ -2245,18 +2237,7 @@
         "parameter": "open",
         "value": true
       },
-      "blend_ticks": 5
-    },
-    {
-      "id": "open_previous",
-      "from": "open",
-      "to": "previous",
-      "condition": {
-        "kind": "bool",
-        "parameter": "previous",
-        "value": true
-      },
-      "blend_ticks": 5
+      "blend_ticks": 6
     },
     {
       "id": "previous_read",
@@ -2267,18 +2248,7 @@
         "parameter": "read",
         "value": true
       },
-      "blend_ticks": 5
-    },
-    {
-      "id": "read_previous",
-      "from": "read",
-      "to": "previous",
-      "condition": {
-        "kind": "bool",
-        "parameter": "previous",
-        "value": true
-      },
-      "blend_ticks": 5
+      "blend_ticks": 6
     },
     {
       "id": "previous_close",
@@ -2289,18 +2259,7 @@
         "parameter": "close",
         "value": true
       },
-      "blend_ticks": 5
-    },
-    {
-      "id": "close_previous",
-      "from": "close",
-      "to": "previous",
-      "condition": {
-        "kind": "bool",
-        "parameter": "previous",
-        "value": true
-      },
-      "blend_ticks": 5
+      "blend_ticks": 6
     },
     {
       "id": "previous_page",
@@ -2311,82 +2270,16 @@
         "parameter": "page",
         "value": true
       },
-      "blend_ticks": 5
+      "blend_ticks": 6
     },
     {
-      "id": "page_previous",
-      "from": "page",
-      "to": "previous",
-      "condition": {
-        "kind": "bool",
-        "parameter": "previous",
-        "value": true
-      },
-      "blend_ticks": 5
-    },
-    {
-      "id": "previous_cast",
+      "id": "previous_idle",
       "from": "previous",
-      "to": "cast",
-      "condition": {
-        "kind": "bool",
-        "parameter": "cast",
-        "value": true
-      },
-      "blend_ticks": 5
-    },
-    {
-      "id": "cast_previous",
-      "from": "cast",
-      "to": "previous",
-      "condition": {
-        "kind": "bool",
-        "parameter": "previous",
-        "value": true
-      },
-      "blend_ticks": 5
-    },
-    {
-      "id": "previous_tuck",
-      "from": "previous",
-      "to": "tuck",
-      "condition": {
-        "kind": "bool",
-        "parameter": "tuck",
-        "value": true
-      },
-      "blend_ticks": 5
-    },
-    {
-      "id": "tuck_previous",
-      "from": "tuck",
-      "to": "previous",
-      "condition": {
-        "kind": "bool",
-        "parameter": "previous",
-        "value": true
-      },
-      "blend_ticks": 5
-    },
-    {
-      "id": "channel_idle",
-      "from": "channel",
       "to": "idle",
       "condition": {
         "kind": "bool",
-        "parameter": "idle",
-        "value": true
-      },
-      "blend_ticks": 5
-    },
-    {
-      "id": "idle_channel",
-      "from": "idle",
-      "to": "channel",
-      "condition": {
-        "kind": "bool",
-        "parameter": "channel",
-        "value": true
+        "parameter": "previous",
+        "value": false
       },
       "blend_ticks": 5
     },
@@ -2399,18 +2292,7 @@
         "parameter": "walk",
         "value": true
       },
-      "blend_ticks": 5
-    },
-    {
-      "id": "walk_channel",
-      "from": "walk",
-      "to": "channel",
-      "condition": {
-        "kind": "bool",
-        "parameter": "channel",
-        "value": true
-      },
-      "blend_ticks": 5
+      "blend_ticks": 6
     },
     {
       "id": "channel_sprint",
@@ -2421,18 +2303,7 @@
         "parameter": "sprint",
         "value": true
       },
-      "blend_ticks": 5
-    },
-    {
-      "id": "sprint_channel",
-      "from": "sprint",
-      "to": "channel",
-      "condition": {
-        "kind": "bool",
-        "parameter": "channel",
-        "value": true
-      },
-      "blend_ticks": 5
+      "blend_ticks": 6
     },
     {
       "id": "channel_jump",
@@ -2443,40 +2314,7 @@
         "parameter": "jump",
         "value": true
       },
-      "blend_ticks": 5
-    },
-    {
-      "id": "jump_channel",
-      "from": "jump",
-      "to": "channel",
-      "condition": {
-        "kind": "bool",
-        "parameter": "channel",
-        "value": true
-      },
-      "blend_ticks": 5
-    },
-    {
-      "id": "channel_leap",
-      "from": "channel",
-      "to": "leap",
-      "condition": {
-        "kind": "bool",
-        "parameter": "leap",
-        "value": true
-      },
-      "blend_ticks": 5
-    },
-    {
-      "id": "leap_channel",
-      "from": "leap",
-      "to": "channel",
-      "condition": {
-        "kind": "bool",
-        "parameter": "channel",
-        "value": true
-      },
-      "blend_ticks": 5
+      "blend_ticks": 6
     },
     {
       "id": "channel_fall",
@@ -2487,40 +2325,7 @@
         "parameter": "fall",
         "value": true
       },
-      "blend_ticks": 5
-    },
-    {
-      "id": "fall_channel",
-      "from": "fall",
-      "to": "channel",
-      "condition": {
-        "kind": "bool",
-        "parameter": "channel",
-        "value": true
-      },
-      "blend_ticks": 5
-    },
-    {
-      "id": "channel_land",
-      "from": "channel",
-      "to": "land",
-      "condition": {
-        "kind": "bool",
-        "parameter": "land",
-        "value": true
-      },
-      "blend_ticks": 5
-    },
-    {
-      "id": "land_channel",
-      "from": "land",
-      "to": "channel",
-      "condition": {
-        "kind": "bool",
-        "parameter": "channel",
-        "value": true
-      },
-      "blend_ticks": 5
+      "blend_ticks": 6
     },
     {
       "id": "channel_open",
@@ -2531,106 +2336,7 @@
         "parameter": "open",
         "value": true
       },
-      "blend_ticks": 5
-    },
-    {
-      "id": "open_channel",
-      "from": "open",
-      "to": "channel",
-      "condition": {
-        "kind": "bool",
-        "parameter": "channel",
-        "value": true
-      },
-      "blend_ticks": 5
-    },
-    {
-      "id": "channel_read",
-      "from": "channel",
-      "to": "read",
-      "condition": {
-        "kind": "bool",
-        "parameter": "read",
-        "value": true
-      },
-      "blend_ticks": 5
-    },
-    {
-      "id": "read_channel",
-      "from": "read",
-      "to": "channel",
-      "condition": {
-        "kind": "bool",
-        "parameter": "channel",
-        "value": true
-      },
-      "blend_ticks": 5
-    },
-    {
-      "id": "channel_close",
-      "from": "channel",
-      "to": "close",
-      "condition": {
-        "kind": "bool",
-        "parameter": "close",
-        "value": true
-      },
-      "blend_ticks": 5
-    },
-    {
-      "id": "close_channel",
-      "from": "close",
-      "to": "channel",
-      "condition": {
-        "kind": "bool",
-        "parameter": "channel",
-        "value": true
-      },
-      "blend_ticks": 5
-    },
-    {
-      "id": "channel_page",
-      "from": "channel",
-      "to": "page",
-      "condition": {
-        "kind": "bool",
-        "parameter": "page",
-        "value": true
-      },
-      "blend_ticks": 5
-    },
-    {
-      "id": "page_channel",
-      "from": "page",
-      "to": "channel",
-      "condition": {
-        "kind": "bool",
-        "parameter": "channel",
-        "value": true
-      },
-      "blend_ticks": 5
-    },
-    {
-      "id": "channel_cast",
-      "from": "channel",
-      "to": "cast",
-      "condition": {
-        "kind": "bool",
-        "parameter": "cast",
-        "value": true
-      },
-      "blend_ticks": 5
-    },
-    {
-      "id": "cast_channel",
-      "from": "cast",
-      "to": "channel",
-      "condition": {
-        "kind": "bool",
-        "parameter": "channel",
-        "value": true
-      },
-      "blend_ticks": 5
+      "blend_ticks": 6
     },
     {
       "id": "channel_tuck",
@@ -2641,38 +2347,874 @@
         "parameter": "tuck",
         "value": true
       },
-      "blend_ticks": 5
+      "blend_ticks": 6
     },
     {
-      "id": "tuck_channel",
-      "from": "tuck",
-      "to": "channel",
-      "condition": {
-        "kind": "bool",
-        "parameter": "channel",
-        "value": true
-      },
-      "blend_ticks": 5
-    },
-    {
-      "id": "channel_previous",
+      "id": "channel_lift",
       "from": "channel",
-      "to": "previous",
+      "to": "lift",
       "condition": {
         "kind": "bool",
-        "parameter": "previous",
+        "parameter": "lift",
         "value": true
+      },
+      "blend_ticks": 3
+    },
+    {
+      "id": "channel_lower",
+      "from": "channel",
+      "to": "lower",
+      "condition": {
+        "kind": "bool",
+        "parameter": "lower",
+        "value": true
+      },
+      "blend_ticks": 3
+    },
+    {
+      "id": "channel_hover",
+      "from": "channel",
+      "to": "hover",
+      "condition": {
+        "kind": "bool",
+        "parameter": "hover",
+        "value": true
+      },
+      "blend_ticks": 6
+    },
+    {
+      "id": "channel_idle",
+      "from": "channel",
+      "to": "idle",
+      "condition": {
+        "kind": "bool",
+        "parameter": "channel",
+        "value": false
       },
       "blend_ticks": 5
     },
     {
-      "id": "previous_channel",
-      "from": "previous",
+      "id": "lift_walk",
+      "from": "lift",
+      "to": "walk",
+      "condition": {
+        "kind": "bool",
+        "parameter": "walk",
+        "value": true
+      },
+      "blend_ticks": 6
+    },
+    {
+      "id": "lift_sprint",
+      "from": "lift",
+      "to": "sprint",
+      "condition": {
+        "kind": "bool",
+        "parameter": "sprint",
+        "value": true
+      },
+      "blend_ticks": 6
+    },
+    {
+      "id": "lift_jump",
+      "from": "lift",
+      "to": "jump",
+      "condition": {
+        "kind": "bool",
+        "parameter": "jump",
+        "value": true
+      },
+      "blend_ticks": 6
+    },
+    {
+      "id": "lift_fall",
+      "from": "lift",
+      "to": "fall",
+      "condition": {
+        "kind": "bool",
+        "parameter": "fall",
+        "value": true
+      },
+      "blend_ticks": 6
+    },
+    {
+      "id": "lift_open",
+      "from": "lift",
+      "to": "open",
+      "condition": {
+        "kind": "bool",
+        "parameter": "open",
+        "value": true
+      },
+      "blend_ticks": 6
+    },
+    {
+      "id": "lift_tuck",
+      "from": "lift",
+      "to": "tuck",
+      "condition": {
+        "kind": "bool",
+        "parameter": "tuck",
+        "value": true
+      },
+      "blend_ticks": 6
+    },
+    {
+      "id": "lift_lower",
+      "from": "lift",
+      "to": "lower",
+      "condition": {
+        "kind": "bool",
+        "parameter": "lower",
+        "value": true
+      },
+      "blend_ticks": 3
+    },
+    {
+      "id": "lift_hover",
+      "from": "lift",
+      "to": "hover",
+      "condition": {
+        "kind": "bool",
+        "parameter": "hover",
+        "value": true
+      },
+      "blend_ticks": 6
+    },
+    {
+      "id": "lift_idle",
+      "from": "lift",
+      "to": "idle",
+      "condition": {
+        "kind": "bool",
+        "parameter": "lift",
+        "value": false
+      },
+      "blend_ticks": 5
+    },
+    {
+      "id": "lower_walk",
+      "from": "lower",
+      "to": "walk",
+      "condition": {
+        "kind": "bool",
+        "parameter": "walk",
+        "value": true
+      },
+      "blend_ticks": 6
+    },
+    {
+      "id": "lower_sprint",
+      "from": "lower",
+      "to": "sprint",
+      "condition": {
+        "kind": "bool",
+        "parameter": "sprint",
+        "value": true
+      },
+      "blend_ticks": 6
+    },
+    {
+      "id": "lower_jump",
+      "from": "lower",
+      "to": "jump",
+      "condition": {
+        "kind": "bool",
+        "parameter": "jump",
+        "value": true
+      },
+      "blend_ticks": 6
+    },
+    {
+      "id": "lower_fall",
+      "from": "lower",
+      "to": "fall",
+      "condition": {
+        "kind": "bool",
+        "parameter": "fall",
+        "value": true
+      },
+      "blend_ticks": 6
+    },
+    {
+      "id": "lower_open",
+      "from": "lower",
+      "to": "open",
+      "condition": {
+        "kind": "bool",
+        "parameter": "open",
+        "value": true
+      },
+      "blend_ticks": 6
+    },
+    {
+      "id": "lower_tuck",
+      "from": "lower",
+      "to": "tuck",
+      "condition": {
+        "kind": "bool",
+        "parameter": "tuck",
+        "value": true
+      },
+      "blend_ticks": 6
+    },
+    {
+      "id": "lower_lift",
+      "from": "lower",
+      "to": "lift",
+      "condition": {
+        "kind": "bool",
+        "parameter": "lift",
+        "value": true
+      },
+      "blend_ticks": 3
+    },
+    {
+      "id": "lower_hover",
+      "from": "lower",
+      "to": "hover",
+      "condition": {
+        "kind": "bool",
+        "parameter": "hover",
+        "value": true
+      },
+      "blend_ticks": 6
+    },
+    {
+      "id": "lower_idle",
+      "from": "lower",
+      "to": "idle",
+      "condition": {
+        "kind": "bool",
+        "parameter": "lower",
+        "value": false
+      },
+      "blend_ticks": 5
+    },
+    {
+      "id": "heal_walk",
+      "from": "heal",
+      "to": "walk",
+      "condition": {
+        "kind": "bool",
+        "parameter": "walk",
+        "value": true
+      },
+      "blend_ticks": 6
+    },
+    {
+      "id": "heal_sprint",
+      "from": "heal",
+      "to": "sprint",
+      "condition": {
+        "kind": "bool",
+        "parameter": "sprint",
+        "value": true
+      },
+      "blend_ticks": 6
+    },
+    {
+      "id": "heal_jump",
+      "from": "heal",
+      "to": "jump",
+      "condition": {
+        "kind": "bool",
+        "parameter": "jump",
+        "value": true
+      },
+      "blend_ticks": 6
+    },
+    {
+      "id": "heal_fall",
+      "from": "heal",
+      "to": "fall",
+      "condition": {
+        "kind": "bool",
+        "parameter": "fall",
+        "value": true
+      },
+      "blend_ticks": 6
+    },
+    {
+      "id": "heal_open",
+      "from": "heal",
+      "to": "open",
+      "condition": {
+        "kind": "bool",
+        "parameter": "open",
+        "value": true
+      },
+      "blend_ticks": 6
+    },
+    {
+      "id": "heal_tuck",
+      "from": "heal",
+      "to": "tuck",
+      "condition": {
+        "kind": "bool",
+        "parameter": "tuck",
+        "value": true
+      },
+      "blend_ticks": 6
+    },
+    {
+      "id": "heal_lift",
+      "from": "heal",
+      "to": "lift",
+      "condition": {
+        "kind": "bool",
+        "parameter": "lift",
+        "value": true
+      },
+      "blend_ticks": 3
+    },
+    {
+      "id": "heal_lower",
+      "from": "heal",
+      "to": "lower",
+      "condition": {
+        "kind": "bool",
+        "parameter": "lower",
+        "value": true
+      },
+      "blend_ticks": 3
+    },
+    {
+      "id": "heal_hover",
+      "from": "heal",
+      "to": "hover",
+      "condition": {
+        "kind": "bool",
+        "parameter": "hover",
+        "value": true
+      },
+      "blend_ticks": 6
+    },
+    {
+      "id": "heal_idle",
+      "from": "heal",
+      "to": "idle",
+      "condition": {
+        "kind": "bool",
+        "parameter": "heal",
+        "value": false
+      },
+      "blend_ticks": 5
+    },
+    {
+      "id": "revive_walk",
+      "from": "revive",
+      "to": "walk",
+      "condition": {
+        "kind": "bool",
+        "parameter": "walk",
+        "value": true
+      },
+      "blend_ticks": 6
+    },
+    {
+      "id": "revive_sprint",
+      "from": "revive",
+      "to": "sprint",
+      "condition": {
+        "kind": "bool",
+        "parameter": "sprint",
+        "value": true
+      },
+      "blend_ticks": 6
+    },
+    {
+      "id": "revive_jump",
+      "from": "revive",
+      "to": "jump",
+      "condition": {
+        "kind": "bool",
+        "parameter": "jump",
+        "value": true
+      },
+      "blend_ticks": 6
+    },
+    {
+      "id": "revive_fall",
+      "from": "revive",
+      "to": "fall",
+      "condition": {
+        "kind": "bool",
+        "parameter": "fall",
+        "value": true
+      },
+      "blend_ticks": 6
+    },
+    {
+      "id": "revive_open",
+      "from": "revive",
+      "to": "open",
+      "condition": {
+        "kind": "bool",
+        "parameter": "open",
+        "value": true
+      },
+      "blend_ticks": 6
+    },
+    {
+      "id": "revive_tuck",
+      "from": "revive",
+      "to": "tuck",
+      "condition": {
+        "kind": "bool",
+        "parameter": "tuck",
+        "value": true
+      },
+      "blend_ticks": 6
+    },
+    {
+      "id": "revive_lift",
+      "from": "revive",
+      "to": "lift",
+      "condition": {
+        "kind": "bool",
+        "parameter": "lift",
+        "value": true
+      },
+      "blend_ticks": 3
+    },
+    {
+      "id": "revive_lower",
+      "from": "revive",
+      "to": "lower",
+      "condition": {
+        "kind": "bool",
+        "parameter": "lower",
+        "value": true
+      },
+      "blend_ticks": 3
+    },
+    {
+      "id": "revive_hover",
+      "from": "revive",
+      "to": "hover",
+      "condition": {
+        "kind": "bool",
+        "parameter": "hover",
+        "value": true
+      },
+      "blend_ticks": 6
+    },
+    {
+      "id": "revive_idle",
+      "from": "revive",
+      "to": "idle",
+      "condition": {
+        "kind": "bool",
+        "parameter": "revive",
+        "value": false
+      },
+      "blend_ticks": 5
+    },
+    {
+      "id": "ward_walk",
+      "from": "ward",
+      "to": "walk",
+      "condition": {
+        "kind": "bool",
+        "parameter": "walk",
+        "value": true
+      },
+      "blend_ticks": 6
+    },
+    {
+      "id": "ward_sprint",
+      "from": "ward",
+      "to": "sprint",
+      "condition": {
+        "kind": "bool",
+        "parameter": "sprint",
+        "value": true
+      },
+      "blend_ticks": 6
+    },
+    {
+      "id": "ward_jump",
+      "from": "ward",
+      "to": "jump",
+      "condition": {
+        "kind": "bool",
+        "parameter": "jump",
+        "value": true
+      },
+      "blend_ticks": 6
+    },
+    {
+      "id": "ward_fall",
+      "from": "ward",
+      "to": "fall",
+      "condition": {
+        "kind": "bool",
+        "parameter": "fall",
+        "value": true
+      },
+      "blend_ticks": 6
+    },
+    {
+      "id": "ward_open",
+      "from": "ward",
+      "to": "open",
+      "condition": {
+        "kind": "bool",
+        "parameter": "open",
+        "value": true
+      },
+      "blend_ticks": 6
+    },
+    {
+      "id": "ward_tuck",
+      "from": "ward",
+      "to": "tuck",
+      "condition": {
+        "kind": "bool",
+        "parameter": "tuck",
+        "value": true
+      },
+      "blend_ticks": 6
+    },
+    {
+      "id": "ward_lift",
+      "from": "ward",
+      "to": "lift",
+      "condition": {
+        "kind": "bool",
+        "parameter": "lift",
+        "value": true
+      },
+      "blend_ticks": 3
+    },
+    {
+      "id": "ward_lower",
+      "from": "ward",
+      "to": "lower",
+      "condition": {
+        "kind": "bool",
+        "parameter": "lower",
+        "value": true
+      },
+      "blend_ticks": 3
+    },
+    {
+      "id": "ward_hover",
+      "from": "ward",
+      "to": "hover",
+      "condition": {
+        "kind": "bool",
+        "parameter": "hover",
+        "value": true
+      },
+      "blend_ticks": 6
+    },
+    {
+      "id": "ward_idle",
+      "from": "ward",
+      "to": "idle",
+      "condition": {
+        "kind": "bool",
+        "parameter": "ward",
+        "value": false
+      },
+      "blend_ticks": 5
+    },
+    {
+      "id": "reflect_walk",
+      "from": "reflect",
+      "to": "walk",
+      "condition": {
+        "kind": "bool",
+        "parameter": "walk",
+        "value": true
+      },
+      "blend_ticks": 6
+    },
+    {
+      "id": "reflect_sprint",
+      "from": "reflect",
+      "to": "sprint",
+      "condition": {
+        "kind": "bool",
+        "parameter": "sprint",
+        "value": true
+      },
+      "blend_ticks": 6
+    },
+    {
+      "id": "reflect_jump",
+      "from": "reflect",
+      "to": "jump",
+      "condition": {
+        "kind": "bool",
+        "parameter": "jump",
+        "value": true
+      },
+      "blend_ticks": 6
+    },
+    {
+      "id": "reflect_fall",
+      "from": "reflect",
+      "to": "fall",
+      "condition": {
+        "kind": "bool",
+        "parameter": "fall",
+        "value": true
+      },
+      "blend_ticks": 6
+    },
+    {
+      "id": "reflect_open",
+      "from": "reflect",
+      "to": "open",
+      "condition": {
+        "kind": "bool",
+        "parameter": "open",
+        "value": true
+      },
+      "blend_ticks": 6
+    },
+    {
+      "id": "reflect_tuck",
+      "from": "reflect",
+      "to": "tuck",
+      "condition": {
+        "kind": "bool",
+        "parameter": "tuck",
+        "value": true
+      },
+      "blend_ticks": 6
+    },
+    {
+      "id": "reflect_lift",
+      "from": "reflect",
+      "to": "lift",
+      "condition": {
+        "kind": "bool",
+        "parameter": "lift",
+        "value": true
+      },
+      "blend_ticks": 3
+    },
+    {
+      "id": "reflect_lower",
+      "from": "reflect",
+      "to": "lower",
+      "condition": {
+        "kind": "bool",
+        "parameter": "lower",
+        "value": true
+      },
+      "blend_ticks": 3
+    },
+    {
+      "id": "reflect_hover",
+      "from": "reflect",
+      "to": "hover",
+      "condition": {
+        "kind": "bool",
+        "parameter": "hover",
+        "value": true
+      },
+      "blend_ticks": 6
+    },
+    {
+      "id": "reflect_idle",
+      "from": "reflect",
+      "to": "idle",
+      "condition": {
+        "kind": "bool",
+        "parameter": "reflect",
+        "value": false
+      },
+      "blend_ticks": 5
+    },
+    {
+      "id": "hover_walk",
+      "from": "hover",
+      "to": "walk",
+      "condition": {
+        "kind": "bool",
+        "parameter": "walk",
+        "value": true
+      },
+      "blend_ticks": 6
+    },
+    {
+      "id": "hover_sprint",
+      "from": "hover",
+      "to": "sprint",
+      "condition": {
+        "kind": "bool",
+        "parameter": "sprint",
+        "value": true
+      },
+      "blend_ticks": 6
+    },
+    {
+      "id": "hover_jump",
+      "from": "hover",
+      "to": "jump",
+      "condition": {
+        "kind": "bool",
+        "parameter": "jump",
+        "value": true
+      },
+      "blend_ticks": 6
+    },
+    {
+      "id": "hover_leap",
+      "from": "hover",
+      "to": "leap",
+      "condition": {
+        "kind": "bool",
+        "parameter": "leap",
+        "value": true
+      },
+      "blend_ticks": 6
+    },
+    {
+      "id": "hover_fall",
+      "from": "hover",
+      "to": "fall",
+      "condition": {
+        "kind": "bool",
+        "parameter": "fall",
+        "value": true
+      },
+      "blend_ticks": 6
+    },
+    {
+      "id": "hover_land",
+      "from": "hover",
+      "to": "land",
+      "condition": {
+        "kind": "bool",
+        "parameter": "land",
+        "value": true
+      },
+      "blend_ticks": 3
+    },
+    {
+      "id": "hover_open",
+      "from": "hover",
+      "to": "open",
+      "condition": {
+        "kind": "bool",
+        "parameter": "open",
+        "value": true
+      },
+      "blend_ticks": 6
+    },
+    {
+      "id": "hover_cast",
+      "from": "hover",
+      "to": "cast",
+      "condition": {
+        "kind": "bool",
+        "parameter": "cast",
+        "value": true
+      },
+      "blend_ticks": 3
+    },
+    {
+      "id": "hover_tuck",
+      "from": "hover",
+      "to": "tuck",
+      "condition": {
+        "kind": "bool",
+        "parameter": "tuck",
+        "value": true
+      },
+      "blend_ticks": 6
+    },
+    {
+      "id": "hover_channel",
+      "from": "hover",
       "to": "channel",
       "condition": {
         "kind": "bool",
         "parameter": "channel",
         "value": true
+      },
+      "blend_ticks": 3
+    },
+    {
+      "id": "hover_lift",
+      "from": "hover",
+      "to": "lift",
+      "condition": {
+        "kind": "bool",
+        "parameter": "lift",
+        "value": true
+      },
+      "blend_ticks": 3
+    },
+    {
+      "id": "hover_lower",
+      "from": "hover",
+      "to": "lower",
+      "condition": {
+        "kind": "bool",
+        "parameter": "lower",
+        "value": true
+      },
+      "blend_ticks": 3
+    },
+    {
+      "id": "hover_heal",
+      "from": "hover",
+      "to": "heal",
+      "condition": {
+        "kind": "bool",
+        "parameter": "heal",
+        "value": true
+      },
+      "blend_ticks": 6
+    },
+    {
+      "id": "hover_revive",
+      "from": "hover",
+      "to": "revive",
+      "condition": {
+        "kind": "bool",
+        "parameter": "revive",
+        "value": true
+      },
+      "blend_ticks": 6
+    },
+    {
+      "id": "hover_ward",
+      "from": "hover",
+      "to": "ward",
+      "condition": {
+        "kind": "bool",
+        "parameter": "ward",
+        "value": true
+      },
+      "blend_ticks": 3
+    },
+    {
+      "id": "hover_reflect",
+      "from": "hover",
+      "to": "reflect",
+      "condition": {
+        "kind": "bool",
+        "parameter": "reflect",
+        "value": true
+      },
+      "blend_ticks": 3
+    },
+    {
+      "id": "hover_idle",
+      "from": "hover",
+      "to": "idle",
+      "condition": {
+        "kind": "bool",
+        "parameter": "hover",
+        "value": false
       },
       "blend_ticks": 5
     }

@@ -17,7 +17,7 @@ This table owns engine assignment status. The brief names a suggested team. A da
 | [E](#e) | [Entrance saves and restore](../engine/e-entrance-saves.md) | Waiting | — | [A](../engine/a-gameplay-integration.md) | [G](../engine/g-restoration.md), [M2](M2.md) |
 | [F](#f) | [Live UI and accessible controls](../engine/f-ui-and-accessibility.md) | Waiting | — | [A](../engine/a-gameplay-integration.md), [B](../engine/b-input-and-clocks.md) | [M2](M2.md) |
 | [G](#g) | [World restoration on arrival](../engine/g-restoration.md) | Waiting | — | [A](../engine/a-gameplay-integration.md), [E](../engine/e-entrance-saves.md) | [M2](M2.md) |
-| [H](#h) | [Reflected targets](../engine/h-reflected-targets.md) | Waiting | — | [C](../engine/c-target-queries.md) | [M5](M5.md) |
+| [H](#h) | [Reflected targets](../engine/h-reflected-targets.md) | Active | Codex | [C](../engine/c-target-queries.md) | [M5](M5.md) |
 | [I](#i) | [Audio import and voice lifetime](../engine/i-audio-lifecycle.md) | Ready | — | None | [M2](M2.md) |
 | [J](#j) | [Host parity and performance](../engine/j-host-parity.md) | Waiting | — | [M7](M7.md) | [M8](M8.md) |
 
@@ -69,6 +69,10 @@ The game-wide Game SDK provides local position and collision sensor events but n
 The renderer exposes per-instance texture contribution and normal strength. The game-wide WASM Game SDK exposes tint and visibility, but no command for these material channels. For Editor Play parity, a reusable project-authored material-channel hook should support conditional temporary reveal and permanent restoration from committed game state. A minimal fixture is a textured tree with normal detail: start with both channels zero, hold a game action to reveal, release to conceal, complete a puzzle to restore, then reload. Check all shared LOD variants and retained base colors. The game currently implements the native presentation with public instance controls in native/src/scene_rendering/forest_surface.rs and records its evidence in [M4](M4.md#work-log). The engine remains a separate assignment.
 
 ### H
+
+#### 2026-12-22 · Local Mirror Lake evidence
+
+The stock planar material at Y=0 plus independent render-pass visibility supports reflection-only geometry. No new renderer API needed. The native player culls the primary view and the mirrored view separately. Scene virtual targets in metres are (10, -1.51, 1.2), (25, -1.51, -13) and (1, -1.51, 1.6). Aiming at the second from (12, -7) in XZ fails while (13, -12) succeeds. In the packaged Vulkan trace, frame 216 shows one reflected bell. With the same material parameter set to zero in a disposable test copy the bell disappears. Standalone RTX 4070 at 1600×900, final GPU frame sample 8.83 ms with reflection and 3.30 ms without. Before separate culling that sample took 16.08 ms. These are single samples at the exit, not averages. Saved renders and replay with the local Quickstart. Additional window shapes and a visually inspected peaceful revisit remain open. [Integration evidence](M5.md#work-log).
 
 **Rendering and gameplay** · The lake bell appears only in reflection and respects occlusion. [Acceptance checks](../engine/h-reflected-targets.md#acceptance-checks)
 

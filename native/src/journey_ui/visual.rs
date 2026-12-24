@@ -283,7 +283,13 @@ impl JourneyUi {
                     p.label([x, 200.], "Paused", 78., width - 96., WHITE, true);
                 }
                 p.rect([x, 258., width - 96., 1.], GOLD, 160);
-                p.diamond(left + width * 0.5, 258., 7., GOLD);
+                if let Some(rgb)=f.flower.filter(|_|f.title()){
+                    for i in 0..6 {
+                        let a=std::f32::consts::TAU*i as f32/6.;
+                        p.diamond(left+width*0.5+10.*a.cos(),258.+10.*a.sin(),7.,rgb);
+                    }
+                    p.diamond(left+width*0.5,258.,6.,GOLD);
+                }else{p.diamond(left + width * 0.5, 258., 7., GOLD);}
                 if f.title() {
                     (
                         &["Start Game", "Load Last Journey", "Settings", "Exit"],

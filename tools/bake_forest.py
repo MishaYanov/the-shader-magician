@@ -200,7 +200,7 @@ for i in range(0,len(nearby),12):
     code += "    " + ", ".join(str(b[6]).lower() for b in nearby[i:i+12]) + ",\n"
 code += "];\n"
 code += "pub const BINS: &[(usize, usize)] = &"+repr(bins)+";\n"
-(src/"assets/gameplay/forest_map.rs").write_text(code,encoding="utf8")
+(src/"gameplay/areas/colorless-valley/forest_map.rs").write_text(code,encoding="utf8")
 parent_solids(entities)
 path.write_text(json.dumps(scene,indent=2,ensure_ascii=False)+"\n",encoding="utf8")
 print("samples",len(road),"native solids",sum(o["key"].startswith("forest-solid-") for o in entities),

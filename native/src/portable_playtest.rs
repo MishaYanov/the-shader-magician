@@ -100,7 +100,7 @@ impl PortablePlaytest {
     }
 }
 
-fn playable_identity(
+pub(crate) fn playable_identity(
     project: &ProjectData,
     asset_root: &Path,
     entry: &SceneId,

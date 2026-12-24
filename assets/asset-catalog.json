@@ -2550,19 +2550,19 @@
     },
     {
       "id": "ac866bdd-b06c-4902-91fe-45842707a8ca",
-      "path": "models/stillwind/Planters.glb",
+      "path": "models/gardens/Planters.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "3019ff2ae1761687ead8ee1e32b36539c792cf19bcaca51622f72f9239402ed7",
-      "bytes": 126628,
+      "revision": 2,
+      "fingerprint": "51c8246626747bbf09dc6cfa0bad59b353e30315d64f5bec28b424fd655e06b0",
+      "bytes": 2684148,
       "meshes": [
         {
           "index": 0,
           "name": "Valley Planters",
-          "primitives": 9,
+          "primitives": 8,
           "identity": {
             "id": "6f548077-1bed-471b-b3c8-1e584f7019a6",
-            "geometry_sha256": "d2642e75700502a0d426ac635ce7b64327f860c62cc76a2f8e3ca5cbac024245"
+            "geometry_sha256": "addf3d116ba26745c955359dd238c6a844be52cf0a922fe720b646949cdcdb11"
           }
         }
       ]
@@ -2911,19 +2911,19 @@
     },
     {
       "id": "2627f40f-e266-4ed1-a71d-91eb908849cd",
-      "path": "models/stillwind/Verge.glb",
+      "path": "models/gardens/Verge.glb",
       "kind": "model",
-      "revision": 1,
-      "fingerprint": "8e690d8e084294aebe155755c4c9051eeb5ed652042515d48b24045bc1f2c6e6",
-      "bytes": 914068,
+      "revision": 2,
+      "fingerprint": "5e59962f9bae3884f987b0e9d51582329a533cf63c4af2806f1d519c2e83369d",
+      "bytes": 2921896,
       "meshes": [
         {
           "index": 0,
           "name": "Valley Verge",
-          "primitives": 11,
+          "primitives": 6,
           "identity": {
             "id": "a99b1c26-9f77-49c5-9eb5-6f68d4f4ce0e",
-            "geometry_sha256": "c957d2ad419dd57541c88685472d178434badfc7f2c676ff459adb65a762d8b9"
+            "geometry_sha256": "f61da04b60c5bd8d60493e6e7077990718e12971bd094a701269ecd682e458a7"
           }
         }
       ]
@@ -4840,9 +4840,9 @@
       "id": "07247012-fd93-45e7-8150-3cd0d31014de",
       "path": "animations/magician.animator.json",
       "kind": "animator_graph",
-      "revision": 3,
-      "fingerprint": "bf9af4c275e581a1fd72e165ced51cd0784321252f5874f19772aa8996cd9f02",
-      "bytes": 55625,
+      "revision": 4,
+      "fingerprint": "d50535b4f9bef2e722f438c0a6b088a471d6ae7bb25a1ed2e4f0c8f980e693e6",
+      "bytes": 67403,
       "dependencies": [
         "495cadf1-8ac0-457b-a271-d8ee400056b0"
       ]
@@ -9259,6 +9259,5616 @@
           "identity": {
             "id": "6f131474-5226-5c8f-ab84-ed435fb18ce0",
             "geometry_sha256": "54d3c77b67023235c17b70937e06c287cdaf150bd5872f2652ab91673c357ca3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "1f9e9097-585c-517b-b4dc-59853f33fa73",
+      "path": "models/chapel/meadow.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "a1cf4138ddd4817cd4c6ce785d89eddc10e27bbea08cc4d25f668f2937ee6d33",
+      "bytes": 1793752,
+      "meshes": [
+        {
+          "name": "meadow",
+          "index": 0,
+          "primitives": 8,
+          "identity": {
+            "id": "39778d48-8982-5202-a341-84fb7739499d",
+            "geometry_sha256": "aad4f39061aeaee863b862a7458cd010d38c2ec62224fecc076e3f9f6a791819"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cc11f024-798a-5b13-b6db-268865e7de1a",
+      "path": "models/chapel/ridge.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "95d43250e38af793c62a246852ca93236085e61842e59861642f60d334ac202c",
+      "bytes": 183424,
+      "meshes": [
+        {
+          "name": "ridge",
+          "index": 0,
+          "primitives": 38,
+          "identity": {
+            "id": "18f70acf-fef9-5550-84b2-c68069fd8c30",
+            "geometry_sha256": "38bb9ec5afb767cae0c67ca3380e3c2a954e24101c6cc2177d429dd6b31e6465"
+          }
+        }
+      ]
+    },
+    {
+      "id": "2dae9285-fe13-5d42-a6ae-9c9bf57d37cb",
+      "path": "models/chapel/gulls.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "fb7ffd76dfd5fb53807c3dd34a5274dc5c35ecedf05968a6e45ed3eb586c5f73",
+      "bytes": 341188,
+      "meshes": [
+        {
+          "name": "gulls",
+          "index": 0,
+          "primitives": 1,
+          "identity": {
+            "id": "8d7b62d0-f5e0-5634-90e8-1abf6b471719",
+            "geometry_sha256": "e804f91b2671e71bd8ff07764b3a877154b864c9197ef363be8738eb54de3bc1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "6f402c0c-5556-55ea-be7e-be65c33b6b6f",
+      "path": "models/chapel/inlays.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "84b6429348c29dd385cc1cd87de6f2817b3f597ed2ce4f45ba067527c509261c",
+      "bytes": 245572,
+      "meshes": [
+        {
+          "name": "inlays",
+          "index": 0,
+          "primitives": 2,
+          "identity": {
+            "id": "2852b808-4eda-5b6a-8749-f4d0b0ac7925",
+            "geometry_sha256": "bd1fb7016624bd58d81090be15568fecb8cb3f45326911235cdf2a436abdcc48"
+          }
+        }
+      ]
+    },
+    {
+      "id": "6438db73-846f-5ee8-ad38-d11e9cf05217",
+      "path": "models/chapel/sanctuary.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "181f5e9413e723a04308cbca4c399cfc186cc867619158415092367eaed83236",
+      "bytes": 5773896,
+      "meshes": [
+        {
+          "name": "sanctuary",
+          "index": 0,
+          "primitives": 11,
+          "identity": {
+            "id": "dc74d18c-d827-5f3b-b536-ee5d5bc975d9",
+            "geometry_sha256": "c877f19f7fd95af41af753bac4e8b4874f9f63ea5a294cac720a64c2bb860ba7"
+          }
+        }
+      ]
+    },
+    {
+      "id": "833873d8-9283-5a75-9468-59b97ff98e2b",
+      "path": "models/chapel/door-left.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "aa82dd5340e9e6f3270e7ed7ad49eb9830c5cc921b234ca797b5c9b761ba8313",
+      "bytes": 467948,
+      "meshes": [
+        {
+          "name": "door-left",
+          "index": 0,
+          "primitives": 1,
+          "identity": {
+            "id": "7879d4ae-c674-5291-af90-1dfe2574c4cd",
+            "geometry_sha256": "d3c62033ada11f715b2ecdd441ab4ceb3ab5ebf5ec682997030a4e09f85dff6b"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ff95e4e7-bb94-5a10-9ea3-f4cafe8a3745",
+      "path": "models/chapel/door-right.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "8821336db13c6a0f2b0337463539c7f9c9a68412fa522c431b2dca103e10548a",
+      "bytes": 467944,
+      "meshes": [
+        {
+          "name": "door-right",
+          "index": 0,
+          "primitives": 1,
+          "identity": {
+            "id": "4e92bbeb-f195-54e6-b831-8e4b84c28d27",
+            "geometry_sha256": "f05d4d9801f3d3ce421fbc3abd8d6e81a769a8dce43aa69e9b4164c30ecf124b"
+          }
+        }
+      ]
+    },
+    {
+      "id": "91b883df-167c-5c3b-a4b5-4e7735f215f1",
+      "path": "models/chapel/seal.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "89a4b028167ed240c787e85c86aac1fa8135e8987d7e32aee4ac0f03fddf35ac",
+      "bytes": 35400,
+      "meshes": [
+        {
+          "name": "seal",
+          "index": 0,
+          "primitives": 3,
+          "identity": {
+            "id": "afd18cfc-cd0a-5a76-bfe2-e1ff95ee3bd1",
+            "geometry_sha256": "e54d0eb0ee77daf8e9d034e127d318136e8668b2db8f5501411e05f27a2a4817"
+          }
+        }
+      ]
+    },
+    {
+      "id": "606aee5c-442b-5ff4-94bb-6fe630029a26",
+      "path": "models/chapel/chisel.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "e4c14df7e370466ca909c57494fdffb5d9f61039301ece4b9f1ca9d17a8f200f",
+      "bytes": 4088,
+      "meshes": [
+        {
+          "name": "chisel",
+          "index": 0,
+          "primitives": 2,
+          "identity": {
+            "id": "55e4f913-9c4e-5696-adaf-c0ebfa50f212",
+            "geometry_sha256": "c47f679efe4295e40d22c9f7f5a3ae6d898fa8184511f9556015bcd24c375b27"
+          }
+        }
+      ]
+    },
+    {
+      "id": "20245252-663c-5f58-8f72-374f2bdf0747",
+      "path": "models/chapel/priest.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "ea3d4ec0e86ae0225968989fb8564ad1aa40380ceb7ef6b1e3793b9e1f359ad4",
+      "bytes": 262120,
+      "meshes": [
+        {
+          "name": "priest",
+          "index": 0,
+          "primitives": 6,
+          "identity": {
+            "id": "c491d326-217a-5e52-9d94-e004adac757c",
+            "geometry_sha256": "5550f4e0f40742a710076d1df7d2e1fb7e10b2b69c379de0ca35bfd0111b224f"
+          }
+        }
+      ]
+    },
+    {
+      "id": "4b5dcc7e-9f5e-5bf0-99b6-41ae7c33d4e6",
+      "path": "models/chapel/offering.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "a3c59b297b609174b9fbf7eb50e3cdeb835c423239d5c3211711c7065e88f0f6",
+      "bytes": 24892,
+      "meshes": [
+        {
+          "name": "offering",
+          "index": 0,
+          "primitives": 2,
+          "identity": {
+            "id": "c77232a4-b4c1-5e3e-9cf9-03ea02254a6f",
+            "geometry_sha256": "c721ec88733566c6dc2b68181e5f7e61e1af4d4a955e84eb36a9423d9307ff92"
+          }
+        }
+      ]
+    },
+    {
+      "id": "83d5f663-d6ff-5119-9176-c6573789b9b0",
+      "path": "models/chapel/rod-0.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "631e0e5c1cf05188d8b8d5c3ec2de7a43782af1592a2c249854c507805af8c73",
+      "bytes": 23688,
+      "meshes": [
+        {
+          "name": "rod-0",
+          "index": 0,
+          "primitives": 5,
+          "identity": {
+            "id": "6ee4bc57-6f4d-55e0-8ca2-83c892c712db",
+            "geometry_sha256": "9103feaf78719aacaf887219a5801a0f994bb866037c5c008c78f885e7596a7b"
+          }
+        }
+      ]
+    },
+    {
+      "id": "82b9dbd5-eb68-5439-86b1-099813780795",
+      "path": "models/chapel/rod-1.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "99cd15a7906bde6e605538e1c20382126a627b94e8008e0fe1037609f04af087",
+      "bytes": 23684,
+      "meshes": [
+        {
+          "name": "rod-1",
+          "index": 0,
+          "primitives": 5,
+          "identity": {
+            "id": "7831fb10-3b48-59ea-96b3-da915edde0a1",
+            "geometry_sha256": "b647c93df5fccf95d4df5873d12703fbadb6eaf381f507f34d5e84c826f35711"
+          }
+        }
+      ]
+    },
+    {
+      "id": "78b75639-4a90-59b5-a0db-ce1e3b5e4710",
+      "path": "models/chapel/rod-2.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "ab08ddd2b4d225ce9d604717287b283a6d021fccc52197c88b5f90b82cebcafa",
+      "bytes": 23684,
+      "meshes": [
+        {
+          "name": "rod-2",
+          "index": 0,
+          "primitives": 5,
+          "identity": {
+            "id": "81f0472e-7188-52e9-b406-6f3222cd9527",
+            "geometry_sha256": "2283db9a020c3e40114c9a34dee79f397fbe332c8ad2cdb464d08d5706f14fad"
+          }
+        }
+      ]
+    },
+    {
+      "id": "d202f468-fbb9-5384-a166-e41dbc8b6df2",
+      "path": "models/chapel/rod-3.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "7ca84c959637d33e4ccdb6c0d3a879dc0188390fd5cad92e0faf7f708fc56c24",
+      "bytes": 23688,
+      "meshes": [
+        {
+          "name": "rod-3",
+          "index": 0,
+          "primitives": 5,
+          "identity": {
+            "id": "49fbf430-f200-566d-83e8-7f25d60a1307",
+            "geometry_sha256": "33fe4baed7b990d2cc098f941d8f52b6c48a1714157fb84e6d75f61bf4a70474"
+          }
+        }
+      ]
+    },
+    {
+      "id": "29ce4ee0-ee32-5f4b-8ad4-470e87e73824",
+      "path": "models/chapel/rod-4.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "7a3044c4cd24682cedab3b5a892d78f7be613585cf7ee85473ab6789794402f5",
+      "bytes": 23684,
+      "meshes": [
+        {
+          "name": "rod-4",
+          "index": 0,
+          "primitives": 5,
+          "identity": {
+            "id": "cce9134b-ebaa-588b-b47f-90973bf6bf13",
+            "geometry_sha256": "4adee5f77c6b27ab78315801800565d3061655c91aa49d6f5b47e357fd962917"
+          }
+        }
+      ]
+    },
+    {
+      "id": "3e7f6c67-039b-51e7-845b-85bdafef83df",
+      "path": "models/chapel/rod-5.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "449f8e5b5eba77ed9e1aeae27bb8619b304c5b058b43d8626a25d5946141ac80",
+      "bytes": 23684,
+      "meshes": [
+        {
+          "name": "rod-5",
+          "index": 0,
+          "primitives": 5,
+          "identity": {
+            "id": "8173387e-f98a-5c8f-8125-f2598179f6a1",
+            "geometry_sha256": "b4aef8ae892a5bd381d7dd437bd4811d478a75106a76f66420de788d253c1872"
+          }
+        }
+      ]
+    },
+    {
+      "id": "456de8e5-ff6c-5e3f-b91d-257b3595b1c6",
+      "path": "models/chapel/rod-6.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "d84d3b9fa943d423669a533415cc6dafae577f58acf1f4dc9ae0bf8d4dad260d",
+      "bytes": 23684,
+      "meshes": [
+        {
+          "name": "rod-6",
+          "index": 0,
+          "primitives": 5,
+          "identity": {
+            "id": "b3c3a936-1e44-56c2-a559-f169c4446d23",
+            "geometry_sha256": "fb6e14133974e4f2a319460c2c7bf22cf374c0c55aa876be6a09907f59c74d38"
+          }
+        }
+      ]
+    },
+    {
+      "id": "8b99a41a-0180-5025-bc23-3b62c643ec14",
+      "path": "models/chapel/rod-7.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "b0c1f5a0550054fdc22afe82e2c42e26f56801de7f6773c524cf0dd009ad1a7a",
+      "bytes": 23684,
+      "meshes": [
+        {
+          "name": "rod-7",
+          "index": 0,
+          "primitives": 5,
+          "identity": {
+            "id": "f10346b4-3cb2-5188-b272-162e279c81ff",
+            "geometry_sha256": "39bc03091aaa1ab14521ef42a0d28caf3336e4a556ec3a40ea7df1ffce501b80"
+          }
+        }
+      ]
+    },
+    {
+      "id": "c1095b07-19b4-5592-b991-f944455cc4b0",
+      "path": "models/chapel/rod-8.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "c0ab18ba8f9363caac543187b7d1d93287bcdfcd312589457490f20bef261ae2",
+      "bytes": 23684,
+      "meshes": [
+        {
+          "name": "rod-8",
+          "index": 0,
+          "primitives": 5,
+          "identity": {
+            "id": "99b88d17-34dc-56ef-a44a-c63cd5bd0a8b",
+            "geometry_sha256": "fd8a00f442b750caa04f57086cf6ceb963a699e7d16e926468a71401699b1314"
+          }
+        }
+      ]
+    },
+    {
+      "id": "64caeeb4-5292-568d-aaab-55947b0d15ff",
+      "path": "models/chapel/rod-9.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "00c359794c061f518273b5657a1cb5b2405bf3c61c7dc7c711c2d2485259d90d",
+      "bytes": 23684,
+      "meshes": [
+        {
+          "name": "rod-9",
+          "index": 0,
+          "primitives": 5,
+          "identity": {
+            "id": "c5e5722f-712b-5ad4-9a80-506b2e95984f",
+            "geometry_sha256": "134d85bfe8fae281690ae9f02e79a21d5e2a7d0f00fdf05a2378a21ee8384efd"
+          }
+        }
+      ]
+    },
+    {
+      "id": "097cfd8d-5416-51a7-bce6-740582506587",
+      "path": "models/chapel/rod-10.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "0d4f0b92a4a151416ddacdd7b7594f8d4fca50ee38ec380810a0f773d229a42d",
+      "bytes": 23684,
+      "meshes": [
+        {
+          "name": "rod-10",
+          "index": 0,
+          "primitives": 5,
+          "identity": {
+            "id": "200db11c-55d7-5fea-8d89-5384fb70542b",
+            "geometry_sha256": "1d736752cceb7dc500eb966b7b1776ddbff4169612a08da9977886012c3a88ab"
+          }
+        }
+      ]
+    },
+    {
+      "id": "46a095a7-0c3c-57f6-aa64-a58646e0048f",
+      "path": "models/chapel/rod-11.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "937a0d025520d891b892b03040f762ff4a149ed83566bc8c7a62869e273246bd",
+      "bytes": 23684,
+      "meshes": [
+        {
+          "name": "rod-11",
+          "index": 0,
+          "primitives": 5,
+          "identity": {
+            "id": "c7a49fd1-4244-5d32-bb94-8463c480a166",
+            "geometry_sha256": "faa9c277b1e542aa6ea72421883a1a173a10887201404d8a0094aac512753797"
+          }
+        }
+      ]
+    },
+    {
+      "id": "3d9f31b2-7768-530b-b56b-867b4fb7b0cc",
+      "path": "models/chapel/rod-12.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "498a334f782f3150c0f7346b799e0050b1110f70f34e8b61f15d644f42ae6f9e",
+      "bytes": 23688,
+      "meshes": [
+        {
+          "name": "rod-12",
+          "index": 0,
+          "primitives": 5,
+          "identity": {
+            "id": "a7ca1bde-68aa-5471-be93-dab4b6bb8543",
+            "geometry_sha256": "be6b46fa77cbd429f443b349a9eac11f7a6768d620c80706c486f2b12df4c054"
+          }
+        }
+      ]
+    },
+    {
+      "id": "9d0da63c-3bdb-53ed-bc21-675489600e48",
+      "path": "models/chapel/rod-13.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "d7aaafadf2e79c63c0207b97b1a21df34e401423b5b8d8bb6be8b95a71c0c2e2",
+      "bytes": 23688,
+      "meshes": [
+        {
+          "name": "rod-13",
+          "index": 0,
+          "primitives": 5,
+          "identity": {
+            "id": "46c58482-1c27-5260-b6ab-e4c0d24f5c5b",
+            "geometry_sha256": "062de268815188295bce077a1dc638bf01c75a552fd097a5dc3fdc6629369ed8"
+          }
+        }
+      ]
+    },
+    {
+      "id": "f42a8e2c-5dc5-5c6b-afea-0ebad959276c",
+      "path": "models/chapel/rod-14.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "6697b354ac7aca6209a0697af3cd95cdc8901b65bdaa6e65596bf9c27244e223",
+      "bytes": 23684,
+      "meshes": [
+        {
+          "name": "rod-14",
+          "index": 0,
+          "primitives": 5,
+          "identity": {
+            "id": "15d8588d-af9a-5071-83c4-afc5e9a738d2",
+            "geometry_sha256": "f7f5c766a93fe6c0975877509647e481829b91b7ce5de2a6215787cbcad16b99"
+          }
+        }
+      ]
+    },
+    {
+      "id": "879ff8bd-0af1-5094-9971-a608a22692a1",
+      "path": "models/chapel/link-0-1.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "e663d61efdb04b8cbebb4074e5286005211d70c7e258f25695cd75b13f8795b4",
+      "bytes": 7412,
+      "meshes": [
+        {
+          "name": "link-0-1",
+          "index": 0,
+          "primitives": 1,
+          "identity": {
+            "id": "ab614038-7ee8-5ded-ab11-dc97ef0d6ae4",
+            "geometry_sha256": "065046f70d1643d0188ccb7aebe62a4cf7910c9924221d04d7826a8a24752a28"
+          }
+        }
+      ]
+    },
+    {
+      "id": "7039dfbf-237c-55aa-96d4-0057c47da9de",
+      "path": "models/chapel/link-1-5.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "c0a85cd09533a66ca40c129cad7f1a973a3255c7ab7bafabb6b3ad93b8320fed",
+      "bytes": 7404,
+      "meshes": [
+        {
+          "name": "link-1-5",
+          "index": 0,
+          "primitives": 1,
+          "identity": {
+            "id": "eb294872-4b1f-5bbc-afea-7316d834959b",
+            "geometry_sha256": "79e98d1e418c130f2fee989fd4cb097e01dd851094b2c344cbe965075f40a280"
+          }
+        }
+      ]
+    },
+    {
+      "id": "448702a5-a4eb-5927-aa26-eafb3c06bef3",
+      "path": "models/chapel/link-5-8.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "b00701449d955094da555147a79edc70cfbfe13594efa49b8bb470bb242cbc60",
+      "bytes": 7400,
+      "meshes": [
+        {
+          "name": "link-5-8",
+          "index": 0,
+          "primitives": 1,
+          "identity": {
+            "id": "e3c412a7-6171-5aff-bc24-778368bacc1b",
+            "geometry_sha256": "1ce45ed8500bda81f0cbbc9b0f6c8b7f2a12b43cb64fe6b2803d5e710c3deaa0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fcb209ed-18c4-512e-9a4c-ad0bb3af8498",
+      "path": "models/chapel/link-8-12.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "77a679b7102da32063b0f0050cd2e8f5346eaef86a4dc672e78609d85ee80f16",
+      "bytes": 7404,
+      "meshes": [
+        {
+          "name": "link-8-12",
+          "index": 0,
+          "primitives": 1,
+          "identity": {
+            "id": "0c1282a7-dfdd-52aa-98ff-7c3d1b508ab3",
+            "geometry_sha256": "b44b5007a932b743822503e85bed92971a87cd889a46a779740029e1d1649643"
+          }
+        }
+      ]
+    },
+    {
+      "id": "3e5c5aed-7be7-5bab-afa2-419a0147a556",
+      "path": "models/chapel/link-12-15.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "2fcbef1f89149d453923949407f04c4d32744a2e55f15a689fa8ba1ccb4cb52c",
+      "bytes": 7408,
+      "meshes": [
+        {
+          "name": "link-12-15",
+          "index": 0,
+          "primitives": 1,
+          "identity": {
+            "id": "f773ee9c-9751-5a84-a904-7cf59ea1f87d",
+            "geometry_sha256": "e57c1cc24d8bafd23e8afb7c398a485189b82bbe7d7c43dfcabc3470c6db356c"
+          }
+        }
+      ]
+    },
+    {
+      "id": "5fb1a8e2-c6c1-58a5-9cc1-28bfa941e38d",
+      "path": "models/chapel/link-0-2.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "fb52627c3aedccb6623af50ba144cfe70b9849efdd71ae1892070ecfdd40639b",
+      "bytes": 7408,
+      "meshes": [
+        {
+          "name": "link-0-2",
+          "index": 0,
+          "primitives": 1,
+          "identity": {
+            "id": "b50ffcc3-cda0-5256-b9b2-41f05e730d7c",
+            "geometry_sha256": "6c152d67a9886a0b409f334f12639953bff2a459687bb668be5bc23cde4bf871"
+          }
+        }
+      ]
+    },
+    {
+      "id": "7ab5269d-56bd-5df9-a41e-1c7d93e9d1fb",
+      "path": "models/chapel/link-2-6.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "f01d4b2b7444638e7516b7e5ecc39f517a60614d4d7dbff29c853b797569c5a2",
+      "bytes": 7408,
+      "meshes": [
+        {
+          "name": "link-2-6",
+          "index": 0,
+          "primitives": 1,
+          "identity": {
+            "id": "4e08334b-8daa-5e71-be3f-a2832a95d4e1",
+            "geometry_sha256": "0ba31ce753f2b8a8941c14e8c9d1e34ad797e35bd3537cd2f40abfa7f438afbc"
+          }
+        }
+      ]
+    },
+    {
+      "id": "900d07c3-2e17-571d-924a-464b954fac30",
+      "path": "models/chapel/link-6-9.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "202fe3a4e0099c3bea301be6fb37e98dc4086e892742f1d103836702ce1dc4a4",
+      "bytes": 7404,
+      "meshes": [
+        {
+          "name": "link-6-9",
+          "index": 0,
+          "primitives": 1,
+          "identity": {
+            "id": "3db141a8-9842-5834-a3be-c08711265a18",
+            "geometry_sha256": "925aeb74747f3d0f3932efdfd5079676553df3a291f7767eb67e791f7c4be14f"
+          }
+        }
+      ]
+    },
+    {
+      "id": "93cf64c8-eff8-565c-8a18-9ecf2fbe9faf",
+      "path": "models/chapel/link-9-10.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "e1152b3b41a1968b3e0116700be09b3d4319ee4520991396bf578f1e04c95c6c",
+      "bytes": 7404,
+      "meshes": [
+        {
+          "name": "link-9-10",
+          "index": 0,
+          "primitives": 1,
+          "identity": {
+            "id": "f6b85ae8-5f4a-57f9-ae8b-5028814ef567",
+            "geometry_sha256": "0d3046ccd1209674c65afadff82d46887ac34ef3acc506404131d2cbc540325a"
+          }
+        }
+      ]
+    },
+    {
+      "id": "83a19257-66c8-5ee6-bd20-62e0c6224d4f",
+      "path": "models/chapel/link-10-13.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "ea1dbd4eabcde589178e3d1cb9c4292017d6c791c402dff2f1fe6afb37f44785",
+      "bytes": 7404,
+      "meshes": [
+        {
+          "name": "link-10-13",
+          "index": 0,
+          "primitives": 1,
+          "identity": {
+            "id": "6240f1f9-2145-5596-8610-3672aac101f2",
+            "geometry_sha256": "76753e5ca2b91b2942704d8175a5868ff289bd467cbd315c64abebfc99a473b3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "922afe4c-0316-592a-b53c-22ab33c1d826",
+      "path": "models/chapel/link-13-15.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "3548aa9c67b10415ec7f27a4b27ab849b8aa70282a8f691283ef168c2e1901b5",
+      "bytes": 7408,
+      "meshes": [
+        {
+          "name": "link-13-15",
+          "index": 0,
+          "primitives": 1,
+          "identity": {
+            "id": "0a9cd392-e97a-56ec-bb8c-1358bd5850ca",
+            "geometry_sha256": "6b2fd91cd0a290697b966b168fa79cb2f534fa27359a2cce0b8e985108b543b2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "051f6837-3705-52cf-9c88-7d1af2ca5701",
+      "path": "models/chapel/link-0-3.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "6741276fab5f4a3a09f76e12a564c25991b24b6bdd17b7f27e45a0e80eee64e5",
+      "bytes": 7412,
+      "meshes": [
+        {
+          "name": "link-0-3",
+          "index": 0,
+          "primitives": 1,
+          "identity": {
+            "id": "06168828-e748-5c66-851f-1e666bec92b3",
+            "geometry_sha256": "5c6b27021385801ca412620bb1069d357979746ed52eb5510e3a3c485b544c82"
+          }
+        }
+      ]
+    },
+    {
+      "id": "4d6a4617-5bcc-5776-ab79-6b4fc021082c",
+      "path": "models/chapel/link-3-4.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "c1543fb49bc2d057a672df8ddc3ae189eb2bd2399a6e422e5bc3480e89935acb",
+      "bytes": 7408,
+      "meshes": [
+        {
+          "name": "link-3-4",
+          "index": 0,
+          "primitives": 1,
+          "identity": {
+            "id": "f2fb0830-7dcd-5292-9cdd-59d6d1636b2f",
+            "geometry_sha256": "0c3d68919556fa79b05da3dfb5748741958369cbb34f1ff346efd0879f7142a8"
+          }
+        }
+      ]
+    },
+    {
+      "id": "29596c34-9cab-527d-b56d-3f5d638935aa",
+      "path": "models/chapel/link-4-7.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "1031030986c6c04c31118486e24cd4ba5888583066ac070a43afc270b3323c4f",
+      "bytes": 7400,
+      "meshes": [
+        {
+          "name": "link-4-7",
+          "index": 0,
+          "primitives": 1,
+          "identity": {
+            "id": "e7decf98-6716-51f0-b309-6e47d7b20947",
+            "geometry_sha256": "61ba15ee596881af101fa9e7f5f693bf1711e34af784a3e702374d91d186a76e"
+          }
+        }
+      ]
+    },
+    {
+      "id": "f0de9b73-0a76-5391-afc1-049d916ccc0b",
+      "path": "models/chapel/link-7-11.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "cc496c24b1cdb47baa9901c41d7b35a3296b18d907fbbc8f71e1f605ef518d6b",
+      "bytes": 7400,
+      "meshes": [
+        {
+          "name": "link-7-11",
+          "index": 0,
+          "primitives": 1,
+          "identity": {
+            "id": "707e54c7-cc84-5078-9787-98219361dbfa",
+            "geometry_sha256": "3874172246b99cb6118cb22ce7702b50d6f88219c68da6cebd469e83691f0268"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b4472c89-4f17-5f22-8ed3-ed11a0afefe4",
+      "path": "models/chapel/link-11-14.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "ddee3e3d3951c16756a6d4bc2d2c9bda79a52481cc94d15b6ba433aa3330e10f",
+      "bytes": 7404,
+      "meshes": [
+        {
+          "name": "link-11-14",
+          "index": 0,
+          "primitives": 1,
+          "identity": {
+            "id": "84cad0b8-e709-5384-8e41-ef54907fa7d9",
+            "geometry_sha256": "0396f6ee262f5134f9082862dc8330271412b45048627ff751bd9aa5f4738c1b"
+          }
+        }
+      ]
+    },
+    {
+      "id": "7b6465b4-982a-5a6a-acaa-a2bac8827f30",
+      "path": "models/chapel/link-14-15.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "5a5cb478a4b2fe491b1768fcb1a32be562fa2761d25ef62deaeea0902629f5d4",
+      "bytes": 7408,
+      "meshes": [
+        {
+          "name": "link-14-15",
+          "index": 0,
+          "primitives": 1,
+          "identity": {
+            "id": "189c47bf-5b78-5d41-a814-55694bda6496",
+            "geometry_sha256": "f560271f3609574a5d29ac3afd452579a11303b5e07a2ac4b1f3b796426aba1d"
+          }
+        }
+      ]
+    },
+    {
+      "id": "56ad59ec-6258-53ea-bb61-bac3837cea06",
+      "path": "models/chapel/link-2-4.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "7c45edd07a161a2c6e73bd8f9b79f0432667beb1b6bd88958a12257d2d7a16f9",
+      "bytes": 7400,
+      "meshes": [
+        {
+          "name": "link-2-4",
+          "index": 0,
+          "primitives": 1,
+          "identity": {
+            "id": "8cc1c4bf-d570-592e-896b-19e750fd0b15",
+            "geometry_sha256": "aa5aa5314f31c8a51115af8444dd88ad0dc6dee1c73e7585351e2b275828f1e2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "8c66f94b-a29d-5417-84d5-5b84e847f85d",
+      "path": "models/chapel/link-5-9.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "7ea05f67ccf8e6f88e87f963994cc06a4459a203eca210e766efaf10ef284608",
+      "bytes": 7404,
+      "meshes": [
+        {
+          "name": "link-5-9",
+          "index": 0,
+          "primitives": 1,
+          "identity": {
+            "id": "872585fd-f2b5-552d-b0ff-2074021b915f",
+            "geometry_sha256": "eccfa3585d10a1a454d0b4d8b515946b776442187df4006574bc9eafdf5b9a76"
+          }
+        }
+      ]
+    },
+    {
+      "id": "27472bbe-b3ba-5e0e-9369-c3345a8f4b15",
+      "path": "models/chapel/link-10-11.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "80bfde1e323f13da956d0b178fc55ecdfd18489f35abb978170a601d87f31fd0",
+      "bytes": 7408,
+      "meshes": [
+        {
+          "name": "link-10-11",
+          "index": 0,
+          "primitives": 1,
+          "identity": {
+            "id": "4759460f-a56d-5d55-92bc-bf076d2b5add",
+            "geometry_sha256": "aeaf47a769269bf4802346eb17d5d217a361431fa6d7b7c0bf43c3540d18621f"
+          }
+        }
+      ]
+    },
+    {
+      "id": "65bbd451-b02c-5a44-964a-1f7fc7c0d2ac",
+      "path": "models/chapel/light.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "cb68bddb79ff1560c5de96e5d445be6f5bd019452c860c5dcb8ec91c35a26d4c",
+      "bytes": 3592,
+      "meshes": [
+        {
+          "name": "light",
+          "index": 0,
+          "primitives": 1,
+          "identity": {
+            "id": "33c531e7-310d-5525-9ca4-e9909b4fc25a",
+            "geometry_sha256": "31f3c4b0bdb778ed36f95787559edaed8838a8abf315e6125bcf44d5da39f343"
+          }
+        }
+      ]
+    },
+    {
+      "id": "d419e9c3-7499-5e57-8043-ef2fb849f527",
+      "path": "models/chapel/ray-0.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "1a92581934ff8475e1fe7656542ca96c9e61e70d3c38309ad2f5df8be76f0c52",
+      "bytes": 2228,
+      "meshes": [
+        {
+          "name": "ray-0",
+          "index": 0,
+          "primitives": 1,
+          "identity": {
+            "id": "e24aad34-2932-5e04-932a-f7833125d641",
+            "geometry_sha256": "58051544183a67751308e9c5076419e0b199534eb673bbbce363b80ba1e4b904"
+          }
+        }
+      ]
+    },
+    {
+      "id": "48eeb603-26bb-50ae-b46c-a54f8052524d",
+      "path": "models/chapel/ray-1.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "73ee6847b6ab7a268331b94bb96bcb0531470c73378e3a8832eb917872d72ea2",
+      "bytes": 2224,
+      "meshes": [
+        {
+          "name": "ray-1",
+          "index": 0,
+          "primitives": 1,
+          "identity": {
+            "id": "137158aa-be18-516f-8830-69a84aaf681a",
+            "geometry_sha256": "1ed79b3d1b441a957f384fa68cde3d7b599a72b265e9059de7b1445c7be6f3bf"
+          }
+        }
+      ]
+    },
+    {
+      "id": "571ddfe4-7405-5932-be99-004465adda4f",
+      "path": "models/chapel/ray-2.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "6cadc5b84cb133fa410c7e163b71a179ed7d5cf267793f5d392c537a09a915f1",
+      "bytes": 2228,
+      "meshes": [
+        {
+          "name": "ray-2",
+          "index": 0,
+          "primitives": 1,
+          "identity": {
+            "id": "52a7fe2d-6146-553c-9f71-d9c1d37c9f76",
+            "geometry_sha256": "6c5c5eecc81b993f9603cfdcfed61e433cab6b9fb6ee8f88ffa364caffe3f126"
+          }
+        }
+      ]
+    },
+    {
+      "id": "5199dfce-813f-5d34-b623-1952d03a0eca",
+      "path": "models/chapel/ray-3.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "e080011f7607dae83d1e6bc47a5c27366add8bc1031f395be0ecb0c8a598e611",
+      "bytes": 2224,
+      "meshes": [
+        {
+          "name": "ray-3",
+          "index": 0,
+          "primitives": 1,
+          "identity": {
+            "id": "e0c0ef53-28fd-506f-b564-253ec8df85be",
+            "geometry_sha256": "9b063154f2f709ce58d79d56453fd24054218cbef93adca3d4a67c934110b218"
+          }
+        }
+      ]
+    },
+    {
+      "id": "724b0de9-7988-51c1-87ff-28d7c19b04b2",
+      "path": "models/chapel/ray-4.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "4cfca77a6642124b6b4315a4700f65b09b320dc0dc4ab4427b91199d465df5bb",
+      "bytes": 2224,
+      "meshes": [
+        {
+          "name": "ray-4",
+          "index": 0,
+          "primitives": 1,
+          "identity": {
+            "id": "3d360593-11e1-55c8-a293-b0882c5c624c",
+            "geometry_sha256": "84b9c7d2a7ce56b311845bc0697921712f0175c7d7df6585c4371103bb825c21"
+          }
+        }
+      ]
+    },
+    {
+      "id": "9cc30b06-7a40-5836-809d-32eee4c891ce",
+      "path": "models/chapel/ray-5.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "d2a47e2d305a7cce0f64c96c4ad91b91115b7a6034999d36a5c3bc60bf9de7e5",
+      "bytes": 2224,
+      "meshes": [
+        {
+          "name": "ray-5",
+          "index": 0,
+          "primitives": 1,
+          "identity": {
+            "id": "a9aea9b7-f734-5d43-afa2-b12d8aa75dc6",
+            "geometry_sha256": "24850aafde43019e100ffeb6193c12aedf3351b1c7b1e2c04cf6708350a25b76"
+          }
+        }
+      ]
+    },
+    {
+      "id": "350d4b98-ec54-5e85-8e95-532f56b3ac88",
+      "path": "models/chapel/SM_Tree_02.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "8280e24f9a9140065dd481bc3e96cd703a68dc862a2f660a0d55da3a6d6fe75f",
+      "bytes": 738324,
+      "meshes": [
+        {
+          "name": "SM_Tree_02",
+          "index": 0,
+          "primitives": 3,
+          "identity": {
+            "id": "d38471f0-f43b-5028-baaf-93d57a618911",
+            "geometry_sha256": "96aec5268fa29601dac06f32d582f54f3d00249c5d0fbbd05b17097473f9f432"
+          }
+        }
+      ]
+    },
+    {
+      "id": "c86b50e8-ba96-5167-9177-40df2636a867",
+      "path": "models/chapel/SM_Pine_Medium_1_.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "ea6d301baef3d26e6f682a59a16ad4b333409395967802cb79a6b141b1058fc3",
+      "bytes": 894380,
+      "meshes": [
+        {
+          "name": "SM_Pine_Medium_1_",
+          "index": 0,
+          "primitives": 2,
+          "identity": {
+            "id": "9460e794-0221-5399-80c1-23b3f8e9b300",
+            "geometry_sha256": "fa4b9388282111fcff668c6ae68b7ecd70efc34767691a972df417869c59b48f"
+          }
+        }
+      ]
+    },
+    {
+      "id": "5d5c6a58-76d6-5aa7-b0f8-8a4c259ccf61",
+      "path": "models/chapel/SM_ROCK_BIG_1.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "7491b364ede8bea13135f832c492e20ea139de8877131df632bb13939da0a009",
+      "bytes": 305980,
+      "meshes": [
+        {
+          "name": "SM_ROCK_BIG_1",
+          "index": 0,
+          "primitives": 1,
+          "identity": {
+            "id": "81af098a-b835-52c2-8fe0-c427fa7daaff",
+            "geometry_sha256": "d70ab91d40cc82fa09a2adc6edaf6e996ea406ef1046c7508a8adef10eaafcfc"
+          }
+        }
+      ]
+    },
+    {
+      "id": "5c5ad67e-a0a9-520c-8503-8369d6856050",
+      "path": "audio/magician/audio-lumina.wav",
+      "kind": "audio_clip",
+      "revision": 1,
+      "fingerprint": "0bf9e35c444e97e29f70caced0cd217530c4c7c871610352f479d33fd7b7ce93",
+      "bytes": 57644
+    },
+    {
+      "id": "3f218379-fecc-5d35-b77e-05041a607f36",
+      "path": "audio/magician/audio-transfer.wav",
+      "kind": "audio_clip",
+      "revision": 1,
+      "fingerprint": "1c641379cefb06c1977afb8385dfa55274aa1ff00ae5f9c0a24984f4b4497915",
+      "bytes": 23724
+    },
+    {
+      "id": "4bf28f01-7ae4-527d-80a2-c91fa337b4d9",
+      "path": "audio/magician/audio-dawn.wav",
+      "kind": "audio_clip",
+      "revision": 1,
+      "fingerprint": "b0fef73e84b71c3fec79c12fb18c05a9613b87060eef4de1106d76cc70490dac",
+      "bytes": 134444
+    },
+    {
+      "id": "eda269a4-36fe-48bb-94db-444b86a5bf71",
+      "path": "effects/radiance.png",
+      "kind": "texture",
+      "revision": 1,
+      "fingerprint": "19a5347c3ad1396267de30bbdbc2e7ef71168c98c1ac2f8c3407e16968e3ef14",
+      "bytes": 1728
+    },
+    {
+      "id": "ab567cce-fb74-4475-b5fa-c3cd0415e3e3",
+      "path": "effects/vapour.png",
+      "kind": "texture",
+      "revision": 1,
+      "fingerprint": "7f05aec627e275e1ec92a3c9cfaf491c7eb0c7a7f4f792efc7b604606af60e0e",
+      "bytes": 8839
+    },
+    {
+      "id": "7c4159ba-a24f-523e-ae93-addf9e5232c7",
+      "kind": "model",
+      "path": "models/gardens/still-wing.glb",
+      "revision": 1,
+      "fingerprint": "15e540f38916ad782fcf73953b6b173d0e09947f32f67a06762d9d58003464a0",
+      "bytes": 88376,
+      "meshes": [
+        {
+          "name": "SM_Butterfly",
+          "index": 0,
+          "primitives": 1,
+          "identity": {
+            "id": "f1035509-484e-5830-b72a-dfe85c27282b",
+            "geometry_sha256": "1597188bbb59f9ca712dcb2e243a3ae34a9efb40a52866d02f631840c46a9529"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fe349b9b-31eb-55ea-9379-868937154563",
+      "kind": "model",
+      "path": "models/gardens/still-petal.glb",
+      "revision": 1,
+      "fingerprint": "8875eb6c42eaba62e2eb0e21257f940d6ce5ca9ddad8543ef6f873520b755ef2",
+      "bytes": 13000,
+      "meshes": [
+        {
+          "name": "SM_Petals_particle",
+          "index": 0,
+          "primitives": 1,
+          "identity": {
+            "id": "70cef1f4-eb92-59ce-8a7f-e61cb9b24d2c",
+            "geometry_sha256": "3f78560096e95ad7ea3aacd9d7a6fa477b7fbc0b9c40b43550f86b9def4182e9"
+          }
+        }
+      ]
+    },
+    {
+      "id": "33cac136-21fb-5142-a64b-5730cdd04600",
+      "kind": "model",
+      "path": "models/gardens/still-leaf.glb",
+      "revision": 1,
+      "fingerprint": "a29cb27089f324a60fcd3056f3eb0e4d2366bdc87870f53b6305b3cd47bc3166",
+      "bytes": 13004,
+      "meshes": [
+        {
+          "name": "SM_WT_leaf_particle",
+          "index": 0,
+          "primitives": 1,
+          "identity": {
+            "id": "9d935561-3209-53eb-8558-cc34711cb2ea",
+            "geometry_sha256": "3c80dec2fae0eaac4218db93f17dfeb2a79daf06abb6327390f0897039559ae3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ce10bd3c-7886-57bd-a37a-2925cb819483",
+      "path": "models/caverns/land-1.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "ff20f9e3869ddee465e612e8f86e3ee1f72cdf7bdf4f593a10f299262b5c762d",
+      "bytes": 1452372,
+      "meshes": [
+        {
+          "name": "land-1",
+          "index": 0,
+          "primitives": 3,
+          "identity": {
+            "id": "59f2fc8a-5e76-5806-9d25-69b330bb3769",
+            "geometry_sha256": "adcca10577dff12dfd1b52b5e14437fe58ec4d1e0b2b5c686dfdf5359e7c0ed3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ddbd7350-4ea3-5c8c-a659-3e287bb54254",
+      "path": "models/caverns/land0.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "db173db083080dbc3fdb10d0881d135babdcd47361409d21415b366bd0df22ba",
+      "bytes": 2004592,
+      "meshes": [
+        {
+          "name": "land0",
+          "index": 0,
+          "primitives": 3,
+          "identity": {
+            "id": "61d642c5-dba5-5189-b012-630cabb9ba6b",
+            "geometry_sha256": "104074d59967632182bc96a1a8d135e9d980490241a417f980843e5c9bfc8282"
+          }
+        }
+      ]
+    },
+    {
+      "id": "f153c04b-ed07-5aa0-b7a7-abbe4feefd85",
+      "path": "models/caverns/land1.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "499728de9aa29e5d5dd0b17b1f1075455567262dee3e319e4ebe6ae8927a5ce4",
+      "bytes": 1378404,
+      "meshes": [
+        {
+          "name": "land1",
+          "index": 0,
+          "primitives": 3,
+          "identity": {
+            "id": "de9b2c9d-9a5c-569a-a87d-ec90acab9bc5",
+            "geometry_sha256": "ad5c0cf28118a5f8f009dc4d40e5d0802948b2236da2596bdcbc09804594b7d7"
+          }
+        }
+      ]
+    },
+    {
+      "id": "6e596d23-4cbe-52d3-bbc7-512fc815113e",
+      "path": "models/caverns/land2.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "2996fa510ed7f431db3a059f0e9e23f3859b3723e87ed4e05dba200d05ff9130",
+      "bytes": 2335620,
+      "meshes": [
+        {
+          "name": "land2",
+          "index": 0,
+          "primitives": 3,
+          "identity": {
+            "id": "321de839-1171-5609-a72f-65742dc00a4a",
+            "geometry_sha256": "55a85e48d255bf98a82ed3ac63767346a1751a9c50d04e4246526a9a48e2af9f"
+          }
+        }
+      ]
+    },
+    {
+      "id": "73374ff1-babf-5faf-b625-737fdd167b0d",
+      "path": "models/caverns/land3.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "cc45aceb8b06c953ee1f7a97e88d99d0207323d484faf2ef76b8193c56bd2583",
+      "bytes": 1315220,
+      "meshes": [
+        {
+          "name": "land3",
+          "index": 0,
+          "primitives": 3,
+          "identity": {
+            "id": "cd7ffa82-e1c0-5cd7-88d9-390cda7c48e8",
+            "geometry_sha256": "640cf4ac454283e0e6a22d11253c5b6ce626201e26b51217289b7214b74149c6"
+          }
+        }
+      ]
+    },
+    {
+      "id": "2fa7932b-f463-51fd-928f-658ed1a9db42",
+      "path": "models/caverns/land4.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "9b46e0b40142469a742e39cd2abf989302af7d791e9e5b61ae8bacc9d2903949",
+      "bytes": 1071536,
+      "meshes": [
+        {
+          "name": "land4",
+          "index": 0,
+          "primitives": 3,
+          "identity": {
+            "id": "2fa8ea67-4914-5902-b93e-8e575e59accf",
+            "geometry_sha256": "71ef767d8b5945a7825e65350f24284383d1855401ff4a6020045deff4976b73"
+          }
+        }
+      ]
+    },
+    {
+      "id": "40ca7a45-c07e-527d-ac56-1c656a66fa15",
+      "path": "models/caverns/land24.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "90a70dfd5c9e78274b8d50def5553f06f1d5dbd9062e0e8b6f1f827b42292011",
+      "bytes": 1948668,
+      "meshes": [
+        {
+          "name": "land24",
+          "index": 0,
+          "primitives": 3,
+          "identity": {
+            "id": "cfb5a76c-048a-5643-8752-f7f64bda9a43",
+            "geometry_sha256": "f0a906ce1cd06e608e09be3ffc5f464f5429619b3de780019625e047881308a8"
+          }
+        }
+      ]
+    },
+    {
+      "id": "7e1e0a84-8c93-5b6c-abd9-070bd4fb5a09",
+      "path": "models/caverns/land25.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "c134e300cdc2c4a0d7ac20b3409fe008c25f170b608675a2d660d7bc2c5164b2",
+      "bytes": 1526120,
+      "meshes": [
+        {
+          "name": "land25",
+          "index": 0,
+          "primitives": 3,
+          "identity": {
+            "id": "409d09b2-d0be-53c4-89ef-2b050493bd90",
+            "geometry_sha256": "ec4d956db7f44b4eabbdf45dd53549e1e9190ca189f5ffc9a1e719dd0c74de8c"
+          }
+        }
+      ]
+    },
+    {
+      "id": "e85a146d-0901-50cf-9983-19e92e67b973",
+      "path": "models/caverns/land5.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "6e93f60b616368f88afc56f1a89a04e17335584832ac4d7ba233165c15fec803",
+      "bytes": 1678744,
+      "meshes": [
+        {
+          "name": "land5",
+          "index": 0,
+          "primitives": 3,
+          "identity": {
+            "id": "a5ac6ec6-460b-50a0-99c4-b60b666be626",
+            "geometry_sha256": "7b6eb9dcba70bfdd06f248445e465c436153dcc09bcfaf9b4d048a88e880d5a9"
+          }
+        }
+      ]
+    },
+    {
+      "id": "f851fa2a-9fa0-582f-b482-23c285fac22e",
+      "path": "models/caverns/land6.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "afda907e2dbd4e64af9ed0921ae10a49898522e602ea01ff2fcfd8543d39cc3b",
+      "bytes": 1333984,
+      "meshes": [
+        {
+          "name": "land6",
+          "index": 0,
+          "primitives": 3,
+          "identity": {
+            "id": "26389cf7-d472-5683-8348-2f94089f33ad",
+            "geometry_sha256": "ae1680a12e976d73512819cda1a5bfa3c916aae3643494696ae1405d31017ba9"
+          }
+        }
+      ]
+    },
+    {
+      "id": "0ce05bd3-1483-5457-9318-0012620b78a8",
+      "path": "models/caverns/land7.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "f9459b26d7e466c369eea59c73ca52d2a7d32421bbf3da876e9aad2ffe2ab9c7",
+      "bytes": 1520100,
+      "meshes": [
+        {
+          "name": "land7",
+          "index": 0,
+          "primitives": 3,
+          "identity": {
+            "id": "d46581bf-310f-5d97-8f35-db6c7bf9294c",
+            "geometry_sha256": "82e7807444d5cd46f6d10f57bd2397df4edffe1f18877fe7cd8bd16f6e91c35b"
+          }
+        }
+      ]
+    },
+    {
+      "id": "eba06499-6197-5bb0-8324-75c8aba36ddc",
+      "path": "models/caverns/land8.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "71c47935564107bafbc4cc48389c691b6964e8a0816f4c3b4551e460ee080d34",
+      "bytes": 2294900,
+      "meshes": [
+        {
+          "name": "land8",
+          "index": 0,
+          "primitives": 3,
+          "identity": {
+            "id": "4b73489b-063a-5fdd-889f-87d974cf0dc8",
+            "geometry_sha256": "1c1c245610c094685d4d6bcc55ba578cf09319f05838a970e4b56ffed1a20714"
+          }
+        }
+      ]
+    },
+    {
+      "id": "6ce2a08c-2ac6-5371-961d-b892f17229a8",
+      "path": "models/caverns/land9.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "e6ae0714195add2319bbab19fdaac327118d5afbc38ee1b6a0058bbff544e2a6",
+      "bytes": 993024,
+      "meshes": [
+        {
+          "name": "land9",
+          "index": 0,
+          "primitives": 3,
+          "identity": {
+            "id": "9d94b8e7-a8b3-5be8-b9e8-045a364f25c2",
+            "geometry_sha256": "95a6ac2c50248f6c5c2235c3176a1553b12e40f08d2a76d97fa6799e36c626f0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "78ac5dd5-eb97-5e9c-887b-dcf927e69df1",
+      "path": "models/caverns/land10.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "e3271a034c100cc6f6b95a7d04059486cb22e897d00e3b78e6cd386f4b9d28f5",
+      "bytes": 1131452,
+      "meshes": [
+        {
+          "name": "land10",
+          "index": 0,
+          "primitives": 3,
+          "identity": {
+            "id": "f4537f2d-4797-5b39-a709-5523e5e02cc3",
+            "geometry_sha256": "366cfb0fa8beae3f177c19f42417af31e4517a2f467b3981aa769edf07523436"
+          }
+        }
+      ]
+    },
+    {
+      "id": "489f4075-8fc5-5f21-a668-aec071d09f6b",
+      "path": "models/caverns/land11.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "cef3707bee42111ed7213ba340c61cbc5d5108d1f8cd750e0e3ed86d2c92dc6f",
+      "bytes": 1333988,
+      "meshes": [
+        {
+          "name": "land11",
+          "index": 0,
+          "primitives": 3,
+          "identity": {
+            "id": "99415f38-88fd-5c36-9af1-51d7c2bc0213",
+            "geometry_sha256": "3d3a86231af4828e3f29d8d3db989e24d38b6d57577a020ba53161d3388948f1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "a6923595-3d5e-554a-93e5-41fb16fd729f",
+      "path": "models/caverns/land12.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "a2aed4554f224d7f3254ee0f20e539e275a90e93ae70552977ef4ee6d10f1aff",
+      "bytes": 1345992,
+      "meshes": [
+        {
+          "name": "land12",
+          "index": 0,
+          "primitives": 3,
+          "identity": {
+            "id": "a966977e-2f0a-58b6-9639-25578ae04a37",
+            "geometry_sha256": "97f5588095e451beebc4ad41f4ea7c360d9751854e62592d096cd4f577ebb4b3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "1639906b-3f34-5342-b9db-59e6c3cd72f4",
+      "path": "models/caverns/land13.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "83b8f1c01b715d57ed8489a141bf9cc5de8a2c9b83f1a6b18d41c29d2cdbc7b9",
+      "bytes": 1209948,
+      "meshes": [
+        {
+          "name": "land13",
+          "index": 0,
+          "primitives": 3,
+          "identity": {
+            "id": "f6e957ed-4aad-5e24-afc7-2f7d912a1975",
+            "geometry_sha256": "cdca0bf9f65bd4c28044937ad6c828b1469bc4e475dd5bc20ee8537d38e1cf4f"
+          }
+        }
+      ]
+    },
+    {
+      "id": "a96db4ac-4297-59d3-8bbe-4d7b4c23e07c",
+      "path": "models/caverns/land14.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "a34344a607ed218b036c1ebea3d04462fc385f29d0408fa17f7f6c7b463eb984",
+      "bytes": 914524,
+      "meshes": [
+        {
+          "name": "land14",
+          "index": 0,
+          "primitives": 3,
+          "identity": {
+            "id": "54ea8e09-9057-5fbb-8012-a992e8cc2381",
+            "geometry_sha256": "789f4c3e64111e57406db0c0a4c16a8ce6b12e056233f47a1115c01a53176cb4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "70b0adb5-9305-5f41-99e6-176960880a4c",
+      "path": "models/caverns/land15.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "d7714279df90acc66e6ce6d878591f1e884e7050c06b4bf4de565d9a04fa68cd",
+      "bytes": 2075620,
+      "meshes": [
+        {
+          "name": "land15",
+          "index": 0,
+          "primitives": 3,
+          "identity": {
+            "id": "44365515-e447-5a33-b587-1ed32c184e1c",
+            "geometry_sha256": "0d1da6dc1ffc880e8bc1007f31d4ce209f6c8b4ca26e397c28573684f1e5b470"
+          }
+        }
+      ]
+    },
+    {
+      "id": "68d94600-8705-5b72-8716-dcb2e552e2d6",
+      "path": "models/caverns/land16.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "579851e47e53d90d3624e3d17a1cfb94c0a369327ab283809a085a4fe0534027",
+      "bytes": 1727388,
+      "meshes": [
+        {
+          "name": "land16",
+          "index": 0,
+          "primitives": 3,
+          "identity": {
+            "id": "e7ffa02e-d496-5855-8fc3-9ee6e79fc76c",
+            "geometry_sha256": "6c92b40a4c828a5284e8c49b05bb784c2256670f87edff2d2297952c7ce6e418"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b3151007-87f6-5f5e-83f6-c00e5482dd87",
+      "path": "models/caverns/land17.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "8974fd0985b8785d4dc6c8b7f3201de39c484726f7f23a41182d712d29e1d1b7",
+      "bytes": 1345992,
+      "meshes": [
+        {
+          "name": "land17",
+          "index": 0,
+          "primitives": 3,
+          "identity": {
+            "id": "29fbe93c-7d1a-5798-8800-9f16d8f579a5",
+            "geometry_sha256": "085da8261c2a65e744ec072b8e1bb9b71524838d782855887bd5eb111eef2593"
+          }
+        }
+      ]
+    },
+    {
+      "id": "5ea8d02a-2dde-5c97-8f8e-b58bee0c9ebb",
+      "path": "models/caverns/land18.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "b4f2404ef2d0fb0191770758801abf3522cafd6ac8479da4a404c77fcac02fad",
+      "bytes": 1013244,
+      "meshes": [
+        {
+          "name": "land18",
+          "index": 0,
+          "primitives": 3,
+          "identity": {
+            "id": "42a17f23-dc28-5b26-bf9c-68c444d29c5e",
+            "geometry_sha256": "69d8e5d7ff946ef1864eb14fc68bff07ea982fab1b1faea028ae62a4e37c5b91"
+          }
+        }
+      ]
+    },
+    {
+      "id": "8bc61aa7-4e0c-5095-a873-14f419949b4d",
+      "path": "models/caverns/land19.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "11985433e7ba3260d82d529db6f49dfb92ea0354599b54d0114fd0bbf1d58493",
+      "bytes": 1111236,
+      "meshes": [
+        {
+          "name": "land19",
+          "index": 0,
+          "primitives": 3,
+          "identity": {
+            "id": "05149202-e7fc-51b0-b64d-042ed26bac6c",
+            "geometry_sha256": "8a730a1c9cfab92bee715b08dd04aa8fab1808f5a03f2abe8b9d7370866d1ae4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "0915e18d-0900-5b80-b2ed-796fe4b0d8ad",
+      "path": "models/caverns/land20.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "d6eb00cd7abe3bf4ffa3a955057f5c76737de17cece92f4f4327abc4f4473fe5",
+      "bytes": 1333984,
+      "meshes": [
+        {
+          "name": "land20",
+          "index": 0,
+          "primitives": 3,
+          "identity": {
+            "id": "255f2f89-d6eb-5768-8a1b-4b623ed3197a",
+            "geometry_sha256": "a3df7ac79e759b4537a517a56e087ff7b49f0414774d3e61f593a1a5d2f5cb99"
+          }
+        }
+      ]
+    },
+    {
+      "id": "d9d1aac3-3914-556b-8c1f-b1214b814a5a",
+      "path": "models/caverns/land21.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "8ca26cd1e51dbdf6d6532e9a5394304f6bf934adb4e3615b91128974c846264e",
+      "bytes": 1345992,
+      "meshes": [
+        {
+          "name": "land21",
+          "index": 0,
+          "primitives": 3,
+          "identity": {
+            "id": "f710d814-9e35-5d64-9523-a40013069daf",
+            "geometry_sha256": "b62d3e1d21520ae155c139fc1f22404ff8e06b12b9748525d767aea0f82c21dd"
+          }
+        }
+      ]
+    },
+    {
+      "id": "764a230a-1103-504b-9b29-2e68db010f05",
+      "path": "models/caverns/land22.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "475f4588020188e89a0f775a941742594eb44730e33203db446b423216457af8",
+      "bytes": 1209948,
+      "meshes": [
+        {
+          "name": "land22",
+          "index": 0,
+          "primitives": 3,
+          "identity": {
+            "id": "d19cbd3d-aa8a-5733-aab1-f666d5616fb5",
+            "geometry_sha256": "c959f7f2d39e0fdbcd99b0f0cb01707a1ebc9f8b2c5387afe8d67c61079a6a5c"
+          }
+        }
+      ]
+    },
+    {
+      "id": "c06c7928-ec4b-5e7b-a2a2-e48dfb6169ce",
+      "path": "models/caverns/land23.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "b6dec099c775d946fe0583b515367f4c80235d0affbf948c027cc495e8df5ca4",
+      "bytes": 902512,
+      "meshes": [
+        {
+          "name": "land23",
+          "index": 0,
+          "primitives": 3,
+          "identity": {
+            "id": "57562ccf-ebdc-578d-b2f9-cebc33b7f0a7",
+            "geometry_sha256": "a71d4e45bb7acb73f2c401522fc0d0e87ee33a8ac8bdb97af00a8351536c6b8e"
+          }
+        }
+      ]
+    },
+    {
+      "id": "705ba7f1-0ad7-5ca0-9ae3-feb935c26b92",
+      "path": "models/caverns/geode-2.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "c29e68b43de476d964a9953b287f88c4a4de3ca05dbc1c092e195b4b0d3bba55",
+      "bytes": 182580,
+      "meshes": [
+        {
+          "name": "geode-2",
+          "index": 0,
+          "primitives": 3,
+          "identity": {
+            "id": "b3d6fbb8-2aed-502c-b181-b639444678c9",
+            "geometry_sha256": "953a661135eabd921358f2703e8d32b48e8774a2fd5cf9534a9c599aea186cf8"
+          }
+        }
+      ]
+    },
+    {
+      "id": "6bd1c0fe-9768-5ce8-a74e-df7ae91fcb72",
+      "path": "models/caverns/geode-1.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "bd0c8bb79ea01805e617a98b243069881edcfc8126d59b253a13dc0a41188fdf",
+      "bytes": 372756,
+      "meshes": [
+        {
+          "name": "geode-1",
+          "index": 0,
+          "primitives": 3,
+          "identity": {
+            "id": "cf98fa9d-64cf-51b3-b7f9-44d1bec86ccc",
+            "geometry_sha256": "718cb2030b6f60958bd13cbf40ab3e89382355c01c4d3595a0b0479f89972d98"
+          }
+        }
+      ]
+    },
+    {
+      "id": "6915d51b-9ced-51d1-85ed-c531258f7ae2",
+      "path": "models/caverns/geode0.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "8321eb9da209eac3f889d43433adcbee89a5e4e9e746a488c61bd32437d7ba12",
+      "bytes": 370336,
+      "meshes": [
+        {
+          "name": "geode0",
+          "index": 0,
+          "primitives": 3,
+          "identity": {
+            "id": "4c644bfb-5f31-5627-9da6-b88d56f03eb4",
+            "geometry_sha256": "6ce2128bdd3393860ed3c78e7bef650587cb0188a608090d334d032f4610aa78"
+          }
+        }
+      ]
+    },
+    {
+      "id": "193fb13a-5bce-53e4-805c-cd1469d1f3bb",
+      "path": "models/caverns/geode1.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "9f3ed560c9d324504a5dda9c7997ad1ddfc49960f41d64473f75357dcb43205f",
+      "bytes": 427996,
+      "meshes": [
+        {
+          "name": "geode1",
+          "index": 0,
+          "primitives": 3,
+          "identity": {
+            "id": "b9fc26ef-d380-5de9-8637-ea3a7d7cdb64",
+            "geometry_sha256": "fd25276f0f5bc5c109103a43d05d65df000f95787fb7ae853c5f5cea0e0d4345"
+          }
+        }
+      ]
+    },
+    {
+      "id": "d224c093-4440-59ff-8a47-641b5d998d72",
+      "path": "models/caverns/geode2.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "a0849bf387814ebfe1e6360704e338a904f0ea3bbada1b4ccd1e89ddbfb0b92f",
+      "bytes": 450372,
+      "meshes": [
+        {
+          "name": "geode2",
+          "index": 0,
+          "primitives": 3,
+          "identity": {
+            "id": "ca4d9658-28d1-5314-af74-fa4a790fd4f8",
+            "geometry_sha256": "3ca241f60d10780132b42fffff4722b8e2a9de2c99bef478cb5ae2770e847f88"
+          }
+        }
+      ]
+    },
+    {
+      "id": "f88aa619-8cce-5b53-aabb-1263abe930d2",
+      "path": "models/caverns/geode3.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "fa1c32fb0f66c6c1674ed3401d48bb30bce7940b335a838ba0d214e91d2f867c",
+      "bytes": 402520,
+      "meshes": [
+        {
+          "name": "geode3",
+          "index": 0,
+          "primitives": 3,
+          "identity": {
+            "id": "d33af4ab-376a-5601-a298-3a29793f114e",
+            "geometry_sha256": "c203d07e7b8a4d70637ba9b4986ecdcfd6e5cf96fe44a8e645475605ce58cd02"
+          }
+        }
+      ]
+    },
+    {
+      "id": "240ae142-0e0c-561d-8c28-aa03fc010a92",
+      "path": "models/caverns/geode4.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "16b0763e9cb102b1612923285e4700bf986511cb07d637eb0359402b50d14b12",
+      "bytes": 477956,
+      "meshes": [
+        {
+          "name": "geode4",
+          "index": 0,
+          "primitives": 3,
+          "identity": {
+            "id": "b803ba09-7157-5e48-80ba-2b75f9a5269d",
+            "geometry_sha256": "7b98addfee2250be701421539ce3446d9a79da2ad7447dc67e55d70ada8df949"
+          }
+        }
+      ]
+    },
+    {
+      "id": "c63045db-6913-5587-b6e1-cb92f9b452aa",
+      "path": "models/caverns/geode5.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "b0b37ec6265c73b7b631448f9ba55d6bf34053e1ae8dfe2f39f08b3d83cc9686",
+      "bytes": 300816,
+      "meshes": [
+        {
+          "name": "geode5",
+          "index": 0,
+          "primitives": 3,
+          "identity": {
+            "id": "d3ec2164-a88b-543e-ad35-3e56259fb04a",
+            "geometry_sha256": "afd535d7af849d9211a87a2cd9a044892a93c2a908455ea0d3ece4c84b87c057"
+          }
+        }
+      ]
+    },
+    {
+      "id": "d24b368d-412f-5abe-afdd-09fe80424c86",
+      "path": "models/caverns/geode6.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "c2dcf94b609a09f4e54314da02e6154941c781fa2ff9c5d5d3cc67ec0a613cb0",
+      "bytes": 480368,
+      "meshes": [
+        {
+          "name": "geode6",
+          "index": 0,
+          "primitives": 3,
+          "identity": {
+            "id": "401f9f9c-3133-5999-9b04-93ae7c918c22",
+            "geometry_sha256": "bd012fa4f990ef417a3775e731f2bd260834b261de0d0193732e27c6a5fb6416"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bfa903eb-e7ec-577a-bc7d-a7bbe6827f8c",
+      "path": "models/caverns/geode7.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "6aa74f5ab6d9b0178d77ced061b439fc15ec16c11cfc18c140c83173fb1f0217",
+      "bytes": 429504,
+      "meshes": [
+        {
+          "name": "geode7",
+          "index": 0,
+          "primitives": 3,
+          "identity": {
+            "id": "7f7d3aac-43a2-5831-a142-0cd193a12622",
+            "geometry_sha256": "9f56cc8ed4b8972bd58aded77179578b70659bd3297f386da8783ee3b011b162"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bc7e2f11-6204-503c-ba78-7f61c9eabafb",
+      "path": "models/caverns/geode8.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "9d4d74a47ae63f1c196922af2e696b0443f6e0457b54e7b33842e1fd023b14e9",
+      "bytes": 469604,
+      "meshes": [
+        {
+          "name": "geode8",
+          "index": 0,
+          "primitives": 3,
+          "identity": {
+            "id": "c6104305-0486-5cf8-8dbb-dddc4063ea68",
+            "geometry_sha256": "10e801f15c2413423af2bbcaf7194ca3bd7db429932d53d6968cef748c592eaf"
+          }
+        }
+      ]
+    },
+    {
+      "id": "de55c8a9-380c-5886-a550-218bcf550532",
+      "path": "models/caverns/geode22.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "3540195ed215f36cd078570c76c6baac3dba5bfcc4d99b17e4fab7e4a9e5d382",
+      "bytes": 395200,
+      "meshes": [
+        {
+          "name": "geode22",
+          "index": 0,
+          "primitives": 3,
+          "identity": {
+            "id": "ead09f73-3bfc-5394-97d0-3ac7ca597d03",
+            "geometry_sha256": "0830e938d53fa8acd66cf6dd0b7cd5627658c8d9972e2a37addb2d2d9140e995"
+          }
+        }
+      ]
+    },
+    {
+      "id": "1d3b0734-eb25-535a-8363-c1545f2e6a17",
+      "path": "models/caverns/geode23.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "5fc23c2a6debee132a354996344dedc6c499f9fa4a7a531b1864d685f2171177",
+      "bytes": 421924,
+      "meshes": [
+        {
+          "name": "geode23",
+          "index": 0,
+          "primitives": 3,
+          "identity": {
+            "id": "ecd42e3d-0d22-54f6-9a7f-5d61465f657d",
+            "geometry_sha256": "0bdca669b87fdcdeb7bf41ad71b42e8ff0bedd02f810e3971740ba25bff69662"
+          }
+        }
+      ]
+    },
+    {
+      "id": "7ac45367-502d-57b6-8b9c-ec84cde2145a",
+      "path": "models/caverns/geode24.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "c79770a2ec8c4ec30a3e0c9e3c3f7973171427512f0e6ecdcee9f390140b105e",
+      "bytes": 409388,
+      "meshes": [
+        {
+          "name": "geode24",
+          "index": 0,
+          "primitives": 3,
+          "identity": {
+            "id": "02d8fa64-f1ca-513b-a5a6-5c4e8474d9b2",
+            "geometry_sha256": "55dc1729a0b2869dab36d5b1be7b05952609bd52ead13b12ab597a64a1a6d37b"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ede4ac27-01b4-5c56-ad93-967975bc119d",
+      "path": "models/caverns/geode25.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "76dd22a28d595e510431bc7fa406aa7e5092c8bf1be8c441b079143ffe2552d7",
+      "bytes": 337412,
+      "meshes": [
+        {
+          "name": "geode25",
+          "index": 0,
+          "primitives": 3,
+          "identity": {
+            "id": "4797051e-f032-5ccf-ab18-1d6e34312057",
+            "geometry_sha256": "7c35ee0a4fe1c1040472d2a0e0149285c5b9595332c97aa4aa7463634cd65f5c"
+          }
+        }
+      ]
+    },
+    {
+      "id": "32c42010-2a5d-518e-a312-281dcab69fa3",
+      "path": "models/caverns/geode26.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "cbdafe6dfd2f9acf3432b226d669b363c38e9eb73733aa73b109d6cb49217e66",
+      "bytes": 371352,
+      "meshes": [
+        {
+          "name": "geode26",
+          "index": 0,
+          "primitives": 3,
+          "identity": {
+            "id": "5af8fae1-ccc5-5ef9-a5d7-2713e09c1248",
+            "geometry_sha256": "a5d9d9f32f98b0f1a2bd12dc0fa1ad51471b4fbc91e57631033a1a23b1d108be"
+          }
+        }
+      ]
+    },
+    {
+      "id": "e07b8fdd-1ddd-5ba0-acd4-60b20e345c36",
+      "path": "models/caverns/geode27.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "cd598396b3f7f8b224e6fd91c664650058c932c39b306d7cdef813025386e30d",
+      "bytes": 4128,
+      "meshes": [
+        {
+          "name": "geode27",
+          "index": 0,
+          "primitives": 1,
+          "identity": {
+            "id": "bb6d539d-3bee-52f8-9d46-4f540cfda6b4",
+            "geometry_sha256": "a7b64c0f2123229323f74de531de851045dde7d7ac17c26f90d7914b0781e465"
+          }
+        }
+      ]
+    },
+    {
+      "id": "1edc8185-3774-541b-950c-eea364a85336",
+      "path": "models/caverns/geode-3.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "5a71785d4d0ee2bf8d44bcb75b60c8b377dfaa9d94d0c475cb418066c3f8ac37",
+      "bytes": 35704,
+      "meshes": [
+        {
+          "name": "geode-3",
+          "index": 0,
+          "primitives": 1,
+          "identity": {
+            "id": "793aea14-8037-5c5a-8aef-9f5425923575",
+            "geometry_sha256": "eea25a1da482ba6223b544ef2428113601ead47231b61ac61268a1e6cdc6ec98"
+          }
+        }
+      ]
+    },
+    {
+      "id": "615d4ead-f5ec-5f6c-94bc-e69769c8686b",
+      "path": "models/caverns/geode12.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "db9fd2c4b6fbb366f19bf24308d7e1529d262f469aa47b540978590317eab3ce",
+      "bytes": 370056,
+      "meshes": [
+        {
+          "name": "geode12",
+          "index": 0,
+          "primitives": 4,
+          "identity": {
+            "id": "32fcd374-c470-5a4e-adad-3d5ca6690e28",
+            "geometry_sha256": "c0a33f87ec5f71ef71d5d74ce82ee5dc28188e236fef881f3a3441727582aa9d"
+          }
+        }
+      ]
+    },
+    {
+      "id": "eec9d180-71c2-55fa-86f8-69c0e7a84c9e",
+      "path": "models/caverns/geode15.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "2f7a6b3de7067f4a510c9f0277cbc2fd430513a687cb093aaef7984465474e79",
+      "bytes": 467764,
+      "meshes": [
+        {
+          "name": "geode15",
+          "index": 0,
+          "primitives": 3,
+          "identity": {
+            "id": "9adcbde8-7011-5ed2-8519-6b5a96b94e96",
+            "geometry_sha256": "52683eec9af204a3e0e579d7ccd37787f559d1211aed28b47c0e29ef6d67d3cf"
+          }
+        }
+      ]
+    },
+    {
+      "id": "37d809fd-7422-555f-b2ed-0fd5e8384393",
+      "path": "models/caverns/geode9.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "5a1f137fc9fd8aa42e5a1c4cc357e32f4d694ade51a4a3be0b2212521d4b4317",
+      "bytes": 391192,
+      "meshes": [
+        {
+          "name": "geode9",
+          "index": 0,
+          "primitives": 3,
+          "identity": {
+            "id": "7a369121-96d7-50d3-9c13-25b45e55f260",
+            "geometry_sha256": "02dda61a3d643de13d5848a8ad18de839f09e636d8022d40822d47f993b21987"
+          }
+        }
+      ]
+    },
+    {
+      "id": "eb6069a1-027a-5e1a-a11f-c05ca7bad0c7",
+      "path": "models/caverns/geode16.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "f9570e45c869b37e995230471073026171c366959202ba8de714ce2c5ec67082",
+      "bytes": 384748,
+      "meshes": [
+        {
+          "name": "geode16",
+          "index": 0,
+          "primitives": 3,
+          "identity": {
+            "id": "32b555bf-e2a2-5b89-9512-5f7b55becdd7",
+            "geometry_sha256": "a3cd6c833ba96a8737a45698e382ec3cad9a458e9c00c9890735ce65637d4b25"
+          }
+        }
+      ]
+    },
+    {
+      "id": "4ddfe46d-d73c-5210-9243-14a9a5da623d",
+      "path": "models/caverns/geode10.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "c4210227629b25870808b56cf125f665d6e1ff7f72f631cd054c81a28d3670b8",
+      "bytes": 423312,
+      "meshes": [
+        {
+          "name": "geode10",
+          "index": 0,
+          "primitives": 3,
+          "identity": {
+            "id": "ad2d2724-09b7-556d-92e9-3194a8aa4ad0",
+            "geometry_sha256": "693912f1fe7979de3eba7a0d4103b33080e183cc853864c9b736ad8961948c3a"
+          }
+        }
+      ]
+    },
+    {
+      "id": "2faa99a0-0290-5351-95d2-15016810f0e3",
+      "path": "models/caverns/geode17.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "841e1b17e8a7aab231e877f9a3bf1814b7734ff3a41f2f85bb88b00618ebfc07",
+      "bytes": 393452,
+      "meshes": [
+        {
+          "name": "geode17",
+          "index": 0,
+          "primitives": 3,
+          "identity": {
+            "id": "b0741b10-3975-5e17-a60a-3325001b6e53",
+            "geometry_sha256": "0cd6485abb1d59eefb58d4581f9cfe24e93430c9bb83fd48e5c302d6475bf083"
+          }
+        }
+      ]
+    },
+    {
+      "id": "9e3905a8-068d-54a9-8a1e-46c95743f1df",
+      "path": "models/caverns/geode11.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "128d307eee414a601b50f7379277e20db77391fdbdda9188705b4fa549518b7c",
+      "bytes": 440712,
+      "meshes": [
+        {
+          "name": "geode11",
+          "index": 0,
+          "primitives": 3,
+          "identity": {
+            "id": "6b11f420-21c2-5ccd-adbc-18dbb4b12005",
+            "geometry_sha256": "a85904db6e811ea68216c21316e9ca1ceabe1e59bd5242abd2eecf266c6bdd71"
+          }
+        }
+      ]
+    },
+    {
+      "id": "a62a84ad-3c6c-511b-9581-8cebed3359dc",
+      "path": "models/caverns/geode18.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "aed06c3b3d9f3ff515edc57fd0b5c60c1aa389777bd2bfcd85a1b2246a13bb08",
+      "bytes": 470460,
+      "meshes": [
+        {
+          "name": "geode18",
+          "index": 0,
+          "primitives": 3,
+          "identity": {
+            "id": "05024930-42f2-5003-b037-fa881e0784e7",
+            "geometry_sha256": "450ac5d6b12946f72f5e661c1789eda655a2f5efdc380accc738869e36e4f424"
+          }
+        }
+      ]
+    },
+    {
+      "id": "9c466ba0-7b6f-57ff-b5ed-97f7e0e94d16",
+      "path": "models/caverns/geode19.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "8de47fa78390c96fe6c051533de9e98145477ffa3fceaaf2f6357e35cebaec2f",
+      "bytes": 384564,
+      "meshes": [
+        {
+          "name": "geode19",
+          "index": 0,
+          "primitives": 3,
+          "identity": {
+            "id": "4fe1a8c0-ac78-5d27-8253-79f4c4934160",
+            "geometry_sha256": "9e8b772919be75a0e8640c2cad7c158dc25f59a6731292f064f9c1984fd148e8"
+          }
+        }
+      ]
+    },
+    {
+      "id": "d82c1205-4919-5775-987c-181ac5e22663",
+      "path": "models/caverns/geode13.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "13208d01f4d630cec997e6d5480a3821ec4d948ec73978baac6a06f2c73abb09",
+      "bytes": 428172,
+      "meshes": [
+        {
+          "name": "geode13",
+          "index": 0,
+          "primitives": 3,
+          "identity": {
+            "id": "0a766245-4637-51fb-a751-05087d8ef6dc",
+            "geometry_sha256": "a20e1f7645358b77d8d290021094f19cea2bfd88f5527dd966f94994fc227aef"
+          }
+        }
+      ]
+    },
+    {
+      "id": "7127c23c-062f-57ab-b97b-10769a31340f",
+      "path": "models/caverns/geode20.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "0b818b329be283bc3a63c6db83d1ae9bac693e43d724a9b58ea3bff9e5da5ee4",
+      "bytes": 438848,
+      "meshes": [
+        {
+          "name": "geode20",
+          "index": 0,
+          "primitives": 3,
+          "identity": {
+            "id": "5b92a531-c945-5399-b2b1-2e78720213a3",
+            "geometry_sha256": "c08164b165780d3f57e79ae2d71ad0061fc2908755b5514e3f976a0b399bce21"
+          }
+        }
+      ]
+    },
+    {
+      "id": "f750c9d7-3f9b-5227-8b0f-50ecf234a630",
+      "path": "models/caverns/geode14.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "0c6428eaf5119d86054499f430a03fafdfb897a308671baaad901f5fca771327",
+      "bytes": 463972,
+      "meshes": [
+        {
+          "name": "geode14",
+          "index": 0,
+          "primitives": 3,
+          "identity": {
+            "id": "d48346b9-91a9-5f4f-99e6-7a3b735d73bb",
+            "geometry_sha256": "c9bdc4760890c932b4296bd11919094c868dd6246faa3d7f5123264c80249608"
+          }
+        }
+      ]
+    },
+    {
+      "id": "7b05514c-6b46-5eaa-a1da-feddf8a8f03b",
+      "path": "models/caverns/geode21.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "5d3aa5d2ab756f1fc4e0ba6bd6e56ec4ea620037f539b5e4962e50b52249990d",
+      "bytes": 449264,
+      "meshes": [
+        {
+          "name": "geode21",
+          "index": 0,
+          "primitives": 3,
+          "identity": {
+            "id": "15af385a-fb5c-5e49-b851-fa96962de8fc",
+            "geometry_sha256": "e801d1f19e3abcc36fae89f810ee23e36af1d358c2e8e09eebbfa19303f1b3de"
+          }
+        }
+      ]
+    },
+    {
+      "id": "9445a76e-47de-59fb-b34c-05fb9fa31d40",
+      "path": "models/caverns/ore-1.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "add9a6b54f3cf80b8bcbccf6d8395a7ec93a89f9d6b5bb5103d13e0b4c6fa0d7",
+      "bytes": 193216,
+      "meshes": [
+        {
+          "name": "ore-1",
+          "index": 0,
+          "primitives": 7,
+          "identity": {
+            "id": "dce2b42f-22fb-5c8d-9df3-01d6c1afcb28",
+            "geometry_sha256": "3718f0cb71fcbd90ef06d8ca54c35f96e505ec024a2f07487a44ee9a190809e1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "8072042b-c9f4-544e-b8cc-b7f8b1d65503",
+      "path": "models/caverns/ore0.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "4290bc6282cdbc7bbb8bffe55278734ebac8097b9c0c3d0401e2949fc9e67f8d",
+      "bytes": 294420,
+      "meshes": [
+        {
+          "name": "ore0",
+          "index": 0,
+          "primitives": 6,
+          "identity": {
+            "id": "027a5bcf-5e48-597d-bf93-90b0729986c1",
+            "geometry_sha256": "f8538248f0bd2ee1c8e326904917022477f4dc338f4b9d7b38242b43d9a1b673"
+          }
+        }
+      ]
+    },
+    {
+      "id": "c4fd2590-9149-5e92-94f3-816b1d3335d7",
+      "path": "models/caverns/ore1.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "ac7070fd9474c719326e1429eb47563d4070715238efc34e213ff188a37f0de0",
+      "bytes": 311512,
+      "meshes": [
+        {
+          "name": "ore1",
+          "index": 0,
+          "primitives": 7,
+          "identity": {
+            "id": "c8e9e1cf-eea5-5435-8cc2-a9d4a8c374af",
+            "geometry_sha256": "3f99cabc1bebc00b11d1c59a2bf6b9e433ea68e33753190a4507c06bb779f489"
+          }
+        }
+      ]
+    },
+    {
+      "id": "c6b2c8d1-0141-5dd6-9066-c88fe5a35ade",
+      "path": "models/caverns/ore2.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "e06e82c228d67f66ad2bbef64d5c90a4db7fa10abaf01014e6609778866dc42f",
+      "bytes": 307408,
+      "meshes": [
+        {
+          "name": "ore2",
+          "index": 0,
+          "primitives": 7,
+          "identity": {
+            "id": "29c826c3-d158-5cbe-bc75-eb6afa283192",
+            "geometry_sha256": "bd2993759e4f5b8251541d90a3e93eb7ab49df79cdd46861605bf368d5e0e465"
+          }
+        }
+      ]
+    },
+    {
+      "id": "1f423fd0-4fac-5dab-ba1a-b41d62b1a580",
+      "path": "models/caverns/ore3.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "3be2de9f4b9373140064e5c50333959e3080c205e84b8c7740b7efe9c472f5ef",
+      "bytes": 316096,
+      "meshes": [
+        {
+          "name": "ore3",
+          "index": 0,
+          "primitives": 7,
+          "identity": {
+            "id": "83d39075-ca23-5fba-9d8a-a21d371fd499",
+            "geometry_sha256": "c19438dffc6cd45f2c9e9244db06e60b96601b174319af47a271251695af9564"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b201a605-8a1e-5edb-b0b6-27ce84ccea0e",
+      "path": "models/caverns/ore4.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "1647eca4f59f0f9f6f418a7db85c314c25bcbdbf2d9f9099ac9184819394fbe3",
+      "bytes": 304192,
+      "meshes": [
+        {
+          "name": "ore4",
+          "index": 0,
+          "primitives": 7,
+          "identity": {
+            "id": "6861edb7-724b-506b-aefd-9d58989a34ac",
+            "geometry_sha256": "f4b26c060a53d795b65fc56ff6f9ddb29c463eea2d2f6edf6fa0a94ae319bb35"
+          }
+        }
+      ]
+    },
+    {
+      "id": "d95ea1fb-91fc-5909-8f81-dfc52956142c",
+      "path": "models/caverns/ore5.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "e1cd2dae1c497d124e2925b0be4c8a7e249bab7f3203a4f32029add5e6cbf053",
+      "bytes": 350512,
+      "meshes": [
+        {
+          "name": "ore5",
+          "index": 0,
+          "primitives": 7,
+          "identity": {
+            "id": "50807cad-ce03-54f9-9d1f-dc1e57291f33",
+            "geometry_sha256": "ca868cf74d7dce2a2ad28129d9d592f605e4b691ae643e363e472b2d8079f15f"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ede8adb8-6410-509c-b78e-994d792b2355",
+      "path": "models/caverns/ore6.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "593574610d97d69e505f8348a4f27add19c1e9153a84876943bc701ed93585be",
+      "bytes": 306920,
+      "meshes": [
+        {
+          "name": "ore6",
+          "index": 0,
+          "primitives": 7,
+          "identity": {
+            "id": "84206dce-6251-53e3-9984-e3412052830f",
+            "geometry_sha256": "33e091e9d0c9e8e9650fe1765455c7263a398f39680c6f8451dcfeb86b5d52ec"
+          }
+        }
+      ]
+    },
+    {
+      "id": "d855a7c1-5f5f-5720-a7f1-a5d5a7059e5a",
+      "path": "models/caverns/ore7.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "27151f56163ef0b2454dfe22eb14aeedb61e4adf7e70b20b6757047953f825ea",
+      "bytes": 299684,
+      "meshes": [
+        {
+          "name": "ore7",
+          "index": 0,
+          "primitives": 7,
+          "identity": {
+            "id": "e55549ce-cdc1-540b-a2d9-bbb9cfd9190a",
+            "geometry_sha256": "da757dbc1c53964f2e2d599d27d384eaf2b26cdfae16deb1cfb07172a79f387a"
+          }
+        }
+      ]
+    },
+    {
+      "id": "45c11f69-c4bc-5ac5-8e6d-77d19e83271c",
+      "path": "models/caverns/ore8.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "ffe529aa59eb4e1289352d32f1d1dd7056f4f04c9116c725f74bfdc4d6f6f04e",
+      "bytes": 333432,
+      "meshes": [
+        {
+          "name": "ore8",
+          "index": 0,
+          "primitives": 6,
+          "identity": {
+            "id": "33d28b3b-6b4b-5ac6-b248-3e39d6305800",
+            "geometry_sha256": "5178a520c606a07da66cd653ea6b51906b8ba5e660446716542de552a8bb1259"
+          }
+        }
+      ]
+    },
+    {
+      "id": "183ff048-c0e8-5fa0-8754-aec9e0410548",
+      "path": "models/caverns/ore22.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "24d23fc61d1cd104f40b30de7b43b03ae03953d7b938215cabf485a2d7c7d734",
+      "bytes": 318908,
+      "meshes": [
+        {
+          "name": "ore22",
+          "index": 0,
+          "primitives": 7,
+          "identity": {
+            "id": "010032b9-37bd-5bae-8b60-8d90967bfac9",
+            "geometry_sha256": "ec26b10d9a3f2313674ea4fd4bb351d5c97de889d46c5c910ffa6370f25376cc"
+          }
+        }
+      ]
+    },
+    {
+      "id": "d7a40722-0fc9-557d-a614-d24b8338a64c",
+      "path": "models/caverns/ore9.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "58a4cf877855f5fc1d8398196bb90f95c3090eb8bc9cb1334cc0caf86f06491e",
+      "bytes": 307060,
+      "meshes": [
+        {
+          "name": "ore9",
+          "index": 0,
+          "primitives": 7,
+          "identity": {
+            "id": "7d72c567-792a-5e70-83d5-3489b4fa7c06",
+            "geometry_sha256": "e6c80222940568dc5d2e43c7481823a45958ba761fdad922e411f72c2b4ed528"
+          }
+        }
+      ]
+    },
+    {
+      "id": "83b39773-92ad-5624-9d4f-e93c921e0917",
+      "path": "models/caverns/ore23.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "73f925c3e5369aeaa079bb598c55b34e74d860ce4e1f7a4512fefcdb78c6344c",
+      "bytes": 286700,
+      "meshes": [
+        {
+          "name": "ore23",
+          "index": 0,
+          "primitives": 7,
+          "identity": {
+            "id": "09708d1b-0282-5187-bd33-5f5d970fb013",
+            "geometry_sha256": "53dc91f8298b1566b552e319f57098c1ddb40bf3ed09ac38a3f9d437dd7ba275"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b1cfcfa5-84f6-5951-bd68-ba7ab9dc969a",
+      "path": "models/caverns/ore24.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "db1fc325c2a8a7d863017ef39961723cdb09403cbe24450ac832b8c2612efcaa",
+      "bytes": 348212,
+      "meshes": [
+        {
+          "name": "ore24",
+          "index": 0,
+          "primitives": 7,
+          "identity": {
+            "id": "09d0d533-dff0-56bd-8e75-ccecffa1ebcf",
+            "geometry_sha256": "3af7dc85bc0fa466b232ba8d9a4b03317351f2ddc6180dd5c78feb1c9abc6455"
+          }
+        }
+      ]
+    },
+    {
+      "id": "5f98b7c1-5cd4-5383-abe6-6ca4f5a6b039",
+      "path": "models/caverns/ore25.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "d85c9f6fe20e7cca7fdb343fe2bc88606711331cdabd6768934a2d567cc21991",
+      "bytes": 246188,
+      "meshes": [
+        {
+          "name": "ore25",
+          "index": 0,
+          "primitives": 6,
+          "identity": {
+            "id": "d7cdd2b2-6510-5712-8393-757c888d1c9e",
+            "geometry_sha256": "2d5a2fedeca3e80d7f7dd9979e8bcadedbd09a3708ab70cc222dc74b545a3e06"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b835dc6b-da2d-5b89-bc7a-928c3128b3d5",
+      "path": "models/caverns/ore15.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "224bf013ea49ac13f7fc314cb74774327d8a98a517992668dcbddee39983cc32",
+      "bytes": 291516,
+      "meshes": [
+        {
+          "name": "ore15",
+          "index": 0,
+          "primitives": 7,
+          "identity": {
+            "id": "5ba44906-f77d-57f3-b248-71109cd9614c",
+            "geometry_sha256": "49f94349f2bc6a230b176b8e27a4766ea275fbd00ea953732f84b5dcd83cd888"
+          }
+        }
+      ]
+    },
+    {
+      "id": "c4d1e7e1-dad3-5a67-ae25-09ab2e2264b8",
+      "path": "models/caverns/ore16.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "804e8eb7321c3f6ae55872afd9a942d2805f57c6f0d6d3afd4793319303b1212",
+      "bytes": 314392,
+      "meshes": [
+        {
+          "name": "ore16",
+          "index": 0,
+          "primitives": 7,
+          "identity": {
+            "id": "c8d118f1-8a26-5738-8519-49fb9094c728",
+            "geometry_sha256": "2b5e0fe6c717e96e62260f8e09bb80d0021fe8b273f6a5a8f6869214f8396915"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fdea291a-4724-59fc-b4d9-9ba71dbdf9f6",
+      "path": "models/caverns/ore10.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "a879a677a1483502980a0c891844f1c4594315339428d2b974e7025108dfd4a4",
+      "bytes": 307780,
+      "meshes": [
+        {
+          "name": "ore10",
+          "index": 0,
+          "primitives": 7,
+          "identity": {
+            "id": "71469442-043f-5fc3-93ed-29b20d8d902c",
+            "geometry_sha256": "bb7b295c9446b77e6885d2a679464c1a45adbb82b9ffa84d557260a92d6b80da"
+          }
+        }
+      ]
+    },
+    {
+      "id": "662c9cd7-cea7-5518-b158-974a1575bc59",
+      "path": "models/caverns/ore17.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "9d8bbb22be64fe5e7e60366b9dc9fe18d16ed8e6ebcae5f2e008e339526fb048",
+      "bytes": 322476,
+      "meshes": [
+        {
+          "name": "ore17",
+          "index": 0,
+          "primitives": 7,
+          "identity": {
+            "id": "883dfb66-a1a1-51c7-b019-63de14ebc498",
+            "geometry_sha256": "ea678c796f091b3f98cef646a9cf3ae5af7b71f2744464713d48c29644de1645"
+          }
+        }
+      ]
+    },
+    {
+      "id": "893a95d7-6dfb-5b4e-9849-75e9525eb3f1",
+      "path": "models/caverns/ore11.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "3c3d2c65c7bf7e8b3f7b76520c0ebf29400f9563ab4aba93ced83dca5b6140f3",
+      "bytes": 346424,
+      "meshes": [
+        {
+          "name": "ore11",
+          "index": 0,
+          "primitives": 7,
+          "identity": {
+            "id": "e6cf65a4-c82d-5b45-97f8-9cd02b89b330",
+            "geometry_sha256": "8c260cfb3dc82183e08d96680780b390d9d35097d979f2b688c7914828370b13"
+          }
+        }
+      ]
+    },
+    {
+      "id": "10812f62-6f00-5826-8fe2-5ecdd466b76d",
+      "path": "models/caverns/ore18.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "d7fd3fbf3f38097ed740a7aac13eea9b4a34bfaff6726e7dff73566e55326f64",
+      "bytes": 311060,
+      "meshes": [
+        {
+          "name": "ore18",
+          "index": 0,
+          "primitives": 7,
+          "identity": {
+            "id": "e72f7fc1-fa12-516a-ae6c-f42403a397f5",
+            "geometry_sha256": "c1145055ba379737fd1535e7dada275fe79e5e9b8a2bdc40b28cc9a0a863d43a"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cc5ed384-aa63-59b7-81d0-13c7b71937b6",
+      "path": "models/caverns/ore12.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "4abb29d95a74b3137bed0ce9007dcb96cc7205ff1c5fb26f101613a6c338d1ef",
+      "bytes": 313308,
+      "meshes": [
+        {
+          "name": "ore12",
+          "index": 0,
+          "primitives": 7,
+          "identity": {
+            "id": "83c610bb-8cf6-572f-a7f1-0c782f374a37",
+            "geometry_sha256": "5dc538dba6a2b171847c4de1cab548c201b383c128cff322360a683b58347311"
+          }
+        }
+      ]
+    },
+    {
+      "id": "5799c4a0-332a-5b86-a258-db415ab577d4",
+      "path": "models/caverns/ore19.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "198fe4965d8850edc47576058cdbd5d6258ae680d014685beb3cd85399f41af4",
+      "bytes": 313384,
+      "meshes": [
+        {
+          "name": "ore19",
+          "index": 0,
+          "primitives": 7,
+          "identity": {
+            "id": "d462ddf8-46e9-5c93-a282-f9ff012c70d3",
+            "geometry_sha256": "2d121a70d96e09ba6343c1af5444ef2890fbd488aa7382d42b80b6fe7d538c9b"
+          }
+        }
+      ]
+    },
+    {
+      "id": "69469b76-604a-54e6-b75e-73ef8fd6e797",
+      "path": "models/caverns/ore13.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "f8240a67a8450846303abe47ade5fe298ff448e8261d2c41fd5633c9c6814905",
+      "bytes": 305152,
+      "meshes": [
+        {
+          "name": "ore13",
+          "index": 0,
+          "primitives": 7,
+          "identity": {
+            "id": "4640fb10-2a37-515c-b0b1-789e9f7d69db",
+            "geometry_sha256": "2e84c7a195cf78fbbb1ed13c73a4376de890754b86f00d0ba9ef3f389a12d32b"
+          }
+        }
+      ]
+    },
+    {
+      "id": "af6a1ee2-c731-5568-ab7a-93074b71b6f2",
+      "path": "models/caverns/ore20.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "8e806a51a7cd8e01503c1b6b48dcfbcc544fde2a5cbada24ccb747aab3b33c55",
+      "bytes": 353672,
+      "meshes": [
+        {
+          "name": "ore20",
+          "index": 0,
+          "primitives": 7,
+          "identity": {
+            "id": "40171bfd-8814-57b8-a520-96098f7bbf69",
+            "geometry_sha256": "3709ea5770d38e7242a89269bea4757d9590f1d24787ad45ba9b73e9bec7a4ac"
+          }
+        }
+      ]
+    },
+    {
+      "id": "1d80be87-4183-5015-b8ab-68801ba5f2d3",
+      "path": "models/caverns/ore14.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "db52cf093db41aeb5f930f296eacc13e60cd6ef9a1ce4067676840e5b87f12ca",
+      "bytes": 288544,
+      "meshes": [
+        {
+          "name": "ore14",
+          "index": 0,
+          "primitives": 7,
+          "identity": {
+            "id": "bce3380a-1920-58dd-89b7-77588a83abd7",
+            "geometry_sha256": "a969527fb130a65632bab022f8cab316f66da64f452f59d11db02cf93a5119e5"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cdb878d8-bb8c-53a7-9cf3-a6d4e3c96129",
+      "path": "models/caverns/ore21.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "040f6c41b0a391a0ec03607f587bada3185ebf2bdf3aeff953a261c3388edcc8",
+      "bytes": 296144,
+      "meshes": [
+        {
+          "name": "ore21",
+          "index": 0,
+          "primitives": 7,
+          "identity": {
+            "id": "81292cde-7705-5234-9ad1-bb4ffc25a092",
+            "geometry_sha256": "3f418b7c3601b9599438f46039dac10d4f4d7aa6000e152328765b7a3a4b8cc9"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ed275330-00a1-5b2c-80ff-8fa3d67c7d86",
+      "path": "models/caverns/prism0.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "f9ddef65756923c702102ff6befee418e22ab20347aec9d9cd1bc39e14dfd264",
+      "bytes": 61596,
+      "meshes": [
+        {
+          "name": "prism0",
+          "index": 0,
+          "primitives": 2,
+          "identity": {
+            "id": "6f9bb78b-550f-5d41-adf1-fca8bdaf6a74",
+            "geometry_sha256": "9dbf4fa85cbdcab9af19cc5970cde04679604ff9ca1075fe037471341624da6b"
+          }
+        }
+      ]
+    },
+    {
+      "id": "445f6349-8cc2-54f6-a808-3bc567a325cd",
+      "path": "models/caverns/prism1.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "bd505facf208e78e70d844d62008607de35ab81c76ead695a90d2945a990114c",
+      "bytes": 141132,
+      "meshes": [
+        {
+          "name": "prism1",
+          "index": 0,
+          "primitives": 4,
+          "identity": {
+            "id": "4420cc43-338b-5ef3-aeee-e8547f86665d",
+            "geometry_sha256": "01b992d4fa8b60fa9527507424104e282164ee8b9821a4fab6c32d00b71c21fb"
+          }
+        }
+      ]
+    },
+    {
+      "id": "351b4f93-088a-57fb-ac8e-00f3c4343c10",
+      "path": "models/caverns/prism3.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "884440cb731f8c6df3f0322decf083b3e1428bcdf2d7070542b8e153fc5adeb6",
+      "bytes": 70440,
+      "meshes": [
+        {
+          "name": "prism3",
+          "index": 0,
+          "primitives": 2,
+          "identity": {
+            "id": "e7994631-b6de-5032-9f22-c49a1912510e",
+            "geometry_sha256": "8ee48b08c2e363401e528ad829908a0f506c76dfa778e52e74fe9566f7e2d025"
+          }
+        }
+      ]
+    },
+    {
+      "id": "7dac2948-7d03-52a3-adbc-9a73c0899ebb",
+      "path": "models/caverns/prism4.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "4225d03e40b0b213755f87de706a33ad743f282e75cfebd657608110c8182847",
+      "bytes": 102028,
+      "meshes": [
+        {
+          "name": "prism4",
+          "index": 0,
+          "primitives": 2,
+          "identity": {
+            "id": "3d8d41d2-9922-5dcc-a85f-f6203630de8e",
+            "geometry_sha256": "cbf381631a5f798e55c43dcba24132b661645dc8236776199fa32b583236b848"
+          }
+        }
+      ]
+    },
+    {
+      "id": "e755c061-4c62-5987-aca7-8555bdc559b8",
+      "path": "models/caverns/prism2.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "68657d8ad38667d6edf45dfc5e856a2a10a9836c1e526f1271c5595f0bc1635a",
+      "bytes": 42800,
+      "meshes": [
+        {
+          "name": "prism2",
+          "index": 0,
+          "primitives": 2,
+          "identity": {
+            "id": "b37f8926-8fe4-5239-8863-715e170fd900",
+            "geometry_sha256": "48b4fc4fe45870f4e3e2e5f16568006e1ffdfbfc3cdf860462c5423e1598b880"
+          }
+        }
+      ]
+    },
+    {
+      "id": "0bc07cff-86b3-54bc-bd69-e7216ff4ba8c",
+      "path": "models/caverns/prism5.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "06c06373244d986183ee296119f947bc20855b834c0bc6f8bfa0d32794af27d8",
+      "bytes": 50436,
+      "meshes": [
+        {
+          "name": "prism5",
+          "index": 0,
+          "primitives": 2,
+          "identity": {
+            "id": "d221e62f-357b-5bc6-9bea-31f129ab310c",
+            "geometry_sha256": "167a99bbe562873da2c4c18dd88af90ab0cc5fb13e7d85e7878aa10b17063ca1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "f4c691c2-8e46-5cd0-83cc-624eb6ee6661",
+      "path": "models/caverns/prism6.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "c3ea2819279430ffb52e26392fd021d5adbbcc900b9c23fc517285be7054978c",
+      "bytes": 102996,
+      "meshes": [
+        {
+          "name": "prism6",
+          "index": 0,
+          "primitives": 4,
+          "identity": {
+            "id": "877a4024-60d5-59ee-9f57-26460462dc53",
+            "geometry_sha256": "ddffba482daeefe5868dd13bd1e8296168df4094a5c0465a31927a5af911b6c9"
+          }
+        }
+      ]
+    },
+    {
+      "id": "1a832b2a-cfe2-5d6e-8b80-f91e928497db",
+      "path": "models/caverns/prism7.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "84b8efc1931d0c33e85bbcdb5623a604c76b1b0e507a03b7403f356a4fe365e9",
+      "bytes": 106932,
+      "meshes": [
+        {
+          "name": "prism7",
+          "index": 0,
+          "primitives": 4,
+          "identity": {
+            "id": "b13f8d79-eb87-57ea-bb0e-be0978533657",
+            "geometry_sha256": "1772cf24b81559df3ed7679e4972a3f791fa5ac5d937027a4b64faa38a44213d"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b8bd1c75-2d3a-5b64-9322-48f9365b22f4",
+      "path": "models/caverns/prism9.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "e87430da945644599b9c83d8f9065cd9b54500aa4e171eff992fd9509fdf7f17",
+      "bytes": 70440,
+      "meshes": [
+        {
+          "name": "prism9",
+          "index": 0,
+          "primitives": 2,
+          "identity": {
+            "id": "c4cec8f4-0517-524a-878b-ea15779606da",
+            "geometry_sha256": "bb715c77fea3e1e9672eda619e3beb2e7245f2e415b1e5a93e953960255a5bb4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "602c48c9-5623-53e6-a0e6-dcba48948980",
+      "path": "models/caverns/prism10.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "318dd8d54fc2cca058df1a30564883d82b8c91b31316c7cf2acfeda2fe836b6c",
+      "bytes": 144620,
+      "meshes": [
+        {
+          "name": "prism10",
+          "index": 0,
+          "primitives": 4,
+          "identity": {
+            "id": "6796bb04-e385-5f97-9a07-c0435ed885cb",
+            "geometry_sha256": "c06928b3b6ade7339ead7ef7afd3cdeb50c6acd60da84d0a6e4bcc92bc698a22"
+          }
+        }
+      ]
+    },
+    {
+      "id": "5f3b45d1-2c99-5127-b48d-bd85708f642d",
+      "path": "models/caverns/prism11.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "fcce2348858124bb303b62e1758b0e94b1958c0cf79c9d336042c39ca84b39ea",
+      "bytes": 88492,
+      "meshes": [
+        {
+          "name": "prism11",
+          "index": 0,
+          "primitives": 4,
+          "identity": {
+            "id": "f49e9711-15f2-532c-a6b3-05634560a851",
+            "geometry_sha256": "aac48ead7629f15df04ef5983aca597554e8ac0a15038d9a233ced9c50107710"
+          }
+        }
+      ]
+    },
+    {
+      "id": "826c33f7-c75e-5aaf-81dc-2ab0bac5a12d",
+      "path": "models/caverns/prism12.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "146d74eb94b14903afc7ebbc7bd368801d606c63bd5384ed795d13f1edb638b7",
+      "bytes": 103904,
+      "meshes": [
+        {
+          "name": "prism12",
+          "index": 0,
+          "primitives": 4,
+          "identity": {
+            "id": "352c8307-096e-55ee-b1cf-3cae42960bb9",
+            "geometry_sha256": "767345a21069d62e54b713a37dba4b4a27f0569f797af26b2b5f3d3ea0b8d44a"
+          }
+        }
+      ]
+    },
+    {
+      "id": "5409d07a-76c4-597a-8554-7f2f95187553",
+      "path": "models/caverns/prism13.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "3ae244f14f6832c17855829af386c1f50dca969098e04b31d366aad555381f0c",
+      "bytes": 130980,
+      "meshes": [
+        {
+          "name": "prism13",
+          "index": 0,
+          "primitives": 2,
+          "identity": {
+            "id": "38e97613-851a-53b9-9b56-7aa634c437eb",
+            "geometry_sha256": "4aeacc1a27c230a3392e6c5503566e5450d20ec122ec4703ed343538882b75af"
+          }
+        }
+      ]
+    },
+    {
+      "id": "0fc31131-8ddb-5d05-9959-7e41d162e80f",
+      "path": "models/caverns/prism14.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "0588e761d9d4122e4a2477a4cc58d7e0da06b968747a3bd2351fb459721f2df9",
+      "bytes": 62540,
+      "meshes": [
+        {
+          "name": "prism14",
+          "index": 0,
+          "primitives": 2,
+          "identity": {
+            "id": "13fd51e6-b043-5d41-9f91-b7eda1c004d6",
+            "geometry_sha256": "a17b11e60b936fb442ae8a8e12c9ea08cbcf0852f6f4d96127986bcf4a180826"
+          }
+        }
+      ]
+    },
+    {
+      "id": "1dec74c6-45d0-5bc5-a903-163c816edc83",
+      "path": "models/caverns/prism15.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "bd6ae8e339a31c008abf9d59a23726d7860871f69736be8a941bde56dd5db2f2",
+      "bytes": 50908,
+      "meshes": [
+        {
+          "name": "prism15",
+          "index": 0,
+          "primitives": 2,
+          "identity": {
+            "id": "43eb3820-2ab9-580f-95ac-666f3f629d53",
+            "geometry_sha256": "ca1bd679c09ba96a878912d38bd6003351988bd0e5e1fa1cd8b2d40a8af60abf"
+          }
+        }
+      ]
+    },
+    {
+      "id": "abf52676-535e-5f3d-9ee0-edb75c116e91",
+      "path": "models/caverns/prism16.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "bac6d616aa582b029c9f023b7e902c84f70c7a9e8530ac7207bd6d3ebacdf390",
+      "bytes": 40204,
+      "meshes": [
+        {
+          "name": "prism16",
+          "index": 0,
+          "primitives": 2,
+          "identity": {
+            "id": "1b9c6a2a-ab7d-54e0-baf5-9ae81d0b8e7b",
+            "geometry_sha256": "64c9325596b8cd10c672685f39e76c5438e465960db3577cbe1823fb97995767"
+          }
+        }
+      ]
+    },
+    {
+      "id": "5fa9537f-b3a0-5c45-8ce0-e2dc7544630d",
+      "path": "models/caverns/prism17.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "7613bce366043ac6c59e3c09d9e03cab038f8dc5d0a8742b0a45695f076b869a",
+      "bytes": 126324,
+      "meshes": [
+        {
+          "name": "prism17",
+          "index": 0,
+          "primitives": 4,
+          "identity": {
+            "id": "fb4cd5e5-b4b5-5c23-94d2-5c59aacd18b5",
+            "geometry_sha256": "e2876769bd1993243522e2c6e9b43df301cd7312eb89d12b84b7504ab1382742"
+          }
+        }
+      ]
+    },
+    {
+      "id": "d6afe80c-7c3d-59fc-8f6e-1d8c48725746",
+      "path": "models/caverns/prism18.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "033730471566d1bbc0103a374c524e31629fc49ba21d080deb89301654380c8b",
+      "bytes": 62524,
+      "meshes": [
+        {
+          "name": "prism18",
+          "index": 0,
+          "primitives": 2,
+          "identity": {
+            "id": "803fb22d-3fdc-5f66-ae8c-0b60efcbeff4",
+            "geometry_sha256": "527c9d09943f4f53a70af3051093ae1ab08d75cb1ef10d3fe66c6f5cc3a9b0ff"
+          }
+        }
+      ]
+    },
+    {
+      "id": "79ab75ab-af5e-5f14-9fdf-2ed95c19e9ce",
+      "path": "models/caverns/prism19.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "78f8771d3b90dd632edce5d8699a78a15289ee1e45489be4b7b2f9dd852573b5",
+      "bytes": 133916,
+      "meshes": [
+        {
+          "name": "prism19",
+          "index": 0,
+          "primitives": 4,
+          "identity": {
+            "id": "dcdfe5dc-16b8-5bda-803b-1c9f369f0e1d",
+            "geometry_sha256": "0ed858980090679fd4d769b50308db2e2caa08d10b34a787792026e90c712f29"
+          }
+        }
+      ]
+    },
+    {
+      "id": "4d7906fb-0534-5aed-b1a1-fe9a76a79ad0",
+      "path": "models/caverns/prism20.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "556f4b51827d9fd6e879e6ce03dd6521ec64a20b49d4a3e45d90b41d1e514dae",
+      "bytes": 99364,
+      "meshes": [
+        {
+          "name": "prism20",
+          "index": 0,
+          "primitives": 4,
+          "identity": {
+            "id": "48a6992d-9316-5375-9f52-1096491be71b",
+            "geometry_sha256": "2e6d7b7a5f61b4791f9baba6eb6826493ed0e236c45d9996b1a6a7c905132e15"
+          }
+        }
+      ]
+    },
+    {
+      "id": "5bfe622f-f166-5cf4-b6fb-bf8665a454d8",
+      "path": "models/caverns/prism21.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "ae1b0b1349554de91cc8dd674356cc80b514160e7bd3b55d75f5ed12929c0d41",
+      "bytes": 93216,
+      "meshes": [
+        {
+          "name": "prism21",
+          "index": 0,
+          "primitives": 4,
+          "identity": {
+            "id": "5dc8c377-7df2-51ad-a8c4-7b1aec662284",
+            "geometry_sha256": "521f395150c6e62c828fcb8c04c559916d25f7a1630b6c7e436fa8226a23bb74"
+          }
+        }
+      ]
+    },
+    {
+      "id": "9fb845bb-48ae-55dc-bc4b-8e2353f2b4b7",
+      "path": "models/caverns/prism22.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "82808a48e75f45f0b77594766f70ddce6e8949af73ccc51539dc73dc947a1d14",
+      "bytes": 141680,
+      "meshes": [
+        {
+          "name": "prism22",
+          "index": 0,
+          "primitives": 2,
+          "identity": {
+            "id": "b578707d-63c8-531d-8bec-1e57a9fb6d2a",
+            "geometry_sha256": "60306176fbb386015381a448fb8b84d258d254172218c06d7d48ef90abdb3c98"
+          }
+        }
+      ]
+    },
+    {
+      "id": "af3c5390-93e1-5fea-9bac-918b1b4207ee",
+      "path": "models/caverns/exit25.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "e73bac4cfee33551a6166ee6acc98a3a7ec55d05408410e9727d8b6e4ac92859",
+      "bytes": 300708,
+      "meshes": [
+        {
+          "name": "exit25",
+          "index": 0,
+          "primitives": 3,
+          "identity": {
+            "id": "121d969b-059e-58ca-a710-1a8e4c0311a2",
+            "geometry_sha256": "690b0996f4add112f2f6b04e4e28f85a5025116d4a818f11798bd5a9f2ce7f64"
+          }
+        }
+      ]
+    },
+    {
+      "id": "e80d8333-2c96-5aa6-a463-4d473971c47a",
+      "path": "models/caverns/exit24.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "6110718a738a0d0b07bb1e7d2df6df19d99ce57ecad4e11b1d793b1078d22dd6",
+      "bytes": 38076,
+      "meshes": [
+        {
+          "name": "exit24",
+          "index": 0,
+          "primitives": 1,
+          "identity": {
+            "id": "42efe70b-d9c7-5c5a-a1d1-ea1da2994926",
+            "geometry_sha256": "5fdfd74afd67b35683b42989389c7e4f798fd95769cf5c471df8e0e897e89a58"
+          }
+        }
+      ]
+    },
+    {
+      "id": "96499d57-206e-52cf-8d0a-863a37e5c6d0",
+      "path": "models/caverns/studio.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "35bf3bddc0b32d25d4326154488558e420dcfafe224dcdda4f4ae2bb84b76bce",
+      "bytes": 1173080,
+      "meshes": [
+        {
+          "name": "studio",
+          "index": 0,
+          "primitives": 8,
+          "identity": {
+            "id": "8783a046-4041-5ab6-92a4-54584cd9dbf2",
+            "geometry_sha256": "1bb654cbcaa9b0c5daf63cf336c3fb36dbc672dfdc4514abd08fb7c6b3948e6d"
+          }
+        }
+      ]
+    },
+    {
+      "id": "3a7baeda-d591-5838-a218-c73139f2ef85",
+      "path": "models/caverns/sand.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "cb0299937e88e44d48bc1ca98f97dead20c9a570b4e16e33ad14a180006bbfc6",
+      "bytes": 15128,
+      "meshes": [
+        {
+          "name": "sand",
+          "index": 0,
+          "primitives": 3,
+          "identity": {
+            "id": "64464681-ef4d-5a2c-b6ac-7a63cdae4146",
+            "geometry_sha256": "5b7028a2fc034462eb4690e6732c91f59502dcd33e8ea68cd172f978b80d266b"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cc4ed00b-8f64-52b3-87c9-6711bbb521c5",
+      "path": "models/caverns/stone.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "8069083c61455378dc89e28e8ce130628e41def27c4de7038573ac2276d9eb68",
+      "bytes": 47148,
+      "meshes": [
+        {
+          "name": "stone",
+          "index": 0,
+          "primitives": 2,
+          "identity": {
+            "id": "a949a241-35bd-5b06-bcd8-1187f9b735a9",
+            "geometry_sha256": "7573f6be37226678d925b7e5c2f8d42ca17acbbf82c9cea2ce7fef0b5a841e5d"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ad8ff421-132f-54a8-ab53-a786f5957786",
+      "path": "models/caverns/giant.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "5bb45dec9a0addaa1710a03195e9a849eabaccf3e136df35c785b7ffbe5de87e",
+      "bytes": 280676,
+      "meshes": [
+        {
+          "name": "giant",
+          "index": 0,
+          "primitives": 7,
+          "identity": {
+            "id": "33423e2e-cf29-5c61-9ae0-d2a8bf333371",
+            "geometry_sha256": "5ba05eba464a38e95dc09fbec3a43a094a3eca7fb660bee1eb9edd668929e60d"
+          }
+        }
+      ]
+    },
+    {
+      "id": "d50c8f69-513c-57b5-89a8-787655c96d42",
+      "path": "models/caverns/climber.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "2d134eb76acf0713c9a6df90513ea21a710e6fbb1c7affb702da45ef6bb10e64",
+      "bytes": 178992,
+      "meshes": [
+        {
+          "name": "climber",
+          "index": 0,
+          "primitives": 7,
+          "identity": {
+            "id": "0ea7ca73-ee1d-59d9-838a-56c16b242b7b",
+            "geometry_sha256": "bb7aac285732f7cae4fa70c399054f72add61f6528d94c705b8a336787b9d06a"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fecd0ea4-b588-5678-a1fd-c2d1a6e5ffb8",
+      "path": "models/caverns/worm.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "7aad1b01c39991f633e15eaed87fa074670b4db9edc25aec4b7b7dccad4c4eb0",
+      "bytes": 587604,
+      "meshes": [
+        {
+          "name": "worm",
+          "index": 0,
+          "primitives": 8,
+          "identity": {
+            "id": "1889cd1e-910b-501b-9ead-6c2ea2068b88",
+            "geometry_sha256": "ac30b9ffd7bd3731b9075cd879cb326f8d35c4d111b54e7b26b61c5b51680525"
+          }
+        }
+      ]
+    },
+    {
+      "id": "d4060951-30ae-5600-8d3a-00eabe3dd831",
+      "path": "models/caverns/crack.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "83ca1baac0efbdee9afd39a7a560f03fafa7bd96ac36ccf9e06efdd6fc08497d",
+      "bytes": 38756,
+      "meshes": [
+        {
+          "name": "crack",
+          "index": 0,
+          "primitives": 1,
+          "identity": {
+            "id": "a71c0774-363f-5076-942b-e5b55b2f2d86",
+            "geometry_sha256": "9297de67f4deb356cdd6f8ee642a2f970630856b4b21348b12431d01680d7560"
+          }
+        }
+      ]
+    },
+    {
+      "id": "3cdf8302-46be-557a-9c79-8018e8a5c918",
+      "path": "models/caverns/drop.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "f3af46c6f69774c438771c46822305243cf70ea0aa0661e212305681209514a2",
+      "bytes": 235068,
+      "meshes": [
+        {
+          "name": "drop",
+          "index": 0,
+          "primitives": 4,
+          "identity": {
+            "id": "3e76f891-7354-5342-8764-981c09a448e2",
+            "geometry_sha256": "df6d40fb22d0c71c296ebc0143c9fd123196f6525f12fc3c1e78e68895e65f67"
+          }
+        }
+      ]
+    },
+    {
+      "id": "f35fc350-2924-5fc9-9c6c-b897522ef801",
+      "path": "models/caverns/step.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "bada7979727ada001cc008d023ac73609770f16fa22987b304b1a1e855dd6b2c",
+      "bytes": 874884,
+      "meshes": [
+        {
+          "name": "step",
+          "index": 0,
+          "primitives": 4,
+          "identity": {
+            "id": "3a86686b-23cc-53f1-90d3-d0e804f78a80",
+            "geometry_sha256": "e12ea2a90bac6af08fccab56ba1123b99031d6935797e8067e0c8d0ae0aa4556"
+          }
+        }
+      ]
+    },
+    {
+      "id": "925c5ba5-ca0d-52f9-99b5-ad4b26e02e11",
+      "path": "models/caverns/arch.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "79b64747346e37b743ed5b7557dca42006848692d06f34b6331fa28942a33210",
+      "bytes": 797272,
+      "meshes": [
+        {
+          "name": "arch",
+          "index": 0,
+          "primitives": 4,
+          "identity": {
+            "id": "8b8a53ce-03d2-5284-8552-7a00eb6034d0",
+            "geometry_sha256": "2eef157628669a31c701c2389aa6921a46cc19c79f477a4e009fad9535943cb0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b9488556-6926-52ec-8518-07d616ed4d46",
+      "path": "models/caverns/tunnel.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "ef0da34e7d8bb6edc3d3d287391531dee51fb10557dc16f02267d66722b2b08b",
+      "bytes": 248288,
+      "meshes": [
+        {
+          "name": "tunnel",
+          "index": 0,
+          "primitives": 3,
+          "identity": {
+            "id": "60b1d7bc-2de7-5709-877d-3ba9c3fad845",
+            "geometry_sha256": "737b91adf0edee3bbffa553979856a2a5f1e674b5170d0f78d495fc789c05b65"
+          }
+        }
+      ]
+    },
+    {
+      "id": "9c649f64-5f5e-45e7-a6a0-10923b18fb52",
+      "path": "animations/cavern.animator.json",
+      "kind": "animator_graph",
+      "revision": 1,
+      "fingerprint": "fe3772fbac8c713484b23fb2f22f3094ac18d0b6bc9b99bc208b0135ca3e352f",
+      "bytes": 529,
+      "dependencies": [
+        "87ce7dca-225f-4455-ab2a-44029043109a"
+      ]
+    },
+    {
+      "id": "f961313d-58e8-53d7-838d-845914fc16ce",
+      "path": "materials/lake.material.json",
+      "kind": "material",
+      "revision": 1,
+      "bytes": 126,
+      "fingerprint": "84655b60b4814901d4958ec8eeb2627fb49ecb9e4e045671622fb72207022965"
+    },
+    {
+      "id": "88f004ee-34e3-5af4-82d4-e7ca85b5b1ea",
+      "path": "models/lake/mage.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "414f9c352c48295c5d47fe0b0ccc0614fda95ea94f5ad0cf019f009bfcd523d1",
+      "bytes": 2975408,
+      "meshes": [
+        {
+          "name": "mage",
+          "index": 0,
+          "primitives": 50,
+          "identity": {
+            "id": "cfc97245-cbec-565c-8bfc-67d1c3c2853a",
+            "geometry_sha256": "3e5f92287617b9d2eaf7a885c948864996298def511b20a9263cfcf74ec287a2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "64131bff-a30b-5937-9526-fc7487302a78",
+      "path": "models/lake/bell.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "3369da92994250caf28b38a879f72db0038aefe10c9b31bd09c993091d6e0a43",
+      "bytes": 153424,
+      "meshes": [
+        {
+          "name": "bell",
+          "index": 0,
+          "primitives": 3,
+          "identity": {
+            "id": "7c176ce8-8195-5560-b676-9bfa83d4779e",
+            "geometry_sha256": "70fe4b4e4d57b6a495b740e63c54e6c624f5b73373aa68f9b0befc147f222f10"
+          }
+        }
+      ]
+    },
+    {
+      "id": "e88381e2-fd99-50b1-9efe-585d26e7efcf",
+      "path": "models/lake/echo.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "200f4b5ac3076b53ae68f98d9a2de593fc9cf082f8abb7eaa30202e43a9c54dd",
+      "bytes": 124908,
+      "meshes": [
+        {
+          "name": "echo",
+          "index": 0,
+          "primitives": 3,
+          "identity": {
+            "id": "73bdaf5a-281f-5dba-b9e7-ca0d2b3013b2",
+            "geometry_sha256": "6b0aac0307e3e6e5f2ecd5c9eddd1e97e768c39e3c236efe7e8e550d1d720cbb"
+          }
+        }
+      ]
+    },
+    {
+      "id": "9d364066-fe11-5ad9-87bc-307f3cba701e",
+      "path": "models/lake/spark.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "8b00cee31dc5a00f2733f8d31631e546a24b240ee1d53c984adb0daf39adfd5b",
+      "bytes": 9888,
+      "meshes": [
+        {
+          "name": "spark",
+          "index": 0,
+          "primitives": 1,
+          "identity": {
+            "id": "e515b91d-ae0d-5f26-9f5a-56f597e0372f",
+            "geometry_sha256": "9690077e97f28fe8261ef3a4386ba6ee50e509dfa7e12557137659c8626dac74"
+          }
+        }
+      ]
+    },
+    {
+      "id": "38e4b8af-6e59-5fd8-9f86-a5522751b21f",
+      "path": "models/lake/water.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "7bd00ad4e356e58bdbf41f0e3963e1b022183a7a1670b9286d7f47af77d57f09",
+      "bytes": 1192,
+      "meshes": [
+        {
+          "name": "water",
+          "index": 0,
+          "primitives": 1,
+          "identity": {
+            "id": "3b158ca4-503b-511f-9160-eb03c67a2811",
+            "geometry_sha256": "02a8ae2e6a7e8f2b619adb60da1f78dedfa5a2ffaec4428767c416a84d65141d"
+          }
+        }
+      ]
+    },
+    {
+      "id": "98c63ae3-ce30-5b76-b727-436e06cce3de",
+      "path": "models/lake/moon.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "6000ee29034ad6f30991b2467461fd52ef5a78019c5c38051f3b4a43e5c32930",
+      "bytes": 9916,
+      "meshes": [
+        {
+          "name": "moon",
+          "index": 0,
+          "primitives": 1,
+          "identity": {
+            "id": "a22538b5-0fb2-5d68-961f-1fe3e840e1cb",
+            "geometry_sha256": "a088dcd76ac20e1645cb425775b71d96c217eafd0806cdd32624e4b10f053b87"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ae5fa07b-8de5-5e0f-bd71-d7476d08741a",
+      "path": "models/lake/stars.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "6bdad23a2ae2515100794a3ad669ae7546c76926639b743cafb7ffb175967160",
+      "bytes": 994900,
+      "meshes": [
+        {
+          "name": "stars",
+          "index": 0,
+          "primitives": 1,
+          "identity": {
+            "id": "f12f23bd-eaa3-5fcc-9344-40db45ead787",
+            "geometry_sha256": "6e5aa1a97ea2d5bacecc215d8477136581243485680e4e1cd31012cd0296dba9"
+          }
+        }
+      ]
+    },
+    {
+      "id": "d2b4b755-9d0b-5aa1-bb1f-39d82bec7dc4",
+      "path": "models/lake/span-1.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "2001fac85c62b69c4fe3bb0149d058c9b63364bcdad32020e7b8023581dd43b4",
+      "bytes": 1254868,
+      "meshes": [
+        {
+          "name": "span-1",
+          "index": 0,
+          "primitives": 2,
+          "identity": {
+            "id": "4dc0a966-5069-5d2a-9340-4c5a11b6d0d2",
+            "geometry_sha256": "b4feb096634c7e7269a84b7d688ef0aef0231c3029f3cab79dd321439446ab69"
+          }
+        }
+      ]
+    },
+    {
+      "id": "f3e4b582-8035-542e-9911-917e7463710a",
+      "path": "models/lake/span-2.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "09c7c46f370114d85897b5a3ac1bd0468e86a53fe623a3bf6b2b44a40606bb8f",
+      "bytes": 1254864,
+      "meshes": [
+        {
+          "name": "span-2",
+          "index": 0,
+          "primitives": 2,
+          "identity": {
+            "id": "a87eadc5-7f3a-5eda-bf76-f3279f9b420a",
+            "geometry_sha256": "5914d2bcba9a07e07d8c02b9627ffd95b2d5fdc268e96b4cd4df75aa2d54834b"
+          }
+        }
+      ]
+    },
+    {
+      "id": "9886e5e2-76cb-5d42-a5f7-461e85787456",
+      "path": "models/lake/span-3.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "0d5500d37802cb6d462d969b207fa4cd94d2a87baaf93ead8d8633903211b2a6",
+      "bytes": 1043080,
+      "meshes": [
+        {
+          "name": "span-3",
+          "index": 0,
+          "primitives": 2,
+          "identity": {
+            "id": "7d0d4133-e197-50af-927c-507c0cee27ff",
+            "geometry_sha256": "cc89d3c07fcecbdc513fe2d31aa6ad74b52760c4cb1877be8e017ae7dd20431a"
+          }
+        }
+      ]
+    },
+    {
+      "id": "28845dc2-61b9-573a-936a-2971914c113f",
+      "path": "models/lake/float.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "7b6127974a0bd9a3e15d3a369135863f9cddbc5f6dba54481f55fa6b29e1ae7f",
+      "bytes": 19700,
+      "meshes": [
+        {
+          "name": "float",
+          "index": 0,
+          "primitives": 2,
+          "identity": {
+            "id": "249ec438-5433-54be-b849-1ffe3ba083c4",
+            "geometry_sha256": "160fd0eb461853af63393fd69ddc702e426ee110f373460d880fb74c2538aabf"
+          }
+        }
+      ]
+    },
+    {
+      "id": "acd86c3d-afc1-5613-ad55-db60ba5554a7",
+      "path": "models/lake/source-00.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "c76a55873ecb2c0e79218895bea06b64f1f580d397526ec9ceac24a14f06c929",
+      "bytes": 3857756,
+      "meshes": [
+        {
+          "name": "source-00",
+          "index": 0,
+          "primitives": 15,
+          "identity": {
+            "id": "32de2846-d013-52bc-adf7-bfd0cc23aa39",
+            "geometry_sha256": "9163eb2d6b4dd258469a356dc9caa64a1408ff52944a2729793d72111cc0c3b7"
+          }
+        }
+      ]
+    },
+    {
+      "id": "c186c972-1e40-57e7-9bc8-3827695be7c3",
+      "path": "models/lake/shore.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "daf74b4b1d93270a27fa5501224b8210bfa896caf8891507a2399a3e370d6582",
+      "bytes": 7426456,
+      "meshes": [
+        {
+          "name": "shore",
+          "index": 0,
+          "primitives": 14,
+          "identity": {
+            "id": "a729bf68-e8a4-59a1-a214-539104d2283f",
+            "geometry_sha256": "e70886ba77bb91d191b3afd6c47594e22cdba542f661bf5d85d607e29739abae"
+          }
+        }
+      ]
+    },
+    {
+      "id": "1911d68e-941e-57c3-bbe8-cdc4918cf4a9",
+      "path": "models/lake/source-16.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "e9338e09d464420cd73dd2f0e586ab8754c4111cbc404ba16530ea279acbd18f",
+      "bytes": 824116,
+      "meshes": [
+        {
+          "name": "source-16",
+          "index": 0,
+          "primitives": 2,
+          "identity": {
+            "id": "c47b57fd-e125-5228-8a57-4e67d27425a8",
+            "geometry_sha256": "a60c2191f575ac319bcece95c67042836fbbbafefe13bc64199a7eb5205bedd8"
+          }
+        }
+      ]
+    },
+    {
+      "id": "06e8e42f-8295-593c-9420-2927fce4d668",
+      "path": "models/lake/island.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "a66d26b37f5102b0bbe123ca5c3fb8af90cbb506e1e3d373802e5792e645e0eb",
+      "bytes": 6095732,
+      "meshes": [
+        {
+          "name": "island",
+          "index": 0,
+          "primitives": 10,
+          "identity": {
+            "id": "499016f9-5148-561b-a56a-ab869f0876ae",
+            "geometry_sha256": "91c2321953731e4a737364f974b86a4e9c873c364d1faeffbd5c9f475bb8223d"
+          }
+        }
+      ]
+    },
+    {
+      "id": "2a561da3-0a7f-51a8-803e-67f10529e56b",
+      "path": "models/lake/ruins.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "c7e7460344029fe34f6ecba48a1eac57e78a6081a91b308c0f741ce38c42d85e",
+      "bytes": 865248,
+      "meshes": [
+        {
+          "name": "ruins",
+          "index": 0,
+          "primitives": 2,
+          "identity": {
+            "id": "a8498737-24f7-58ff-8ea1-4428e449c7f1",
+            "geometry_sha256": "d1c8b455d9aefec6cf0db9ae53744a93bd94972787f45127f6e59ddd7cb3d0f8"
+          }
+        }
+      ]
+    },
+    {
+      "id": "8bf096ba-8085-59eb-be53-8d313a0d3f10",
+      "path": "models/lake/source-23.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "428253ea2290c0163ad8559dcd30bea5460692ce2e56e0fcd80a6fb85f8753f2",
+      "bytes": 407660,
+      "meshes": [
+        {
+          "name": "source-23",
+          "index": 0,
+          "primitives": 1,
+          "identity": {
+            "id": "f40270fa-4a5d-5ce2-90f4-aa8967bc32e5",
+            "geometry_sha256": "25d537b968d1fcabd61005f20543e5350c0f3ca48d3a6cd54e186aa3f012bc8b"
+          }
+        }
+      ]
+    },
+    {
+      "id": "67bfe97d-0713-56eb-8e5a-544154ec38d5",
+      "path": "models/lake/gate.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "adf4b8269d4874dd8b93e10a391c333a48f7925ef5b7b33268ea4c2158a22981",
+      "bytes": 5075428,
+      "meshes": [
+        {
+          "name": "gate",
+          "index": 0,
+          "primitives": 7,
+          "identity": {
+            "id": "e7e7c158-b689-5abc-a703-58333ac88cfe",
+            "geometry_sha256": "f9e25bd7533fd5971dbbd72c77fc0c5b37e4be7bb031e8033ec492ce1af98b8f"
+          }
+        }
+      ]
+    },
+    {
+      "id": "d9c03af1-a2ec-5752-95ea-152fe1a258da",
+      "path": "models/lake/source-05.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "62803dba2fa88b163b104a6e096cc9dd261bf75ae124b6fa7a967e46cff014e2",
+      "bytes": 309500,
+      "meshes": [
+        {
+          "name": "source-05",
+          "index": 0,
+          "primitives": 1,
+          "identity": {
+            "id": "159ea569-06e6-5249-9c54-df9384dcf8c8",
+            "geometry_sha256": "f8fb45934bda15b57b7c772e5172931e0bb53b2b61cb30dfaa20b1e01ed1c471"
+          }
+        }
+      ]
+    },
+    {
+      "id": "5b486ac1-ee76-5839-87c2-a8ea199f4dc1",
+      "path": "models/lake/source-17.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "b31c819c79d466e8f40308658913d61554bd52d53ae6ebf7787b6249360c3f91",
+      "bytes": 864508,
+      "meshes": [
+        {
+          "name": "source-17",
+          "index": 0,
+          "primitives": 2,
+          "identity": {
+            "id": "0ec507eb-d1aa-533c-99bf-7e6fc0410076",
+            "geometry_sha256": "adbb9dab7f7f82af9572af4d526942ba7642a2454eae693baff641c1700da147"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fda4c9c3-75b5-573e-8106-03b228c712ce",
+      "path": "models/lake/source-07.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "c54dc63e721db1f88d111d7d1e6fe15d144ebcc165d69ca480bde90afabf5f0d",
+      "bytes": 290444,
+      "meshes": [
+        {
+          "name": "source-07",
+          "index": 0,
+          "primitives": 1,
+          "identity": {
+            "id": "59de5973-47d8-5e44-8630-907c40aff9b4",
+            "geometry_sha256": "dbc877fc5217c987d4c53e1eff6b087007b789df812d20358b4c35c0329e511d"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ca29400e-a311-5a15-a361-5d5bcf1cd92a",
+      "path": "models/lake/ridge.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "e2c6e19dc302fa1a13867d57e3cd5e353018507d8437c5e6d040ba882fdee2c2",
+      "bytes": 131928,
+      "meshes": [
+        {
+          "name": "ridge",
+          "index": 0,
+          "primitives": 2,
+          "identity": {
+            "id": "8de3a598-ab9a-56bb-b7fb-d1cae26d6254",
+            "geometry_sha256": "ef630d8a6786a9489a240e0b81b625bf016da781a800fb5017b490ea3efcbb54"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b4ff2ce3-ba0d-53c7-a2e1-57bb9f7ce7cc",
+      "path": "models/city/district-0.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "79a9770c28e75642363115ac61da0ff4e78cb96de5277cb6b888f67030a76337",
+      "bytes": 828448,
+      "meshes": [
+        {
+          "name": "district-0",
+          "index": 0,
+          "primitives": 5,
+          "identity": {
+            "id": "98c968b6-b0a3-52a4-bf97-5668a1aa8cec",
+            "geometry_sha256": "0e1c9e3b8c26bcf12541646984af9543da5fcda5d5eb8650f5e4d597cc6cabcf"
+          }
+        }
+      ]
+    },
+    {
+      "id": "74a09f3a-5959-5bba-9eaf-4277507ac5f6",
+      "path": "models/city/district-3.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "e9490f6ae12bb99cd7963eada1299817d1bebde60433ff8923fc14993381c09a",
+      "bytes": 341880,
+      "meshes": [
+        {
+          "name": "district-3",
+          "index": 0,
+          "primitives": 6,
+          "identity": {
+            "id": "bc893afe-043e-5618-bf96-b46f9169f866",
+            "geometry_sha256": "27185f59767317e0ac62cf573aa2b07491182e9627aa79020fd4b49eceef0480"
+          }
+        }
+      ]
+    },
+    {
+      "id": "e8ebdf80-b53c-5882-99b1-ec8da1f8c4ce",
+      "path": "models/city/district-10.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "758dc0b44bf9b6ffcce5c5e87f641a5192667e7722c1d9b9c9dbd7282c742fff",
+      "bytes": 1013840,
+      "meshes": [
+        {
+          "name": "district-10",
+          "index": 0,
+          "primitives": 9,
+          "identity": {
+            "id": "0b9d66b6-a5a7-555a-893b-967a05d55945",
+            "geometry_sha256": "693b369117b26f8b0cbad91b30ea876a1e6c278328a1977b3d0a561ce592fd5b"
+          }
+        }
+      ]
+    },
+    {
+      "id": "8a7245f4-bc05-5071-a0bd-6281cd57bc3b",
+      "path": "models/city/district-11.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "cb8a442eef0fd13422be01ba16443e3903c411c5d2a889771fe24ea6d9d5eafe",
+      "bytes": 127768,
+      "meshes": [
+        {
+          "name": "district-11",
+          "index": 0,
+          "primitives": 2,
+          "identity": {
+            "id": "b5560a89-219a-56c0-9a0a-83a81aacb5d6",
+            "geometry_sha256": "02a99bd105223e4f7259f08ab3dfca6b216fd12a5459b8217ab03a3e39e5ac01"
+          }
+        }
+      ]
+    },
+    {
+      "id": "a030b4df-2ebd-5b7d-a395-e46ea414a6ef",
+      "path": "models/city/district-12.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "2b017cf623c2e2c5f7f15142626f9998726eafff32230ce008907791a6f7cb89",
+      "bytes": 757104,
+      "meshes": [
+        {
+          "name": "district-12",
+          "index": 0,
+          "primitives": 5,
+          "identity": {
+            "id": "f24401b5-f1d0-5ef3-9a73-d956f3fbf744",
+            "geometry_sha256": "319fef101182a0f2df3cf7cdd2b4453a330fbdd9d96b55895763564e214989ff"
+          }
+        }
+      ]
+    },
+    {
+      "id": "71c9d252-1387-5963-b943-e46553b806f7",
+      "path": "models/city/district-13.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "b59f3f1b424f144b3ce0cb87e7a349a0f33400ffe073e1994921d87bb50f69c3",
+      "bytes": 788220,
+      "meshes": [
+        {
+          "name": "district-13",
+          "index": 0,
+          "primitives": 6,
+          "identity": {
+            "id": "34494762-3c33-5e96-8ff9-79cfd8cfd5d3",
+            "geometry_sha256": "0a4984491296913c8680b2aab1b725041837dc81051ae6165ee78b79a1ea0a32"
+          }
+        }
+      ]
+    },
+    {
+      "id": "c69fb301-df34-559c-b257-db8dc7781c78",
+      "path": "models/city/district-14.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "093db2895cde8141b389024b59583e8f00b5e591c114e547ccbbf66a1336e1f2",
+      "bytes": 509680,
+      "meshes": [
+        {
+          "name": "district-14",
+          "index": 0,
+          "primitives": 5,
+          "identity": {
+            "id": "0a451b69-648a-51dc-b9c1-34fa27b5a29c",
+            "geometry_sha256": "6eb1a57ddeda9c77e9b9d8bbb446432f978386a9b0ccd4ff946f12c513b64ec2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ecf69494-ee1d-57f4-8f27-24b3214b2884",
+      "path": "models/city/district-15.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "39c119d60d57d4ab12392440a4733f9cef9b64ae9b7ccb737bd04c0e85d32e8e",
+      "bytes": 620352,
+      "meshes": [
+        {
+          "name": "district-15",
+          "index": 0,
+          "primitives": 3,
+          "identity": {
+            "id": "a4485032-5bf0-593c-8cd4-684fa12e3fef",
+            "geometry_sha256": "7a4d7be852288cbafd36e667ac70b9f9b228ad14a4d5b0002596b33971ae4b6a"
+          }
+        }
+      ]
+    },
+    {
+      "id": "6738287a-c0d8-5ebf-9973-6a13d08cd823",
+      "path": "models/city/district-21.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "f91bb377d178280e58eb5db4213a5c8a72dca61b33af56f1f96deec3922ac607",
+      "bytes": 135300,
+      "meshes": [
+        {
+          "name": "district-21",
+          "index": 0,
+          "primitives": 2,
+          "identity": {
+            "id": "657da1ca-a0c2-5820-8002-2881da648399",
+            "geometry_sha256": "cb09ea7b835bcfe7bbf3a7e7d5175e775393308ed7e1fd117f8643554d5aef7c"
+          }
+        }
+      ]
+    },
+    {
+      "id": "0d2d1709-cdfe-5b58-81fc-b1d8ee66bdcd",
+      "path": "models/city/district-22.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "aa5803da307a00f4731ce676426fe540ca3fabc06be94db18d824123ffdb55c3",
+      "bytes": 118572,
+      "meshes": [
+        {
+          "name": "district-22",
+          "index": 0,
+          "primitives": 3,
+          "identity": {
+            "id": "565c7e20-970f-5e52-a311-4adb6cbdbda0",
+            "geometry_sha256": "e1775c2b78fb2a3654bf99aba73965c9b31b7121cf46f7f4183fc7bd3a1d366d"
+          }
+        }
+      ]
+    },
+    {
+      "id": "f1c5cfd8-3d1d-589e-b97e-97dcf332f96c",
+      "path": "models/city/district-23.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "b34743c117970c7c972c7f7c8f735b73b8c08aef593b12aa44de7b7eec4d45e6",
+      "bytes": 153628,
+      "meshes": [
+        {
+          "name": "district-23",
+          "index": 0,
+          "primitives": 5,
+          "identity": {
+            "id": "24c7c1fb-ffd6-562e-9699-de210208e041",
+            "geometry_sha256": "234c9dec7c60b35ebf46f095512398385fd5161d8b8149aa07fa670e01a64bb9"
+          }
+        }
+      ]
+    },
+    {
+      "id": "a34e5082-25cc-562b-b733-5891576757bb",
+      "path": "models/city/district-24.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "7b1b5ac5709d8586c37fb52b814b44ac4c66fd0f5cfbdab264210abed2af8316",
+      "bytes": 22264,
+      "meshes": [
+        {
+          "name": "district-24",
+          "index": 0,
+          "primitives": 2,
+          "identity": {
+            "id": "dea42924-7c5c-56bb-ae17-e12115038704",
+            "geometry_sha256": "998998e4722d933f058c4fdd12d70bf55d701764f035669ea3b9eb490d41680b"
+          }
+        }
+      ]
+    },
+    {
+      "id": "14d420d2-e7b2-52a5-a75d-32c93b889c2d",
+      "path": "models/city/roof-0.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "b9166a3e130ad9e460fa95faf1429a74f5c4aa8e4bb2b45092eb217a496566d3",
+      "bytes": 1462776,
+      "meshes": [
+        {
+          "name": "roof-0",
+          "index": 0,
+          "primitives": 5,
+          "identity": {
+            "id": "fb1f9ff1-c91a-539c-ac37-3692bebf477d",
+            "geometry_sha256": "7a49f921512f07759effb84794d4c7afcbaec10be4181344efdf9a3a535886e7"
+          }
+        }
+      ]
+    },
+    {
+      "id": "23f741a3-76ad-5d28-9521-a06dcf56de1d",
+      "path": "models/city/roof-1.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "aba8c7c6a1b2722b445de461e4da8f6e865302fa1f9738a7ba437576411bcf48",
+      "bytes": 1461692,
+      "meshes": [
+        {
+          "name": "roof-1",
+          "index": 0,
+          "primitives": 5,
+          "identity": {
+            "id": "0aa82c19-ab02-5819-8a5b-b1e77853b617",
+            "geometry_sha256": "3bc88315ace8c3133e2287e47f274012b6d935bf444a59168266976bd21ad62b"
+          }
+        }
+      ]
+    },
+    {
+      "id": "aca23872-a6ef-507a-9ad5-c82f7bbb37e3",
+      "path": "models/city/roof-2.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "6e46084d456156f83c9b293c3074f5b99455ee4a665fbc28e66f291f50f463e0",
+      "bytes": 3857752,
+      "meshes": [
+        {
+          "name": "roof-2",
+          "index": 0,
+          "primitives": 15,
+          "identity": {
+            "id": "8c145da4-f326-506e-aaea-2de66792b9fb",
+            "geometry_sha256": "9163eb2d6b4dd258469a356dc9caa64a1408ff52944a2729793d72111cc0c3b7"
+          }
+        }
+      ]
+    },
+    {
+      "id": "3d35fe06-05d3-5398-b5ff-7848d638ae74",
+      "path": "models/city/roof-3.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "e76a442e7c387cef78461ad55adadab1bf088d4b43a28bcf5c5963c9a17c71e1",
+      "bytes": 1453812,
+      "meshes": [
+        {
+          "name": "roof-3",
+          "index": 0,
+          "primitives": 5,
+          "identity": {
+            "id": "6646d60a-dd1f-5818-9e9c-f0dc8da4f242",
+            "geometry_sha256": "1a7b00696e6ffa10b6a5819fc3a0c56f18a1bcd8ff912f10e0b4ee26ae7fb9da"
+          }
+        }
+      ]
+    },
+    {
+      "id": "9c1f4ea9-db7a-5b73-9239-85a22d627eb4",
+      "path": "models/city/roof-4.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "0acd07965663c30bb78abc441780237bc9778f203835f824579200e96af36b9b",
+      "bytes": 1445008,
+      "meshes": [
+        {
+          "name": "roof-4",
+          "index": 0,
+          "primitives": 5,
+          "identity": {
+            "id": "12a3875c-2dfc-5cc3-af1a-89e55cd11bc4",
+            "geometry_sha256": "f49e166f20231fbb956eb53054af0ca2101ab1d508a9c85046d427baa872dd41"
+          }
+        }
+      ]
+    },
+    {
+      "id": "15e81fe9-130b-5bad-a85d-3a36ffb27b3e",
+      "path": "models/city/roof-5.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "126abca6a2c31b032809ee0ce170eb104c56f548336c505a77779ce0a2777aa3",
+      "bytes": 1461892,
+      "meshes": [
+        {
+          "name": "roof-5",
+          "index": 0,
+          "primitives": 5,
+          "identity": {
+            "id": "f021a541-29fa-5e79-9ed5-9ea630aca5ad",
+            "geometry_sha256": "678984f28f78a8aa14535121f56ac2d104d45577277297a5135957270af5eecc"
+          }
+        }
+      ]
+    },
+    {
+      "id": "e7c30e0d-feed-5e76-9f42-3adde1f80d90",
+      "path": "models/city/roof-6.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "87d36d677d4db2aa56804615af0dbb96557cdf7ee7df7aeadc5a6a85e807fbf5",
+      "bytes": 1462436,
+      "meshes": [
+        {
+          "name": "roof-6",
+          "index": 0,
+          "primitives": 5,
+          "identity": {
+            "id": "0398720e-b50b-5a4c-8c76-931024cd2054",
+            "geometry_sha256": "a27f9aee746df50428faf4c00ebe55bd2c7f60019e5b572de41ab5e5963feb8e"
+          }
+        }
+      ]
+    },
+    {
+      "id": "099ac327-2837-5b76-a48a-50a1d07b9208",
+      "path": "models/city/roof-7.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "8704288b1525b9dc20b1356bf9888ee52dfaab544706da410d2ba082b16556d6",
+      "bytes": 3639464,
+      "meshes": [
+        {
+          "name": "roof-7",
+          "index": 0,
+          "primitives": 14,
+          "identity": {
+            "id": "c097df94-a8a9-52cc-8515-a2e1af8f3528",
+            "geometry_sha256": "416b14a394624d70504b8784981efedde9344e110522ad20f12fe5c83c29a83f"
+          }
+        }
+      ]
+    },
+    {
+      "id": "415c8c29-d791-5ae0-8906-c3459d766968",
+      "path": "models/city/outer-streets.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "d5c6dc955e369f9a170dd39389c2f7ebe8a3506b4c01c4deb3dd6daeb00aa759",
+      "bytes": 1595876,
+      "meshes": [
+        {
+          "name": "outer-streets",
+          "index": 0,
+          "primitives": 4,
+          "identity": {
+            "id": "aec4e7ea-6a17-5392-8083-6ee39e4d49d0",
+            "geometry_sha256": "8b5861cff80a2adee32a02eca34f1deacc13afbbec2ba5b66120fe7a2626b0dd"
+          }
+        }
+      ]
+    },
+    {
+      "id": "6c9d36e3-84b3-56cb-8110-77dc398c9f3b",
+      "path": "models/city/shop-0.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "6a74a3a3332a8d31ac3929232e3f64518d43c1ea84b4fc6e78c2eb6fecd3b9df",
+      "bytes": 1444932,
+      "meshes": [
+        {
+          "name": "shop-0",
+          "index": 0,
+          "primitives": 5,
+          "identity": {
+            "id": "d33379a3-7070-5cfb-9737-901166f237d9",
+            "geometry_sha256": "8f4701c07d11de19320e111c815ffaecb05f5d7c11adf77e1b938ff0ffcc85b9"
+          }
+        }
+      ]
+    },
+    {
+      "id": "59b84553-d3e0-5dd2-9e88-31ca9cca9b8f",
+      "path": "models/city/shop-1.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "c54168401d798b11aeb6ea32fd6535faec3794b73cc9b70b29540f17099ff5b9",
+      "bytes": 1452432,
+      "meshes": [
+        {
+          "name": "shop-1",
+          "index": 0,
+          "primitives": 5,
+          "identity": {
+            "id": "0adc794b-eeea-50e1-a6a1-e0ce2802498d",
+            "geometry_sha256": "587891d68af435e8a5d3747d9dcf3b6b24a820d3831fe2a137c12fa3c088f6ff"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ff5ced4a-6943-5670-81b8-04e100c0f89b",
+      "path": "models/city/shop-2.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "697b469359ea5948e3565e86c33a9d7b683c96e844f7c48ef5e608afc9c722e6",
+      "bytes": 1461832,
+      "meshes": [
+        {
+          "name": "shop-2",
+          "index": 0,
+          "primitives": 5,
+          "identity": {
+            "id": "6474f923-81f1-568d-aae1-e52927004833",
+            "geometry_sha256": "9bc06e6d4df53a2beae3aef5fc5fb25c8abb74dfdb4e34448d8d18cd66ef30cb"
+          }
+        }
+      ]
+    },
+    {
+      "id": "27c62ad3-c8cc-5882-bae2-2ac04cf49825",
+      "path": "models/city/shop-3.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "9879cf83630ecdd4f6cbf060cd02bb0b09684f7174833cbbc032ce21c726568c",
+      "bytes": 2754412,
+      "meshes": [
+        {
+          "name": "shop-3",
+          "index": 0,
+          "primitives": 10,
+          "identity": {
+            "id": "c3c45ed6-e0e6-516a-afe6-6baa1d5a024c",
+            "geometry_sha256": "efa3ce6cbd3c7c2e460d192b1c0650b270a286a4d0424c12635b507b1f9c2076"
+          }
+        }
+      ]
+    },
+    {
+      "id": "eed46344-2f0f-58bf-af05-fed5a2ef3f65",
+      "path": "models/city/shop-4.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "1ebf6fd7ff66e14f2fb8a153b0c9703e57426b0029f8a5f3eadb629b91c6042a",
+      "bytes": 3635948,
+      "meshes": [
+        {
+          "name": "shop-4",
+          "index": 0,
+          "primitives": 14,
+          "identity": {
+            "id": "d1be6d0f-a873-5e4d-8d08-8d84c4b80dad",
+            "geometry_sha256": "75f8faf5e2693161e9d4a500b155caa3007ae4ef3024e29eaf2acf73c15c731c"
+          }
+        }
+      ]
+    },
+    {
+      "id": "c3fa3b30-6dd1-585d-befb-65ef3b03dc64",
+      "path": "models/city/shop-5.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "1e937b988b67f0dd06cdfc47b06cb6672682347f0b956eb80285aa6a42425959",
+      "bytes": 63996,
+      "meshes": [
+        {
+          "name": "shop-5",
+          "index": 0,
+          "primitives": 8,
+          "identity": {
+            "id": "1964c37d-4453-5781-9138-42354fd73057",
+            "geometry_sha256": "d970bd5ade74ef7342f7bdb34c3fa0f33380f034e7e494feb1b60051624ee30f"
+          }
+        }
+      ]
+    },
+    {
+      "id": "7ec17af6-fa4a-5f75-8597-622456af2a58",
+      "path": "models/city/shop-6.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "522012e3640f49613ec2ffd80621f031beda2823a93924b3c0f6b4a2c2adcc8e",
+      "bytes": 1462472,
+      "meshes": [
+        {
+          "name": "shop-6",
+          "index": 0,
+          "primitives": 5,
+          "identity": {
+            "id": "e315de96-0bb6-536a-90eb-472a7fa7a46e",
+            "geometry_sha256": "d87b6773c9e7b49ede803a2279ecb06c97b5b53591fa91186d0a730a930ad088"
+          }
+        }
+      ]
+    },
+    {
+      "id": "eafbeb16-4b6f-565b-8631-2116795aafa1",
+      "path": "models/city/shop-7.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "ee9ff168220a567148f1b284103bbd8642cebd70f8a1debaff9afea275ca883b",
+      "bytes": 1461496,
+      "meshes": [
+        {
+          "name": "shop-7",
+          "index": 0,
+          "primitives": 5,
+          "identity": {
+            "id": "3ee07270-1b32-53b6-99bb-350c96ea4d18",
+            "geometry_sha256": "05b3b02c98f243badabb4bae5109df28b563a73052210ddfb03b3204f46f8d4f"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cc5b6118-e87f-5ebb-bbe1-a8293d0f8f64",
+      "path": "models/city/shop-10.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "2bf607818e4162b2d133758578810db422282372222f887b6b16ed0161e78157",
+      "bytes": 3852028,
+      "meshes": [
+        {
+          "name": "shop-10",
+          "index": 0,
+          "primitives": 15,
+          "identity": {
+            "id": "bde42489-6e5f-5b1c-80b0-b91691ed22a6",
+            "geometry_sha256": "020dd442a2eeba0cddbcae1db3556d100abe85f5a9fcb5468f3af4232a299fa1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "5f4c0b66-f94b-57d6-8dae-08a44b7be0fc",
+      "path": "models/city/shop-11.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "0ff486b37c3000c801aebe1c278dcee2c390f2f63f484f47504b6f3ec82a08d0",
+      "bytes": 579472,
+      "meshes": [
+        {
+          "name": "shop-11",
+          "index": 0,
+          "primitives": 2,
+          "identity": {
+            "id": "966f8602-221c-5c72-b685-b4021660deb3",
+            "geometry_sha256": "7db0cc2b0111c17072640ae898fc03af8c4d5f6fd94cc281871e8b08f9cbe73d"
+          }
+        }
+      ]
+    },
+    {
+      "id": "4b098068-4aca-502a-ac1e-4d7ca5277166",
+      "path": "models/city/shop-12.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "c985dc0146a5457f06638ded9f5ed05801af3df352f260a6ac772e0c15306d97",
+      "bytes": 1462668,
+      "meshes": [
+        {
+          "name": "shop-12",
+          "index": 0,
+          "primitives": 5,
+          "identity": {
+            "id": "42929f2e-6f85-5a58-90d5-be089aff2ea1",
+            "geometry_sha256": "9b6d4487e1d5cddf5991202760786ab53d546e93c97e079cb52d8b3f1c54ff17"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dacc9ce9-a5c1-5716-9c4d-96343ebd8a70",
+      "path": "models/city/shop-13.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "409d225421ae4bf46ba26e5515ad2c1159d082ed893e0aa085c08447d5666195",
+      "bytes": 1461468,
+      "meshes": [
+        {
+          "name": "shop-13",
+          "index": 0,
+          "primitives": 5,
+          "identity": {
+            "id": "f54d323c-8c65-58ea-a3fc-f6a53ad9a088",
+            "geometry_sha256": "0646ba209cef0c4a6b178f9a5ee03853805f0748a81d69ea867f4590d7b0fc9f"
+          }
+        }
+      ]
+    },
+    {
+      "id": "91d0cc67-8a1c-53f3-8d13-9cd5e3769a5b",
+      "path": "models/city/shop-16.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "5f5735d419261be4acc58d55dc37e43d9c32f4c18a50d103c561b7414eb6368f",
+      "bytes": 3852188,
+      "meshes": [
+        {
+          "name": "shop-16",
+          "index": 0,
+          "primitives": 15,
+          "identity": {
+            "id": "8e8d0e87-3a23-573f-9799-383ed91a3e7e",
+            "geometry_sha256": "9fe5802d3e93951334555e1ef9189addd6bc1bc3e88ca1fbfc0d3647ec22b380"
+          }
+        }
+      ]
+    },
+    {
+      "id": "9aaf55fd-7de8-56f0-b3d5-6e603f672732",
+      "path": "models/city/shop-17.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "fa0e5c762d1a6bedb6d055c32255fbdc4bf5deda8b0efd1fc2c3bd6c3ac29b2e",
+      "bytes": 579472,
+      "meshes": [
+        {
+          "name": "shop-17",
+          "index": 0,
+          "primitives": 2,
+          "identity": {
+            "id": "3daef969-1a00-5fdb-bc12-e23d5dd64830",
+            "geometry_sha256": "1fc90fb7374432c7cd034f5229661910908e64a609887903a554e3bf04085eb2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "c8352cd4-87ee-5e49-971d-42df24b9a6ed",
+      "path": "models/city/sign.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "601ebef841f072b239fceb07a2e8062441ff827136f8c874ea79d5f6023473dc",
+      "bytes": 61408,
+      "meshes": [
+        {
+          "name": "sign",
+          "index": 0,
+          "primitives": 6,
+          "identity": {
+            "id": "0f27f5f5-1b4e-5da8-90f3-1cc641389347",
+            "geometry_sha256": "cf039b9e009dd9f2a5b49ab05b1ca7426d48f0af01c6a9b9d0e02a5def695e23"
+          }
+        }
+      ]
+    },
+    {
+      "id": "e99958e4-f3a2-5445-8dea-3699d6077fa1",
+      "path": "models/city/gate.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "ce7e13e7c8c341dfc5ec8da4622b1709500c64c1d174a77e22162abbc17443d8",
+      "bytes": 1680880,
+      "meshes": [
+        {
+          "name": "gate",
+          "index": 0,
+          "primitives": 27,
+          "identity": {
+            "id": "7296f1ae-9b70-5309-b20c-6d1a6a440ea3",
+            "geometry_sha256": "773ea8fd1394eb28b40c69a05b1e3a2c55c1285ef3d34d2d79238da08e4f721c"
+          }
+        }
+      ]
+    },
+    {
+      "id": "7275a301-8568-595f-b97a-a8806be6ad17",
+      "path": "models/city/book.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "a6fa9a7259ecea83f241e8ade83116ad04196e156219950a60b7be69fdc8deb5",
+      "bytes": 188196,
+      "meshes": [
+        {
+          "name": "book",
+          "index": 0,
+          "primitives": 1,
+          "identity": {
+            "id": "5cc83533-6e4a-5e06-b4fb-52aac32d3a43",
+            "geometry_sha256": "1176730ff5937710db1492f251fcc424ae51899c33b22b86cf686b3aade73746"
+          }
+        }
+      ]
+    },
+    {
+      "id": "48aaac81-957b-537c-9f9f-ea658fe1c59e",
+      "path": "models/city/ignis.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "f716f7ba8da720b9a76f29c29e9c9b7f8c9bd2261ccf0792b877e48ed17f600e",
+      "bytes": 65248,
+      "meshes": [
+        {
+          "name": "ignis",
+          "index": 0,
+          "primitives": 3,
+          "identity": {
+            "id": "dda40cb7-bd75-5d06-85e2-04a763d187bb",
+            "geometry_sha256": "891c9cc31ef3b338a80a0438eb977543202a09c8c972b5a7895b68ae797e0f38"
+          }
+        }
+      ]
+    },
+    {
+      "id": "f6878dc6-22e7-5754-b6d3-b4aa60cdd326",
+      "path": "models/city/market.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "0fdf8637a3a4dba8175911197f6218d91a41b89919c8c514c81c82367656669f",
+      "bytes": 2624980,
+      "meshes": [
+        {
+          "name": "market",
+          "index": 0,
+          "primitives": 6,
+          "identity": {
+            "id": "225e264e-47b8-5078-812a-afd79f5c4b39",
+            "geometry_sha256": "e2dfd2fd84bd511dd4cc2a18a548e839c9cf6edcc7a282dd8ce41eb079596e4c"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fd3c58dd-dc31-5722-9eff-3ecae97ca939",
+      "path": "models/city/echo-0.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "98c981bb70b20ea8977fd07d89a13f93281a996feca6084520590d398b9db228",
+      "bytes": 137140,
+      "meshes": [
+        {
+          "name": "echo-0",
+          "index": 0,
+          "primitives": 3,
+          "identity": {
+            "id": "00264e42-8514-5925-b8b5-da7bc79e3acd",
+            "geometry_sha256": "ae4113e1d0a6155952488aed3408196f9fdb81e7a581a1423f3027905f5bae7c"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cf35622d-dce2-5570-a434-9ea1407c8bad",
+      "path": "models/city/echo-1.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "e0932d67fb1f355845d0a6252c510c0f8467ac5e159be50b20ee5bca4dfd69e7",
+      "bytes": 137140,
+      "meshes": [
+        {
+          "name": "echo-1",
+          "index": 0,
+          "primitives": 3,
+          "identity": {
+            "id": "3b82e1ed-61e3-5e5f-b2aa-b05913d19844",
+            "geometry_sha256": "ed1e370a8d1bf3dd44805fdab46827a21a54a24e441e46689aee806e8d8fa65c"
+          }
+        }
+      ]
+    },
+    {
+      "id": "7e8a7dcc-98c7-57ee-b902-0aabae3b4fe5",
+      "path": "models/city/health.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "5593f19cade2275a3a0473025107d1f3e6c890a6d16bac3025727507ade5907f",
+      "bytes": 51060,
+      "meshes": [
+        {
+          "name": "health",
+          "index": 0,
+          "primitives": 6,
+          "identity": {
+            "id": "2d1f68cf-98c1-5781-9171-7695ed4c4d1d",
+            "geometry_sha256": "dfb09b7daf7cd498ec265cb149b058d422321067a59141c552e4185901086b1d"
+          }
+        }
+      ]
+    },
+    {
+      "id": "d6bb3180-08d8-58af-89d3-14fcf5229b77",
+      "path": "models/city/mana.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "dc91d3ae5233bb20a8ff47e8e07b220d38bf1946cf3ce354769a9180850fb012",
+      "bytes": 52976,
+      "meshes": [
+        {
+          "name": "mana",
+          "index": 0,
+          "primitives": 6,
+          "identity": {
+            "id": "7b0ee7dd-d6cb-5c56-ba74-2625e3c543ba",
+            "geometry_sha256": "af61aed06653779060af4cd03478463e60eb2de7953a9c125668aa9e8514d496"
+          }
+        }
+      ]
+    },
+    {
+      "id": "15e7b968-8c14-580a-a9a0-9c4501607a81",
+      "path": "models/city/bull.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "07921f60f36f6fad11838fcec825793b4674fc57d0473e4978eec77ed5a5053a",
+      "bytes": 577852,
+      "meshes": [
+        {
+          "name": "bull",
+          "index": 0,
+          "primitives": 8,
+          "identity": {
+            "id": "4f6c0e44-94b7-5278-be59-d9a966891ab3",
+            "geometry_sha256": "ae200f7b2f46105a30a84efb5a0cf3eea88139e066d872fe53a37dbbefb5b02d"
+          }
+        }
+      ]
+    },
+    {
+      "id": "0a14cdc7-01d8-5fca-8bc3-2e2828c2943f",
+      "path": "models/city/charge.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "4f7dff66c16eaf5cfa7be7cda7f7fe36d1fbe2b25a59e49f36863e95a01ad846",
+      "bytes": 10412,
+      "meshes": [
+        {
+          "name": "charge",
+          "index": 0,
+          "primitives": 1,
+          "identity": {
+            "id": "870cf1f2-c0cc-5766-988f-2770f800f6be",
+            "geometry_sha256": "3e148a4fe9aa5f7e889ea842646d6ce568016c427f998e1abb887ef1567cf147"
+          }
+        }
+      ]
+    },
+    {
+      "id": "282fad2d-08a7-513b-9892-0c9598df858c",
+      "path": "models/city/cow.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "72efc29bfd2011fd3af1f5dc69c63fc582e7ba5f84d13f1292d91e233f89ef3f",
+      "bytes": 182880,
+      "meshes": [
+        {
+          "name": "cow",
+          "index": 0,
+          "primitives": 4,
+          "identity": {
+            "id": "6b35e78f-df2b-5a68-889a-55643f91d0be",
+            "geometry_sha256": "764bfed5a0234f606324994dc8b79746eae25c565ab727e010cd9b68358c5ced"
+          }
+        }
+      ]
+    },
+    {
+      "id": "024a333b-2103-5e67-92ce-0d5fb43cde57",
+      "path": "models/city/mage.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "a4890a357ec8d74b14af27535ff2f040d746deb54cf706dc7d7a0010f6bc99f2",
+      "bytes": 2885132,
+      "meshes": [
+        {
+          "name": "mage",
+          "index": 0,
+          "primitives": 48,
+          "identity": {
+            "id": "7c896627-c3d9-515b-9b08-79f93147ef25",
+            "geometry_sha256": "69e65636e58e3af8c312932858bed166fe2b33ecf1925abefb2b5d0edbb2429d"
+          }
+        }
+      ]
+    },
+    {
+      "id": "7776a08e-cf8b-51b4-8c53-941969469542",
+      "path": "models/city/hearths.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "459ef3eac9c124556790fb3617cf10abc487e3f7819b29be72bba9693b09765d",
+      "bytes": 1026016,
+      "meshes": [
+        {
+          "name": "hearths",
+          "index": 0,
+          "primitives": 12,
+          "identity": {
+            "id": "7b543b8b-e8f0-5580-ac47-2404790254d3",
+            "geometry_sha256": "f8fae59045b3b2396a81ac50ec88d536018dbf4501bb012d3aa91817c7cdf393"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cbc9594f-08b0-5eaf-885c-c19a5d68a05b",
+      "path": "models/city/fire.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "f568df20d32a7096e4a41de0ab3b39bc82739049bda73bec9d1d26cab61b910a",
+      "bytes": 26352,
+      "meshes": [
+        {
+          "name": "fire",
+          "index": 0,
+          "primitives": 3,
+          "identity": {
+            "id": "ed0e8bad-cd3b-5fd6-9b48-5ebd2c8a5643",
+            "geometry_sha256": "fc3c0d5dbec945c29f50b4adc32343f7c2ac0745b3706b7ad7bcf086381a240c"
+          }
+        }
+      ]
+    },
+    {
+      "id": "de84ae6e-c345-5fa3-8272-41f5c4039e96",
+      "path": "models/city/logs-1.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "1fa4a80c155a7e76e925d40aeecab3bc58824d889a5c89fe93f7b334f7964813",
+      "bytes": 439976,
+      "meshes": [
+        {
+          "name": "logs-1",
+          "index": 0,
+          "primitives": 1,
+          "identity": {
+            "id": "1a45aa71-f247-5cc6-8a7b-b71f14a619bc",
+            "geometry_sha256": "ed683997fc41237164eacee4d6c0dd7b84c4ded47562c1e7bd51c1c6aa4f7eb3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cd6c369f-3187-52df-a7e4-0651417e23b7",
+      "path": "models/city/logs-4.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "f3e389e10e8b47617f93cdb7163f38ed4ed4f7c31f4d8847bce627e02569716b",
+      "bytes": 439976,
+      "meshes": [
+        {
+          "name": "logs-4",
+          "index": 0,
+          "primitives": 1,
+          "identity": {
+            "id": "186cf8c5-481d-58f6-b6ff-dde3de283e55",
+            "geometry_sha256": "4faf18fc8ab639304f3abdc84738f0480eb2ed15031227298504bfab2b5d8b26"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fdb7e8a7-a008-5b8e-9d75-9e866990b40a",
+      "path": "models/city/drains.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "b12ac5b4b518adf4e5058cdb72da007912c328383ed9b5655f677ad502b35c23",
+      "bytes": 70440,
+      "meshes": [
+        {
+          "name": "drains",
+          "index": 0,
+          "primitives": 4,
+          "identity": {
+            "id": "f058b52c-6f07-58db-a291-5feaac3e7b96",
+            "geometry_sha256": "3710d6b9621805ada18b1fbe77d67e11ea970faacdb69d6a337d031fee771a5e"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ede93705-1c8b-57f2-8b68-400eaf40ee8e",
+      "path": "models/city/jet.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "67c03d2822a9a4ce2bf009663ed51978c3d7bb06762007f41fb40e7bf393316d",
+      "bytes": 141684,
+      "meshes": [
+        {
+          "name": "jet",
+          "index": 0,
+          "primitives": 3,
+          "identity": {
+            "id": "0e0f20d2-1213-5ec5-b456-e7041e777ee6",
+            "geometry_sha256": "58161384b218e858826ef8cc3fbaf1a4c43c74016d52b91c4ac7b817f29b8f90"
+          }
+        }
+      ]
+    },
+    {
+      "id": "42f4585e-3378-56f6-92c6-d5078a81e615",
+      "path": "models/city/warning.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "96b84763e5259569dc6690bb449f98744d1c8611c24ddd084d797a4a2c8ea549",
+      "bytes": 31288,
+      "meshes": [
+        {
+          "name": "warning",
+          "index": 0,
+          "primitives": 2,
+          "identity": {
+            "id": "669a1c80-8a05-513e-9d67-fdd06c9f4e8a",
+            "geometry_sha256": "34dd78206ee1f809cbdc997b9816493b6b0c8ebf2a01dd1a3f12e724de848eab"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dfa30bc3-0879-59be-b97a-2d5f4017f128",
+      "path": "models/city/cover-base-0.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "0356e7e1a59713bd87b53713b59fe842d7d44826f36cc540ed6e038ee2e80893",
+      "bytes": 14332,
+      "meshes": [
+        {
+          "name": "cover-base-0",
+          "index": 0,
+          "primitives": 4,
+          "identity": {
+            "id": "f7025d7e-6f9b-5820-95b5-4d31dc50198f",
+            "geometry_sha256": "cda324c49b662c0642526c48cf1cf8776714d1c355faa72f0d6cd5886a7dcfcf"
+          }
+        }
+      ]
+    },
+    {
+      "id": "60686de2-a789-5de6-bb7c-556b840866c7",
+      "path": "models/city/cover-0.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "18911c116c1b1e4e4cbeaa18694a90d282645d6ecda30b38f4184e2fea316950",
+      "bytes": 9652,
+      "meshes": [
+        {
+          "name": "cover-0",
+          "index": 0,
+          "primitives": 3,
+          "identity": {
+            "id": "968e081b-1b8f-506b-ac7e-8c597f9a9a29",
+            "geometry_sha256": "cbdd715563d38aaabc6753fa2715e9cb75d38b5e6eb189cf8c98a5283ee2bb49"
+          }
+        }
+      ]
+    },
+    {
+      "id": "2a2f91ea-39e2-56ab-9c7a-990ad4488189",
+      "path": "models/city/cover-base-1.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "8ed1c5d537372d5fd03a08b5f975cd257de2561cbb681e49824026e855aa13e2",
+      "bytes": 14328,
+      "meshes": [
+        {
+          "name": "cover-base-1",
+          "index": 0,
+          "primitives": 4,
+          "identity": {
+            "id": "8d191af0-a179-5ac3-b915-b847b9e20370",
+            "geometry_sha256": "0d359baa12a7decc8cf4716a90ba6239d71694c4b6e46c7f0f0984dcfc6bcebc"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b0035bb0-1b5e-5d7e-ab79-4afa22eab627",
+      "path": "models/city/cover-1.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "14ec4e9bf9b56603c5c37f8cc0e841c65101068cc5cb0641a918fc4419be1b7c",
+      "bytes": 9652,
+      "meshes": [
+        {
+          "name": "cover-1",
+          "index": 0,
+          "primitives": 3,
+          "identity": {
+            "id": "ffe6c12c-102c-5cb1-9367-6d1448822d8b",
+            "geometry_sha256": "a1e6f0b572a7fdec895b97826f2c620b982325750a78efd7dd8c6c5bcdd8c89c"
+          }
+        }
+      ]
+    },
+    {
+      "id": "88d431ef-c706-5f5e-8f2d-bed4f2beb062",
+      "path": "models/city/shadow.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "fffd19344bf1f3ed9c9d7081cb0a45e5af2cc57c497351454f78555a78266a41",
+      "bytes": 9916,
+      "meshes": [
+        {
+          "name": "shadow",
+          "index": 0,
+          "primitives": 1,
+          "identity": {
+            "id": "0521a0f9-3119-56c0-bd96-79c97bd90409",
+            "geometry_sha256": "6fce0a8f48102a0f427548eefa482747f1c6f26b61d6741deb14874512fa4d54"
+          }
+        }
+      ]
+    },
+    {
+      "id": "c8f1c7ae-8b37-5a91-8ac4-6ac0887b8d1a",
+      "path": "models/city/shot.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "fd9eb3ad469a0ed12159824a73aed8aa650f818843ec3c9f1f0aa6385ddda71f",
+      "bytes": 19644,
+      "meshes": [
+        {
+          "name": "shot",
+          "index": 0,
+          "primitives": 2,
+          "identity": {
+            "id": "cf8cf737-1748-5468-82b6-d684e30d5a5e",
+            "geometry_sha256": "bb4c74e8c2b1d120e3a4bf1da6ce6498f69e5030fc417a94c540b5cdb14fb843"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cc93a860-851d-545f-aef0-5e40618ee336",
+      "path": "models/city/bolt.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "51fea4c7acf7c31dec63bdd36b5fd20760ab6d00c509db11ce62cf9261f438e1",
+      "bytes": 9940,
+      "meshes": [
+        {
+          "name": "bolt",
+          "index": 0,
+          "primitives": 1,
+          "identity": {
+            "id": "4cef95b9-2ace-5f72-9d32-d7f5051a79b1",
+            "geometry_sha256": "82f76d224bfe094830cc8c6ef18f4dd74dd1b2e18b7503e00ab79394f0e0308c"
+          }
+        }
+      ]
+    },
+    {
+      "id": "6afd7f02-48a0-5bc8-a8b5-b0766be61552",
+      "path": "models/city/cursor.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "eaa6e78aa77bb481cc1402d0387179e04b826f65bf36510680bdb820ac3804d2",
+      "bytes": 19044,
+      "meshes": [
+        {
+          "name": "cursor",
+          "index": 0,
+          "primitives": 1,
+          "identity": {
+            "id": "e47121d6-ea2f-502e-9888-d0b407883d76",
+            "geometry_sha256": "67a606bc1ccbb8257172238dd2b41776c854164fabd488b7d4c10128d0f8ac31"
+          }
+        }
+      ]
+    },
+    {
+      "id": "9fc5ed1f-e29c-5d9d-905a-b73f8b9c0cd9",
+      "path": "models/city/restored.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "525662e8a03ed409d4ae0b9cddcfe766ed5b62b7caa899bcbcb330f8a83152c0",
+      "bytes": 252944,
+      "meshes": [
+        {
+          "name": "restored",
+          "index": 0,
+          "primitives": 2,
+          "identity": {
+            "id": "a165b132-d97d-50b5-b532-7d56a6e8d42b",
+            "geometry_sha256": "fe220ace9ccd1b0a9b9521bc412d44a21f288c1d4c138ed8141f8d37b62fe824"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b3f9c7e8-2c13-54be-8fa1-7b76f088b063",
+      "path": "models/encounters/Bay.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "7541b3d02aa710b42ee12a9c7553ee9dbb2040211136eb1a398864336d56580e",
+      "bytes": 1386816,
+      "meshes": [
+        {
+          "name": "Bay",
+          "index": 0,
+          "primitives": 4,
+          "identity": {
+            "id": "22e385b6-9c7b-5e44-9274-1a4987430b0f",
+            "geometry_sha256": "f924fd67713cad715c44f63ac65c9e8f3e61bcd624d6cab7e9fd0e283c565066"
+          }
+        }
+      ]
+    },
+    {
+      "id": "e8b915e0-16b7-50eb-8802-ad91ed0b0d22",
+      "path": "animations/forest-horse.animator.json",
+      "kind": "animator_graph",
+      "revision": 1,
+      "fingerprint": "fa3b5c26652487e65286b536e6ea08ac2dbc4f966b901fb5fbe40e833c64dcbf",
+      "bytes": 528,
+      "dependencies": [
+        "b3f9c7e8-2c13-54be-8fa1-7b76f088b063"
+      ]
+    },
+    {
+      "id": "0703eb19-3067-5b69-9b35-c26d8e5d327b",
+      "path": "models/encounters/Goat.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "34db103f9d3f54beb5c3221d6968a75f4f6703f977d6faa0e58fc74a844e30e4",
+      "bytes": 64852,
+      "meshes": [
+        {
+          "name": "Goat",
+          "index": 0,
+          "primitives": 2,
+          "identity": {
+            "id": "b8feca28-7600-58d5-bb5c-03592cf8b9c7",
+            "geometry_sha256": "f2bf2da6bc48074cdf416fbb2898860386d2585402b1df731c2bbc2a6f59aed9"
+          }
+        }
+      ]
+    },
+    {
+      "id": "da9df818-390f-557b-b1f7-20bdaeecb7c0",
+      "path": "animations/mountain-goat.animator.json",
+      "kind": "animator_graph",
+      "revision": 1,
+      "fingerprint": "fb886b5eae332e15326ca3db43bf6a94d7b2d8b83ea9cabaf87039683e91c3ed",
+      "bytes": 528,
+      "dependencies": [
+        "0703eb19-3067-5b69-9b35-c26d8e5d327b"
+      ]
+    },
+    {
+      "id": "7a697300-c32b-5761-aafe-d919a4d1a0cf",
+      "path": "models/null/Bismuth.glb",
+      "kind": "model",
+      "revision": 2,
+      "fingerprint": "b94ced555b10a22c96d688d4b5cf93e41d00c72033491e414437758a8b44c5e5",
+      "bytes": 59372,
+      "meshes": [
+        {
+          "name": "Bismuth",
+          "index": 0,
+          "primitives": 1,
+          "identity": {
+            "id": "e90ad3a0-fab8-5be6-b48f-6350884dab4b",
+            "geometry_sha256": "39f4dc0b80e15cf3efdf310e2aa28329f1c024d87e048f81277de93d1cbc86e1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ebc56edf-feac-5419-8b62-958312bc8a16",
+      "path": "materials/null-bismuth.material.json",
+      "kind": "material",
+      "revision": 1,
+      "fingerprint": "ba14c691e9183c5a4530c385f8bbae23a7b5d2c75f3f9a62a0cec429ea7042e9",
+      "bytes": 3204
+    },
+    {
+      "id": "08710a15-82e5-5832-a7ca-dae47ab1738e",
+      "path": "models/heart/threshold.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "be003cb43ce76480320e029886521e5dc29d07131a6e4b548343f14ff47a98c3",
+      "bytes": 366076,
+      "meshes": [
+        {
+          "name": "threshold",
+          "index": 0,
+          "primitives": 7,
+          "identity": {
+            "id": "89805b8e-7c04-5153-a1c3-a4be26e799c1",
+            "geometry_sha256": "694f29bf3ed72154046427a76602fdd8b7a330423d19f4c97e701fb6d8ac282b"
+          }
+        }
+      ]
+    },
+    {
+      "id": "182b5547-72c8-5450-88b8-6923e742af2b",
+      "path": "models/heart/steps.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "f893a49f3dc8f2d2549b60be3366cd43a35f11bea578a255fa47dfc5b5ceecf7",
+      "bytes": 933892,
+      "meshes": [
+        {
+          "name": "steps",
+          "index": 0,
+          "primitives": 7,
+          "identity": {
+            "id": "e668a73c-2632-5316-aff1-ca14dc821995",
+            "geometry_sha256": "8aaf32029a840b01623ed892adfd97b8a44fae0774233740bd9d9b473035c20b"
+          }
+        }
+      ]
+    },
+    {
+      "id": "d898124d-0003-55f9-b5c5-3188ba901c97",
+      "path": "models/heart/clock.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "9f4906007e1c39c9e39f8c9822bd55f23ec2e96032fd74e587de057e3dd88b4d",
+      "bytes": 387212,
+      "meshes": [
+        {
+          "name": "clock",
+          "index": 0,
+          "primitives": 7,
+          "identity": {
+            "id": "8f648dfc-98ea-5a0e-8e3b-2b32f82ece53",
+            "geometry_sha256": "758952ca575fa93871375f4bd439659674a844be644261e0b2e6e0db44ff4901"
+          }
+        }
+      ]
+    },
+    {
+      "id": "4608ecb7-9651-5226-bdc5-dbfc65d90090",
+      "path": "models/heart/mirror.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "4826aa9bcdb15f5a2150e87219ef426e617d1d665ba4ab18deb66a848555cd73",
+      "bytes": 277068,
+      "meshes": [
+        {
+          "name": "mirror",
+          "index": 0,
+          "primitives": 7,
+          "identity": {
+            "id": "eeb8b578-33b9-5a25-bf25-f23ed939084e",
+            "geometry_sha256": "5d293d8c75395c3517f7b9845384324bae7775e3616a8f44904dc003974c3430"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dfa00134-66e7-577b-9222-2fc85f288db5",
+      "path": "models/heart/reflection.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "39d1bc6103e6bea521d55f01104283e7ab6d8f644ca8579b058cdbb17a5d2fa6",
+      "bytes": 2883788,
+      "meshes": [
+        {
+          "name": "reflection",
+          "index": 0,
+          "primitives": 48,
+          "identity": {
+            "id": "a4950bb3-0a31-5ce6-9e99-d0f23d6d332a",
+            "geometry_sha256": "c92e2f92485f387bb90e6fb1376fe11468b3e77365809e634ce9561c7c1791cf"
+          }
+        }
+      ]
+    },
+    {
+      "id": "0c31e9d1-709d-5805-a3dc-ccb56f639f9c",
+      "path": "models/heart/city.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "ea9b8f958c4d7fab6c47df3ea47f0759016825eaca8f066ae8f9e146c02de77b",
+      "bytes": 30071172,
+      "meshes": [
+        {
+          "name": "city",
+          "index": 0,
+          "primitives": 9,
+          "identity": {
+            "id": "a1d2e4a7-c8bc-5adf-b9e9-7045bc51c806",
+            "geometry_sha256": "1510b28707124c0ab0039bfaba8350531ca8303641498822817dc42e411912a6"
+          }
+        }
+      ]
+    },
+    {
+      "id": "a98a9203-5586-582f-8535-33156897a0a9",
+      "path": "models/heart/echo.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "254118566c9693001a93bc4fc82c2c811d25467acd968704f378b15564c93ff7",
+      "bytes": 137160,
+      "meshes": [
+        {
+          "name": "echo",
+          "index": 0,
+          "primitives": 3,
+          "identity": {
+            "id": "463ab970-ba32-5c1e-9535-cf36977cbbb5",
+            "geometry_sha256": "3ffd3c422823fd4c3dbf476b63c2e94972fdc16c396275b94c98d3a833f64eac"
+          }
+        }
+      ]
+    },
+    {
+      "id": "90c37157-2047-55b6-af36-7da0b0116344",
+      "path": "models/heart/vault.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "d0d6797f57a8601d9f64b44ee9a1f517b36257123042fc277cc03292f79343e7",
+      "bytes": 5790640,
+      "meshes": [
+        {
+          "name": "vault",
+          "index": 0,
+          "primitives": 6,
+          "identity": {
+            "id": "ebcf632b-16e9-5d11-a7a3-86b26a6a3c2b",
+            "geometry_sha256": "a737184deeaa060fef53bafefa9c30a1539cbe449dda24f472a50136443c2873"
+          }
+        }
+      ]
+    },
+    {
+      "id": "a241311c-7477-5b56-8212-94e51d44e83f",
+      "path": "models/heart/spindle.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "b0f1ff2430fec639284c48fcd672d4502929146d5932da7894de511b95849b09",
+      "bytes": 138744,
+      "meshes": [
+        {
+          "name": "spindle",
+          "index": 0,
+          "primitives": 5,
+          "identity": {
+            "id": "b93f1f26-5ddb-54a8-8dd1-47790e7ef1b4",
+            "geometry_sha256": "ca5be1863f9b4575336896b532d0e40d7785cb37b75ddfaf8a8642e4e46fc09b"
+          }
+        }
+      ]
+    },
+    {
+      "id": "8af2db41-b889-5c8c-b263-ba35c60ccd64",
+      "path": "models/heart/wheel-null.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "5c782230f269227a4c83d8af578c45741f1e694153d0b01e11e86ba61a606ff4",
+      "bytes": 557076,
+      "meshes": [
+        {
+          "name": "wheel-null",
+          "index": 0,
+          "primitives": 6,
+          "identity": {
+            "id": "011e9b70-a93b-5a90-8cda-d31600c1bc2d",
+            "geometry_sha256": "53bbbf48461398390c35c426af4a44d8369078aa9502b3f9199871c0537adc17"
+          }
+        }
+      ]
+    },
+    {
+      "id": "93c984fd-c87a-5041-81e2-e41aa1290c4d",
+      "path": "models/heart/wheel-original.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "326b7ff7af1cd5d039a13c652bd1dcd4fc7a31b61700f8d3475209ad160bf5e7",
+      "bytes": 557080,
+      "meshes": [
+        {
+          "name": "wheel-original",
+          "index": 0,
+          "primitives": 6,
+          "identity": {
+            "id": "f5a0c1e2-a928-5bde-8fa8-fac63bd18a1e",
+            "geometry_sha256": "a7c9671b6e9cbe1d2afed5585e5f56df38593fe6fe985178d46a2a44c5a72ecf"
+          }
+        }
+      ]
+    },
+    {
+      "id": "3a2b87af-db43-5859-b5ba-32dc4209229e",
+      "path": "models/heart/original.animator.json",
+      "kind": "animator_graph",
+      "revision": 1,
+      "fingerprint": "0c3a02977c32ebb3a87165a4c7f7cb6877190db52adace02a62475b62c9f2f91",
+      "bytes": 529,
+      "dependencies": [
+        "97785a4b-75d7-4366-bd7a-3ae5ea3a9d8e"
+      ]
+    },
+    {
+      "id": "669e149a-56cb-55f5-9afb-20b029c91dbb",
+      "path": "models/heart/arch.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "1e66b342c589631e29720e461d3f9ece9e2439c5ea70beebc00517c751b6caa7",
+      "bytes": 12504,
+      "meshes": [
+        {
+          "name": "arch",
+          "index": 0,
+          "primitives": 4,
+          "identity": {
+            "id": "41aed74e-5eb4-5733-920b-2e5baeedb2e7",
+            "geometry_sha256": "2e00908e07c4e60011dc44edf7f891fc8d3838844d6f025ce2befaec212fcc41"
+          }
+        }
+      ]
+    },
+    {
+      "id": "02a20dbb-aefd-5e88-802e-5b5db1430f3a",
+      "path": "models/heart/gap.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "64414675203ce31d000e8fa46ee31d91b2ba6a5411cdb7ff9998d082d71c2236",
+      "bytes": 9304,
+      "meshes": [
+        {
+          "name": "gap",
+          "index": 0,
+          "primitives": 3,
+          "identity": {
+            "id": "d8314887-a77d-5eba-8645-fa9971aae416",
+            "geometry_sha256": "e58193670bb13cdac5d04f2dce78ac053d0f870fbee67e2e4ef714f89e7c17ff"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dee1011f-8f86-5849-a1e1-276790db789f",
+      "path": "models/heart/prism.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "c5668c53468f55839d55cc4655d5add30f7daf13dccd75f8825dce75ca4bc33f",
+      "bytes": 2640,
+      "meshes": [
+        {
+          "name": "prism",
+          "index": 0,
+          "primitives": 1,
+          "identity": {
+            "id": "ff46652e-b455-586a-903a-692fdc0d3b36",
+            "geometry_sha256": "0c3c5202e42c6cac624029252c085e7ee5c444c5eeaeb7bb51903c00375b630c"
+          }
+        }
+      ]
+    },
+    {
+      "id": "35b4df72-8796-50fa-8ef7-622f08cdc8fa",
+      "path": "models/heart/fire.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "952c1e05aa832dda163785275d7b1c2af081a3d002e39514ba202382368899f2",
+      "bytes": 3220,
+      "meshes": [
+        {
+          "name": "fire",
+          "index": 0,
+          "primitives": 1,
+          "identity": {
+            "id": "fd2a2026-08c7-5faa-9a11-921c209cb6d2",
+            "geometry_sha256": "b11829afb4a87a43afc9a18c6684d8601a84d40dde00cc965ea76730a3082b6a"
+          }
+        }
+      ]
+    },
+    {
+      "id": "7c39e919-87d5-544a-a768-db2a5a0ae1e9",
+      "path": "models/heart/glow.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "58fec53c7d623dc4815b5e72c65556b7817dba4c7c8c1bbf78fa389ed0f43a06",
+      "bytes": 2568,
+      "meshes": [
+        {
+          "name": "glow",
+          "index": 0,
+          "primitives": 1,
+          "identity": {
+            "id": "12b040fe-8ae6-5ed2-8121-3ec4850e18f2",
+            "geometry_sha256": "b1d1eb9968c1bdd2b9ad12dffc2b07e6c71615684c388da3f7e48bb6aa1caff2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fa728c2f-7830-5f4b-b140-74f46de46cd9",
+      "path": "models/heart/bridge.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "3bc6ced0569a005a0a0478f414d8a94c92da1451758a27d2164ff630692edf82",
+      "bytes": 8540,
+      "meshes": [
+        {
+          "name": "bridge",
+          "index": 0,
+          "primitives": 2,
+          "identity": {
+            "id": "89ff6efd-a501-54ee-aa08-751ba6dcb94b",
+            "geometry_sha256": "6557e5b46a3c9a91baf0097ec4dd2890449b03beb989add2b9c3a4351db20214"
+          }
+        }
+      ]
+    },
+    {
+      "id": "5116fb1c-f62c-541a-bd06-9a6e71f04e45",
+      "path": "models/heart/barrier.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "6f53421e5c6ac20348e31bce64be8c2b560df0266d89899cf6a75303333fca82",
+      "bytes": 9636,
+      "meshes": [
+        {
+          "name": "barrier",
+          "index": 0,
+          "primitives": 3,
+          "identity": {
+            "id": "0bc6e946-f5d0-5cda-91c3-72ecab7161b8",
+            "geometry_sha256": "a43daec57da73a48e590cd447cce056ed64807a9af1a89c67dd84d8ec7cba420"
+          }
+        }
+      ]
+    },
+    {
+      "id": "0c9b736a-e1ba-56a3-a3e5-35442ec053b2",
+      "path": "models/heart/clamp.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "f87d1e614f2d4a84120e135ff10ea89825b9179cdbd66700a25566472cf64dba",
+      "bytes": 9648,
+      "meshes": [
+        {
+          "name": "clamp",
+          "index": 0,
+          "primitives": 3,
+          "identity": {
+            "id": "31d7cf0e-5973-527a-9c32-5d5b1f840891",
+            "geometry_sha256": "0d4f59210248a165e3637ffb4ad58a13a34aab505514ed76eeb25a6a5dae4ee0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "067987b7-632e-5e32-b834-dd3e74913896",
+      "path": "models/heart/leaf.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "23631fad7684d62fd2ae6282fa789c11a758b327c0ffe345e1ab4d3cf7b0fd13",
+      "bytes": 4352,
+      "meshes": [
+        {
+          "name": "leaf",
+          "index": 0,
+          "primitives": 2,
+          "identity": {
+            "id": "49f3c340-e7b6-5875-9c5e-ab5704b11978",
+            "geometry_sha256": "882f0efa537bfddbb2f088b369cdf1c290c0efec6488309e41179ff56aa4a4bd"
+          }
+        }
+      ]
+    },
+    {
+      "id": "0ea889a9-5a3b-551f-b917-94dd633e0397",
+      "path": "models/heart/pool.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "4f944437489d0440eccd5b1d387125b6d89abc14a1f33410d3807c878787a2e8",
+      "bytes": 7716,
+      "meshes": [
+        {
+          "name": "pool",
+          "index": 0,
+          "primitives": 2,
+          "identity": {
+            "id": "b8c3583c-3f39-5e69-9b64-86ce768c9777",
+            "geometry_sha256": "e1af53a81f169bf5dc78bf72b1a62d4e952812bdb7bfb0df48c954ee6bd66339"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bcb5125a-2d3a-5550-8dd6-cbf2cff3758f",
+      "path": "models/heart/ripple.glb",
+      "kind": "model",
+      "revision": 1,
+      "fingerprint": "16d4a5d2e9987c2c3aa169d5c561929b87a719823e140c2468cd7306774a2bfb",
+      "bytes": 9092,
+      "meshes": [
+        {
+          "name": "ripple",
+          "index": 0,
+          "primitives": 2,
+          "identity": {
+            "id": "fc6c187b-d9dc-5720-8d93-e3e7438ac3f8",
+            "geometry_sha256": "b3c89634b0a3fe09349884ba7b58386fc206897ee36cd5629774f9ddec9f846f"
           }
         }
       ]

@@ -6873,10 +6873,10 @@
           "schema_version": 1,
           "data": {
             "kind": "mesh_renderer",
-            "model_path": "models/hollow-mountains/Goat.glb",
-            "asset_id": "e0c2794a-41fd-5917-8e5a-4f8557329c40",
+            "model_path": "models/encounters/Goat.glb",
+            "asset_id": "0703eb19-3067-5b69-9b35-c26d8e5d327b",
             "mesh_index": 0,
-            "mesh_id": "97cc1053-0e1d-5f7e-b484-fa41d557308c"
+            "mesh_id": "b8feca28-7600-58d5-bb5c-03592cf8b9c7"
           }
         },
         {
@@ -6901,6 +6901,27 @@
                 "sensor": true,
                 "layers": 8192,
                 "mask": 4096
+              }
+            }
+          }
+        },
+        {
+          "id": "animator",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "animator",
+            "settings": {
+              "asset_id": "da9df818-390f-557b-b1f7-20bdaeecb7c0",
+              "binding": {
+                "kind": "imported",
+                "source": {
+                  "asset_id": "0703eb19-3067-5b69-9b35-c26d8e5d327b",
+                  "expected_sha256": "34db103f9d3f54beb5c3221d6968a75f4f6703f977d6faa0e58fc74a844e30e4",
+                  "scene_index": 0,
+                  "mesh_node": 0,
+                  "skin_index": 0
+                }
               }
             }
           }
@@ -6938,6 +6959,32 @@
             "asset_id": "e0c2794a-41fd-5917-8e5a-4f8557329c40",
             "mesh_index": 0,
             "mesh_id": "97cc1053-0e1d-5f7e-b484-fa41d557308c"
+          }
+        },
+        {
+          "id": "collider",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "collider",
+            "collider": {
+              "kind": "box",
+              "half_extents": [
+                0.84,
+                0.5,
+                1.05
+              ],
+              "offset": [
+                0,
+                0,
+                0
+              ],
+              "interaction": {
+                "sensor": true,
+                "layers": 8192,
+                "mask": 4096
+              }
+            }
           }
         }
       ]
@@ -10324,6 +10371,1612 @@
         }
       ],
       "parent": "mountain-column-13"
+    },
+    {
+      "key": "lumina-light",
+      "name": "Lumina Light",
+      "parent": "934d0b4f-a75a-54af-89f9-27f41183e2da",
+      "transform": {
+        "position": [
+          0,
+          0,
+          -0.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "light",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "light",
+            "settings": {
+              "kind": "point",
+              "color": [
+                1,
+                0.84,
+                0.47
+              ],
+              "intensity": 0.0,
+              "range": 5.8
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "hanging-gravel-0-0",
+      "name": "Suspended gravel 1.1",
+      "transform": {
+        "position": [
+          -11.92,
+          4.54,
+          21.32
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          0.095,
+          0.095,
+          0.095
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMRock01001LOD2.glb",
+            "asset_id": "65c84d9d-4ca5-4f27-a5cf-1a0c2a1926a3",
+            "mesh_index": 0,
+            "mesh_id": "ed368fa2-50ae-484e-b528-6510e974c49c"
+          }
+        }
+      ]
+    },
+    {
+      "key": "hanging-gravel-0-1",
+      "name": "Suspended gravel 1.2",
+      "transform": {
+        "position": [
+          -11.63,
+          4.42,
+          21.12
+        ],
+        "rotation": [
+          0.43,
+          1.54,
+          0.72
+        ],
+        "scale": [
+          0.064,
+          0.064,
+          0.064
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMRock02001LOD2.glb",
+            "asset_id": "65fa4538-8855-4806-9693-88638b69d4ac",
+            "mesh_index": 0,
+            "mesh_id": "27862083-8370-4d2c-a16d-fa65cf209ac9"
+          }
+        }
+      ]
+    },
+    {
+      "key": "hanging-gravel-0-2",
+      "name": "Suspended gravel 1.3",
+      "transform": {
+        "position": [
+          -12.180000000000001,
+          4.27,
+          20.810000000000002
+        ],
+        "rotation": [
+          0.86,
+          3.08,
+          1.44
+        ],
+        "scale": [
+          0.042,
+          0.042,
+          0.042
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMRock01001LOD2.glb",
+            "asset_id": "65c84d9d-4ca5-4f27-a5cf-1a0c2a1926a3",
+            "mesh_index": 0,
+            "mesh_id": "ed368fa2-50ae-484e-b528-6510e974c49c"
+          }
+        }
+      ]
+    },
+    {
+      "key": "hanging-gravel-0-3",
+      "name": "Suspended gravel 1.4",
+      "transform": {
+        "position": [
+          -11.540000000000001,
+          3.9699999999999998,
+          20.4
+        ],
+        "rotation": [
+          1.29,
+          4.62,
+          2.16
+        ],
+        "scale": [
+          0.032,
+          0.032,
+          0.032
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMRock02001LOD2.glb",
+            "asset_id": "65fa4538-8855-4806-9693-88638b69d4ac",
+            "mesh_index": 0,
+            "mesh_id": "27862083-8370-4d2c-a16d-fa65cf209ac9"
+          }
+        }
+      ]
+    },
+    {
+      "key": "hanging-gravel-0-4",
+      "name": "Suspended gravel 1.5",
+      "transform": {
+        "position": [
+          -12.41,
+          3.7199999999999998,
+          20.130000000000003
+        ],
+        "rotation": [
+          1.72,
+          6.16,
+          2.88
+        ],
+        "scale": [
+          0.023,
+          0.023,
+          0.023
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMRock01001LOD2.glb",
+            "asset_id": "65c84d9d-4ca5-4f27-a5cf-1a0c2a1926a3",
+            "mesh_index": 0,
+            "mesh_id": "ed368fa2-50ae-484e-b528-6510e974c49c"
+          }
+        }
+      ]
+    },
+    {
+      "key": "hanging-gravel-0-5",
+      "name": "Suspended gravel 1.6",
+      "transform": {
+        "position": [
+          -11.33,
+          3.3999999999999995,
+          19.94
+        ],
+        "rotation": [
+          2.15,
+          7.7,
+          3.5999999999999996
+        ],
+        "scale": [
+          0.019,
+          0.019,
+          0.019
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMRock02001LOD2.glb",
+            "asset_id": "65fa4538-8855-4806-9693-88638b69d4ac",
+            "mesh_index": 0,
+            "mesh_id": "27862083-8370-4d2c-a16d-fa65cf209ac9"
+          }
+        }
+      ]
+    },
+    {
+      "key": "hanging-gravel-2-0",
+      "name": "Suspended gravel 3.1",
+      "transform": {
+        "position": [
+          -3.72,
+          3.98,
+          26.28
+        ],
+        "rotation": [
+          0.0,
+          3.08,
+          2.42
+        ],
+        "scale": [
+          0.095,
+          0.095,
+          0.095
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMRock01001LOD2.glb",
+            "asset_id": "65c84d9d-4ca5-4f27-a5cf-1a0c2a1926a3",
+            "mesh_index": 0,
+            "mesh_id": "ed368fa2-50ae-484e-b528-6510e974c49c"
+          }
+        }
+      ]
+    },
+    {
+      "key": "hanging-gravel-2-1",
+      "name": "Suspended gravel 3.2",
+      "transform": {
+        "position": [
+          -3.43,
+          3.86,
+          26.48
+        ],
+        "rotation": [
+          0.43,
+          4.62,
+          3.1399999999999997
+        ],
+        "scale": [
+          0.064,
+          0.064,
+          0.064
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMRock02001LOD2.glb",
+            "asset_id": "65fa4538-8855-4806-9693-88638b69d4ac",
+            "mesh_index": 0,
+            "mesh_id": "27862083-8370-4d2c-a16d-fa65cf209ac9"
+          }
+        }
+      ]
+    },
+    {
+      "key": "hanging-gravel-2-2",
+      "name": "Suspended gravel 3.3",
+      "transform": {
+        "position": [
+          -3.98,
+          3.7099999999999995,
+          26.79
+        ],
+        "rotation": [
+          0.86,
+          6.16,
+          3.86
+        ],
+        "scale": [
+          0.042,
+          0.042,
+          0.042
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMRock01001LOD2.glb",
+            "asset_id": "65c84d9d-4ca5-4f27-a5cf-1a0c2a1926a3",
+            "mesh_index": 0,
+            "mesh_id": "ed368fa2-50ae-484e-b528-6510e974c49c"
+          }
+        }
+      ]
+    },
+    {
+      "key": "hanging-gravel-2-3",
+      "name": "Suspended gravel 3.4",
+      "transform": {
+        "position": [
+          -3.34,
+          3.4099999999999997,
+          27.200000000000003
+        ],
+        "rotation": [
+          1.29,
+          7.7,
+          4.58
+        ],
+        "scale": [
+          0.032,
+          0.032,
+          0.032
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMRock02001LOD2.glb",
+            "asset_id": "65fa4538-8855-4806-9693-88638b69d4ac",
+            "mesh_index": 0,
+            "mesh_id": "27862083-8370-4d2c-a16d-fa65cf209ac9"
+          }
+        }
+      ]
+    },
+    {
+      "key": "hanging-gravel-2-4",
+      "name": "Suspended gravel 3.5",
+      "transform": {
+        "position": [
+          -4.21,
+          3.1599999999999997,
+          27.47
+        ],
+        "rotation": [
+          1.72,
+          9.24,
+          5.3
+        ],
+        "scale": [
+          0.023,
+          0.023,
+          0.023
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMRock01001LOD2.glb",
+            "asset_id": "65c84d9d-4ca5-4f27-a5cf-1a0c2a1926a3",
+            "mesh_index": 0,
+            "mesh_id": "ed368fa2-50ae-484e-b528-6510e974c49c"
+          }
+        }
+      ]
+    },
+    {
+      "key": "hanging-gravel-2-5",
+      "name": "Suspended gravel 3.6",
+      "transform": {
+        "position": [
+          -3.13,
+          2.8399999999999994,
+          27.66
+        ],
+        "rotation": [
+          2.15,
+          10.780000000000001,
+          6.02
+        ],
+        "scale": [
+          0.019,
+          0.019,
+          0.019
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMRock02001LOD2.glb",
+            "asset_id": "65fa4538-8855-4806-9693-88638b69d4ac",
+            "mesh_index": 0,
+            "mesh_id": "27862083-8370-4d2c-a16d-fa65cf209ac9"
+          }
+        }
+      ]
+    },
+    {
+      "key": "hanging-gravel-3-0",
+      "name": "Suspended gravel 4.1",
+      "transform": {
+        "position": [
+          -6.07,
+          6.87,
+          12.48
+        ],
+        "rotation": [
+          0.0,
+          4.62,
+          3.63
+        ],
+        "scale": [
+          0.095,
+          0.095,
+          0.095
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMRock02001LOD2.glb",
+            "asset_id": "65fa4538-8855-4806-9693-88638b69d4ac",
+            "mesh_index": 0,
+            "mesh_id": "27862083-8370-4d2c-a16d-fa65cf209ac9"
+          }
+        }
+      ]
+    },
+    {
+      "key": "hanging-gravel-3-1",
+      "name": "Suspended gravel 4.2",
+      "transform": {
+        "position": [
+          -5.78,
+          6.75,
+          12.68
+        ],
+        "rotation": [
+          0.43,
+          6.16,
+          4.35
+        ],
+        "scale": [
+          0.064,
+          0.064,
+          0.064
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMRock01001LOD2.glb",
+            "asset_id": "65c84d9d-4ca5-4f27-a5cf-1a0c2a1926a3",
+            "mesh_index": 0,
+            "mesh_id": "ed368fa2-50ae-484e-b528-6510e974c49c"
+          }
+        }
+      ]
+    },
+    {
+      "key": "hanging-gravel-3-2",
+      "name": "Suspended gravel 4.3",
+      "transform": {
+        "position": [
+          -6.33,
+          6.6,
+          12.99
+        ],
+        "rotation": [
+          0.86,
+          7.7,
+          5.07
+        ],
+        "scale": [
+          0.042,
+          0.042,
+          0.042
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMRock02001LOD2.glb",
+            "asset_id": "65fa4538-8855-4806-9693-88638b69d4ac",
+            "mesh_index": 0,
+            "mesh_id": "27862083-8370-4d2c-a16d-fa65cf209ac9"
+          }
+        }
+      ]
+    },
+    {
+      "key": "hanging-gravel-3-3",
+      "name": "Suspended gravel 4.4",
+      "transform": {
+        "position": [
+          -5.69,
+          6.3,
+          13.4
+        ],
+        "rotation": [
+          1.29,
+          9.24,
+          5.79
+        ],
+        "scale": [
+          0.032,
+          0.032,
+          0.032
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMRock01001LOD2.glb",
+            "asset_id": "65c84d9d-4ca5-4f27-a5cf-1a0c2a1926a3",
+            "mesh_index": 0,
+            "mesh_id": "ed368fa2-50ae-484e-b528-6510e974c49c"
+          }
+        }
+      ]
+    },
+    {
+      "key": "hanging-gravel-3-4",
+      "name": "Suspended gravel 4.5",
+      "transform": {
+        "position": [
+          -6.5600000000000005,
+          6.05,
+          13.67
+        ],
+        "rotation": [
+          1.72,
+          10.780000000000001,
+          6.51
+        ],
+        "scale": [
+          0.023,
+          0.023,
+          0.023
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMRock02001LOD2.glb",
+            "asset_id": "65fa4538-8855-4806-9693-88638b69d4ac",
+            "mesh_index": 0,
+            "mesh_id": "27862083-8370-4d2c-a16d-fa65cf209ac9"
+          }
+        }
+      ]
+    },
+    {
+      "key": "hanging-gravel-3-5",
+      "name": "Suspended gravel 4.6",
+      "transform": {
+        "position": [
+          -5.48,
+          5.7299999999999995,
+          13.86
+        ],
+        "rotation": [
+          2.15,
+          12.32,
+          7.2299999999999995
+        ],
+        "scale": [
+          0.019,
+          0.019,
+          0.019
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMRock01001LOD2.glb",
+            "asset_id": "65c84d9d-4ca5-4f27-a5cf-1a0c2a1926a3",
+            "mesh_index": 0,
+            "mesh_id": "ed368fa2-50ae-484e-b528-6510e974c49c"
+          }
+        }
+      ]
+    },
+    {
+      "key": "hanging-gravel-6-0",
+      "name": "Suspended gravel 7.1",
+      "transform": {
+        "position": [
+          5.33,
+          6.87,
+          7.52
+        ],
+        "rotation": [
+          0.0,
+          9.24,
+          7.26
+        ],
+        "scale": [
+          0.095,
+          0.095,
+          0.095
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMRock01001LOD2.glb",
+            "asset_id": "65c84d9d-4ca5-4f27-a5cf-1a0c2a1926a3",
+            "mesh_index": 0,
+            "mesh_id": "ed368fa2-50ae-484e-b528-6510e974c49c"
+          }
+        }
+      ]
+    },
+    {
+      "key": "hanging-gravel-6-1",
+      "name": "Suspended gravel 7.2",
+      "transform": {
+        "position": [
+          5.62,
+          6.75,
+          7.32
+        ],
+        "rotation": [
+          0.43,
+          10.780000000000001,
+          7.9799999999999995
+        ],
+        "scale": [
+          0.064,
+          0.064,
+          0.064
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMRock02001LOD2.glb",
+            "asset_id": "65fa4538-8855-4806-9693-88638b69d4ac",
+            "mesh_index": 0,
+            "mesh_id": "27862083-8370-4d2c-a16d-fa65cf209ac9"
+          }
+        }
+      ]
+    },
+    {
+      "key": "hanging-gravel-6-2",
+      "name": "Suspended gravel 7.3",
+      "transform": {
+        "position": [
+          5.07,
+          6.6,
+          7.01
+        ],
+        "rotation": [
+          0.86,
+          12.32,
+          8.7
+        ],
+        "scale": [
+          0.042,
+          0.042,
+          0.042
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMRock01001LOD2.glb",
+            "asset_id": "65c84d9d-4ca5-4f27-a5cf-1a0c2a1926a3",
+            "mesh_index": 0,
+            "mesh_id": "ed368fa2-50ae-484e-b528-6510e974c49c"
+          }
+        }
+      ]
+    },
+    {
+      "key": "hanging-gravel-6-3",
+      "name": "Suspended gravel 7.4",
+      "transform": {
+        "position": [
+          5.71,
+          6.3,
+          6.6
+        ],
+        "rotation": [
+          1.29,
+          13.86,
+          9.42
+        ],
+        "scale": [
+          0.032,
+          0.032,
+          0.032
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMRock02001LOD2.glb",
+            "asset_id": "65fa4538-8855-4806-9693-88638b69d4ac",
+            "mesh_index": 0,
+            "mesh_id": "27862083-8370-4d2c-a16d-fa65cf209ac9"
+          }
+        }
+      ]
+    },
+    {
+      "key": "hanging-gravel-6-4",
+      "name": "Suspended gravel 7.5",
+      "transform": {
+        "position": [
+          4.84,
+          6.05,
+          6.33
+        ],
+        "rotation": [
+          1.72,
+          15.4,
+          10.14
+        ],
+        "scale": [
+          0.023,
+          0.023,
+          0.023
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMRock01001LOD2.glb",
+            "asset_id": "65c84d9d-4ca5-4f27-a5cf-1a0c2a1926a3",
+            "mesh_index": 0,
+            "mesh_id": "ed368fa2-50ae-484e-b528-6510e974c49c"
+          }
+        }
+      ]
+    },
+    {
+      "key": "hanging-gravel-6-5",
+      "name": "Suspended gravel 7.6",
+      "transform": {
+        "position": [
+          5.92,
+          5.7299999999999995,
+          6.14
+        ],
+        "rotation": [
+          2.15,
+          16.94,
+          10.86
+        ],
+        "scale": [
+          0.019,
+          0.019,
+          0.019
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMRock02001LOD2.glb",
+            "asset_id": "65fa4538-8855-4806-9693-88638b69d4ac",
+            "mesh_index": 0,
+            "mesh_id": "27862083-8370-4d2c-a16d-fa65cf209ac9"
+          }
+        }
+      ]
+    },
+    {
+      "key": "hanging-gravel-7-0",
+      "name": "Suspended gravel 8.1",
+      "transform": {
+        "position": [
+          -16.470000000000002,
+          11.73,
+          -20.41
+        ],
+        "rotation": [
+          0.0,
+          10.780000000000001,
+          8.469999999999999
+        ],
+        "scale": [
+          0.095,
+          0.095,
+          0.095
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMRock02001LOD2.glb",
+            "asset_id": "65fa4538-8855-4806-9693-88638b69d4ac",
+            "mesh_index": 0,
+            "mesh_id": "27862083-8370-4d2c-a16d-fa65cf209ac9"
+          }
+        }
+      ]
+    },
+    {
+      "key": "hanging-gravel-7-1",
+      "name": "Suspended gravel 8.2",
+      "transform": {
+        "position": [
+          -16.18,
+          11.610000000000001,
+          -20.21
+        ],
+        "rotation": [
+          0.43,
+          12.32,
+          9.19
+        ],
+        "scale": [
+          0.064,
+          0.064,
+          0.064
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMRock01001LOD2.glb",
+            "asset_id": "65c84d9d-4ca5-4f27-a5cf-1a0c2a1926a3",
+            "mesh_index": 0,
+            "mesh_id": "ed368fa2-50ae-484e-b528-6510e974c49c"
+          }
+        }
+      ]
+    },
+    {
+      "key": "hanging-gravel-7-2",
+      "name": "Suspended gravel 8.3",
+      "transform": {
+        "position": [
+          -16.73,
+          11.46,
+          -19.9
+        ],
+        "rotation": [
+          0.86,
+          13.86,
+          9.909999999999998
+        ],
+        "scale": [
+          0.042,
+          0.042,
+          0.042
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMRock02001LOD2.glb",
+            "asset_id": "65fa4538-8855-4806-9693-88638b69d4ac",
+            "mesh_index": 0,
+            "mesh_id": "27862083-8370-4d2c-a16d-fa65cf209ac9"
+          }
+        }
+      ]
+    },
+    {
+      "key": "hanging-gravel-7-3",
+      "name": "Suspended gravel 8.4",
+      "transform": {
+        "position": [
+          -16.09,
+          11.16,
+          -19.49
+        ],
+        "rotation": [
+          1.29,
+          15.4,
+          10.629999999999999
+        ],
+        "scale": [
+          0.032,
+          0.032,
+          0.032
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMRock01001LOD2.glb",
+            "asset_id": "65c84d9d-4ca5-4f27-a5cf-1a0c2a1926a3",
+            "mesh_index": 0,
+            "mesh_id": "ed368fa2-50ae-484e-b528-6510e974c49c"
+          }
+        }
+      ]
+    },
+    {
+      "key": "hanging-gravel-7-4",
+      "name": "Suspended gravel 8.5",
+      "transform": {
+        "position": [
+          -16.96,
+          10.91,
+          -19.22
+        ],
+        "rotation": [
+          1.72,
+          16.94,
+          11.349999999999998
+        ],
+        "scale": [
+          0.023,
+          0.023,
+          0.023
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMRock02001LOD2.glb",
+            "asset_id": "65fa4538-8855-4806-9693-88638b69d4ac",
+            "mesh_index": 0,
+            "mesh_id": "27862083-8370-4d2c-a16d-fa65cf209ac9"
+          }
+        }
+      ]
+    },
+    {
+      "key": "hanging-gravel-7-5",
+      "name": "Suspended gravel 8.6",
+      "transform": {
+        "position": [
+          -15.88,
+          10.590000000000002,
+          -19.03
+        ],
+        "rotation": [
+          2.15,
+          18.48,
+          12.069999999999999
+        ],
+        "scale": [
+          0.019,
+          0.019,
+          0.019
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMRock01001LOD2.glb",
+            "asset_id": "65c84d9d-4ca5-4f27-a5cf-1a0c2a1926a3",
+            "mesh_index": 0,
+            "mesh_id": "ed368fa2-50ae-484e-b528-6510e974c49c"
+          }
+        }
+      ]
+    },
+    {
+      "key": "hanging-gravel-10-0",
+      "name": "Suspended gravel 11.1",
+      "transform": {
+        "position": [
+          0.03,
+          11.73,
+          -25.99
+        ],
+        "rotation": [
+          0.0,
+          15.4,
+          12.1
+        ],
+        "scale": [
+          0.095,
+          0.095,
+          0.095
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMRock01001LOD2.glb",
+            "asset_id": "65c84d9d-4ca5-4f27-a5cf-1a0c2a1926a3",
+            "mesh_index": 0,
+            "mesh_id": "ed368fa2-50ae-484e-b528-6510e974c49c"
+          }
+        }
+      ]
+    },
+    {
+      "key": "hanging-gravel-10-1",
+      "name": "Suspended gravel 11.2",
+      "transform": {
+        "position": [
+          0.32,
+          11.610000000000001,
+          -26.189999999999998
+        ],
+        "rotation": [
+          0.43,
+          16.94,
+          12.82
+        ],
+        "scale": [
+          0.064,
+          0.064,
+          0.064
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMRock02001LOD2.glb",
+            "asset_id": "65fa4538-8855-4806-9693-88638b69d4ac",
+            "mesh_index": 0,
+            "mesh_id": "27862083-8370-4d2c-a16d-fa65cf209ac9"
+          }
+        }
+      ]
+    },
+    {
+      "key": "hanging-gravel-10-2",
+      "name": "Suspended gravel 11.3",
+      "transform": {
+        "position": [
+          -0.23,
+          11.46,
+          -26.5
+        ],
+        "rotation": [
+          0.86,
+          18.48,
+          13.54
+        ],
+        "scale": [
+          0.042,
+          0.042,
+          0.042
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMRock01001LOD2.glb",
+            "asset_id": "65c84d9d-4ca5-4f27-a5cf-1a0c2a1926a3",
+            "mesh_index": 0,
+            "mesh_id": "ed368fa2-50ae-484e-b528-6510e974c49c"
+          }
+        }
+      ]
+    },
+    {
+      "key": "hanging-gravel-10-3",
+      "name": "Suspended gravel 11.4",
+      "transform": {
+        "position": [
+          0.41000000000000003,
+          11.16,
+          -26.91
+        ],
+        "rotation": [
+          1.29,
+          20.02,
+          14.26
+        ],
+        "scale": [
+          0.032,
+          0.032,
+          0.032
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMRock02001LOD2.glb",
+            "asset_id": "65fa4538-8855-4806-9693-88638b69d4ac",
+            "mesh_index": 0,
+            "mesh_id": "27862083-8370-4d2c-a16d-fa65cf209ac9"
+          }
+        }
+      ]
+    },
+    {
+      "key": "hanging-gravel-10-4",
+      "name": "Suspended gravel 11.5",
+      "transform": {
+        "position": [
+          -0.45999999999999996,
+          10.91,
+          -27.18
+        ],
+        "rotation": [
+          1.72,
+          21.560000000000002,
+          14.98
+        ],
+        "scale": [
+          0.023,
+          0.023,
+          0.023
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMRock01001LOD2.glb",
+            "asset_id": "65c84d9d-4ca5-4f27-a5cf-1a0c2a1926a3",
+            "mesh_index": 0,
+            "mesh_id": "ed368fa2-50ae-484e-b528-6510e974c49c"
+          }
+        }
+      ]
+    },
+    {
+      "key": "hanging-gravel-10-5",
+      "name": "Suspended gravel 11.6",
+      "transform": {
+        "position": [
+          0.62,
+          10.590000000000002,
+          -27.369999999999997
+        ],
+        "rotation": [
+          2.15,
+          23.1,
+          15.7
+        ],
+        "scale": [
+          0.019,
+          0.019,
+          0.019
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMRock02001LOD2.glb",
+            "asset_id": "65fa4538-8855-4806-9693-88638b69d4ac",
+            "mesh_index": 0,
+            "mesh_id": "27862083-8370-4d2c-a16d-fa65cf209ac9"
+          }
+        }
+      ]
+    },
+    {
+      "key": "hanging-gravel-13-0",
+      "name": "Suspended gravel 14.1",
+      "transform": {
+        "position": [
+          16.529999999999998,
+          11.73,
+          -25.99
+        ],
+        "rotation": [
+          0.0,
+          20.02,
+          15.73
+        ],
+        "scale": [
+          0.095,
+          0.095,
+          0.095
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMRock02001LOD2.glb",
+            "asset_id": "65fa4538-8855-4806-9693-88638b69d4ac",
+            "mesh_index": 0,
+            "mesh_id": "27862083-8370-4d2c-a16d-fa65cf209ac9"
+          }
+        }
+      ]
+    },
+    {
+      "key": "hanging-gravel-13-1",
+      "name": "Suspended gravel 14.2",
+      "transform": {
+        "position": [
+          16.82,
+          11.610000000000001,
+          -26.189999999999998
+        ],
+        "rotation": [
+          0.43,
+          21.560000000000002,
+          16.45
+        ],
+        "scale": [
+          0.064,
+          0.064,
+          0.064
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMRock01001LOD2.glb",
+            "asset_id": "65c84d9d-4ca5-4f27-a5cf-1a0c2a1926a3",
+            "mesh_index": 0,
+            "mesh_id": "ed368fa2-50ae-484e-b528-6510e974c49c"
+          }
+        }
+      ]
+    },
+    {
+      "key": "hanging-gravel-13-2",
+      "name": "Suspended gravel 14.3",
+      "transform": {
+        "position": [
+          16.27,
+          11.46,
+          -26.5
+        ],
+        "rotation": [
+          0.86,
+          23.1,
+          17.17
+        ],
+        "scale": [
+          0.042,
+          0.042,
+          0.042
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMRock02001LOD2.glb",
+            "asset_id": "65fa4538-8855-4806-9693-88638b69d4ac",
+            "mesh_index": 0,
+            "mesh_id": "27862083-8370-4d2c-a16d-fa65cf209ac9"
+          }
+        }
+      ]
+    },
+    {
+      "key": "hanging-gravel-13-3",
+      "name": "Suspended gravel 14.4",
+      "transform": {
+        "position": [
+          16.91,
+          11.16,
+          -26.91
+        ],
+        "rotation": [
+          1.29,
+          24.64,
+          17.89
+        ],
+        "scale": [
+          0.032,
+          0.032,
+          0.032
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMRock01001LOD2.glb",
+            "asset_id": "65c84d9d-4ca5-4f27-a5cf-1a0c2a1926a3",
+            "mesh_index": 0,
+            "mesh_id": "ed368fa2-50ae-484e-b528-6510e974c49c"
+          }
+        }
+      ]
+    },
+    {
+      "key": "hanging-gravel-13-4",
+      "name": "Suspended gravel 14.5",
+      "transform": {
+        "position": [
+          16.04,
+          10.91,
+          -27.18
+        ],
+        "rotation": [
+          1.72,
+          26.18,
+          18.61
+        ],
+        "scale": [
+          0.023,
+          0.023,
+          0.023
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMRock02001LOD2.glb",
+            "asset_id": "65fa4538-8855-4806-9693-88638b69d4ac",
+            "mesh_index": 0,
+            "mesh_id": "27862083-8370-4d2c-a16d-fa65cf209ac9"
+          }
+        }
+      ]
+    },
+    {
+      "key": "hanging-gravel-13-5",
+      "name": "Suspended gravel 14.6",
+      "transform": {
+        "position": [
+          17.119999999999997,
+          10.590000000000002,
+          -27.369999999999997
+        ],
+        "rotation": [
+          2.15,
+          27.72,
+          19.33
+        ],
+        "scale": [
+          0.019,
+          0.019,
+          0.019
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/WoodSMRock01001LOD2.glb",
+            "asset_id": "65c84d9d-4ca5-4f27-a5cf-1a0c2a1926a3",
+            "mesh_index": 0,
+            "mesh_id": "ed368fa2-50ae-484e-b528-6510e974c49c"
+          }
+        }
+      ]
+    },
+    {
+      "key": "air-radiance",
+      "name": "Atmosphere radiance",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "air",
+          "schema_version": 1,
+          "enabled": false,
+          "data": {
+            "kind": "particle_emitter",
+            "settings": {
+              "rate_per_second": 1.0,
+              "lifetime_seconds": 1.0,
+              "speed": 0.0,
+              "spread_degrees": 0.0,
+              "gravity": 0.0,
+              "size": 1.0,
+              "color": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "seed": 1,
+              "sprite_asset_id": "eda269a4-36fe-48bb-94db-444b86a5bf71",
+              "sprite_blend": "alpha"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "air-vapour",
+      "name": "Atmosphere vapour",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "air",
+          "schema_version": 1,
+          "enabled": false,
+          "data": {
+            "kind": "particle_emitter",
+            "settings": {
+              "rate_per_second": 1.0,
+              "lifetime_seconds": 1.0,
+              "speed": 0.0,
+              "spread_degrees": 0.0,
+              "gravity": 0.0,
+              "size": 1.0,
+              "color": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "seed": 1,
+              "sprite_asset_id": "ab567cce-fb74-4475-b5fa-c3cd0415e3e3",
+              "sprite_blend": "alpha"
+            }
+          }
+        }
+      ]
     }
   ],
   "default_game_camera": "934d0b4f-a75a-54af-89f9-27f41183e2da",
@@ -10602,7 +12255,51 @@
       "audio-staff-wood-1": "audio",
       "audio-staff-wood-2": "audio",
       "ridge07_8_10": "rocks",
-      "ridge07_10_10": "rocks"
+      "ridge07_10_10": "rocks",
+      "hanging-gravel-0-0": "rocks",
+      "hanging-gravel-0-1": "rocks",
+      "hanging-gravel-0-2": "rocks",
+      "hanging-gravel-0-3": "rocks",
+      "hanging-gravel-0-4": "rocks",
+      "hanging-gravel-0-5": "rocks",
+      "hanging-gravel-2-0": "rocks",
+      "hanging-gravel-2-1": "rocks",
+      "hanging-gravel-2-2": "rocks",
+      "hanging-gravel-2-3": "rocks",
+      "hanging-gravel-2-4": "rocks",
+      "hanging-gravel-2-5": "rocks",
+      "hanging-gravel-3-0": "rocks",
+      "hanging-gravel-3-1": "rocks",
+      "hanging-gravel-3-2": "rocks",
+      "hanging-gravel-3-3": "rocks",
+      "hanging-gravel-3-4": "rocks",
+      "hanging-gravel-3-5": "rocks",
+      "hanging-gravel-6-0": "rocks",
+      "hanging-gravel-6-1": "rocks",
+      "hanging-gravel-6-2": "rocks",
+      "hanging-gravel-6-3": "rocks",
+      "hanging-gravel-6-4": "rocks",
+      "hanging-gravel-6-5": "rocks",
+      "hanging-gravel-7-0": "rocks",
+      "hanging-gravel-7-1": "rocks",
+      "hanging-gravel-7-2": "rocks",
+      "hanging-gravel-7-3": "rocks",
+      "hanging-gravel-7-4": "rocks",
+      "hanging-gravel-7-5": "rocks",
+      "hanging-gravel-10-0": "rocks",
+      "hanging-gravel-10-1": "rocks",
+      "hanging-gravel-10-2": "rocks",
+      "hanging-gravel-10-3": "rocks",
+      "hanging-gravel-10-4": "rocks",
+      "hanging-gravel-10-5": "rocks",
+      "hanging-gravel-13-0": "rocks",
+      "hanging-gravel-13-1": "rocks",
+      "hanging-gravel-13-2": "rocks",
+      "hanging-gravel-13-3": "rocks",
+      "hanging-gravel-13-4": "rocks",
+      "hanging-gravel-13-5": "rocks",
+      "air-radiance": "world",
+      "air-vapour": "world"
     },
     "folders": [
       {

@@ -82,7 +82,7 @@ pub fn prepare(g: &mut Game<'_>) -> bool {
 	let mana = g.get("player.mana");
 	if mana < 100 && g.get("stream.active") == 0 {
 		let timer = g.get("player.regen") + 1;
-		if timer >= 30 {
+		if timer >= if g.get("chapel.visited") == 1 { 17 } else { 30 } {
 			g.set("player.mana", mana + 1);
 			g.set("player.regen", 0);
 		} else {
@@ -240,8 +240,17 @@ pub fn clouds(g: &mut Game<'_>, x: f32, z: f32) {
 	let h = 1.08 + 0.14 * (3. * a).sin();
 	let sway = 0.18 * (2. * a).cos();
 	let surge = 0.21 * (2. * a).sin();
-	let flare = if g.get("garden.pose") == 3 { 0.17 } else { 0. };
+	// Draw the fragments in during the windup. A bright pulse marks
+	// the moment the direction locks, then the cloud snaps back on launch.
+	let warning = g.get("garden.pose") == 3;
+	let remaining = g.get("deer.ai.timer");
+	let lock = if warning { (1. - (remaining - 30).abs() as f32 / 12.).max(0.) } else { 0. };
+	let flare = if warning { 0.17 + 0.19 * lock } else { 0. };
 	let hp = g.get("deer.hp");
+	if warning && (18..=42).contains(&remaining) {
+		let level = (hp as f32 / 30.).powi(2);
+		g.light(LAMP, true, (1.38 + 1.1 * lock) * level, [0.39 + 0.5 * lock, 0.063, 1.]);
+	}
 	if hp > 25 {
 		g.position(
 			WAKE,
@@ -263,9 +272,9 @@ pub fn clouds(g: &mut Game<'_>, x: f32, z: f32) {
 		);
 	}
 	let orbit = [
-		-0.31 * (2. * a).cos(),
+		-0.31 * (2. * a).cos() * (1. - 0.55 * lock),
 		0.28 * (4. * a).sin(),
-		-0.35 * (2. * a).sin(),
+		-0.35 * (2. * a).sin() * (1. - 0.55 * lock),
 	];
 	if hp > 20 {
 		g.position(NULL[0], [x - 0.08 + sway, h + flare, z + surge]);

@@ -5,6 +5,41 @@
   },
   "entities": [
     {
+      "key": "last-flower",
+      "name": "One last cast",
+      "transform": {
+        "position": [
+          1.64,
+          -100.0,
+          65.45
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.65,
+          1.65,
+          1.65
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forestwalk/GroveSM_Flowers_White_01West.glb",
+            "asset_id": "b1aab231-c44a-4265-8e04-bb3eda22cd7e",
+            "mesh_index": 0,
+            "mesh_id": "cdea8a23-a0eb-4fad-adf4-386b0099c744"
+          }
+        }
+      ]
+    },
+    {
       "key": "c9a44d2a-2b47-5ef5-ab7d-a505c875446d",
       "name": "Valley overview",
       "transform": {
@@ -6282,7 +6317,7 @@
           "enabled": true,
           "data": {
             "kind": "mesh_renderer",
-            "model_path": "models/stillwind/Planters.glb",
+            "model_path": "models/gardens/Planters.glb",
             "asset_id": "ac866bdd-b06c-4902-91fe-45842707a8ca",
             "mesh_index": 0,
             "mesh_id": "6f548077-1bed-471b-b3c8-1e584f7019a6"
@@ -7429,7 +7464,7 @@
           "enabled": true,
           "data": {
             "kind": "mesh_renderer",
-            "model_path": "models/stillwind/Verge.glb",
+            "model_path": "models/gardens/Verge.glb",
             "asset_id": "2627f40f-e266-4ed1-a71d-91eb908849cd",
             "mesh_index": 0,
             "mesh_id": "a99b1c26-9f77-49c5-9eb5-6f68d4f4ce0e"
@@ -168586,16 +168621,7 @@
               ],
               "binding": {
                 "asset_id": "9281c554-9471-4262-b513-98b3f28228ab",
-                "overrides": {
-                  "flow_speed": {
-                    "type": "float",
-                    "value": 1.2
-                  },
-                  "frequency": {
-                    "type": "float",
-                    "value": 8.0
-                  }
-                }
+                "overrides": {}
               }
             }
           }
@@ -168642,16 +168668,7 @@
               ],
               "binding": {
                 "asset_id": "9281c554-9471-4262-b513-98b3f28228ab",
-                "overrides": {
-                  "flow_speed": {
-                    "type": "float",
-                    "value": -2.1
-                  },
-                  "distortion": {
-                    "type": "float",
-                    "value": 4.2
-                  }
-                }
+                "overrides": {}
               }
             }
           }
@@ -192723,6 +192740,3000 @@
         }
       ],
       "parent": "ebdf59cd-959e-5aa9-9b73-0c2a2734cdc3"
+    },
+    {
+      "key": "deer-revive",
+      "name": "Deer Revive",
+      "parent": "1157fcff-355f-5dc2-98d9-b43c23e7b758",
+      "transform": {
+        "position": [
+          0,
+          0.36,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "collider",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "collider",
+            "collider": {
+              "kind": "box",
+              "half_extents": [
+                0.8,
+                0.46,
+                0.98
+              ],
+              "offset": [
+                0,
+                0,
+                0
+              ],
+              "interaction": {
+                "sensor": true,
+                "layers": 8192,
+                "mask": 4096
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "air-radiance",
+      "name": "Atmosphere radiance",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "air",
+          "schema_version": 1,
+          "enabled": false,
+          "data": {
+            "kind": "particle_emitter",
+            "settings": {
+              "rate_per_second": 1.0,
+              "lifetime_seconds": 1.0,
+              "speed": 0.0,
+              "spread_degrees": 0.0,
+              "gravity": 0.0,
+              "size": 1.0,
+              "color": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "seed": 1,
+              "sprite_asset_id": "eda269a4-36fe-48bb-94db-444b86a5bf71",
+              "sprite_blend": "alpha"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "air-vapour",
+      "name": "Atmosphere vapour",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "air",
+          "schema_version": 1,
+          "enabled": false,
+          "data": {
+            "kind": "particle_emitter",
+            "settings": {
+              "rate_per_second": 1.0,
+              "lifetime_seconds": 1.0,
+              "speed": 0.0,
+              "spread_degrees": 0.0,
+              "gravity": 0.0,
+              "size": 1.0,
+              "color": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "seed": 1,
+              "sprite_asset_id": "ab567cce-fb74-4475-b5fa-c3cd0415e3e3",
+              "sprite_blend": "alpha"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "3e47c8cd-4d41-50af-b706-4b7fd56af4ca",
+      "name": "Suspended wing 1",
+      "components": [
+        {
+          "id": "mesh",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/gardens/still-wing.glb",
+            "asset_id": "7c4159ba-a24f-523e-ae93-addf9e5232c7",
+            "mesh_index": 0,
+            "mesh_id": "f1035509-484e-5830-b72a-dfe85c27282b"
+          }
+        },
+        {
+          "id": "native_behavior",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "native_behavior",
+            "behavior": {
+              "kind": "state_machine",
+              "definition": {
+                "schema_version": 1,
+                "initial": "gray",
+                "inputs": [
+                  {
+                    "id": "wave",
+                    "sensor": "2dcf63f9-2c62-5051-80ea-ec279668d001",
+                    "actor": "98eab309-364a-59bd-b61a-5aaedb02f606",
+                    "signal": "activated"
+                  }
+                ],
+                "states": [
+                  {
+                    "id": "gray",
+                    "on_enter": [
+                      {
+                        "kind": "set_material_float",
+                        "entity": "3e47c8cd-4d41-50af-b706-4b7fd56af4ca",
+                        "parameter": "saturation",
+                        "value": 0,
+                        "duration_ticks": 0
+                      }
+                    ],
+                    "transitions": [
+                      {
+                        "when": {
+                          "kind": "signal",
+                          "signal": "activated",
+                          "source": null
+                        },
+                        "next": "colored"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "colored",
+                    "on_enter": [
+                      {
+                        "kind": "set_material_float",
+                        "entity": "3e47c8cd-4d41-50af-b706-4b7fd56af4ca",
+                        "parameter": "saturation",
+                        "value": 1,
+                        "duration_ticks": 16
+                      }
+                    ],
+                    "transitions": []
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "transform": {
+        "position": [
+          -4.9,
+          1.04,
+          5.1
+        ],
+        "rotation": [
+          0.6885976930541926,
+          0.8387288349478156,
+          -0.3433404956333078
+        ],
+        "scale": [
+          1.041312937689596,
+          1.041312937689596,
+          1.041312937689596
+        ]
+      }
+    },
+    {
+      "key": "44bf37b5-49d6-5f4c-90a7-15ea27f85b4d",
+      "name": "Suspended wing 2",
+      "components": [
+        {
+          "id": "mesh",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/gardens/still-wing.glb",
+            "asset_id": "7c4159ba-a24f-523e-ae93-addf9e5232c7",
+            "mesh_index": 0,
+            "mesh_id": "f1035509-484e-5830-b72a-dfe85c27282b"
+          }
+        },
+        {
+          "id": "native_behavior",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "native_behavior",
+            "behavior": {
+              "kind": "state_machine",
+              "definition": {
+                "schema_version": 1,
+                "initial": "gray",
+                "inputs": [
+                  {
+                    "id": "wave",
+                    "sensor": "2dcf63f9-2c62-5051-80ea-ec279668d001",
+                    "actor": "98eab309-364a-59bd-b61a-5aaedb02f606",
+                    "signal": "activated"
+                  }
+                ],
+                "states": [
+                  {
+                    "id": "gray",
+                    "on_enter": [
+                      {
+                        "kind": "set_material_float",
+                        "entity": "44bf37b5-49d6-5f4c-90a7-15ea27f85b4d",
+                        "parameter": "saturation",
+                        "value": 0,
+                        "duration_ticks": 0
+                      }
+                    ],
+                    "transitions": [
+                      {
+                        "when": {
+                          "kind": "signal",
+                          "signal": "activated",
+                          "source": null
+                        },
+                        "next": "colored"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "colored",
+                    "on_enter": [
+                      {
+                        "kind": "set_material_float",
+                        "entity": "44bf37b5-49d6-5f4c-90a7-15ea27f85b4d",
+                        "parameter": "saturation",
+                        "value": 1,
+                        "duration_ticks": 16
+                      }
+                    ],
+                    "transitions": []
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "transform": {
+        "position": [
+          4.65,
+          1.18,
+          5.4
+        ],
+        "rotation": [
+          1.1230058696908238,
+          -0.08597357536826677,
+          0.1422840555201096
+        ],
+        "scale": [
+          1.1619305565568017,
+          1.1619305565568017,
+          1.1619305565568017
+        ]
+      }
+    },
+    {
+      "key": "ee6a5d9f-31ff-5147-b5c9-0236a2f2d0d6",
+      "name": "Suspended wing 3",
+      "components": [
+        {
+          "id": "mesh",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/gardens/still-wing.glb",
+            "asset_id": "7c4159ba-a24f-523e-ae93-addf9e5232c7",
+            "mesh_index": 0,
+            "mesh_id": "f1035509-484e-5830-b72a-dfe85c27282b"
+          }
+        },
+        {
+          "id": "native_behavior",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "native_behavior",
+            "behavior": {
+              "kind": "state_machine",
+              "definition": {
+                "schema_version": 1,
+                "initial": "gray",
+                "inputs": [
+                  {
+                    "id": "wave",
+                    "sensor": "2dcf63f9-2c62-5051-80ea-ec279668d001",
+                    "actor": "98eab309-364a-59bd-b61a-5aaedb02f606",
+                    "signal": "activated"
+                  }
+                ],
+                "states": [
+                  {
+                    "id": "gray",
+                    "on_enter": [
+                      {
+                        "kind": "set_material_float",
+                        "entity": "ee6a5d9f-31ff-5147-b5c9-0236a2f2d0d6",
+                        "parameter": "saturation",
+                        "value": 0,
+                        "duration_ticks": 0
+                      }
+                    ],
+                    "transitions": [
+                      {
+                        "when": {
+                          "kind": "signal",
+                          "signal": "activated",
+                          "source": null
+                        },
+                        "next": "colored"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "colored",
+                    "on_enter": [
+                      {
+                        "kind": "set_material_float",
+                        "entity": "ee6a5d9f-31ff-5147-b5c9-0236a2f2d0d6",
+                        "parameter": "saturation",
+                        "value": 1,
+                        "duration_ticks": 16
+                      }
+                    ],
+                    "transitions": []
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "transform": {
+        "position": [
+          5.18,
+          1.48,
+          5.15
+        ],
+        "rotation": [
+          0.757081849088684,
+          -0.19645948584829798,
+          -0.5188605262413274
+        ],
+        "scale": [
+          1.1856300637097879,
+          1.1856300637097879,
+          1.1856300637097879
+        ]
+      }
+    },
+    {
+      "key": "61323b75-1546-58db-bffe-aa4d2946988f",
+      "name": "Suspended wing 4",
+      "components": [
+        {
+          "id": "mesh",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/gardens/still-wing.glb",
+            "asset_id": "7c4159ba-a24f-523e-ae93-addf9e5232c7",
+            "mesh_index": 0,
+            "mesh_id": "f1035509-484e-5830-b72a-dfe85c27282b"
+          }
+        },
+        {
+          "id": "native_behavior",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "native_behavior",
+            "behavior": {
+              "kind": "state_machine",
+              "definition": {
+                "schema_version": 1,
+                "initial": "gray",
+                "inputs": [
+                  {
+                    "id": "wave",
+                    "sensor": "b7ea8731-2795-54af-994a-da7c47744f73",
+                    "actor": "98eab309-364a-59bd-b61a-5aaedb02f606",
+                    "signal": "activated"
+                  }
+                ],
+                "states": [
+                  {
+                    "id": "gray",
+                    "on_enter": [
+                      {
+                        "kind": "set_material_float",
+                        "entity": "61323b75-1546-58db-bffe-aa4d2946988f",
+                        "parameter": "saturation",
+                        "value": 0,
+                        "duration_ticks": 0
+                      }
+                    ],
+                    "transitions": [
+                      {
+                        "when": {
+                          "kind": "signal",
+                          "signal": "activated",
+                          "source": null
+                        },
+                        "next": "colored"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "colored",
+                    "on_enter": [
+                      {
+                        "kind": "set_material_float",
+                        "entity": "61323b75-1546-58db-bffe-aa4d2946988f",
+                        "parameter": "saturation",
+                        "value": 1,
+                        "duration_ticks": 16
+                      }
+                    ],
+                    "transitions": []
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "transform": {
+        "position": [
+          -1.95,
+          0.92,
+          -2.7
+        ],
+        "rotation": [
+          0.862260476186951,
+          -0.5174805254027715,
+          0.046820379334557516
+        ],
+        "scale": [
+          1.0846053986739188,
+          1.0846053986739188,
+          1.0846053986739188
+        ]
+      }
+    },
+    {
+      "key": "4429ce3e-54e7-5b4b-8193-cd19a6bb8b12",
+      "name": "Suspended petal 1",
+      "components": [
+        {
+          "id": "mesh",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/gardens/still-petal.glb",
+            "asset_id": "fe349b9b-31eb-55ea-9379-868937154563",
+            "mesh_index": 0,
+            "mesh_id": "70cef1f4-eb92-59ce-8a7f-e61cb9b24d2c"
+          }
+        },
+        {
+          "id": "native_behavior",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "native_behavior",
+            "behavior": {
+              "kind": "state_machine",
+              "definition": {
+                "schema_version": 1,
+                "initial": "gray",
+                "inputs": [
+                  {
+                    "id": "wave",
+                    "sensor": "05a531f0-0cc6-5b6a-a4e0-80eea742ffac",
+                    "actor": "98eab309-364a-59bd-b61a-5aaedb02f606",
+                    "signal": "activated"
+                  }
+                ],
+                "states": [
+                  {
+                    "id": "gray",
+                    "on_enter": [
+                      {
+                        "kind": "set_material_float",
+                        "entity": "4429ce3e-54e7-5b4b-8193-cd19a6bb8b12",
+                        "parameter": "saturation",
+                        "value": 0,
+                        "duration_ticks": 0
+                      }
+                    ],
+                    "transitions": [
+                      {
+                        "when": {
+                          "kind": "signal",
+                          "signal": "activated",
+                          "source": null
+                        },
+                        "next": "colored"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "colored",
+                    "on_enter": [
+                      {
+                        "kind": "set_material_float",
+                        "entity": "4429ce3e-54e7-5b4b-8193-cd19a6bb8b12",
+                        "parameter": "saturation",
+                        "value": 1,
+                        "duration_ticks": 16
+                      }
+                    ],
+                    "transitions": []
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "transform": {
+        "position": [
+          -5.06,
+          0.54,
+          5.49
+        ],
+        "rotation": [
+          1.1089203807003623,
+          1.6157769345809596,
+          -0.029462807809073177
+        ],
+        "scale": [
+          0.2570046283809475,
+          0.2570046283809475,
+          0.2570046283809475
+        ]
+      }
+    },
+    {
+      "key": "8aca957d-48c9-5434-b2e7-dc3742af5218",
+      "name": "Suspended petal 2",
+      "components": [
+        {
+          "id": "mesh",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/gardens/still-petal.glb",
+            "asset_id": "fe349b9b-31eb-55ea-9379-868937154563",
+            "mesh_index": 0,
+            "mesh_id": "70cef1f4-eb92-59ce-8a7f-e61cb9b24d2c"
+          }
+        },
+        {
+          "id": "native_behavior",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "native_behavior",
+            "behavior": {
+              "kind": "state_machine",
+              "definition": {
+                "schema_version": 1,
+                "initial": "gray",
+                "inputs": [
+                  {
+                    "id": "wave",
+                    "sensor": "2dcf63f9-2c62-5051-80ea-ec279668d001",
+                    "actor": "98eab309-364a-59bd-b61a-5aaedb02f606",
+                    "signal": "activated"
+                  }
+                ],
+                "states": [
+                  {
+                    "id": "gray",
+                    "on_enter": [
+                      {
+                        "kind": "set_material_float",
+                        "entity": "8aca957d-48c9-5434-b2e7-dc3742af5218",
+                        "parameter": "saturation",
+                        "value": 0,
+                        "duration_ticks": 0
+                      }
+                    ],
+                    "transitions": [
+                      {
+                        "when": {
+                          "kind": "signal",
+                          "signal": "activated",
+                          "source": null
+                        },
+                        "next": "colored"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "colored",
+                    "on_enter": [
+                      {
+                        "kind": "set_material_float",
+                        "entity": "8aca957d-48c9-5434-b2e7-dc3742af5218",
+                        "parameter": "saturation",
+                        "value": 1,
+                        "duration_ticks": 16
+                      }
+                    ],
+                    "transitions": []
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "transform": {
+        "position": [
+          -4.89,
+          0.7100000000000001,
+          5.25
+        ],
+        "rotation": [
+          1.0220443968920971,
+          -1.9792240689002827,
+          0.42844572886502064
+        ],
+        "scale": [
+          0.2668589334571796,
+          0.2668589334571796,
+          0.2668589334571796
+        ]
+      }
+    },
+    {
+      "key": "dc5022be-5452-5f72-8f2f-5d29d4f8dac9",
+      "name": "Suspended petal 3",
+      "components": [
+        {
+          "id": "mesh",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/gardens/still-petal.glb",
+            "asset_id": "fe349b9b-31eb-55ea-9379-868937154563",
+            "mesh_index": 0,
+            "mesh_id": "70cef1f4-eb92-59ce-8a7f-e61cb9b24d2c"
+          }
+        },
+        {
+          "id": "native_behavior",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "native_behavior",
+            "behavior": {
+              "kind": "state_machine",
+              "definition": {
+                "schema_version": 1,
+                "initial": "gray",
+                "inputs": [
+                  {
+                    "id": "wave",
+                    "sensor": "2dcf63f9-2c62-5051-80ea-ec279668d001",
+                    "actor": "98eab309-364a-59bd-b61a-5aaedb02f606",
+                    "signal": "activated"
+                  }
+                ],
+                "states": [
+                  {
+                    "id": "gray",
+                    "on_enter": [
+                      {
+                        "kind": "set_material_float",
+                        "entity": "dc5022be-5452-5f72-8f2f-5d29d4f8dac9",
+                        "parameter": "saturation",
+                        "value": 0,
+                        "duration_ticks": 0
+                      }
+                    ],
+                    "transitions": [
+                      {
+                        "when": {
+                          "kind": "signal",
+                          "signal": "activated",
+                          "source": null
+                        },
+                        "next": "colored"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "colored",
+                    "on_enter": [
+                      {
+                        "kind": "set_material_float",
+                        "entity": "dc5022be-5452-5f72-8f2f-5d29d4f8dac9",
+                        "parameter": "saturation",
+                        "value": 1,
+                        "duration_ticks": 16
+                      }
+                    ],
+                    "transitions": []
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "transform": {
+        "position": [
+          -4.64,
+          0.8800000000000001,
+          5.44
+        ],
+        "rotation": [
+          0.9980343643153886,
+          2.2028597029534467,
+          -0.15535145852484616
+        ],
+        "scale": [
+          0.2197890452877123,
+          0.2197890452877123,
+          0.2197890452877123
+        ]
+      }
+    },
+    {
+      "key": "56044eac-9394-5623-817c-746e66976321",
+      "name": "Suspended petal 4",
+      "components": [
+        {
+          "id": "mesh",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/gardens/still-petal.glb",
+            "asset_id": "fe349b9b-31eb-55ea-9379-868937154563",
+            "mesh_index": 0,
+            "mesh_id": "70cef1f4-eb92-59ce-8a7f-e61cb9b24d2c"
+          }
+        },
+        {
+          "id": "native_behavior",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "native_behavior",
+            "behavior": {
+              "kind": "state_machine",
+              "definition": {
+                "schema_version": 1,
+                "initial": "gray",
+                "inputs": [
+                  {
+                    "id": "wave",
+                    "sensor": "2dcf63f9-2c62-5051-80ea-ec279668d001",
+                    "actor": "98eab309-364a-59bd-b61a-5aaedb02f606",
+                    "signal": "activated"
+                  }
+                ],
+                "states": [
+                  {
+                    "id": "gray",
+                    "on_enter": [
+                      {
+                        "kind": "set_material_float",
+                        "entity": "56044eac-9394-5623-817c-746e66976321",
+                        "parameter": "saturation",
+                        "value": 0,
+                        "duration_ticks": 0
+                      }
+                    ],
+                    "transitions": [
+                      {
+                        "when": {
+                          "kind": "signal",
+                          "signal": "activated",
+                          "source": null
+                        },
+                        "next": "colored"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "colored",
+                    "on_enter": [
+                      {
+                        "kind": "set_material_float",
+                        "entity": "56044eac-9394-5623-817c-746e66976321",
+                        "parameter": "saturation",
+                        "value": 1,
+                        "duration_ticks": 16
+                      }
+                    ],
+                    "transitions": []
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "transform": {
+        "position": [
+          -4.21,
+          1.05,
+          5.9
+        ],
+        "rotation": [
+          1.0007185729987451,
+          1.6141444937455578,
+          -0.5327387938115126
+        ],
+        "scale": [
+          0.24089604301900816,
+          0.24089604301900816,
+          0.24089604301900816
+        ]
+      }
+    },
+    {
+      "key": "bba40944-4e97-5e53-a9ae-149652a1826a",
+      "name": "Suspended petal 5",
+      "components": [
+        {
+          "id": "mesh",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/gardens/still-petal.glb",
+            "asset_id": "fe349b9b-31eb-55ea-9379-868937154563",
+            "mesh_index": 0,
+            "mesh_id": "70cef1f4-eb92-59ce-8a7f-e61cb9b24d2c"
+          }
+        },
+        {
+          "id": "native_behavior",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "native_behavior",
+            "behavior": {
+              "kind": "state_machine",
+              "definition": {
+                "schema_version": 1,
+                "initial": "gray",
+                "inputs": [
+                  {
+                    "id": "wave",
+                    "sensor": "2dcf63f9-2c62-5051-80ea-ec279668d001",
+                    "actor": "98eab309-364a-59bd-b61a-5aaedb02f606",
+                    "signal": "activated"
+                  }
+                ],
+                "states": [
+                  {
+                    "id": "gray",
+                    "on_enter": [
+                      {
+                        "kind": "set_material_float",
+                        "entity": "bba40944-4e97-5e53-a9ae-149652a1826a",
+                        "parameter": "saturation",
+                        "value": 0,
+                        "duration_ticks": 0
+                      }
+                    ],
+                    "transitions": [
+                      {
+                        "when": {
+                          "kind": "signal",
+                          "signal": "activated",
+                          "source": null
+                        },
+                        "next": "colored"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "colored",
+                    "on_enter": [
+                      {
+                        "kind": "set_material_float",
+                        "entity": "bba40944-4e97-5e53-a9ae-149652a1826a",
+                        "parameter": "saturation",
+                        "value": 1,
+                        "duration_ticks": 16
+                      }
+                    ],
+                    "transitions": []
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "transform": {
+        "position": [
+          -4.03,
+          1.2200000000000002,
+          6.19
+        ],
+        "rotation": [
+          0.9150081826980325,
+          -1.4798243373283761,
+          0.4781317838747048
+        ],
+        "scale": [
+          0.268894160322163,
+          0.268894160322163,
+          0.268894160322163
+        ]
+      }
+    },
+    {
+      "key": "09fc10df-e208-58a8-b339-58d07074c05d",
+      "name": "Suspended petal 6",
+      "components": [
+        {
+          "id": "mesh",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/gardens/still-petal.glb",
+            "asset_id": "fe349b9b-31eb-55ea-9379-868937154563",
+            "mesh_index": 0,
+            "mesh_id": "70cef1f4-eb92-59ce-8a7f-e61cb9b24d2c"
+          }
+        },
+        {
+          "id": "native_behavior",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "native_behavior",
+            "behavior": {
+              "kind": "state_machine",
+              "definition": {
+                "schema_version": 1,
+                "initial": "gray",
+                "inputs": [
+                  {
+                    "id": "wave",
+                    "sensor": "2dcf63f9-2c62-5051-80ea-ec279668d001",
+                    "actor": "98eab309-364a-59bd-b61a-5aaedb02f606",
+                    "signal": "activated"
+                  }
+                ],
+                "states": [
+                  {
+                    "id": "gray",
+                    "on_enter": [
+                      {
+                        "kind": "set_material_float",
+                        "entity": "09fc10df-e208-58a8-b339-58d07074c05d",
+                        "parameter": "saturation",
+                        "value": 0,
+                        "duration_ticks": 0
+                      }
+                    ],
+                    "transitions": [
+                      {
+                        "when": {
+                          "kind": "signal",
+                          "signal": "activated",
+                          "source": null
+                        },
+                        "next": "colored"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "colored",
+                    "on_enter": [
+                      {
+                        "kind": "set_material_float",
+                        "entity": "09fc10df-e208-58a8-b339-58d07074c05d",
+                        "parameter": "saturation",
+                        "value": 1,
+                        "duration_ticks": 16
+                      }
+                    ],
+                    "transitions": []
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "transform": {
+        "position": [
+          -3.74,
+          1.3900000000000001,
+          6.23
+        ],
+        "rotation": [
+          0.8191524763535873,
+          -1.444936984245736,
+          -0.3100602902159611
+        ],
+        "scale": [
+          0.2349998188291726,
+          0.2349998188291726,
+          0.2349998188291726
+        ]
+      }
+    },
+    {
+      "key": "fb750fbe-f7ed-5a5f-bd27-a6355794e653",
+      "name": "Suspended petal 7",
+      "components": [
+        {
+          "id": "mesh",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/gardens/still-petal.glb",
+            "asset_id": "fe349b9b-31eb-55ea-9379-868937154563",
+            "mesh_index": 0,
+            "mesh_id": "70cef1f4-eb92-59ce-8a7f-e61cb9b24d2c"
+          }
+        },
+        {
+          "id": "native_behavior",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "native_behavior",
+            "behavior": {
+              "kind": "state_machine",
+              "definition": {
+                "schema_version": 1,
+                "initial": "gray",
+                "inputs": [
+                  {
+                    "id": "wave",
+                    "sensor": "05a531f0-0cc6-5b6a-a4e0-80eea742ffac",
+                    "actor": "98eab309-364a-59bd-b61a-5aaedb02f606",
+                    "signal": "activated"
+                  }
+                ],
+                "states": [
+                  {
+                    "id": "gray",
+                    "on_enter": [
+                      {
+                        "kind": "set_material_float",
+                        "entity": "fb750fbe-f7ed-5a5f-bd27-a6355794e653",
+                        "parameter": "saturation",
+                        "value": 0,
+                        "duration_ticks": 0
+                      }
+                    ],
+                    "transitions": [
+                      {
+                        "when": {
+                          "kind": "signal",
+                          "signal": "activated",
+                          "source": null
+                        },
+                        "next": "colored"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "colored",
+                    "on_enter": [
+                      {
+                        "kind": "set_material_float",
+                        "entity": "fb750fbe-f7ed-5a5f-bd27-a6355794e653",
+                        "parameter": "saturation",
+                        "value": 1,
+                        "duration_ticks": 16
+                      }
+                    ],
+                    "transitions": []
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "transform": {
+        "position": [
+          5.06,
+          0.54,
+          5.49
+        ],
+        "rotation": [
+          1.0219651516950603,
+          1.4302544624782945,
+          -0.24791804940385964
+        ],
+        "scale": [
+          0.27870937725744865,
+          0.27870937725744865,
+          0.27870937725744865
+        ]
+      }
+    },
+    {
+      "key": "668226cc-c6a0-59c5-b5de-035a39e24e8f",
+      "name": "Suspended petal 8",
+      "components": [
+        {
+          "id": "mesh",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/gardens/still-petal.glb",
+            "asset_id": "fe349b9b-31eb-55ea-9379-868937154563",
+            "mesh_index": 0,
+            "mesh_id": "70cef1f4-eb92-59ce-8a7f-e61cb9b24d2c"
+          }
+        },
+        {
+          "id": "native_behavior",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "native_behavior",
+            "behavior": {
+              "kind": "state_machine",
+              "definition": {
+                "schema_version": 1,
+                "initial": "gray",
+                "inputs": [
+                  {
+                    "id": "wave",
+                    "sensor": "2dcf63f9-2c62-5051-80ea-ec279668d001",
+                    "actor": "98eab309-364a-59bd-b61a-5aaedb02f606",
+                    "signal": "activated"
+                  }
+                ],
+                "states": [
+                  {
+                    "id": "gray",
+                    "on_enter": [
+                      {
+                        "kind": "set_material_float",
+                        "entity": "668226cc-c6a0-59c5-b5de-035a39e24e8f",
+                        "parameter": "saturation",
+                        "value": 0,
+                        "duration_ticks": 0
+                      }
+                    ],
+                    "transitions": [
+                      {
+                        "when": {
+                          "kind": "signal",
+                          "signal": "activated",
+                          "source": null
+                        },
+                        "next": "colored"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "colored",
+                    "on_enter": [
+                      {
+                        "kind": "set_material_float",
+                        "entity": "668226cc-c6a0-59c5-b5de-035a39e24e8f",
+                        "parameter": "saturation",
+                        "value": 1,
+                        "duration_ticks": 16
+                      }
+                    ],
+                    "transitions": []
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "transform": {
+        "position": [
+          4.89,
+          0.7100000000000001,
+          5.25
+        ],
+        "rotation": [
+          1.007541377591028,
+          2.05053214822867,
+          0.020795098033448256
+        ],
+        "scale": [
+          0.2192372914428119,
+          0.2192372914428119,
+          0.2192372914428119
+        ]
+      }
+    },
+    {
+      "key": "5b81e3c7-33c3-5bee-b221-da5302c030b5",
+      "name": "Suspended petal 9",
+      "components": [
+        {
+          "id": "mesh",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/gardens/still-petal.glb",
+            "asset_id": "fe349b9b-31eb-55ea-9379-868937154563",
+            "mesh_index": 0,
+            "mesh_id": "70cef1f4-eb92-59ce-8a7f-e61cb9b24d2c"
+          }
+        },
+        {
+          "id": "native_behavior",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "native_behavior",
+            "behavior": {
+              "kind": "state_machine",
+              "definition": {
+                "schema_version": 1,
+                "initial": "gray",
+                "inputs": [
+                  {
+                    "id": "wave",
+                    "sensor": "2dcf63f9-2c62-5051-80ea-ec279668d001",
+                    "actor": "98eab309-364a-59bd-b61a-5aaedb02f606",
+                    "signal": "activated"
+                  }
+                ],
+                "states": [
+                  {
+                    "id": "gray",
+                    "on_enter": [
+                      {
+                        "kind": "set_material_float",
+                        "entity": "5b81e3c7-33c3-5bee-b221-da5302c030b5",
+                        "parameter": "saturation",
+                        "value": 0,
+                        "duration_ticks": 0
+                      }
+                    ],
+                    "transitions": [
+                      {
+                        "when": {
+                          "kind": "signal",
+                          "signal": "activated",
+                          "source": null
+                        },
+                        "next": "colored"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "colored",
+                    "on_enter": [
+                      {
+                        "kind": "set_material_float",
+                        "entity": "5b81e3c7-33c3-5bee-b221-da5302c030b5",
+                        "parameter": "saturation",
+                        "value": 1,
+                        "duration_ticks": 16
+                      }
+                    ],
+                    "transitions": []
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "transform": {
+        "position": [
+          4.64,
+          0.8800000000000001,
+          5.44
+        ],
+        "rotation": [
+          1.1304499197064575,
+          2.408264636009493,
+          -0.1926535493275765
+        ],
+        "scale": [
+          0.22336158592377653,
+          0.22336158592377653,
+          0.22336158592377653
+        ]
+      }
+    },
+    {
+      "key": "6b05bfb1-cc83-5f50-8ce4-b445613a2145",
+      "name": "Suspended petal 10",
+      "components": [
+        {
+          "id": "mesh",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/gardens/still-petal.glb",
+            "asset_id": "fe349b9b-31eb-55ea-9379-868937154563",
+            "mesh_index": 0,
+            "mesh_id": "70cef1f4-eb92-59ce-8a7f-e61cb9b24d2c"
+          }
+        },
+        {
+          "id": "native_behavior",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "native_behavior",
+            "behavior": {
+              "kind": "state_machine",
+              "definition": {
+                "schema_version": 1,
+                "initial": "gray",
+                "inputs": [
+                  {
+                    "id": "wave",
+                    "sensor": "2dcf63f9-2c62-5051-80ea-ec279668d001",
+                    "actor": "98eab309-364a-59bd-b61a-5aaedb02f606",
+                    "signal": "activated"
+                  }
+                ],
+                "states": [
+                  {
+                    "id": "gray",
+                    "on_enter": [
+                      {
+                        "kind": "set_material_float",
+                        "entity": "6b05bfb1-cc83-5f50-8ce4-b445613a2145",
+                        "parameter": "saturation",
+                        "value": 0,
+                        "duration_ticks": 0
+                      }
+                    ],
+                    "transitions": [
+                      {
+                        "when": {
+                          "kind": "signal",
+                          "signal": "activated",
+                          "source": null
+                        },
+                        "next": "colored"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "colored",
+                    "on_enter": [
+                      {
+                        "kind": "set_material_float",
+                        "entity": "6b05bfb1-cc83-5f50-8ce4-b445613a2145",
+                        "parameter": "saturation",
+                        "value": 1,
+                        "duration_ticks": 16
+                      }
+                    ],
+                    "transitions": []
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "transform": {
+        "position": [
+          4.21,
+          1.05,
+          5.9
+        ],
+        "rotation": [
+          0.9473444007788694,
+          0.4969079516045296,
+          0.20607015317453248
+        ],
+        "scale": [
+          0.26758159996057235,
+          0.26758159996057235,
+          0.26758159996057235
+        ]
+      }
+    },
+    {
+      "key": "08922055-4ff7-5254-940f-71f6c4194949",
+      "name": "Suspended petal 11",
+      "components": [
+        {
+          "id": "mesh",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/gardens/still-petal.glb",
+            "asset_id": "fe349b9b-31eb-55ea-9379-868937154563",
+            "mesh_index": 0,
+            "mesh_id": "70cef1f4-eb92-59ce-8a7f-e61cb9b24d2c"
+          }
+        },
+        {
+          "id": "native_behavior",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "native_behavior",
+            "behavior": {
+              "kind": "state_machine",
+              "definition": {
+                "schema_version": 1,
+                "initial": "gray",
+                "inputs": [
+                  {
+                    "id": "wave",
+                    "sensor": "2dcf63f9-2c62-5051-80ea-ec279668d001",
+                    "actor": "98eab309-364a-59bd-b61a-5aaedb02f606",
+                    "signal": "activated"
+                  }
+                ],
+                "states": [
+                  {
+                    "id": "gray",
+                    "on_enter": [
+                      {
+                        "kind": "set_material_float",
+                        "entity": "08922055-4ff7-5254-940f-71f6c4194949",
+                        "parameter": "saturation",
+                        "value": 0,
+                        "duration_ticks": 0
+                      }
+                    ],
+                    "transitions": [
+                      {
+                        "when": {
+                          "kind": "signal",
+                          "signal": "activated",
+                          "source": null
+                        },
+                        "next": "colored"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "colored",
+                    "on_enter": [
+                      {
+                        "kind": "set_material_float",
+                        "entity": "08922055-4ff7-5254-940f-71f6c4194949",
+                        "parameter": "saturation",
+                        "value": 1,
+                        "duration_ticks": 16
+                      }
+                    ],
+                    "transitions": []
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "transform": {
+        "position": [
+          4.03,
+          1.2200000000000002,
+          6.19
+        ],
+        "rotation": [
+          0.9332332961040783,
+          -2.5201330548552545,
+          -0.15937690856306763
+        ],
+        "scale": [
+          0.24251833964456743,
+          0.24251833964456743,
+          0.24251833964456743
+        ]
+      }
+    },
+    {
+      "key": "f7d13512-2394-5e8c-9777-84d08ca6b40a",
+      "name": "Suspended petal 12",
+      "components": [
+        {
+          "id": "mesh",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/gardens/still-petal.glb",
+            "asset_id": "fe349b9b-31eb-55ea-9379-868937154563",
+            "mesh_index": 0,
+            "mesh_id": "70cef1f4-eb92-59ce-8a7f-e61cb9b24d2c"
+          }
+        },
+        {
+          "id": "native_behavior",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "native_behavior",
+            "behavior": {
+              "kind": "state_machine",
+              "definition": {
+                "schema_version": 1,
+                "initial": "gray",
+                "inputs": [
+                  {
+                    "id": "wave",
+                    "sensor": "2dcf63f9-2c62-5051-80ea-ec279668d001",
+                    "actor": "98eab309-364a-59bd-b61a-5aaedb02f606",
+                    "signal": "activated"
+                  }
+                ],
+                "states": [
+                  {
+                    "id": "gray",
+                    "on_enter": [
+                      {
+                        "kind": "set_material_float",
+                        "entity": "f7d13512-2394-5e8c-9777-84d08ca6b40a",
+                        "parameter": "saturation",
+                        "value": 0,
+                        "duration_ticks": 0
+                      }
+                    ],
+                    "transitions": [
+                      {
+                        "when": {
+                          "kind": "signal",
+                          "signal": "activated",
+                          "source": null
+                        },
+                        "next": "colored"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "colored",
+                    "on_enter": [
+                      {
+                        "kind": "set_material_float",
+                        "entity": "f7d13512-2394-5e8c-9777-84d08ca6b40a",
+                        "parameter": "saturation",
+                        "value": 1,
+                        "duration_ticks": 16
+                      }
+                    ],
+                    "transitions": []
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "transform": {
+        "position": [
+          3.74,
+          1.3900000000000001,
+          6.23
+        ],
+        "rotation": [
+          1.1452233101242484,
+          2.625385598886905,
+          -0.2452265851399278
+        ],
+        "scale": [
+          0.23830167274364542,
+          0.23830167274364542,
+          0.23830167274364542
+        ]
+      }
+    },
+    {
+      "key": "bf4231e0-52f7-5cac-843d-1c33247f7aa7",
+      "name": "Suspended leaf 1",
+      "components": [
+        {
+          "id": "mesh",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/gardens/still-leaf.glb",
+            "asset_id": "33cac136-21fb-5142-a64b-5730cdd04600",
+            "mesh_index": 0,
+            "mesh_id": "9d935561-3209-53eb-8558-cc34711cb2ea"
+          }
+        },
+        {
+          "id": "native_behavior",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "native_behavior",
+            "behavior": {
+              "kind": "state_machine",
+              "definition": {
+                "schema_version": 1,
+                "initial": "gray",
+                "inputs": [
+                  {
+                    "id": "wave",
+                    "sensor": "92e5d6ac-f29c-509e-b059-d92b31b5032a",
+                    "actor": "98eab309-364a-59bd-b61a-5aaedb02f606",
+                    "signal": "activated"
+                  }
+                ],
+                "states": [
+                  {
+                    "id": "gray",
+                    "on_enter": [
+                      {
+                        "kind": "set_material_float",
+                        "entity": "bf4231e0-52f7-5cac-843d-1c33247f7aa7",
+                        "parameter": "saturation",
+                        "value": 0,
+                        "duration_ticks": 0
+                      }
+                    ],
+                    "transitions": [
+                      {
+                        "when": {
+                          "kind": "signal",
+                          "signal": "activated",
+                          "source": null
+                        },
+                        "next": "colored"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "colored",
+                    "on_enter": [
+                      {
+                        "kind": "set_material_float",
+                        "entity": "bf4231e0-52f7-5cac-843d-1c33247f7aa7",
+                        "parameter": "saturation",
+                        "value": 1,
+                        "duration_ticks": 16
+                      }
+                    ],
+                    "transitions": []
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "transform": {
+        "position": [
+          -5.12,
+          2.44,
+          15.95
+        ],
+        "rotation": [
+          0.7063561076466188,
+          -0.8289297698014835,
+          0.03769758190616124
+        ],
+        "scale": [
+          0.5724245755561148,
+          0.5724245755561148,
+          0.5724245755561148
+        ]
+      }
+    },
+    {
+      "key": "79c5cb03-9040-592b-ad44-bf0abca744ef",
+      "name": "Suspended leaf 2",
+      "components": [
+        {
+          "id": "mesh",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/gardens/still-leaf.glb",
+            "asset_id": "33cac136-21fb-5142-a64b-5730cdd04600",
+            "mesh_index": 0,
+            "mesh_id": "9d935561-3209-53eb-8558-cc34711cb2ea"
+          }
+        },
+        {
+          "id": "native_behavior",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "native_behavior",
+            "behavior": {
+              "kind": "state_machine",
+              "definition": {
+                "schema_version": 1,
+                "initial": "gray",
+                "inputs": [
+                  {
+                    "id": "wave",
+                    "sensor": "92e5d6ac-f29c-509e-b059-d92b31b5032a",
+                    "actor": "98eab309-364a-59bd-b61a-5aaedb02f606",
+                    "signal": "activated"
+                  }
+                ],
+                "states": [
+                  {
+                    "id": "gray",
+                    "on_enter": [
+                      {
+                        "kind": "set_material_float",
+                        "entity": "79c5cb03-9040-592b-ad44-bf0abca744ef",
+                        "parameter": "saturation",
+                        "value": 0,
+                        "duration_ticks": 0
+                      }
+                    ],
+                    "transitions": [
+                      {
+                        "when": {
+                          "kind": "signal",
+                          "signal": "activated",
+                          "source": null
+                        },
+                        "next": "colored"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "colored",
+                    "on_enter": [
+                      {
+                        "kind": "set_material_float",
+                        "entity": "79c5cb03-9040-592b-ad44-bf0abca744ef",
+                        "parameter": "saturation",
+                        "value": 1,
+                        "duration_ticks": 16
+                      }
+                    ],
+                    "transitions": []
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "transform": {
+        "position": [
+          5.12,
+          2.44,
+          15.95
+        ],
+        "rotation": [
+          0.7297215961309033,
+          -2.324280482990395,
+          0.04375403574333547
+        ],
+        "scale": [
+          0.6681657613954441,
+          0.6681657613954441,
+          0.6681657613954441
+        ]
+      }
+    },
+    {
+      "key": "6f89edd1-8af1-53fe-bd9e-fcdd748ffc29",
+      "name": "Suspended leaf 3",
+      "components": [
+        {
+          "id": "mesh",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/gardens/still-leaf.glb",
+            "asset_id": "33cac136-21fb-5142-a64b-5730cdd04600",
+            "mesh_index": 0,
+            "mesh_id": "9d935561-3209-53eb-8558-cc34711cb2ea"
+          }
+        },
+        {
+          "id": "native_behavior",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "native_behavior",
+            "behavior": {
+              "kind": "state_machine",
+              "definition": {
+                "schema_version": 1,
+                "initial": "gray",
+                "inputs": [
+                  {
+                    "id": "wave",
+                    "sensor": "4a8a373f-06cc-582f-9caf-2ec9f3f20589",
+                    "actor": "98eab309-364a-59bd-b61a-5aaedb02f606",
+                    "signal": "activated"
+                  }
+                ],
+                "states": [
+                  {
+                    "id": "gray",
+                    "on_enter": [
+                      {
+                        "kind": "set_material_float",
+                        "entity": "6f89edd1-8af1-53fe-bd9e-fcdd748ffc29",
+                        "parameter": "saturation",
+                        "value": 0,
+                        "duration_ticks": 0
+                      }
+                    ],
+                    "transitions": [
+                      {
+                        "when": {
+                          "kind": "signal",
+                          "signal": "activated",
+                          "source": null
+                        },
+                        "next": "colored"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "colored",
+                    "on_enter": [
+                      {
+                        "kind": "set_material_float",
+                        "entity": "6f89edd1-8af1-53fe-bd9e-fcdd748ffc29",
+                        "parameter": "saturation",
+                        "value": 1,
+                        "duration_ticks": 16
+                      }
+                    ],
+                    "transitions": []
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "transform": {
+        "position": [
+          -4.72,
+          2.13,
+          15.59
+        ],
+        "rotation": [
+          1.0221251853344522,
+          0.5070253297462259,
+          -0.5206163241507993
+        ],
+        "scale": [
+          0.5744442846672634,
+          0.5744442846672634,
+          0.5744442846672634
+        ]
+      }
+    },
+    {
+      "key": "efc916b8-93b1-5f11-829c-490028827a0d",
+      "name": "Suspended leaf 4",
+      "components": [
+        {
+          "id": "mesh",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/gardens/still-leaf.glb",
+            "asset_id": "33cac136-21fb-5142-a64b-5730cdd04600",
+            "mesh_index": 0,
+            "mesh_id": "9d935561-3209-53eb-8558-cc34711cb2ea"
+          }
+        },
+        {
+          "id": "native_behavior",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "native_behavior",
+            "behavior": {
+              "kind": "state_machine",
+              "definition": {
+                "schema_version": 1,
+                "initial": "gray",
+                "inputs": [
+                  {
+                    "id": "wave",
+                    "sensor": "4a8a373f-06cc-582f-9caf-2ec9f3f20589",
+                    "actor": "98eab309-364a-59bd-b61a-5aaedb02f606",
+                    "signal": "activated"
+                  }
+                ],
+                "states": [
+                  {
+                    "id": "gray",
+                    "on_enter": [
+                      {
+                        "kind": "set_material_float",
+                        "entity": "efc916b8-93b1-5f11-829c-490028827a0d",
+                        "parameter": "saturation",
+                        "value": 0,
+                        "duration_ticks": 0
+                      }
+                    ],
+                    "transitions": [
+                      {
+                        "when": {
+                          "kind": "signal",
+                          "signal": "activated",
+                          "source": null
+                        },
+                        "next": "colored"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "colored",
+                    "on_enter": [
+                      {
+                        "kind": "set_material_float",
+                        "entity": "efc916b8-93b1-5f11-829c-490028827a0d",
+                        "parameter": "saturation",
+                        "value": 1,
+                        "duration_ticks": 16
+                      }
+                    ],
+                    "transitions": []
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "transform": {
+        "position": [
+          4.72,
+          2.13,
+          15.59
+        ],
+        "rotation": [
+          0.6854943063724122,
+          1.8350165765536843,
+          -0.5595468390371828
+        ],
+        "scale": [
+          0.5293739048168083,
+          0.5293739048168083,
+          0.5293739048168083
+        ]
+      }
+    },
+    {
+      "key": "325773b7-1b7a-570e-9a99-da59a11dce3f",
+      "name": "Suspended leaf 5",
+      "components": [
+        {
+          "id": "mesh",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/gardens/still-leaf.glb",
+            "asset_id": "33cac136-21fb-5142-a64b-5730cdd04600",
+            "mesh_index": 0,
+            "mesh_id": "9d935561-3209-53eb-8558-cc34711cb2ea"
+          }
+        },
+        {
+          "id": "native_behavior",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "native_behavior",
+            "behavior": {
+              "kind": "state_machine",
+              "definition": {
+                "schema_version": 1,
+                "initial": "gray",
+                "inputs": [
+                  {
+                    "id": "wave",
+                    "sensor": "4a8a373f-06cc-582f-9caf-2ec9f3f20589",
+                    "actor": "98eab309-364a-59bd-b61a-5aaedb02f606",
+                    "signal": "activated"
+                  }
+                ],
+                "states": [
+                  {
+                    "id": "gray",
+                    "on_enter": [
+                      {
+                        "kind": "set_material_float",
+                        "entity": "325773b7-1b7a-570e-9a99-da59a11dce3f",
+                        "parameter": "saturation",
+                        "value": 0,
+                        "duration_ticks": 0
+                      }
+                    ],
+                    "transitions": [
+                      {
+                        "when": {
+                          "kind": "signal",
+                          "signal": "activated",
+                          "source": null
+                        },
+                        "next": "colored"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "colored",
+                    "on_enter": [
+                      {
+                        "kind": "set_material_float",
+                        "entity": "325773b7-1b7a-570e-9a99-da59a11dce3f",
+                        "parameter": "saturation",
+                        "value": 1,
+                        "duration_ticks": 16
+                      }
+                    ],
+                    "transitions": []
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "transform": {
+        "position": [
+          -4.32,
+          1.8199999999999998,
+          15.229999999999999
+        ],
+        "rotation": [
+          0.8856425012039583,
+          -2.4051273818260914,
+          -0.5109841608559552
+        ],
+        "scale": [
+          0.6081867931074251,
+          0.6081867931074251,
+          0.6081867931074251
+        ]
+      }
+    },
+    {
+      "key": "aa90c1dd-762f-5744-a7bb-9ec8f5683773",
+      "name": "Suspended leaf 6",
+      "components": [
+        {
+          "id": "mesh",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/gardens/still-leaf.glb",
+            "asset_id": "33cac136-21fb-5142-a64b-5730cdd04600",
+            "mesh_index": 0,
+            "mesh_id": "9d935561-3209-53eb-8558-cc34711cb2ea"
+          }
+        },
+        {
+          "id": "native_behavior",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "native_behavior",
+            "behavior": {
+              "kind": "state_machine",
+              "definition": {
+                "schema_version": 1,
+                "initial": "gray",
+                "inputs": [
+                  {
+                    "id": "wave",
+                    "sensor": "4a8a373f-06cc-582f-9caf-2ec9f3f20589",
+                    "actor": "98eab309-364a-59bd-b61a-5aaedb02f606",
+                    "signal": "activated"
+                  }
+                ],
+                "states": [
+                  {
+                    "id": "gray",
+                    "on_enter": [
+                      {
+                        "kind": "set_material_float",
+                        "entity": "aa90c1dd-762f-5744-a7bb-9ec8f5683773",
+                        "parameter": "saturation",
+                        "value": 0,
+                        "duration_ticks": 0
+                      }
+                    ],
+                    "transitions": [
+                      {
+                        "when": {
+                          "kind": "signal",
+                          "signal": "activated",
+                          "source": null
+                        },
+                        "next": "colored"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "colored",
+                    "on_enter": [
+                      {
+                        "kind": "set_material_float",
+                        "entity": "aa90c1dd-762f-5744-a7bb-9ec8f5683773",
+                        "parameter": "saturation",
+                        "value": 1,
+                        "duration_ticks": 16
+                      }
+                    ],
+                    "transitions": []
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "transform": {
+        "position": [
+          4.32,
+          1.8199999999999998,
+          15.229999999999999
+        ],
+        "rotation": [
+          0.6902032200241646,
+          1.5083927405110487,
+          -0.21706480053296068
+        ],
+        "scale": [
+          0.6014587858314607,
+          0.6014587858314607,
+          0.6014587858314607
+        ]
+      }
+    },
+    {
+      "key": "ee41643c-cd53-5e59-bcb2-2e638ba183b2",
+      "name": "Suspended leaf 7",
+      "components": [
+        {
+          "id": "mesh",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/gardens/still-leaf.glb",
+            "asset_id": "33cac136-21fb-5142-a64b-5730cdd04600",
+            "mesh_index": 0,
+            "mesh_id": "9d935561-3209-53eb-8558-cc34711cb2ea"
+          }
+        },
+        {
+          "id": "native_behavior",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "native_behavior",
+            "behavior": {
+              "kind": "state_machine",
+              "definition": {
+                "schema_version": 1,
+                "initial": "gray",
+                "inputs": [
+                  {
+                    "id": "wave",
+                    "sensor": "a03f6279-9206-57ef-a0bd-cb4fc81d93ba",
+                    "actor": "98eab309-364a-59bd-b61a-5aaedb02f606",
+                    "signal": "activated"
+                  }
+                ],
+                "states": [
+                  {
+                    "id": "gray",
+                    "on_enter": [
+                      {
+                        "kind": "set_material_float",
+                        "entity": "ee41643c-cd53-5e59-bcb2-2e638ba183b2",
+                        "parameter": "saturation",
+                        "value": 0,
+                        "duration_ticks": 0
+                      }
+                    ],
+                    "transitions": [
+                      {
+                        "when": {
+                          "kind": "signal",
+                          "signal": "activated",
+                          "source": null
+                        },
+                        "next": "colored"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "colored",
+                    "on_enter": [
+                      {
+                        "kind": "set_material_float",
+                        "entity": "ee41643c-cd53-5e59-bcb2-2e638ba183b2",
+                        "parameter": "saturation",
+                        "value": 1,
+                        "duration_ticks": 16
+                      }
+                    ],
+                    "transitions": []
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "transform": {
+        "position": [
+          -3.92,
+          1.51,
+          14.87
+        ],
+        "rotation": [
+          1.1504348098854096,
+          -1.2501072250272407,
+          0.25286284420923677
+        ],
+        "scale": [
+          0.6021895848142368,
+          0.6021895848142368,
+          0.6021895848142368
+        ]
+      }
+    },
+    {
+      "key": "145edfde-e1f7-58fc-8050-41a61e37fa2f",
+      "name": "Suspended leaf 8",
+      "components": [
+        {
+          "id": "mesh",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/gardens/still-leaf.glb",
+            "asset_id": "33cac136-21fb-5142-a64b-5730cdd04600",
+            "mesh_index": 0,
+            "mesh_id": "9d935561-3209-53eb-8558-cc34711cb2ea"
+          }
+        },
+        {
+          "id": "native_behavior",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "native_behavior",
+            "behavior": {
+              "kind": "state_machine",
+              "definition": {
+                "schema_version": 1,
+                "initial": "gray",
+                "inputs": [
+                  {
+                    "id": "wave",
+                    "sensor": "a03f6279-9206-57ef-a0bd-cb4fc81d93ba",
+                    "actor": "98eab309-364a-59bd-b61a-5aaedb02f606",
+                    "signal": "activated"
+                  }
+                ],
+                "states": [
+                  {
+                    "id": "gray",
+                    "on_enter": [
+                      {
+                        "kind": "set_material_float",
+                        "entity": "145edfde-e1f7-58fc-8050-41a61e37fa2f",
+                        "parameter": "saturation",
+                        "value": 0,
+                        "duration_ticks": 0
+                      }
+                    ],
+                    "transitions": [
+                      {
+                        "when": {
+                          "kind": "signal",
+                          "signal": "activated",
+                          "source": null
+                        },
+                        "next": "colored"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "colored",
+                    "on_enter": [
+                      {
+                        "kind": "set_material_float",
+                        "entity": "145edfde-e1f7-58fc-8050-41a61e37fa2f",
+                        "parameter": "saturation",
+                        "value": 1,
+                        "duration_ticks": 16
+                      }
+                    ],
+                    "transitions": []
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "transform": {
+        "position": [
+          3.92,
+          1.51,
+          14.87
+        ],
+        "rotation": [
+          1.0471370378082647,
+          0.5948086995211348,
+          -0.21325729031609986
+        ],
+        "scale": [
+          0.691544093763123,
+          0.691544093763123,
+          0.691544093763123
+        ]
+      }
+    },
+    {
+      "key": "48edd78e-287b-59b0-b9cd-415555e5c9cb",
+      "name": "Suspended leaf 9",
+      "components": [
+        {
+          "id": "mesh",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/gardens/still-leaf.glb",
+            "asset_id": "33cac136-21fb-5142-a64b-5730cdd04600",
+            "mesh_index": 0,
+            "mesh_id": "9d935561-3209-53eb-8558-cc34711cb2ea"
+          }
+        },
+        {
+          "id": "native_behavior",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "native_behavior",
+            "behavior": {
+              "kind": "state_machine",
+              "definition": {
+                "schema_version": 1,
+                "initial": "gray",
+                "inputs": [
+                  {
+                    "id": "wave",
+                    "sensor": "a03f6279-9206-57ef-a0bd-cb4fc81d93ba",
+                    "actor": "98eab309-364a-59bd-b61a-5aaedb02f606",
+                    "signal": "activated"
+                  }
+                ],
+                "states": [
+                  {
+                    "id": "gray",
+                    "on_enter": [
+                      {
+                        "kind": "set_material_float",
+                        "entity": "48edd78e-287b-59b0-b9cd-415555e5c9cb",
+                        "parameter": "saturation",
+                        "value": 0,
+                        "duration_ticks": 0
+                      }
+                    ],
+                    "transitions": [
+                      {
+                        "when": {
+                          "kind": "signal",
+                          "signal": "activated",
+                          "source": null
+                        },
+                        "next": "colored"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "colored",
+                    "on_enter": [
+                      {
+                        "kind": "set_material_float",
+                        "entity": "48edd78e-287b-59b0-b9cd-415555e5c9cb",
+                        "parameter": "saturation",
+                        "value": 1,
+                        "duration_ticks": 16
+                      }
+                    ],
+                    "transitions": []
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "transform": {
+        "position": [
+          -3.52,
+          1.2,
+          14.51
+        ],
+        "rotation": [
+          0.9032498748541398,
+          -1.1014665095587883,
+          0.351664746561013
+        ],
+        "scale": [
+          0.6262390107234546,
+          0.6262390107234546,
+          0.6262390107234546
+        ]
+      }
+    },
+    {
+      "key": "2ccd9264-524e-5566-8e4a-127de4c080be",
+      "name": "Suspended leaf 10",
+      "components": [
+        {
+          "id": "mesh",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/gardens/still-leaf.glb",
+            "asset_id": "33cac136-21fb-5142-a64b-5730cdd04600",
+            "mesh_index": 0,
+            "mesh_id": "9d935561-3209-53eb-8558-cc34711cb2ea"
+          }
+        },
+        {
+          "id": "native_behavior",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "native_behavior",
+            "behavior": {
+              "kind": "state_machine",
+              "definition": {
+                "schema_version": 1,
+                "initial": "gray",
+                "inputs": [
+                  {
+                    "id": "wave",
+                    "sensor": "a03f6279-9206-57ef-a0bd-cb4fc81d93ba",
+                    "actor": "98eab309-364a-59bd-b61a-5aaedb02f606",
+                    "signal": "activated"
+                  }
+                ],
+                "states": [
+                  {
+                    "id": "gray",
+                    "on_enter": [
+                      {
+                        "kind": "set_material_float",
+                        "entity": "2ccd9264-524e-5566-8e4a-127de4c080be",
+                        "parameter": "saturation",
+                        "value": 0,
+                        "duration_ticks": 0
+                      }
+                    ],
+                    "transitions": [
+                      {
+                        "when": {
+                          "kind": "signal",
+                          "signal": "activated",
+                          "source": null
+                        },
+                        "next": "colored"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "colored",
+                    "on_enter": [
+                      {
+                        "kind": "set_material_float",
+                        "entity": "2ccd9264-524e-5566-8e4a-127de4c080be",
+                        "parameter": "saturation",
+                        "value": 1,
+                        "duration_ticks": 16
+                      }
+                    ],
+                    "transitions": []
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "transform": {
+        "position": [
+          3.52,
+          1.2,
+          14.51
+        ],
+        "rotation": [
+          0.6724435952426107,
+          -1.1702901905373075,
+          0.006696260505478446
+        ],
+        "scale": [
+          0.5430661521316453,
+          0.5430661521316453,
+          0.5430661521316453
+        ]
+      }
+    },
+    {
+      "key": "3db8c1aa-538d-5596-8cde-52bd993f9f6b",
+      "name": "Suspended leaf 11",
+      "components": [
+        {
+          "id": "mesh",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/gardens/still-leaf.glb",
+            "asset_id": "33cac136-21fb-5142-a64b-5730cdd04600",
+            "mesh_index": 0,
+            "mesh_id": "9d935561-3209-53eb-8558-cc34711cb2ea"
+          }
+        },
+        {
+          "id": "native_behavior",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "native_behavior",
+            "behavior": {
+              "kind": "state_machine",
+              "definition": {
+                "schema_version": 1,
+                "initial": "gray",
+                "inputs": [
+                  {
+                    "id": "wave",
+                    "sensor": "a03f6279-9206-57ef-a0bd-cb4fc81d93ba",
+                    "actor": "98eab309-364a-59bd-b61a-5aaedb02f606",
+                    "signal": "activated"
+                  }
+                ],
+                "states": [
+                  {
+                    "id": "gray",
+                    "on_enter": [
+                      {
+                        "kind": "set_material_float",
+                        "entity": "3db8c1aa-538d-5596-8cde-52bd993f9f6b",
+                        "parameter": "saturation",
+                        "value": 0,
+                        "duration_ticks": 0
+                      }
+                    ],
+                    "transitions": [
+                      {
+                        "when": {
+                          "kind": "signal",
+                          "signal": "activated",
+                          "source": null
+                        },
+                        "next": "colored"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "colored",
+                    "on_enter": [
+                      {
+                        "kind": "set_material_float",
+                        "entity": "3db8c1aa-538d-5596-8cde-52bd993f9f6b",
+                        "parameter": "saturation",
+                        "value": 1,
+                        "duration_ticks": 16
+                      }
+                    ],
+                    "transitions": []
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "transform": {
+        "position": [
+          -3.12,
+          0.8899999999999999,
+          14.149999999999999
+        ],
+        "rotation": [
+          0.8263079320748093,
+          1.2413006656478949,
+          -0.2177199973034078
+        ],
+        "scale": [
+          0.5709191261670328,
+          0.5709191261670328,
+          0.5709191261670328
+        ]
+      }
+    },
+    {
+      "key": "3d8bd931-a870-50c6-bde4-f03dd7038258",
+      "name": "Suspended leaf 12",
+      "components": [
+        {
+          "id": "mesh",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/gardens/still-leaf.glb",
+            "asset_id": "33cac136-21fb-5142-a64b-5730cdd04600",
+            "mesh_index": 0,
+            "mesh_id": "9d935561-3209-53eb-8558-cc34711cb2ea"
+          }
+        },
+        {
+          "id": "native_behavior",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "native_behavior",
+            "behavior": {
+              "kind": "state_machine",
+              "definition": {
+                "schema_version": 1,
+                "initial": "gray",
+                "inputs": [
+                  {
+                    "id": "wave",
+                    "sensor": "a03f6279-9206-57ef-a0bd-cb4fc81d93ba",
+                    "actor": "98eab309-364a-59bd-b61a-5aaedb02f606",
+                    "signal": "activated"
+                  }
+                ],
+                "states": [
+                  {
+                    "id": "gray",
+                    "on_enter": [
+                      {
+                        "kind": "set_material_float",
+                        "entity": "3d8bd931-a870-50c6-bde4-f03dd7038258",
+                        "parameter": "saturation",
+                        "value": 0,
+                        "duration_ticks": 0
+                      }
+                    ],
+                    "transitions": [
+                      {
+                        "when": {
+                          "kind": "signal",
+                          "signal": "activated",
+                          "source": null
+                        },
+                        "next": "colored"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "colored",
+                    "on_enter": [
+                      {
+                        "kind": "set_material_float",
+                        "entity": "3d8bd931-a870-50c6-bde4-f03dd7038258",
+                        "parameter": "saturation",
+                        "value": 1,
+                        "duration_ticks": 16
+                      }
+                    ],
+                    "transitions": []
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "transform": {
+        "position": [
+          3.12,
+          0.8899999999999999,
+          14.149999999999999
+        ],
+        "rotation": [
+          1.1613545992962335,
+          -2.5027134144586953,
+          -0.5482065902799902
+        ],
+        "scale": [
+          0.6905799611921785,
+          0.6905799611921785,
+          0.6905799611921785
+        ]
+      }
+    },
+    {
+      "key": "10e6cd33-045c-509a-980b-cd9d25ad414b",
+      "name": "Suspended leaf 13",
+      "components": [
+        {
+          "id": "mesh",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/gardens/still-leaf.glb",
+            "asset_id": "33cac136-21fb-5142-a64b-5730cdd04600",
+            "mesh_index": 0,
+            "mesh_id": "9d935561-3209-53eb-8558-cc34711cb2ea"
+          }
+        },
+        {
+          "id": "native_behavior",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "native_behavior",
+            "behavior": {
+              "kind": "state_machine",
+              "definition": {
+                "schema_version": 1,
+                "initial": "gray",
+                "inputs": [
+                  {
+                    "id": "wave",
+                    "sensor": "79555901-d450-5c6b-be4e-e89ccb54e9ea",
+                    "actor": "98eab309-364a-59bd-b61a-5aaedb02f606",
+                    "signal": "activated"
+                  }
+                ],
+                "states": [
+                  {
+                    "id": "gray",
+                    "on_enter": [
+                      {
+                        "kind": "set_material_float",
+                        "entity": "10e6cd33-045c-509a-980b-cd9d25ad414b",
+                        "parameter": "saturation",
+                        "value": 0,
+                        "duration_ticks": 0
+                      }
+                    ],
+                    "transitions": [
+                      {
+                        "when": {
+                          "kind": "signal",
+                          "signal": "activated",
+                          "source": null
+                        },
+                        "next": "colored"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "colored",
+                    "on_enter": [
+                      {
+                        "kind": "set_material_float",
+                        "entity": "10e6cd33-045c-509a-980b-cd9d25ad414b",
+                        "parameter": "saturation",
+                        "value": 1,
+                        "duration_ticks": 16
+                      }
+                    ],
+                    "transitions": []
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "transform": {
+        "position": [
+          -2.7199999999999998,
+          0.5800000000000001,
+          13.79
+        ],
+        "rotation": [
+          0.8339094083367629,
+          -2.7195725674276003,
+          -0.17447253612784347
+        ],
+        "scale": [
+          0.5967338324241573,
+          0.5967338324241573,
+          0.5967338324241573
+        ]
+      }
+    },
+    {
+      "key": "19f8f32d-2084-5473-b99f-4810fb6db578",
+      "name": "Suspended leaf 14",
+      "components": [
+        {
+          "id": "mesh",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/gardens/still-leaf.glb",
+            "asset_id": "33cac136-21fb-5142-a64b-5730cdd04600",
+            "mesh_index": 0,
+            "mesh_id": "9d935561-3209-53eb-8558-cc34711cb2ea"
+          }
+        },
+        {
+          "id": "native_behavior",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "native_behavior",
+            "behavior": {
+              "kind": "state_machine",
+              "definition": {
+                "schema_version": 1,
+                "initial": "gray",
+                "inputs": [
+                  {
+                    "id": "wave",
+                    "sensor": "79555901-d450-5c6b-be4e-e89ccb54e9ea",
+                    "actor": "98eab309-364a-59bd-b61a-5aaedb02f606",
+                    "signal": "activated"
+                  }
+                ],
+                "states": [
+                  {
+                    "id": "gray",
+                    "on_enter": [
+                      {
+                        "kind": "set_material_float",
+                        "entity": "19f8f32d-2084-5473-b99f-4810fb6db578",
+                        "parameter": "saturation",
+                        "value": 0,
+                        "duration_ticks": 0
+                      }
+                    ],
+                    "transitions": [
+                      {
+                        "when": {
+                          "kind": "signal",
+                          "signal": "activated",
+                          "source": null
+                        },
+                        "next": "colored"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "colored",
+                    "on_enter": [
+                      {
+                        "kind": "set_material_float",
+                        "entity": "19f8f32d-2084-5473-b99f-4810fb6db578",
+                        "parameter": "saturation",
+                        "value": 1,
+                        "duration_ticks": 16
+                      }
+                    ],
+                    "transitions": []
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "transform": {
+        "position": [
+          2.7199999999999998,
+          0.5800000000000001,
+          13.79
+        ],
+        "rotation": [
+          0.8225494679230523,
+          -2.100889704676619,
+          -0.4597212138809403
+        ],
+        "scale": [
+          0.5483906381082347,
+          0.5483906381082347,
+          0.5483906381082347
+        ]
+      }
     }
   ],
   "default_game_camera": "934d0b4f-a75a-54af-89f9-27f41183e2da",
@@ -192771,6 +195782,7 @@
   },
   "organization": {
     "root_membership": {
+      "last-flower": "world",
       "c9a44d2a-2b47-5ef5-ab7d-a505c875446d": "cameras",
       "79cdb850-a9fd-5a12-a11f-32440a5821d2": "cameras",
       "934d0b4f-a75a-54af-89f9-27f41183e2da": "cameras",
@@ -195688,7 +198700,39 @@
       "audio-staff-rock-2": "audio",
       "audio-staff-wood-0": "audio",
       "audio-staff-wood-1": "audio",
-      "audio-staff-wood-2": "audio"
+      "audio-staff-wood-2": "audio",
+      "air-radiance": "world",
+      "air-vapour": "world",
+      "3e47c8cd-4d41-50af-b706-4b7fd56af4ca": "world",
+      "44bf37b5-49d6-5f4c-90a7-15ea27f85b4d": "world",
+      "ee6a5d9f-31ff-5147-b5c9-0236a2f2d0d6": "world",
+      "61323b75-1546-58db-bffe-aa4d2946988f": "world",
+      "4429ce3e-54e7-5b4b-8193-cd19a6bb8b12": "world",
+      "8aca957d-48c9-5434-b2e7-dc3742af5218": "world",
+      "dc5022be-5452-5f72-8f2f-5d29d4f8dac9": "world",
+      "56044eac-9394-5623-817c-746e66976321": "world",
+      "bba40944-4e97-5e53-a9ae-149652a1826a": "world",
+      "09fc10df-e208-58a8-b339-58d07074c05d": "world",
+      "fb750fbe-f7ed-5a5f-bd27-a6355794e653": "world",
+      "668226cc-c6a0-59c5-b5de-035a39e24e8f": "world",
+      "5b81e3c7-33c3-5bee-b221-da5302c030b5": "world",
+      "6b05bfb1-cc83-5f50-8ce4-b445613a2145": "world",
+      "08922055-4ff7-5254-940f-71f6c4194949": "world",
+      "f7d13512-2394-5e8c-9777-84d08ca6b40a": "world",
+      "bf4231e0-52f7-5cac-843d-1c33247f7aa7": "world",
+      "79c5cb03-9040-592b-ad44-bf0abca744ef": "world",
+      "6f89edd1-8af1-53fe-bd9e-fcdd748ffc29": "world",
+      "efc916b8-93b1-5f11-829c-490028827a0d": "world",
+      "325773b7-1b7a-570e-9a99-da59a11dce3f": "world",
+      "aa90c1dd-762f-5744-a7bb-9ec8f5683773": "world",
+      "ee41643c-cd53-5e59-bcb2-2e638ba183b2": "world",
+      "145edfde-e1f7-58fc-8050-41a61e37fa2f": "world",
+      "48edd78e-287b-59b0-b9cd-415555e5c9cb": "world",
+      "2ccd9264-524e-5566-8e4a-127de4c080be": "world",
+      "3db8c1aa-538d-5596-8cde-52bd993f9f6b": "world",
+      "3d8bd931-a870-50c6-bde4-f03dd7038258": "world",
+      "10e6cd33-045c-509a-980b-cd9d25ad414b": "world",
+      "19f8f32d-2084-5473-b99f-4810fb6db578": "world"
     },
     "folders": [
       {

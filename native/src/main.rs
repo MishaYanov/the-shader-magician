@@ -13,6 +13,7 @@ mod game_ui;
 mod gizmo_overlay;
 mod input_preset_transfer;
 mod journey_hud;
+mod city_pointer;
 mod journey_ui;
 mod local_player_files;
 mod native_input;
@@ -139,6 +140,10 @@ struct GameApp {
     feedback_captions: feedback_captions::FeedbackCaptions,
     project_sound: project_sound::ProjectSound,
     movement_audio: movement_audio::MovementAudio,
+    cavern_blend: scene_rendering::cavern_actor::Blend,
+    immersion: scene_rendering::immersion::Feel,
+    null_skins: scene_rendering::null_fx::skins::Library,
+    null_fx: scene_rendering::null_fx::NullFx,
     forest_surfaces: scene_rendering::forest_surface::ForestSurfaces,
     scene_audio: runtime::scene_audio::NativeSceneAudio,
     scene_load_timing: Option<SceneLoadTiming>,
@@ -299,6 +304,15 @@ impl GameApp {
                 _ => VoiceObservation::default(),
             },
         );
+        let hovering = active_window && !self.flow.paused() && !self.editor.simulation_paused()
+            && self.editor.play_progress::<engine_gameplay_catalog::project_gameplay::Progress>()
+                .is_some_and(|progress| {
+                    let v = progress.values();
+                    v.get("fps.pose") == Some(&21) || v.get("city.hover") == Some(&1)
+                        || v.get("cav.hover") == Some(&1)
+                });
+        let effects = mix.category_percent(bridge::feedback_audio::FeedbackBus::Mechanisms);
+        self.project_sound.glide(if hovering { (u16::from(total)*u16::from(effects)/100) as u8 } else {0});
         if self.project_sound.has_soundtrack() {
             self.project_sound.update(
                 self.editor.is_playing(),
@@ -468,6 +482,7 @@ impl GameApp {
     }
 
     fn submit_play_controls(&mut self) -> Result<(), String> {
+        self.sync_city_pointer();
         let pad = self.logical_gamepad();
         let physical = self.physical_gamepad();
         let input = &self.input;
@@ -786,6 +801,7 @@ impl GameApp {
         self.scene = loaded.scene;
         self.scene_prefetch = prefetch;
         self.world_streaming = world_streaming;
+        self.null_skins = Default::default();
         self.asset_manager = Some(loaded.assets);
         self.camera = loaded.camera;
         if let Some(profile) = &self.input_profile_override {
@@ -901,6 +917,7 @@ impl GameApp {
     }
 
     fn set_mouse_capture(&mut self, capture: bool) {
+        let capture = capture && !self.city_view();
         if !capture && let Some(owner) = self.game_camera_capture.take() {
             self.input.suppress_held();
             if self.editor.owns_camera_input(&owner) {
@@ -1419,7 +1436,7 @@ impl ApplicationHandler for GameApp {
         event: DeviceEvent,
     ) {
         if self.replaying_playtest()
-            || !self.mouse_captured
+            || (!self.mouse_captured && !(self.flow.spells.is_some() && self.city_view()))
             || self
                 .window
                 .as_ref()
@@ -1536,6 +1553,7 @@ impl Drop for GameApp {
                     self.game_hud.take(),
                     std::mem::take(&mut self.authored_ui),
                     std::mem::take(&mut self.journey_ui),
+                    std::mem::take(&mut self.null_skins),
                     self.asset_manager.take(),
                 ))
                 .map_err(std::io::Error::other)

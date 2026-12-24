@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "entry": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "name": "Idle",
+      "clip": {
+        "kind": "imported",
+        "source": {
+          "asset_id": "97785a4b-75d7-4366-bd7a-3ae5ea3a9d8e",
+          "expected_sha256": "ed8a938b429046381c89dc410e09b7a5f45276c5535fa764036733ae311932db",
+          "scene_index": 0,
+          "mesh_node": 53,
+          "skin_index": 0
+        },
+        "clip_index": 7
+      },
+      "looping": true
+    }
+  ],
+  "parameters": [],
+  "transitions": []
+}

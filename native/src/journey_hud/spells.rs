@@ -18,35 +18,47 @@ const GLYPHS: [(&str, Color); 6] = [
 #[derive(Clone, Copy)]
 pub(crate) struct Wheel {
     cursor: Vec2,
-    // Clockwise from three o'clock. The only available defense is auto-equipped.
+    // Clockwise from three o'clock. Each slot is selected independently.
     known: [bool; 6],
     attack: usize,
+    defense: usize,
 }
 
 impl Wheel {
     pub(crate) fn read(get: impl Fn(&str) -> i32) -> Option<Self> {
-        if get("chroma_unlocked") != 1
+        if get("caverns.active") == 1 || get("chroma_unlocked") != 1
             || get("player.hp") <= 0
             || matches!(get("fps.pose"), 7..=10 | 13)
             || get("forest.intro") > 0
             || get("mountain.intro") > 0
+            || get("chapel.intro") > 0
             || get("chapter.end") != 0
             || get("mountain.exit") != 0
         {
             return None;
         }
         let terra = get("terra_unlocked") == 1;
+        let city = get("city.active") == 1;
+        let ignis = city && get("ignis_unlocked") == 1;
+        let specula = (city || get("lake.active") == 1) && get("specula_unlocked") == 1;
         Some(Self {
             cursor: Vec2::ZERO,
             known: [
                 true,
                 terra,
-                false,
+                specula,
                 get("textura_unlocked") == 1,
-                false,
-                false,
+                get("lumina_unlocked") == 1,
+                ignis,
             ],
-            attack: usize::from(terra && get("mountain.attack") == 1),
+            defense: if specula && get("specula.equipped") == 1 {
+                2
+            } else if get("lumina_unlocked") == 1 && get("lumina.equipped") == 1 {
+                4
+            } else {
+                3
+            },
+            attack: if ignis && get("ignis.equipped") == 1 { 5 } else { usize::from(terra && get("mountain.attack") == 1) },
         })
     }
 
@@ -61,12 +73,16 @@ impl Wheel {
 
     pub(crate) fn choice(self) -> Option<Key> {
         let i = self.hover()?;
-        if !self.known[i] || i == self.attack {
+        if !self.known[i] || i == self.attack || i == self.defense {
             return None;
         }
         match i {
             0 => Some(Key::Z),
             1 => Some(Key::X),
+            2 => Some(Key::N),
+            3 => Some(Key::B),
+            4 => Some(Key::V),
+            5 => Some(Key::I),
             _ => None,
         }
     }
@@ -108,7 +124,7 @@ impl Wheel {
             let direction = Vec2::from_angle(angle);
             let hot = hovered == Some(i);
             let known = self.known[i];
-            let active = known && (i == self.attack || i == 3);
+            let active = known && (i == self.attack || i == self.defense);
             let rim = if hot && known {
                 WHITE
             } else if active {
@@ -216,7 +232,7 @@ fn diamond(c: &mut ScreenCanvas, p: Vec2, r: f32, color: Color) {
     );
 }
 
-fn glyph(c: &mut ScreenCanvas, p: Vec2, i: usize, color: Color) {
+pub(super) fn glyph(c: &mut ScreenCanvas, p: Vec2, i: usize, color: Color) {
     match i {
         0 => {
             for (j, tint) in [RED, GOLD, BLUE].into_iter().enumerate() {
@@ -233,6 +249,23 @@ fn glyph(c: &mut ScreenCanvas, p: Vec2, i: usize, color: Color) {
                 c.rect([p.x + x - 4., p.y + y - h, 8., h * 2.], color);
                 diamond(c, p + Vec2::new(x, y - h), 4., WHITE);
             }
+        }
+        2 => {
+            diamond(c, p, 17., color);
+            diamond(c, p, 13., INK);
+            line(c, p - Vec2::new(6., -3.), p + Vec2::new(3., -6.), 2., WHITE);
+        }
+        4 => {
+            for j in 0..6 {
+                let ray = Vec2::from_angle(j as f32 * FRAC_PI_3);
+                line(c, p + ray * 10., p + ray * 18., 2., GOLD);
+            }
+            diamond(c, p, 8., WHITE);
+        }
+        5 => {
+            diamond(c, p, 17., color);
+            diamond(c, p + Vec2::Y * 4., 9., GOLD);
+            diamond(c, p + Vec2::Y * 6., 4., WHITE);
         }
         _ => {
             for x in [-7., 7.] {
@@ -282,6 +315,47 @@ mod tests {
         assert_eq!(w.hover(), None);
         w.motion(130., 0.);
         assert_eq!(w.choice(), Some(Key::Z));
+    }
+    #[test]
+    fn specula_requires_the_page_and_can_switch_back_to_textura() {
+        let mut w = Wheel::read(|k| match k {
+            "specula_unlocked" | "lake.active" => 1,
+            _ => available(k),
+        }).unwrap();
+        w.cursor = Vec2::from_angle(2. * FRAC_PI_3) * 100.;
+        assert_eq!(w.choice(), Some(Key::N));
+        w.defense = 2;
+        assert_eq!(w.choice(), None);
+        w.cursor = -Vec2::X * 100.;
+        assert_eq!(w.choice(), Some(Key::B));
+    }
+    #[test]
+    fn city_equips_ignis_without_losing_specula() {
+        let mut wheel = Wheel::read(|k| match k {
+            "city.active" | "ignis_unlocked" | "specula_unlocked" | "specula.equipped" => 1,
+            _ => available(k),
+        }).unwrap();
+        wheel.motion(50., -85.);
+        assert_eq!(wheel.choice(), Some(Key::I));
+        assert_eq!(wheel.defense, 2);
+        wheel.attack = 5;
+        assert_eq!(wheel.choice(), None);
+    }
+    #[test]
+    fn separate_defense_selection() {
+        let mut w = Wheel::read(|k| {
+            if k == "lumina_unlocked" {
+                1
+            } else {
+                available(k)
+            }
+        })
+        .unwrap();
+        w.cursor = Vec2::from_angle(4. * FRAC_PI_3) * 100.;
+        assert_eq!(w.choice(), Some(Key::V));
+        w.defense = 4;
+        w.cursor = -Vec2::X * 100.;
+        assert_eq!(w.choice(), Some(Key::B));
     }
     #[test]
     fn unavailable_in_intros_and_journal() {

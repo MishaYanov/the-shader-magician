@@ -1,9 +1,14 @@
 //! Screen-space gauges projected from the held object's animated cover.
 mod atlas;
+mod chapel;
+mod city;
+mod epilogue;
+mod heart;
 mod defense;
 pub(crate) use atlas::travel_hit;
 mod crossing;
 mod inventory;
+mod marginalia;
 pub(crate) mod spells;
 mod tutorial;
 use engine_gameplay_catalog::project_gameplay::Progress;
@@ -124,11 +129,23 @@ pub(super) fn draw(
         return;
     };
     let get = |k: &str| progress.values().get(k).copied().unwrap_or(0);
-    if get("mountain.intro") > 0 && get("mountain.active") == 1
+    if (6..=9).contains(&get("heart.phase")) || (get("journey.complete")==1 && get("fps.pose")==8 && get("fps.page")==5) {
+        epilogue::draw(c,large,get);
+        return;
+    }
+    if get("heart.active")==1 && get("fps.pose")!=8 {
+        heart::draw(c,large,get,Mat4::from_cols_array(&camera.view_projection));
+        return;
+    }
+    if get("chapel.intro") > 0 && get("chapel.active") == 1
+        || get("mountain.intro") > 0 && get("mountain.active") == 1
         || get("forest.intro") > 0 && get("forest.active") == 1
     {
         tutorial::draw(c, 9, if large { 1.4 } else { 1. });
         return;
+    }
+    if get("fps.pose") == 8 && get("fps.page") == 0 {
+        marginalia::draw(c,large,get);
     }
     let bag = inventory::Bag::read(get);
     if get("fps.pose") == 8 && get("fps.page") == 2 {
@@ -141,7 +158,36 @@ pub(super) fn draw(
         return;
     }
     let scale = if large { 1.4 } else { 1. };
-    defense::draw(c, large, get);
+    if get("city.active") == 1 {
+        city::draw(c, scale, get);
+        return;
+    }
+    if get("caverns.active") == 1 {
+        let msg = match get("cav.offer") {
+            1 => "[F]  TAKE VELORA",
+            2 => "[F]  LAST GRAIN",
+            _ if get("cav.restore") > 0 => "TRANSLUCENCY RESTORED",
+            _ if get("caverns.solved") == 1 && get("cav.x") > 295000
+                && get("chapter.end") == 0 => "D   TO MIRROR LAKE",
+            _ if get("caverns.solved") == 1 && get("cav.x") > 295000 => "Q   GRIMOIRE     A   ATLAS",
+            _ if get("velora.unlocked") == 0 => "A  D   MOVE",
+            _ if get("cav.x") < 26000 => "WALK   BLUE      SHIFT   VIOLET      Q   GRIMOIRE",
+            _ if (56000..62500).contains(&get("cav.x")) => "SPACE   JUMP OVER GOLD",
+            _ if get("cav.y") < -2200 && get("cav.x") < 278000 => "SPACE   JUMP",
+            _ => return,
+        };
+        let w = (msg.len() as f32 * 12. + 40.) * scale;
+        c.rect([640. - w * 0.5, 638. - 22. * scale, w, 44. * scale], INK);
+        inventory::text(c, Vec2::new(640., 638.), msg, WHITE, scale);
+        return;
+    }
+    let lake = get("lake.active") == 1;
+    let mirror = lake && get("specula.equipped") == 1;
+    if get("lumina_unlocked") == 1 && get("lumina.equipped") == 1 {
+        chapel::draw(c, scale, get);
+    } else if !mirror {
+        defense::draw(c, large, get);
+    }
     let mountain = get("mountain.active") == 1;
     if mountain && get("mountain.solved") == 0 {
         crossing::draw(c, large, sprint_toggle, get);
@@ -150,6 +196,18 @@ pub(super) fn draw(
     let guide = if forest { get("forest.guide") } else { 0 };
     let label = if get("chapter.end") == 1 || get("mountain.exit") == 1 {
         "CHAPTER COMPLETE   ESC MENU"
+    } else if lake && get("lake.flash") > 0 {
+        match get("lake.bells") {
+            1 => "FIRST BELL",
+            2 => "SECOND BELL",
+            _ => "REFLECTIONS RESTORED",
+        }
+    } else if mirror && get("lake.mirror") == 1 {
+        match get("lake.aim") {
+            2 => "STONE BLOCKS THE LIGHT",
+            3 => "CHANGE YOUR POSITION",
+            _ => "",
+        }
     } else if forest && get("forest.reject") > 0 {
         "THE BRANCHES DO NOT MATCH"
     } else if forest && get("forest.marked") > 0 {
@@ -181,7 +239,15 @@ pub(super) fn draw(
         ""
     };
     if !label.is_empty() {
-        let y = if guide >= 2 { 672. } else if forest { 512. } else { 440. };
+        let y = if lake {
+            647.
+        } else if guide >= 2 {
+            672.
+        } else if forest {
+            512.
+        } else {
+            440.
+        };
         if guide == 3 && get("forest.root") == 0 && get("chapter.end") == 0 {
             let top = y - 34. * scale;
             c.rect(
@@ -199,7 +265,25 @@ pub(super) fn draw(
         c.rect([640. - w * 0.5, y - 16. * scale, w, 32. * scale], INK);
         inventory::text(c, Vec2::new(640., y), label, GOLD, scale);
     }
-    let prompt = if mountain {
+    let prompt = if lake {
+        match get("lake.offer") {
+            1 => 28,
+            2 => 29,
+            _ if get("lake.solved") == 1 || get("specula_unlocked") != 1 => 0,
+            _ if !mirror => 30,
+            _ if get("lake.bells") == 0 && get("lake.mirror") == 0 => 31,
+            _ => 0,
+        }
+    } else if get("chapel.active") == 1 {
+        match get("chapel.offer") {
+            1 => 23,
+            2 => 24,
+            _ if get("chapel.solved") == 1 && get("chapel.dawn") > 0 => 27,
+            _ if get("lumina_unlocked") == 1 && get("lumina.equipped") == 0 => 26,
+            _ if get("chapel.aim") == 1 => 25,
+            _ => 0,
+        }
+    } else if mountain {
         match get("hud.interact") {
             v @ 4..=6 => v + 6,
             _ if get("mountain.wheel_hint") > 0 && get("mountain.near") == 0 => 16,

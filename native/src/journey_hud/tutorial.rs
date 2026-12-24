@@ -24,6 +24,15 @@ pub(super) fn draw(c: &mut ScreenCanvas, cue: i32, s: f32) {
         20 => (&["RMB", "F"], "REMOVE BRANCH"),
         21 => (&["RMB", "F"], "RETURN BRANCH"),
         22 => (&["RMB", "F"], "SWAP BRANCH"),
+        23 => (&["F"], "TAKE LUMINA"),
+        24 => (&["F"], "TAKE CHISEL"),
+        25 => (&["RMB"], "SEND LIGHT"),
+        26 => (&["E"], "EQUIP LUMINA"),
+        27 => (&["Q"], "OPEN ATLAS TO RETURN"),
+        28 => (&["F"], "TAKE SPECULA"),
+        29 => (&["F"], "TAKE FISHING FLOAT"),
+        30 => (&["E"], "EQUIP SPECULA"),
+        31 => (&["RMB"], "HOLD TO REFLECT MOONLIGHT"),
         _ => return,
     };
     let width = |key: &str| 18. + 12. * key.len() as f32;

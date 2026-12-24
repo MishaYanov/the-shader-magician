@@ -16,17 +16,19 @@ def tracks():
     split = max(i for i, a in enumerate(puzzle) if a.get("yaw_delta", 0) > 2.9)
     garden = yellow + puzzle[:split]
     finish = puzzle[split:] + hold(350)
-    # Wait for the deer to back away from the camera and aim along its lane.
-    aim = garden + hold(85, "KeyC")
+    # Stop at the west edge of the patrol, crouch, then shoot east.
+    # The old sprint to the red bucket already triggered a rush before firing.
+    apron = garden[:-8]
+    aim = apron + hold(32, "KeyD", "ShiftLeft") + hold(15, "KeyC") + turn(1.57) + hold(9, "KeyC")
+    resume_route = turn(-1.57) + hold(48, "KeyD", "ShiftLeft") + garden[-6:] + finish
     def stream(ticks):
         return hold(ticks, "MouseLeft", "KeyC")
 
     lethal = aim + stream(180)
     return {
         "alert_hit": aim + stream(6) + hold(14, "KeyC"),
-        # Dodge the locked charge, leave both spheres and wait for the return.
-        "escape": aim + stream(6) + hold(33, "ShiftLeft", "KeyW")
-                  + hold(150, "ShiftLeft", "KeyA") + hold(180),
+        # Retreat out of the windup, leave both spheres and wait for the return.
+        "escape": aim + stream(6) + hold(125, "ShiftLeft", "KeyS") + hold(260),
         "retaliate": aim + stream(6) + hold(96, "KeyC"),
         "pursuit": aim + stream(6) + hold(320, "KeyC"),
         "first": aim + stream(60),
@@ -35,12 +37,15 @@ def tracks():
         "held": aim + stream(90),
         "release": aim + stream(60) + hold(20, "KeyC"),
         "resume": aim + stream(60) + hold(20, "KeyC") + stream(60),
-        "stealth": garden + hold(300, "KeyC"),
+        "stealth": apron + hold(300, "KeyC"),
         "charge": garden + hold(290),
         "death": garden + hold(3300),
-        "peace": garden + finish,
-        "spare": aim + stream(60) + hold(20) + finish,
-        "body": lethal + hold(20) + finish,
+        # Sample red promptly during recovery. A long wait in the open
+        # now allows a second rush. Keep both routes under test.
+        "peace": garden + finish[:1] + finish[5:],
+        "linger": garden + finish,
+        "spare": aim + stream(60) + hold(20) + resume_route,
+        "body": lethal + hold(20) + resume_route,
     }
 
 
@@ -52,7 +57,7 @@ def check(name, report, entities):
         return position(key)[1]
 
     v = report["gameplay_values"]
-    solved = name in ("peace", "spare", "body")
+    solved = name in ("linger", "peace", "spare", "body")
     killed = name in ("kill", "body")
     damage = {"first": 10, "second": 20, "kill": 30, "held": 15,
               "release": 10, "resume": 20}.get(name, 0)
@@ -62,7 +67,7 @@ def check(name, report, entities):
     assert bool(v.get("valley_solved")) == solved, v
     assert bool(v.get("deer.dead")) == killed, v
     assert bool(v.get("chroma_unlocked")) == (name != "death"), v
-    # Crouching prevents detection until a shot connects. Only one hit per rush.
+    # The distant crouch is safe. A shot breaks stealth. Only one hit per rush.
     if solved or killed:
         assert v["deer.ai.enabled"] == -1 and not v.get("deer.ai.sense"), v
     if name in ("alert_hit", "retaliate", "pursuit", "stealth"):
@@ -78,7 +83,7 @@ def check(name, report, entities):
         assert v["deer.hp"] == 29 and v["deer.provoked"] == 1, v
         assert v["player.hp"] == 70 and v["motor.stance"] > 900, v
         return v
-    expected_hp = {"alert_hit": 100, "stealth": 100, "death": 100, "charge": 70, "spare": 85}
+    expected_hp = {"alert_hit": 100, "first": 100, "stealth": 100, "death": 100, "charge": 70, "linger": 70, "spare": 70}
     assert v["player.hp"] == expected_hp.get(name, 85), v
     if name in ("alert_hit", "retaliate"):
         assert v["deer.hp"] == 29 and v["motor.stance"] > 900, v

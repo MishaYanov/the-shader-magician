@@ -69,6 +69,18 @@ fn surface(x: f32, z: f32) -> f32 {
 // Classify the same support used by the collision motor. Trail props can
 // carry the player on raised rock. The surrounding square is paved.
 fn contact_surface(g: &Game<'_>, x: f32, z: f32, floor: f32) -> Surface {
+	if g.scene() == crate::LAKE {
+		return if x < 0. && z.abs() < 1.2 { Surface::Wood } else { Surface::Stone };
+	}
+	if g.scene() == crate::CHAPEL {
+		// Centre line sampled from Pilgrim stone on the exported meadow, every 3 m.
+		const STONE: [f32; 22] = [-2.95,-4.5,-4.35,-1.3,2.25,4.7,3.95,1.55,-0.65,-1.5,-1.55,
+			-2.,-2.75,-2.7,-0.55,2.85,5.1,4.35,1.15,-1.2,-0.9,0.];
+		let t = ((10. - z) / 3.).clamp(0., 20.999);
+		let i = t as usize;
+		let path = STONE[i] + (STONE[i+1]-STONE[i]) * (t-i as f32);
+		return if z <= -52. || (z <= 10. && (x-path).abs() <= 1.25) { Surface::Stone } else { Surface::Grass };
+	}
 	if g.scene() == crate::MOUNTAINS {
 		return crate::mountains::contact_surface(x, z);
 	}
@@ -211,6 +223,8 @@ pub fn update(g: &mut Game<'_>) -> Result<Motion, String> {
 	let [mut x, y, mut z] = previous;
 	let old_stance = g.get("motor.stance").clamp(0, 1000);
 	let height = |s: i32| STAND + (LOW - STAND) * s as f32 / 1000.;
+	let lake = g.scene() == crate::LAKE;
+	let chapel = g.scene() == crate::CHAPEL;
 	let forest = g.scene() == crate::FOREST;
 	let mountain = g.scene() == crate::MOUNTAINS;
 	// Consume stride deltas even while selecting so releasing A/D cannot cause a jump.
@@ -218,7 +232,11 @@ pub fn update(g: &mut Game<'_>) -> Result<Motion, String> {
 		&& crate::mountains::selecting(g,x,z);
 	let (dx,dz) = if selecting { (0.,0.) } else { (dx,dz) };
 	let terrain = |game: &Game<'_>, x, z| {
-		if mountain {
+		if lake {
+			if crate::lake_route::supported(game.get("lake.bells"), x, z) { 0.53 } else { -80. }
+		} else if chapel {
+			crate::chapel_map::ground(x,z)
+		} else if mountain {
 			crate::mountains::surface(game, x, z)
 		} else if forest {
 			0.
@@ -230,7 +248,7 @@ pub fn update(g: &mut Game<'_>) -> Result<Motion, String> {
 	let mut foot = (y - height(old_stance)).max(ground);
 	let mut vy = g.get("motor.vy") as f32 / 1000.;
 	let on_floor = foot <= ground + 0.001 && vy <= 0.;
-	let duck = g.held("crouch") || (!forest && !mountain && under_beam(z));
+	let duck = g.held("crouch") || (!chapel && !forest && !mountain && under_beam(z));
 	let amount = (dt * 6666.67).round() as i32;
 	let stance = (old_stance + if duck { amount } else { -amount }).clamp(0, 1000);
 	store(g, "motor.stance", stance);
@@ -249,7 +267,14 @@ pub fn update(g: &mut Game<'_>) -> Result<Motion, String> {
 		vy = 6.3;
 	}
 	let clear = |x: f32, z: f32, foot: f32, height: f32| {
-		if mountain {
+		if lake {
+			crate::lake_route::clear(x, z) && terrain(g, x, z) <= foot + STEP
+		} else if chapel {
+			// The terrain tapers into the first stair. Include a full sprint stride
+			// of slope below its 35 cm rise so the approach does not snag.
+			crate::chapel_map::walkable(x, z, g.get("chapel.solved") == 1)
+				&& terrain(g, x, z) <= foot + 0.45
+		} else if mountain {
 			crate::mountains::clear(g, previous, x, z, foot + STEP, on_floor && !jump)
 		} else if forest {
 			crate::forgotten::walkable(x, z, g.get("forest.solved") == 1)
@@ -259,7 +284,8 @@ pub fn update(g: &mut Game<'_>) -> Result<Motion, String> {
 			clear(x, z, foot, height)
 		}
 	};
-	if clear(x + dx * step, z + dz * step, foot, eye_height) {
+	let unobstructed = clear(x + dx * step, z + dz * step, foot, eye_height);
+	if unobstructed {
 		x += dx * step;
 		z += dz * step;
 	} else {
@@ -301,7 +327,7 @@ pub fn update(g: &mut Game<'_>) -> Result<Motion, String> {
 	);
 	Ok(Motion {
 		moving,
-		blocked: !moving && dx.hypot(dz) > 0.001,
+		blocked: !unobstructed && dx.hypot(dz) > 0.001,
 		eye,
 		grounded: foot <= floor + 0.001 && vy <= 0.,
 		sprinting,

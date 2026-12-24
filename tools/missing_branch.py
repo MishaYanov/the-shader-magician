@@ -86,7 +86,7 @@ def rebuild(g):
     # Curves sampled from Blender drive both trail and movement footprint.
     lines=list(g['paths']('route'))+[[complex(x,z) for x,z in L] for L in layout['loops']]+g['lines'][-4:]
     seg=g['segments'](lines)
-    path=Path('assets/gameplay/forest_map2.rs')
+    path=Path('gameplay/areas/forgotten-forest/forest_map2.rs')
     src=path.read_text().split('pub const LANDMARKS:')[0]
     points=stands+[(float(x),float(z)) for x,z,*_ in layout['stones']]
     src+='pub const LANDMARKS: &[[f32; 2]] = &'+json.dumps(points)+';\n'

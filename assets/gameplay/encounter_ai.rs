@@ -63,39 +63,44 @@ pub const DEER: Profile = Profile {
 	patrol_speed: 1.2,
 	approach_speed: 4.3,
 	attack_speed: 7.,
-	attack_range: 4.5,
+	attack_range: 4.,
 	windup_range: 3.1,
 	alert_ticks: 48,
-	warning_ticks: 54,
+	warning_ticks: 60,
 	recovery_ticks: 120,
 };
 pub const HORSE: Profile = Profile {
 	name: "horse",
 	home: [-23.5, -4.9],
-	patrol: &[[-23.5, -7.4], [-23.5, -4.9]],
+	patrol: &[[-23.5, -7.4], [-23.5, 0.65]],
 	awareness: 7.,
 	chase: 10.,
 	territory: 6.,
 	patrol_speed: 1.3,
 	approach_speed: 5.2,
-	attack_speed: 7.2,
+	attack_speed: 7.,
 	attack_range: 6.,
 	windup_range: 3.8,
 	alert_ticks: 42,
 	warning_ticks: 72,
-	recovery_ticks: 132,
+	recovery_ticks: 120,
 };
 pub const GOAT: Profile = Profile {
 	name: "goat",
 	home: [-37.25, -0.7],
-	patrol: &[[-37.25, -2.1], [-37.25, -0.7]],
+	patrol: &[
+		[-38.65, -2.8],
+		[-37.35, -2.85],
+		[-37.25, -0.7],
+		[-38.1, 0.15],
+	],
 	awareness: 6.,
 	chase: 9.,
 	territory: 4.2,
 	patrol_speed: 1.1,
 	approach_speed: 4.1,
-	attack_speed: 6.2,
-	attack_range: 3.5,
+	attack_speed: 6.,
+	attack_range: 3.,
 	windup_range: 2.6,
 	alert_ticks: 36,
 	warning_ticks: 66,
@@ -111,7 +116,8 @@ pub struct Step {
 
 const PROBE: &str = "player-awareness-probe";
 const LOST_LIMIT: i32 = 60;
-const SEARCH_TICKS: i32 = 85;
+const SEARCH_TICKS: i32 = 150;
+const LOCK_TICKS: i32 = 30; // A half-second at the 60 Hz gameplay clock.
 const TURN_SPEED: f32 = 9.0;
 
 fn key(profile: &Profile, field: &str) -> String {
@@ -142,7 +148,8 @@ fn sphere(p: &Profile, chase: bool) -> String {
 
 pub fn reset(g: &mut Game<'_>, p: &Profile, active: bool) {
 	for field in [
-		"mode", "timer", "contacts", "sense", "aggro", "alert", "lost", "patrol", "blocked", "yaw",
+		"mode", "timer", "speed", "stride", "contacts", "sense", "aggro", "alert", "lost", "via",
+		"via2", "patrol", "blocked", "yaw",
 	] {
 		set(g, p, field, 0);
 	}
@@ -157,7 +164,8 @@ pub fn deactivate(g: &mut Game<'_>, p: &Profile) {
 	if get(g, p, "enabled") != -1 {
 		set(g, p, "enabled", -1);
 		for field in [
-			"mode", "timer", "contacts", "sense", "aggro", "alert", "lost", "blocked",
+			"mode", "timer", "speed", "stride", "contacts", "sense", "aggro", "alert", "lost",
+			"blocked",
 		] {
 			set(g, p, field, 0);
 		}
@@ -243,12 +251,95 @@ fn move_to(
 
 fn lock_target(g: &mut Game<'_>, p: &Profile, pos: [f32; 2], player: [f32; 2]) {
 	let d = distance(pos, player);
-	let t = ((d + 0.55).min(p.attack_range)) / d.max(0.001);
+	let t = p.attack_range / d.max(0.001);
 	let target = [
 		pos[0] + (player[0] - pos[0]) * t,
 		pos[1] + (player[1] - pos[1]) * t,
 	];
 	store_point(g, p, "target_x", "target_z", target);
+}
+
+// Closest point on this tick's charge, so a grazing contact between frames
+// counts exactly once under the per-animal strike latch.
+pub fn contact(start: [f32; 2], end: [f32; 2], eye: [f32; 3]) -> [f32; 2] {
+	let dx = end[0] - start[0];
+	let dz = end[1] - start[1];
+	let t = (((eye[0] - start[0]) * dx + (eye[2] - start[1]) * dz) / (dx * dx + dz * dz).max(1e-8))
+		.clamp(0., 1.);
+	[start[0] + dx * t, start[1] + dz * t]
+}
+
+fn open(a: [f32; 2], b: [f32; 2], allowed: &impl Fn(f32, f32) -> bool) -> bool {
+	let n = (distance(a, b) / 0.18).ceil() as i32;
+	(1..=n).all(|i| {
+		let t = i as f32 / n as f32;
+		allowed(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t)
+	})
+}
+
+// Only probe alternatives when progress stalls. Hold the chosen corner until
+// reached, otherwise a greedy direct step can steer straight back into it.
+fn navigate(
+	g: &mut Game<'_>,
+	p: &Profile,
+	pos: [f32; 2],
+	goal: [f32; 2],
+	speed: f32,
+	allowed: &impl Fn(f32, f32) -> bool,
+) -> [f32; 2] {
+	let dt = g.step_seconds();
+	let route = get(g, p, "via");
+	if route > 0 {
+		if let Some(&corner) = p.patrol.get((route - 1) as usize) {
+			if distance(pos, corner) > 0.06 {
+				let step = move_to(pos, corner, speed, dt, allowed, false);
+				if step != pos {
+					return step;
+				}
+			}
+		}
+		let tail = get(g, p, "via2");
+		set(g, p, "via", tail);
+		set(g, p, "via2", 0);
+		if tail > 0 {
+			return pos;
+		}
+	}
+	let step = move_to(pos, goal, speed, dt, allowed, true);
+	let blocked = if distance(step, pos) < speed * dt * 0.10 && distance(pos, goal) > 0.08 {
+		get(g, p, "blocked") + 1
+	} else {
+		0
+	};
+	set(g, p, "blocked", blocked);
+	if blocked == 45 {
+		let mut best = f32::INFINITY;
+		for (i, &corner) in p.patrol.iter().enumerate() {
+			if distance(pos, corner) < 0.1 || !open(pos, corner, allowed) {
+				continue;
+			}
+			// A wide obstacle can require a corner on each side.
+			for (j, &exit) in p.patrol.iter().enumerate() {
+				let cost = distance(pos, corner) + distance(corner, exit) + distance(exit, goal);
+				if cost < best && open(corner, exit, allowed) && open(exit, goal, allowed) {
+					best = cost;
+					set(g, p, "via", i as i32 + 1);
+					set(g, p, "via2", if i == j { 0 } else { j as i32 + 1 });
+					set(g, p, "blocked", 0);
+				}
+			}
+		}
+	}
+	step
+}
+
+// Phase follows actual travel, including turns and wall slides.
+pub fn travel(g: &mut Game<'_>, p: &Profile, meters: f32) {
+	let speed = (meters * 1000.).round() as i32;
+	set(g, p, "speed", speed);
+	if speed > 0 {
+		set(g, p, "stride", (get(g, p, "stride") + speed) % 120000);
+	}
 }
 
 pub fn face(g: &mut Game<'_>, p: &Profile, pos: [f32; 2], goal: [f32; 2]) {
@@ -288,13 +379,33 @@ pub fn update(
 	let chase = contacts & 2 != 0;
 	let crouched = g.get("motor.stance") > 350 || g.held("crouch");
 	let same_level = (actor[1] + 0.9 - (m.eye[1] - 0.7)).abs() < 2.25;
-	let visible = awareness && sight && same_level && (!crouched || range < 1.8);
-	let hearing = awareness
+	// A quiet player can pass behind a patrol. Footsteps turn the animal
+	// to investigate, and a landed shot still overrides its field of view.
+	let yaw = get(g, p, "yaw") as f32 / 1000.;
+	let forward = (player[0] - pos[0]) * yaw.sin() + (player[1] - pos[1]) * yaw.cos();
+	let visible = awareness
+		&& sight
+		&& same_level
+		&& (range < 1.8
+			|| ((!crouched || range < p.awareness * 0.55) && forward >= range * 0.642788)); // 50 degrees each side
+	let noise: f32 = if crouched {
+		1.
+	} else if m.sprinting {
+		7.
+	} else {
+		3.
+	};
+	// A visible cast draws a look even from behind. Only an actual hit
+	// bypasses the ordinary alert delay.
+	let casting = awareness && same_level && sight && g.get("stream.active") == 1
+		&& range <= 6.0;
+	let hearing = casting || awareness
 		&& same_level
 		&& m.moving
-		&& !crouched
-		&& (m.sprinting || range < p.awareness * 0.65);
+		&& !(m.sprinting && g.get("velora.unlocked") == 1)
+		&& range <= noise.min(p.territory);
 	let mut mode = Mode::from_value(get(g, p, "mode"));
+	let previous = mode;
 	let mut timer = get(g, p, "timer").max(0);
 	let mut aggro = get(g, p, "aggro") != 0;
 	let mut lost = get(g, p, "lost").max(0);
@@ -302,7 +413,11 @@ pub fn update(
 	// restart the whole detection delay when crossing broken cover.
 	let alert = if visible {
 		// The garden approach shares the courtyard. Allow time to crouch after arriving.
-		let rate = if m.sprinting && p.name != "deer" { 3 } else { 1 };
+		let rate = if m.sprinting && p.name != "deer" {
+			3
+		} else {
+			1
+		};
 		(get(g, p, "alert") + rate).min(p.alert_ticks)
 	} else if awareness && !crouched {
 		(get(g, p, "alert") - 2).max(0)
@@ -366,8 +481,12 @@ pub fn update(
 		Mode::Patrol => {
 			let index = get(g, p, "patrol").max(0) as usize % p.patrol.len();
 			let goal = p.patrol[index];
-			next = move_to(pos, goal, p.patrol_speed, dt, &allowed, true);
-			if distance(next, goal) < 0.07 || distance(next, pos) < 0.0005 {
+			facing = Some(goal);
+			let dot = (goal[0] - pos[0]) * yaw.sin() + (goal[1] - pos[1]) * yaw.cos();
+			if dot > 0.65 * distance(pos, goal) || get(g, p, "via") != 0 {
+				next = navigate(g, p, pos, goal, p.patrol_speed, &allowed);
+			}
+			if distance(next, goal) < 0.07 || get(g, p, "blocked") >= 45 {
 				set(g, p, "patrol", ((index + 1) % p.patrol.len()) as i32);
 				mode = Mode::Idle;
 				timer = 35;
@@ -376,7 +495,9 @@ pub fn update(
 		Mode::Investigate => {
 			let goal = point(g, p, "last_x", "last_z");
 			facing = Some(goal);
-			next = move_to(pos, goal, p.patrol_speed * 1.5, dt, &allowed, true);
+			if timer <= SEARCH_TICKS - 12 && distance(pos, goal) > 0.9 {
+				next = navigate(g, p, pos, goal, p.patrol_speed, &allowed);
+			}
 			timer -= 1;
 			if timer <= 0 || distance(next, goal) < 0.9 {
 				mode = Mode::Search;
@@ -392,14 +513,8 @@ pub fn update(
 				timer = p.warning_ticks;
 				set(g, p, "blocked", 0);
 			} else {
-				next = move_to(pos, goal, p.approach_speed, dt, &allowed, true);
-				let blocked = if distance(next, pos) < 0.001 {
-					get(g, p, "blocked") + 1
-				} else {
-					0
-				};
-				set(g, p, "blocked", blocked.min(90));
-				if blocked >= 45 {
+				next = navigate(g, p, pos, goal, p.approach_speed, &allowed);
+				if get(g, p, "blocked") >= 45 {
 					mode = Mode::Search;
 					timer = SEARCH_TICKS;
 					set(g, p, "aggro", 0);
@@ -408,7 +523,7 @@ pub fn update(
 			}
 		}
 		Mode::Warn => {
-			if timer > 18 && sight && same_level && (chase || provoked) {
+			if timer > LOCK_TICKS && sight && same_level && (chase || provoked) {
 				// Track a retreating target while winding up, but leave
 				// the final lock and the actual lunge dodgeable.
 				if range > p.windup_range {
@@ -425,12 +540,23 @@ pub fn update(
 			}
 		}
 		Mode::Attack => {
-			attack_active = true;
+			// Finish the lunge on its original line even if the player
+			// slipped behind cover. Only an unobstructed contact can hurt.
+			attack_active = sight && same_level;
 			let goal = point(g, p, "target_x", "target_z");
 			facing = Some(goal);
 			next = move_to(pos, goal, p.attack_speed, dt, &allowed, false);
 			timer -= 1;
-			if timer <= 0 || distance(next, goal) < 0.06 || distance(next, pos) < 0.001 {
+			// A direct hit must not carry the body through the first-person camera.
+			// A miss still travels to the locked end of the lane.
+			let separation = distance(contact(pos, next, m.eye), player);
+			let hit = attack_active && match p.name {
+				"horse" => separation < 1.35,
+				"goat" => separation < 1.32,
+				"deer" => separation <= 1.08 && m.eye[1] <= 3.1,
+				_ => false,
+			};
+			if hit || timer <= 0 || distance(next, goal) < 0.06 || distance(next, pos) < 0.001 {
 				mode = Mode::Recover;
 				timer = p.recovery_ticks;
 			}
@@ -438,7 +564,20 @@ pub fn update(
 		Mode::Recover => {
 			// Let a miss carry weight, then turn and close the gap. The
 			// full recovery is still safe for crossing or counter-casting.
-			if aggro && sight && same_level && chase && timer < p.recovery_ticks - 18 {
+			let (health, third) = match p.name {
+				"horse" => (g.get("horse.hp"), 13),
+				"goat" => (g.get("goat.hp"), 16),
+				_ => (g.get("deer.hp"), 10),
+			};
+			let mut clearance = if p.name == "horse" { 2.18 } else { 1.82 };
+			if (1..=third).contains(&health) {
+				clearance += 0.65;
+			}
+			if range < clearance && range > 0.001 && sight && same_level {
+				let away = [2. * pos[0] - player[0], 2. * pos[1] - player[1]];
+				next = move_to(pos, away, 2.8, dt, &allowed, false);
+				facing = Some(player);
+			} else if aggro && sight && same_level && chase && timer < p.recovery_ticks - 18 {
 				facing = Some(player);
 				if range > p.windup_range && timer < p.recovery_ticks / 2 {
 					next = move_to(pos, player, p.patrol_speed * 1.5, dt, &allowed, true);
@@ -454,7 +593,7 @@ pub fn update(
 		Mode::Search => {
 			let goal = point(g, p, "last_x", "last_z");
 			facing = Some(goal);
-			next = move_to(pos, goal, p.patrol_speed, dt, &allowed, true);
+			next = navigate(g, p, pos, goal, p.patrol_speed, &allowed);
 			timer -= 1;
 			if timer <= 0 {
 				mode = Mode::Return;
@@ -462,7 +601,7 @@ pub fn update(
 			}
 		}
 		Mode::Return => {
-			next = move_to(pos, p.home, p.patrol_speed * 1.35, dt, &allowed, true);
+			next = navigate(g, p, pos, p.home, p.patrol_speed * 1.35, &allowed);
 			if distance(next, p.home) < 0.07 {
 				mode = Mode::Idle;
 				timer = 35;
@@ -476,7 +615,12 @@ pub fn update(
 			}
 		}
 	}
-	let look = if distance(next, pos) > 0.001 {
+	if previous != mode {
+		set(g, p, "via", 0);
+		set(g, p, "via2", 0);
+		set(g, p, "blocked", 0);
+	}
+	let look = if mode != Mode::Recover && distance(next, pos) > 0.001 {
 		Some(next)
 	} else {
 		facing
@@ -484,6 +628,7 @@ pub fn update(
 	if let Some(goal) = look {
 		face(g, p, pos, goal);
 	}
+	travel(g, p, distance(pos, next));
 	set(g, p, "mode", mode as i32);
 	set(g, p, "timer", timer.max(0));
 	Step {

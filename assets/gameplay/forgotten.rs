@@ -292,7 +292,7 @@ fn drop_position(g: &Game<'_>, i: usize) -> [f32; 3] {
 fn resources(g: &mut Game<'_>, m: &motor::Motion) {
 	if g.get("player.mana") < 100 && g.get("stream.active") == 0 {
 		let t = g.get("player.regen") + 1;
-		if t >= 24 {
+		if t >= if g.get("chapel.visited")==1 {17} else {24} {
 			g.set("player.mana", g.get("player.mana") + 1);
 			g.set("player.regen", 0);
 		} else {
@@ -384,7 +384,7 @@ pub fn paint(g: &mut Game<'_>) {
 	}
 }
 
-fn show_horse(g: &mut Game<'_>) {
+pub(crate) fn show_horse(g: &mut Game<'_>) {
 	let dead = g.get("horse.dead") == 1;
 	let solved = g.get("forest.solved") == 1;
 	if dead || solved {
@@ -424,7 +424,7 @@ fn sight([a, _, b]: [f32; 3], [x, _, z]: [f32; 3]) -> bool {
 	if length > 15. {
 		return false;
 	}
-	let samples = (length / 0.45).ceil() as i32;
+	let samples = (length / 0.15).ceil() as i32;
 	(1..samples).all(|i| {
 		let t = i as f32 / samples as f32;
 		walkable(a + t * (x - a), b + t * (z - b), false)
@@ -440,16 +440,24 @@ fn horse(g: &mut Game<'_>, m: &motor::Motion) {
 	let [x, y, z] = m.eye;
 	let phase = g.get("forest.tick") as f32 * 0.08;
 	if g.get("forest.solved") == 1 {
+		// The revival teleport is queued until the end of this tick. Do not
+		// overwrite it from the old patrol position or slide while standing up.
+		if g.get("lumina.bloom") > 0 {
+			return;
+		}
 		// A freed horse can trot alongside on the open lane, with no contact damage.
 		let follow = (x - HORSE[0]).abs() < 3. && (z - HORSE[1]).abs() < 7.;
 		let goal = if follow {
-			(z - 1.2).clamp(HORSE[1] - 2.5, 1.6)
+			(z - 2.85).clamp(HORSE[1] - 2.5, 1.6)
 		} else {
 			HORSE[1]
 		};
 		let dz = (goal - b).clamp(-0.045, 0.045);
 		let dx = (HORSE[0] - a).clamp(-0.035, 0.035);
-		if on_track(a + dx, b + dz) {
+		let clear = on_track(a + dx, b + dz);
+		encounter_ai::travel(g, &encounter_ai::HORSE, if clear {dx.hypot(dz)} else {0.});
+		if clear {
+			encounter_ai::face(g, &encounter_ai::HORSE,[a,b],[a+dx,b+dz]);
 			let bob = if dz.abs() > 0.01 {
 				0.035 * (phase * 2.).sin().abs()
 			} else {
@@ -526,7 +534,10 @@ fn horse(g: &mut Game<'_>, m: &motor::Motion) {
 	let feet = y - (1.64 - 0.62 * stance);
 	if step.attack_active
 		&& visible
-		&& distance < 1.35
+		&& {
+			let [cx,cz] = encounter_ai::contact([a,b],step.pos,m.eye);
+			(x-cx).hypot(z-cz) < 1.35
+		}
 		&& feet.abs() < 0.8
 		&& g.get("horse.hit") == 0
 		&& g.get("player.invuln") == 0
@@ -549,7 +560,7 @@ fn puzzle(g: &mut Game<'_>, m: &motor::Motion) -> bool {
 	let solved = g.get("forest.solved") == 1;
 	let ready = !m.sprinting && !hands::reading(g);
 	let known = g.get("textura_unlocked") == 1;
-	let shield = known && ready && g.held("defend");
+	let shield = known && ready && g.held("defend") && !crate::chapel::holding(g);
 	// Keep each local prompt available while the player is in reach.
 	let tree = known && !solved && near(TREE) <= 8.;
 	// Keep guidance local. Looking at a fork is enough, painting is optional.

@@ -44,6 +44,7 @@ Follow the path out of each level, cross a loading screen and arrive at the far 
 | What can I learn from the book, wheel and HUD? | [Spellbook and interface](structure/spellbook.md) |
 | How hard should a fight or chase be? | [Spell and monster balance](structure/balance.md) |
 | How do mana, health and potions work? | [Resources and recovery](structure/resources.md) |
+| How should enemies react, move and shed corruption? | [Encounter revision for review](structure/encounter-revision.md) |
 | Where are the animals, threats and safe paths? | [Encounter placement](structure/encounters.md) |
 | What happens to each creature when I clear an area? | [Nullborn and animals](structure/nullborn.md) |
 | What happens at the dark mirror? | [The finale and endings](structure/finale.md) |
