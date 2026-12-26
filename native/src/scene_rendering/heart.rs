@@ -11,10 +11,32 @@ fn ease(u: f32) -> f32 {
     let x = u.clamp(0., 1.);
     x * x * (3. - 2. * x)
 }
+// The model and projected magic must be on the track centre at every crossing.
+pub(crate) fn lead(t: f32, travel: f32, upper: bool) -> f32 {
+    let nearest = [6., 13., 24., 33., 55., 69., 101.]
+        .into_iter()
+        .map(|at| (t - at).abs())
+        .fold(f32::INFINITY, f32::min);
+    let free = ease((nearest - 1.1) / 1.3) * (1. - ease((t - 103.) / 14.));
+    free * (travel * 0.78).sin() * if upper { 0.84 } else { -0.38 }
+}
+
+#[test]
+fn crossing_alignment() {
+    for at in [6., 13., 24., 33., 55., 69., 101., 119.] {
+        for upper in [true, false] {
+            for delta in [-0.45, 0., 0.45] {
+                assert_eq!(lead(at + delta, at + delta, upper), 0.);
+            }
+        }
+    }
+}
+
 pub(super) fn stage(
     scene: &mut Scene,
     camera: &mut Camera,
     values: &BTreeMap<String, i32>,
+    reduced: bool,
 ) -> Result<(), String> {
     let get = |k: &str| values.get(k).copied().unwrap_or_default();
     let phase = get("heart.phase");
@@ -29,18 +51,26 @@ pub(super) fn stage(
         5 => 0.15 + 0.04 * cut / 7.,
         _ => 0.,
     };
+    let merge = ease((t - 103.) / 16.);
+    let spread = 6.8 - 6.24 * merge;
     if phase == 3 {
-        let enter = ease(t / 3.);
-        let meet = ease((t - 102.) / 16.);
-        camera.position = [
-            224. - 17. * enter - 2. * meet,
-            14. - 7.5 * enter - 4.7 * meet,
-            22. - 4. * enter - 17. * meet,
-        ];
-        camera.yaw = -(camera.position[0] - 200.).atan2(camera.position[2]);
-        camera.pitch = -0.265 - 0.056 * enter + 0.22 * meet;
+        // Match-cut from the full celestial mechanism to a travelling side view.
+        let wide = if reduced { 0. } else { 1. - ease(t / 3.6) };
+        let meet = ease((t - 103.) / 16.);
+        let motion = if reduced { 0. } else { 1. - meet };
+        let exchange = ease((t - 76.) / 5.) * (1. - ease((t - 97.) / 5.));
+        let lift = get("heart.lower").max(0) as f32 * 0.00032;
+        let impact = get("heart.cast") as f32 / 350.;
+        let drift = (travel * 0.33).sin() * motion;
+        let side = 4.7 + 2.1 * drift + 2.4 * exchange * motion + 19. * wide - 1.6 * meet;
+        let depth = 15.2 + 0.85 * drift + 23. * wide - 10.9 * meet;
+        let high = 5.65 + 0.52 * drift + 12. * wide - 3.7 * meet + motion * (lift + 0.12 * impact);
+        camera.position = [200. + side, high, depth];
+        camera.yaw = -(side - 0.8 * (1. - meet)).atan2(depth);
+        camera.pitch = -(high - 0.5 - 0.65 * meet - 9. * wide).atan2(depth.hypot(side));
     }
     for name in [
+        "spindle",
         "wheel-null",
         "wheel-original",
         "leaf",
@@ -65,19 +95,51 @@ pub(super) fn stage(
         };
         let tr = model.transform_mut();
         match name {
-            "wheel-null" | "wheel-original" => tr.rotation[2] = -0.48 * travel,
+            "wheel-null" | "wheel-original" => {
+                tr.scale = [2.4, 2.4, (spread / 1.45).min(1.)];
+                tr.position = [
+                    200.,
+                    13.202,
+                    if name == "wheel-null" {
+                        spread
+                    } else {
+                        -spread
+                    },
+                ];
+                tr.rotation[2] = -0.30 * travel;
+            }
+            "spindle" => {
+                tr.position[1] = 13.202;
+                tr.rotation[2] = 0.10 * travel;
+            }
             "leaf" => tr.rotation = [cut * 1.5, cut * 2., cut.sin()],
             "bird" => tr.rotation[2] = 0.29 * (cut * 16.).sin(),
             "ripple" => tr.scale = [0.01 + 0.65 * (cut - 4.1).max(0.); 3],
             "ancient-crown" => tr.rotation[2] = 0.018 * (cut * 2.).sin(),
-            "glow" | "prism" => tr.rotation[1] = travel * 2.,
+            "glow" => tr.rotation[1] = travel * 2.,
+            "prism" => {
+                // Offset the prism from the far runner's sightline during both passes.
+                if tr.position[1] > 0. {
+                    tr.position[0] = 203.35;
+                }
+                tr.rotation[1] = travel * 2.;
+            }
             "gap-0" | "gap-1" | "arch-0" | "arch-1" => {
-                tr.rotation[2] = (tr.position[0] - 200.).atan2(5.6 - tr.position[1])
+                tr.rotation[2] = (tr.position[0] - 200.).atan2(13.202 - tr.position[1])
             }
             "null" | "original" if phase == 3 => {
                 let upper = name == "original";
                 let stance = get(if upper { "heart.upper" } else { "heart.lower" });
                 let close = ease((t - 111.) / 7.5);
+                // Break lockstep outside matching obstacle windows.
+                let offset = lead(t, travel, upper);
+                tr.position[0] = 200. + offset;
+                tr.position[1] = 0.17 + stance.max(0) as f32 * 0.001 + (offset).powi(2) / 26.;
+                tr.rotation[0] = if upper {
+                    0.
+                } else {
+                    0.19 * get("heart.stumble") as f32 / 550.
+                };
                 tr.rotation[1] = 1.5707963 * (1. + if upper { -close } else { close });
                 let Some(asset) = model.model().animation_asset().cloned() else {
                     continue;
@@ -89,7 +151,8 @@ pub(super) fn stage(
                         (asset.clips[i].duration_seconds * p.clamp(0., 1.)) as f64,
                     )
                 };
-                let mut local = sample(16, (travel * 1.65).fract())?;
+                let mut local =
+                    sample(16, (travel * 1.95 + if upper { 0.34 } else { 0. }).fract())?;
                 let shader = get("heart.shader") as usize;
                 let (clip, p, weight) = if close > 0. {
                     (18, close, ease(close * 3.))

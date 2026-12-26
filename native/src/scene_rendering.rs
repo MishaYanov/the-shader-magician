@@ -11,7 +11,7 @@ mod lake;
 pub(crate) mod null_fx;
 mod city;
 mod animal_motion;
-mod heart;
+pub(crate) mod heart;
 pub(crate) mod cavern_actor;
 mod motion;
 pub(crate) mod immersion;
@@ -209,7 +209,7 @@ impl GameApp {
                 self.camera.forward().into(),weather.elapsed_seconds as f32,self.journey_ui.settings.reduce_motion);
         }
         if let Some(p) = self.editor.play_progress::<engine_gameplay_catalog::project_gameplay::Progress>() && p.values().get("heart.active")==Some(&1){
-            heart::stage(&mut self.scene,&mut self.camera,p.values())?;
+            heart::stage(&mut self.scene,&mut self.camera,p.values(),self.journey_ui.settings.reduce_motion)?;
         }
         if self.flow.title() && self.flow.flower.is_some() {
             self.camera.position=[402.,2.2,13.];

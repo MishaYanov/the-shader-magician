@@ -52,7 +52,7 @@ This table owns the current status and assignee for each game milestone. Open th
 | [M3](M3.md) | [Shared spells, combat and animal restoration](../engine/m3-spells-and-animals.md) | Active | Codex | [M2](M2.md) | Reuse the village systems across spells, animals and saves. [Shared Nullborn AI and sensor verification](M3.md#work-log). |
 | [M4](M4.md) | [Forest, mountains and chapel](../engine/m4-forest-to-chapel.md) | Active | Codex | [M3](M3.md) | Solve three new regions and return for a lost animal. [Four-region atmosphere, campaign replay and animal revival checks](M4.md#work-log). |
 | [M5](M5.md) | [Caverns, lake and city](../engine/m5-caverns-to-city.md) | Active | Codex | [M4](M4.md), [H](../engine/h-reflected-targets.md) | Finish three different camera and encounter sequences. [Seven playable chapters and Foundry perimeter update](M5.md#work-log). |
-| [M6](M6.md) | [The Heart and both endings](../engine/m6-heart-and-endings.md) | Review | Codex | [M5](M5.md) | [Review the twin-wheel replay and both outcomes](M6.md#work-log). |
+| [M6](M6.md) | [The Heart and both endings](../engine/m6-heart-and-endings.md) | Review | Codex | [M5](M5.md) | [Review the new finale replay and both outcomes](M6.md#2026-12-26-grand-finale). |
 | [M7](M7.md) | [Menus, Continue and restored-world travel](../engine/m7-menus-and-postgame.md) | Review | Codex | [M6](M6.md) | [Check the completed menu and revisit flow](M7.md#work-log) on a fresh launch. |
 | [M8](M8.md) | [Polish and release candidate](../engine/m8-release.md) | Waiting | — | [M7](M7.md), [J](../engine/j-host-parity.md) | Deliver a verified build and test record. [Hybrid GPU alpha check](M8.md#work-log) awaits laptop confirmation. |
 

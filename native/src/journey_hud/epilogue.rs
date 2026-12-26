@@ -44,150 +44,138 @@ fn path(c: &mut ScreenCanvas, points: &[Vec2], width: f32, tint: Color) {
     }
 }
 
+// A paper theatre. Each plane tracks the same camera at a different depth.
 fn landscape(c: &mut ScreenCanvas, t: f32) {
-    wash(
-        c,
-        110.,
-        77.,
-        1060.,
-        270.,
-        [0.115, 0.28, 0.48],
-        [1., 0.57, 0.29],
-    );
-    for (r, col) in [
-        (67., [0.96, 0.61, 0.30]),
-        (56., [1., 0.8, 0.4]),
-        (51., WHITE),
-    ] {
-        oval(c, v(734., 183.), r, r, col);
-    }
-    for i in 0..37 {
-        let x = 128. + (i * 193 % 1024) as f32;
-        let y = 90. + (i * 31 % 94) as f32;
-        let w = 1.4 + (t + i as f32).sin();
-        oval(c, v(x, y), w, w, WHITE);
-    }
-    for (x, y, h) in [
-        (95., 318., 115.),
-        (298., 318., 190.),
-        (438., 318., 124.),
-        (844., 318., 96.),
-        (975., 318., 162.),
-        (1124., 318., 85.),
-    ] {
-        let peak = v(x, y - h);
-        triangle(
+    let dolly = (t * 0.31).sin() * 0.7 + (t * 0.17).sin() * 0.3;
+    let sky = [0.064, 0.066, 0.20];
+    let amber = [1., 0.50, 0.16];
+    wash(c, 0., 0., 1280., 166., sky, [0.50, 0.17, 0.32]);
+    wash(c, 0., 165., 1280., 148., [0.50, 0.17, 0.32], amber);
+    let sun = v(740. - dolly * 5., 224.);
+    for j in 0..18 {
+        let f = j as f32 / 18.;
+        let r = 102. - f * 46.;
+        oval(
             c,
-            v(x - h * 1.3, y),
-            peak,
-            v(x + h * 1.25, y),
-            [0.29, 0.33, 0.49],
-        );
-        triangle(
-            c,
-            v(x - h * 1.3, y),
-            peak,
-            v(x - 12., y),
-            [0.13, 0.19, 0.31],
-        );
-        triangle(
-            c,
-            peak - v(h * 0.37, -h * 0.29),
-            peak,
-            peak + v(h * 0.31, h * 0.25),
-            [0.79, 0.75, 0.68],
+            sun,
+            r,
+            r,
+            [0.83 + 0.17 * f, 0.28 + 0.36 * f, 0.21 + 0.06 * f],
         );
     }
-    // The chapel faces the distant twin wheels.
-    for x in [734., 747.] {
-        for i in 0..24 {
-            let at = |j: f32| v(x, 238.) + 35. * Vec2::from_angle(j * TAU / 24.);
-            line(c, at(i as f32), at(i as f32 + 1.), 3., [0.39, 0.18, 0.19]);
-        }
+    oval(c, sun, 54., 54., [1., 0.91, 0.57]);
+    for i in 0..68 {
+        let x = (i * 317 % 1280) as f32;
+        let p = v(x, 46. + (i * 103 % 124) as f32);
+        let r = 1.25 + 0.82 * (t * 1.6 + x).sin();
+        line(c, p - Vec2::Y * r, p + Vec2::Y * r, 1.5, PAPER);
     }
-    for (x, y, w, h) in [
-        (481., 274., 35., 34.),
-        (508., 249., 16., 52.),
-        (889., 272., 38., 42.),
-        (929., 254., 39., 60.),
-        (968., 276., 45., 43.),
-    ] {
-        c.rect([x, y, w, h], PAPER);
-        triangle(
-            c,
-            v(x - 4., y),
-            v(x + w * 0.5, y - h * 0.69),
-            v(x + w + 4., y),
-            [0.46, 0.108, 0.064],
-        );
-        c.rect([x + w * 0.44, y + 6., 4., 10.], PINE);
-    }
-    for (x, y, w) in [(217., 341., 520.), (971., 358., 475.)] {
-        oval(c, v(x, y), w, 70., [0.077, 0.25, 0.22]);
-    }
-    wash(
-        c,
-        90.,
-        315.,
-        1100.,
-        240.,
-        [0.39, 0.5, 0.18],
-        [0.04, 0.18, 0.106],
-    );
-    let mut river = v(640., 307.);
-    for i in 1..=48 {
-        let k = i as f32 / 48.;
-        let next = v(640. + (k * 8.).sin() * k * 205., 307. + 235. * k);
-        for (offset, width, col) in [(0., 51., [0.132, 0.48, 0.61]), (-74., 11., PAPER)] {
-            let edge = |p: Vec2, u: f32, d: f32| {
-                p + v((offset + width * d) * u + d * 2. + offset * 0.08, 0.)
-            };
+    // A distant pass opens towards the setting sun.
+    for (layer, col) in [[0.47, 0.19, 0.27], [0.24, 0.12, 0.24], [0.077, 0.09, 0.18]]
+        .into_iter()
+        .enumerate()
+    {
+        let n = layer as f32;
+        let ridge = |i: i32| {
+            let x = i as f32 * 54.;
+            let y = 263. + n * 15. - ((x - 740.).abs() * 0.32).min(130.) * (1. - 0.26 * n)
+                + (i as f32 * 1.62 + n * 2.4).sin() * 23.
+                + (i as f32 * 3.4).cos() * 12.;
+            v(x - dolly * (8. + 8. * n), y)
+        };
+        for i in -1..25 {
+            let a = ridge(i);
+            let b = ridge(i + 1);
             c.push_quad(
-                [
-                    edge(river, k - 1. / 48., -1.),
-                    edge(river, k - 1. / 48., 1.),
-                    edge(next, k, 1.),
-                    edge(next, k, -1.),
-                ]
-                .map(|p| p.to_array()),
+                [a, b, v(b.x, 315.), v(a.x, 315.)].map(|p| p.to_array()),
                 [UV; 4],
                 [col; 4],
             );
-        }
-        if i % 2 == 0 {
-            let p = next + v(k * 24. * (i as f32 * 3.5 + t * 2.).cos(), 0.);
-            line(c, p, p + v(6. + k * 11., 0.), 1.4, WHITE);
-        }
-        river = next;
-    }
-    for i in 0..25 {
-        let x = 132. + (i * 83 % 1020) as f32;
-        let y = 314. + (i * 19 % 49) as f32;
-        let h = (x - 640.).abs() * 0.37;
-        if h < 42. {
-            continue;
-        }
-        let tint = if i % 2 == 0 {
-            PINE
-        } else {
-            [0.05, 0.19, 0.155]
-        };
-        line(c, v(x, y), v(x, y - h * 0.5), h * 0.05, PINE);
-        for j in 0..3 {
-            let r = h * (0.24 - j as f32 * 0.036);
-            let p = v(x, y - h * (0.08 + j as f32 * 0.21));
-            triangle(
-                c,
-                p - v(r, 0.),
-                p - v(1.8 * (x + t).sin(), h * 0.5),
-                p + v(r, 0.),
-                tint,
-            );
+            if a.y < b.y && a.x < 740. {
+                triangle(c, a, b, v(a.x - 18., a.y + 72.), shade(col, 1.32));
+            }
         }
     }
-    oval(c, v(645., 552.), 690., 88., [0.1, 0.245, 0.107]);
+    wash(
+        c,
+        0.,
+        305.,
+        1280.,
+        138.,
+        [0.49, 0.21, 0.32],
+        [0.035, 0.15, 0.21],
+    );
+    for i in 0..102 {
+        let y = (i * 67 % 121) as f32;
+        let x = sun.x + (i as f32 * 16.1 + t * 1.3).sin() * (22. + y * 0.71);
+        let w = 3. + (i as f32 * 2.1 + t).cos().abs() * 23.;
+        c.rect(
+            [x - w, 305. + y, 2. * w, 1.7],
+            if i % 3 == 0 { PAPER } else { amber },
+        );
+    }
+    for layer in 0..3 {
+        let n = layer as f32;
+        let col = [
+            [0.055, 0.15, 0.18],
+            [0.024, 0.102, 0.124],
+            [0.012, 0.043, 0.074],
+        ][layer];
+        for i in -2..55 {
+            let x = i as f32 * 26. - (24. + n * 22.) * dolly;
+            let edge = ((x - 740.).abs() - 90. - n * 78.).max(0.);
+            let growth = (edge / 220.).min(1.);
+            if growth <= 0. {
+                continue;
+            }
+            let y = 427. - growth * (88. - n * 28. + (x * 0.008 + n * 4.).sin() * 15.);
+            c.rect([x - 13., y, 27., 570. - y], col);
+            let h =
+                growth * (27. + (i as f32 * 7.2).sin() * 23. + n * 30. + (x - 700.).abs() * 0.15);
+            for j in 0..4 {
+                let w = h * (0.105 + j as f32 * 0.042);
+                let p = v(x, y - h + j as f32 * h * 0.21);
+                triangle(c, p, p + v(-w, h * 0.48), p + v(w, h * 0.48), col);
+            }
+        }
+    }
+    // Meadow and warm rim at the waterline.
+    for i in 0..66 {
+        let x = i as f32 * 20. - 16.;
+        let shore = |u: f32| v(u, 394. + 18. * (u * 0.009 + dolly * 0.2).sin());
+        let a = shore(x);
+        let b = shore(x + 20.);
+        c.push_quad(
+            [a, b, v(x + 20., 566.), v(x, 566.)].map(|p| p.to_array()),
+            [UV; 4],
+            [[0.029, 0.11, 0.115]; 4],
+        );
+        line(c, a, b, 1.5, [0.53, 0.35, 0.14]);
+    }
+    for i in 0..84 {
+        let x = 80. + (i * 227 % 1120) as f32 + 12. * (t * 0.49 + i as f32).sin() - dolly * 56.;
+        let y = 365. + (i * 103 % 145) as f32 + 8. * (x + t).cos();
+        let r = 1.4 + (x * 0.3 + t * 1.6).sin();
+        line(c, v(x, y - r), v(x, y + r), r, PAPER);
+    }
 }
 
+fn frame(c: &mut ScreenCanvas) {
+    for y in [67., 555.] {
+        c.rect([48., y, 1184., 1.6], GOLD);
+        for x in [48., 1232.] {
+            let p = v(x, y);
+            let d = v(
+                if x < 640. { 1. } else { -1. },
+                if y < 360. { 1. } else { -1. },
+            );
+            line(c, p, p + d * v(0., 54.), 2., GOLD);
+            line(c, p + d * v(26., 0.), p + d * v(0., 26.), 2., GOLD);
+            let m = p + d * 11.;
+            triangle(c, m - d * v(5., 0.), m - d * v(0., 5.), m + d * 4., PAPER);
+        }
+    }
+}
 fn blossom(c: &mut ScreenCanvas, p: Vec2, r: f32, rgb: i32, bitten: bool) {
     let tint = if rgb == 0 { WHITE } else { color(rgb) };
     for i in 0..8 {
@@ -326,11 +314,19 @@ fn canvas(c: &mut ScreenCanvas, mask: i32, rgb: i32, t: f32) {
         } else {
             0.
         };
-        if x + distance > 1250. {
+        if x + distance > 1360. {
             continue;
         }
         let walk = distance / 16.;
-        let p = v(x + distance, y - walk.sin().abs() * 4.);
+        let p = v(
+            x + distance
+                - if alive {
+                    (t * 0.31).sin() * (1. - k) * 74.
+                } else {
+                    0.
+                },
+            y - walk.sin().abs() * 4.,
+        );
         let stamp = if alive && i == 0 && (0.4..1.6).contains(&t) {
             ((t - 0.4) * TAU / 1.2).sin().abs()
         } else {
@@ -345,8 +341,8 @@ fn canvas(c: &mut ScreenCanvas, mask: i32, rgb: i32, t: f32) {
         animal(c, i, p, k, walk, stamp, bite);
     }
     for i in 0..145 {
-        let x = 110. + (i * 251 % 1060) as f32;
-        let y = 470. + (i * 67 % 75) as f32;
+        let x = 24. + (i * 251 % 1230) as f32 - 26. * (t * 0.31).sin();
+        let y = 493. + (i * 67 % 68) as f32;
         let tip = v(x + 6. * (t * 2. + x).sin(), y - 8. - (i % 13) as f32);
         triangle(
             c,
@@ -377,21 +373,15 @@ fn canvas(c: &mut ScreenCanvas, mask: i32, rgb: i32, t: f32) {
             );
         }
     }
-    // Opaque mount crops the animals at the edge of the painting.
-    for r in [
-        [0., 0., 1280., 78.],
-        [0., 0., 115., 720.],
-        [1165., 0., 115., 720.],
-        [0., 545., 1280., 175.],
+    for (x, y, w, h) in [
+        (0., 0., 1280., 67.),
+        (0., 556., 1280., 164.),
+        (0., 0., 48., 720.),
+        (1232., 0., 48., 720.),
     ] {
-        c.rect(r, INK);
+        c.rect([x, y, w, h], INK);
     }
-    for y in [75., 547.] {
-        c.rect([112., y, 1056., 2.], PAPER);
-    }
-    for x in [112., 1166.] {
-        c.rect([x, 75., 2., 473.], PAPER);
-    }
+    frame(c);
 }
 
 fn controls(c: &mut ScreenCanvas, s: f32, get: impl Fn(&str) -> i32) {
@@ -441,10 +431,26 @@ fn controls(c: &mut ScreenCanvas, s: f32, get: impl Fn(&str) -> i32) {
     );
 }
 
-fn final_page(c: &mut ScreenCanvas, s: f32, mask: i32, rgb: i32, seconds: i32, journal: bool) {
+fn final_page(
+    c: &mut ScreenCanvas,
+    s: f32,
+    mask: i32,
+    rgb: i32,
+    seconds: i32,
+    journal: bool,
+    time: f32,
+) {
     c.rect([58., 40., 1164., 640.], INK);
     c.rect([69., 51., 1142., 618.], GOLD);
     c.rect([71., 53., 1138., 614.], INK);
+    if !journal {
+        landscape(c, time);
+        c.rect([0., 0., 1280., 182.], INK);
+        c.rect([0., 506., 1280., 214.], INK);
+        for y in [180., 506.] {
+            c.rect([0., y, 1280., 2.], GOLD);
+        }
+    }
     let title = if mask == 0 {
         "OUT OF THE FRAME"
     } else {
@@ -468,7 +474,7 @@ fn final_page(c: &mut ScreenCanvas, s: f32, mask: i32, rgb: i32, seconds: i32, j
         v(960., 284.),
         v(1074., 240.),
     ];
-    path(c, &route, 2., shade(GOLD, 0.58));
+    path(c, &route, 2., GOLD);
     // Eight medallions, each cut with its own restored sigil.
     for (i, p) in route.into_iter().enumerate() {
         oval(c, p, 33., 33., PAPER);
@@ -584,6 +590,7 @@ pub(super) fn draw(c: &mut ScreenCanvas, large: bool, get: impl Fn(&str) -> i32)
             rgb,
             get("journey.ticks").max(0) / 60,
             phase != 8,
+            get("painting.tick") as f32 / 60.,
         );
     }
 }

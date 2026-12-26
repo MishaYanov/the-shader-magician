@@ -126,8 +126,9 @@ fn wheels(g: &mut Game<'_>) {
         for (j, &(at, leap)) in run::PAIRS.iter().enumerate() {
             let dt = (at - ms) as f32 / 1000.;
             if (-1.3..=2.6).contains(&dt) {
-                let a = dt * 0.48;
-                let p = [200. + 5.43 * a.sin(), 5.6 - 5.43 * a.cos(), z];
+                // The rim is 2.4 times larger. Obstacles and tread travel at the same speed.
+                let a = dt * 0.30;
+                let p = [200. + 13.032 * a.sin(), 13.202 - 13.032 * a.cos(), z];
                 if leap ^ (upper && j >= 2) {
                     gap = p
                 } else {
