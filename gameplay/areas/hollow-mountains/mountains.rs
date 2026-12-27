@@ -75,8 +75,29 @@ pub fn contact_surface(x: f32, z: f32) -> crate::movement_audio::Surface {
 	}
 }
 
+// The overhang allowed for foot support must not let the camera enter a
+// taller neighbour. Use the full body radius against both ends of each
+// crossing. A rising stone can approach a stationary player, so always
+// allow movement out of an existing overlap.
+fn deck_blocked(g: &Game<'_>, from: [f32; 3], x: f32, z: f32, reach: f32) -> bool {
+	let approaching = |a: f32, b: f32, w: f32, d: f32| {
+		let gap = |x: f32, z: f32| ((x - a).abs() - w).max((z - b).abs() - d);
+		let next = gap(x, z);
+		next < 0.30 && next < gap(from[0], from[2])
+	};
+	// The first two floor strips per span are its fixed landings.
+	FLOORS[..RESET.len()].iter().any(|&[a, b, w, d, h, _, _]| {
+		h > reach && approaching(a, b, w, d)
+	}) || COLUMNS.iter().enumerate().any(|(i, &[a, b, w, d, _])| {
+		approaching(a, b, w, d) && top(g, i) > reach
+	})
+}
+
 pub fn clear(g: &Game<'_>, from: [f32; 3], x: f32, z: f32, max: f32, walking: bool) -> bool {
 	if quarry_blocked(x,z,0.24) { return false; }
+	if deck_blocked(g, from, x, z, max + 0.17) {
+		return false;
+	}
 	if (x - GATE[0]).abs() < 4. && z < GATE[2] + 0.7 && g.get("mountain.solved") == 0 {
 		return false;
 	}
@@ -281,6 +302,13 @@ fn preview(g: &mut Game<'_>, m: &motor::Motion) {
 			set(g, "mountain.direction", dir);
 			invalid = standing || (!can_raise && !can_lower)
 				|| (click == 1 && !can_raise) || (click == -1 && !can_lower);
+			// Keep a rejected direction visible through its short feedback pulse.
+			// A fresh click always tests the stone heights again immediately.
+			if click == 0 && visible == g.get("mountain.ghost")
+				&& g.get("mountain.invalid") == 1 && g.get("hud.reject") > 0
+			{
+				invalid = true;
+			}
 			for j in i - 1..=i + 1 {
 				let [cx, cz, _, _, h] = COLUMNS[j];
 				let pos = [cx, h + LIFT * (offset(g, j) + dir) as f32 + 0.035, cz];
@@ -448,6 +476,7 @@ fn headbutt(g: &mut Game<'_>, m: &motor::Motion, [a, b]: [f32; 2]) {
 	let armor = g.get("forest.defend") == 1 && g.get("player.mana") >= 15;
 	if armor {
 		g.set("ward.absorbed", 15);
+		encounter_ai::deflect(g, &encounter_ai::GOAT);
 		g.set("player.mana", g.get("player.mana") - 15);
 		set(g, "player.regen", -60);
 	}
@@ -587,6 +616,8 @@ fn arrive(g: &mut Game<'_>) {
 		"motor.x",
 		"motor.z",
 		"motor.vy",
+		"motor.jump",
+		"motor.glide",
 		"motor.stance",
 		"fps.pose",
 		"fps.left",
@@ -700,6 +731,8 @@ fn recover(g: &mut Game<'_>, x: f32, z: f32) {
 	);
 	set(g, "motor.stance", 0);
 	set(g, "motor.vy", 0);
+	set(g, "motor.jump", 0);
+	set(g, "motor.glide", 0);
 	if g.get("mountain.solved") == 0 {
 		for (group, &(a, b)) in SPANS.iter().enumerate() {
 			if (z - COLUMNS[a][1]).abs() < 6.
@@ -763,16 +796,14 @@ fn interact(g: &mut Game<'_>, m: &motor::Motion) {
 	} else if selecting(g,x,z) {
 		set(g, "mountain.lower_held", 1);
 	}
-	let defend = !crate::chapel::holding(g) && !m.sprinting && !hands::reading(g) && g.held("defend")
+	let defend = !crate::chapel::holding(g) && !m.sprinting && !hands::reading(g) && hands::defending(g)
 		&& g.get("mountain.lower_held") == 0;
 	set(g, "forest.defend", defend as i32);
-	let style = g.get("mountain.attack") + 2 * (defend as i32);
+	let style = g.get("mountain.attack");
 	if g.get("mountain.style") != style {
 		g.tint(
 			"chroma-marker",
-			if defend {
-				[0.26, 1., 0.54, 1.]
-			} else if style == 1 {
+			if style == 1 {
 				[1., 0.5, 0.11, 1.]
 			} else {
 				[1.; 4]
@@ -803,6 +834,14 @@ pub fn step(g: &mut Game<'_>) -> Result<(), String> {
 		return Ok(());
 	}
 	set(g, "mountain.tick", 1 + g.get("mountain.tick") % 36000);
+	// The chest gem floats independently of the ground-level interaction anchor.
+	if g.get("terra_unlocked") == 0 {
+		let tick = if g.held("reduce_motion") { 0 } else { g.get("mountain.tick") % 180 };
+		let phase = std::f32::consts::TAU * tick as f32 / 180.;
+		let glow = 0.88 + 0.12 * (2. * phase).cos();
+		g.position("mountain-terra", [5.6, 5.77 + 0.105 * phase.sin(), 40.73]);
+		g.tint("mountain-terra", [1., glow, glow * glow, 1.]);
+	}
 	let m = motor::update(g)?;
 	let [x, y, z] = m.eye;
 	let floor = surface(g, x, z);

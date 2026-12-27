@@ -25,7 +25,7 @@ fn arc(from: Vec3, to: Vec3, t: f32) -> Vec3 {
     from.lerp(to, t) + Vec3::Y * (4. * t * (1. - t) * 1.25)
 }
 
-fn flow(f: &mut Frame<'_>, target: Vec3) {
+fn flow(f: &mut Frame<'_>, target: Vec3, charge: f32) {
     let from = crystal(f.get("chapel.from"));
     let t = 1. - f.get("chapel.pulse").clamp(0, 30) as f32 / 30.;
     let n = if f.low { 12 } else { 24 };
@@ -36,8 +36,36 @@ fn flow(f: &mut Frame<'_>, target: Vec3) {
             continue;
         }
         let point = arc(from, target, phase);
-        f.glow(point, 0.46 - u * 0.27, GOLD, 0.33 * (1. - u));
-        f.mote(point, 0.082 - u * 0.058, SUN, 0.93 * (1. - u));
+        let size = 0.62 + 0.38 * charge;
+        f.glow(point, (0.46 - u * 0.27) * size, GOLD, 0.33 * (1. - u));
+        f.mote(point, (0.082 - u * 0.058) * size, SUN, 0.93 * (1. - u));
+    }
+}
+
+// The six baked rays fan out from the core. The ray just spent is the
+// first one no longer drawn. Follow its tip into a little shower of embers.
+fn spent_ray(f: &mut Frame<'_>, target: Vec3, spent: i32, t: f32) {
+    let angle = (spent as f32 - 2.5) * std::f32::consts::PI / 5.6;
+    let (x, y) = angle.sin_cos();
+    let radial = Vec3::new(x, y, 0.);
+    let side = Vec3::new(y, -x, 0.);
+    let tip = target + radial * 0.61;
+    let ash = spent == 0;
+    let tint = if ash { [1., 0.34, 0.08] } else { GOLD };
+    let fade = (1. - t).powi(2);
+    f.glow(tip, 1.35 + 0.8 * t, tint, 0.75 * fade);
+    for i in 0..if f.low { 10 } else { 20 } {
+        let age = (t - seed(i + 30) * 0.12) * 1.15;
+        if !(0. ..1.).contains(&age) {
+            continue;
+        }
+        let velocity = radial * (0.46 + seed(i + 4) * 0.88)
+            + side * ((seed(i + 93) - 0.5) * 1.9)
+            + Vec3::Z * (seed(i + 17) - 0.32);
+        let p = tip + velocity * age - Vec3::Y * age * age * if ash { 2.1 } else { 1.25 };
+        let light = (1. - age) * (1. - age);
+        f.mote(p, 0.037 + seed(i) * 0.037, SUN, light);
+        f.glow(p, 0.25, tint, 0.63 * light);
     }
 }
 
@@ -99,16 +127,23 @@ fn dawn(f: &mut Frame<'_>) {
 
 pub(super) fn append(f: &mut Frame<'_>) {
     let solved = f.get("chapel.solved") == 1;
-    let source = if f.get("chapel.rays") == 0 {
+    let rays = f.get("chapel.rays").clamp(0, 6);
+    let charge = if rays == 0 { 1. } else { rays as f32 / 6. };
+    let source = if rays == 0 {
         hill::PRIEST.into()
     } else {
         crystal(f.get("chapel.rod"))
     };
     if !f.reduced && f.get("chapel.pulse") > 0 {
+        let t = 1. - f.get("chapel.pulse").clamp(0, 30) as f32 / 30.;
         if f.get("chapel.fade") > 0 {
-            flow(f, crystal(f.get("chapel.return")));
+            // The final spark falls at the attempted transfer even though the
+            // six rays have already reset at the foot of the hill.
+            spent_ray(f, crystal(f.get("chapel.from")), 0, t);
+            flow(f, crystal(f.get("chapel.return")), 0.);
         } else {
-            flow(f, source);
+            spent_ray(f, source, rays, t);
+            flow(f, source, charge);
             let arrival = 1. - (f.get("chapel.pulse") as f32 - 6.).abs() / 6.;
             if arrival > 0. {
                 f.glow(source, 1.1 + 0.7 * arrival, SUN, arrival * 0.55);
@@ -118,8 +153,13 @@ pub(super) fn append(f: &mut Frame<'_>) {
     if solved {
         dawn(f);
     } else {
-        f.glow(source, 1.84, GOLD, 0.22 + 0.04 * (f.t * 2.1).sin());
-        f.glow(source, 0.74, SUN, 0.38);
+        f.glow(
+            source,
+            0.85 + 1.3 * charge,
+            GOLD,
+            (0.14 + 0.17 * charge) * (1. + 0.14 * (f.t * 2.1).sin()),
+        );
+        f.glow(source, 0.38 + 0.43 * charge, SUN, 0.28 + 0.15 * charge);
     }
     // Separate the banks above the roof as the light reaches the hillside.
     let remaining = if !solved {
@@ -182,7 +222,12 @@ pub(super) fn append(f: &mut Frame<'_>) {
         } else {
             ((8. - d) / 2.).clamp(0., 1.)
         };
-        let power = fade * (0.63 + (drift * 2.7).sin() * 0.27);
+        let strength = if i < count / 4 {
+            0.35 + 0.65 * charge
+        } else {
+            1.
+        };
+        let power = fade * strength * (0.63 + (drift * 2.7).sin() * 0.27);
         f.mote(point, 0.014 + seed(i) * 0.013, SUN, power);
         if i < count / 4 {
             f.glow(point, 0.14, GOLD, power * 0.3);

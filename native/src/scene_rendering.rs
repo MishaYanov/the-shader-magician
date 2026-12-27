@@ -1,8 +1,12 @@
 pub(super) mod foliage;
+mod chapel_polish;
+mod forest_polish;
 pub(super) mod forest_surface;
 mod impact;
 mod pollen;
 mod ambience;
+pub(crate) use ambience::ascent::ASCENT_ECHOES;
+mod heart_backdrop;
 mod dawn;
 mod highlands;
 mod grove;
@@ -205,6 +209,14 @@ impl GameApp {
         };
         if let Some(id)=self.editor.play_scene_id()
             && let Some(progress)=self.editor.play_progress::<engine_gameplay_catalog::project_gameplay::Progress>() {
+            if id.as_str() == forest_surface::FOREST {
+                forest_polish::stage(&mut self.scene, progress.values(), weather.elapsed_seconds as f32,
+                    self.journey_ui.settings.reduce_motion)?;
+            }
+            if progress.values().get("chapel.active") == Some(&1) {
+                chapel_polish::stage(&mut self.scene, progress.values(), weather.elapsed_seconds as f32,
+                    self.journey_ui.settings.reduce_motion)?;
+            }
             self.immersion.update(&mut self.scene,id.as_str(),exposure_key,progress.values(),self.camera.position.into(),
                 self.camera.forward().into(),weather.elapsed_seconds as f32,self.journey_ui.settings.reduce_motion);
         }
@@ -217,6 +229,10 @@ impl GameApp {
             self.camera.yaw=-0.42;
         }
         let mut view_projection = self.camera.view_projection(aspect)?;
+        if let Some(p) = self.editor.play_progress::<engine_gameplay_catalog::project_gameplay::Progress>()
+            && p.values().get("heart.active")==Some(&1) && !self.journey_ui.settings.reduce_motion {
+            view_projection = heart::lens(view_projection, p.values());
+        }
         // Portable recordings bypass the title flow. Keep the gameplay
         // camera and Grimoire visible when reviewing recorded inputs.
         let journey_replay = replaying_playtest && self.editor.play_progress::<engine_gameplay_catalog::project_gameplay::Progress>().is_some();
@@ -238,7 +254,7 @@ impl GameApp {
         if let Some(scene_id) = self.editor.play_scene_id()
             && let Some(progress) = self.editor.play_progress::<engine_gameplay_catalog::project_gameplay::Progress>()
         {
-            city::pose(&mut self.scene, scene_id.as_str(), progress.values());
+            city::pose(&mut self.scene, scene_id.as_str(), progress.values(), self.journey_ui.settings.reduce_motion);
             animal_motion::apply(&mut self.scene, scene_id.as_str(), progress.values());
             self.cavern_blend.apply(&mut self.scene, scene_id.as_str(), progress.values())?;
         }
@@ -296,7 +312,7 @@ impl GameApp {
         let stream = self
             .editor
             .play_progress::<engine_gameplay_catalog::project_gameplay::Progress>()
-            .and_then(|p| impact::Stream::prepare(&self.scene, &mut visibility, p.values()));
+            .and_then(|p| impact::Stream::prepare(&self.scene, &mut visibility, p.values(), self.journey_ui.settings.reduce_motion));
         if let Some(id) = self.editor.play_scene_id() {
             self.null_skins.prepare(id.as_str(), self.asset_manager.as_mut(), renderer)?;
             null_fx::prepare(&mut visibility, id.as_str());
@@ -404,7 +420,8 @@ impl GameApp {
             let start = objects.len();
             lake::reflected_view(&self.scene, &mut objects, view_projection)?;
             lake::append(&self.scene, &mut objects, progress.values(), self.camera.position.into(),
-                view_projection, if self.journey_ui.settings.reduce_motion {0.} else {weather.elapsed_seconds as f32});
+                view_projection, if self.journey_ui.settings.reduce_motion {0.} else {weather.elapsed_seconds as f32},
+                self.journey_ui.settings.low_graphics, self.journey_ui.settings.reduce_motion);
             for object in &objects[start..] {
                 stats.draw_calls += 1;
                 stats.triangles += object.index_range().len() / 3;
@@ -436,8 +453,12 @@ impl GameApp {
             let mut lights=self.scene.renderer_lights();
             let authored=lights.len();
             self.immersion.draw(&self.scene,&mut objects,&mut fog,contact,&mut lights);
+            let heart_lit = id.as_str()==ambience::HEART && ambience::hearth::light(&fog, &mut lights);
+            if heart_lit && fog.get("heart.phase")==3 {
+                heart_backdrop::clear_sky(&self.scene, &mut objects);
+            }
             if environment_profile.is_none() && self.scene.environment().lighting.as_ref().is_none_or(|l|l.local_shadow_light.is_none())
-                && (lights.len()!=authored || authored==16) {
+                && (heart_lit || lights.len()!=authored || authored==16) {
                 renderer.set_lights(&lights)?;
             }
             for object in &objects[start..] {

@@ -11058,7 +11058,7 @@
               "kind": "box",
               "half_extents": [
                 21,
-                0.22,
+                0.6,
                 0.23
               ],
               "offset": [
@@ -13130,14 +13130,14 @@
             "kind": "sky",
             "settings": {
               "zenith": [
-                0.09,
-                0.09,
-                0.09
+                0.08,
+                0.085,
+                0.108
               ],
               "horizon": [
-                0.53,
-                0.53,
-                0.53
+                0.51,
+                0.51,
+                0.52
               ],
               "yaw_degrees": 0.0
             }
@@ -195734,6 +195734,1651 @@
           0.5483906381082347
         ]
       }
+    },
+    {
+      "key": "audio-local-22",
+      "name": "Spells / Shimmer",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "5b855037-8ae5-5c9c-898e-c94348b87d1b"
+              },
+              "gain": 0.26,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-local-23",
+      "name": "Spells / Staff swish",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "bbecf23b-787b-5c73-afef-8d3af04059d0"
+              },
+              "gain": 0.29,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-local-36",
+      "name": "Spells / Passage",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "eaacfa56-eb41-5cfb-a58f-0f3d805c59c4"
+              },
+              "gain": 0.26,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-local-42",
+      "name": "Spells / Ward contact",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "06f37d3c-34e1-528b-ba44-ae3492fa6815"
+              },
+              "gain": 0.32,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-local-50",
+      "name": "Animals / Skid",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "0eb02d38-2a87-5cb0-b34b-30e68a1bdda4"
+              },
+              "gain": 0.29,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-local-52",
+      "name": "Player / Settle",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "feabac42-70c3-5a25-ada2-1113d2ca0891"
+              },
+              "gain": 0.29,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-local-53",
+      "name": "Player / Hard landing",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "7d7e0565-155a-5b76-a1a4-0106e16e549b"
+              },
+              "gain": 0.29,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-local-56",
+      "name": "Forest / Leaves",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "7fde4468-5882-539c-a5c3-9a4679bc8677"
+              },
+              "gain": 0.23,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-local-57",
+      "name": "Player / Selection",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "1df28453-910e-567f-b1eb-7ae72d476239"
+              },
+              "gain": 0.21,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-local-58",
+      "name": "Player / Wood contact",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "d05dec16-87f7-58da-84aa-7425edf0c104"
+              },
+              "gain": 0.31,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-ah-14683903",
+      "name": "Animals / Hoof stamp",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "d6b2c0ef-53ac-5bc6-91c0-31b493a84dbd"
+              },
+              "gain": 0.43,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-ah-58005895",
+      "name": "Animals / Passing charge",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "60d9ab58-c090-50b0-9f4b-98b45f7b8297"
+              },
+              "gain": 0.37,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-ah-14490258-pickup",
+      "name": "Player / Glass pickup",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "151f2b2d-7cac-5f0a-ae41-0f34f7c5b3b8"
+              },
+              "gain": 0.24,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-ah-14509218",
+      "name": "Restored / Garden birds",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "ee23c882-762b-529f-95e9-d04dc8d64766"
+              },
+              "gain": 0.15,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-ah-30014971",
+      "name": "Player / Damage",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "fa55c5c1-6158-59b7-8f9d-03109a55cefc"
+              },
+              "gain": 0.4,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-ah-14642341",
+      "name": "Spells / Sample",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "8478b523-907b-5557-b156-1281e8014036"
+              },
+              "gain": 0.31,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-ah-14663489",
+      "name": "Spells / Paint splash",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "0151abc7-d567-50cc-b9c6-910ce7991ac4"
+              },
+              "gain": 0.31,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-ah-14620520",
+      "name": "Spells / Unfold barrier",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "b16d339a-9cc4-597f-aa6c-4b3bd7995fa2"
+              },
+              "gain": 0.35,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-ah-30002843",
+      "name": "Player / Robe",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "1ce58b06-61c7-5ea8-bc4a-f7eede7958e1"
+              },
+              "gain": 0.24,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-ah-14619571",
+      "name": "Player / Next page",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "3ebbbdfc-be8b-5118-bee9-8ccb3f4d1478"
+              },
+              "gain": 0.27,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-ah-14619571-back",
+      "name": "Player / Previous page",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "ae014bfb-7919-5983-add8-990824ec1355"
+              },
+              "gain": 0.27,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-ah-14648400",
+      "name": "Player / Uncork",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "55b52e4d-ced7-53b0-823f-6ecfe005d01d"
+              },
+              "gain": 0.31,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "bank-colorless-valley-5",
+      "name": "Colorless Valley 5 • Ground cover",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/landscape/colorless-valley-5.glb",
+            "asset_id": "ca46ec5e-85bc-53a3-825a-fb12a8ab49f6",
+            "mesh_index": 0,
+            "mesh_id": "4ef93bdc-7dc7-500e-817b-e304f8b4dcbb"
+          }
+        },
+        {
+          "id": "native_behavior",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "native_behavior",
+            "behavior": {
+              "kind": "state_machine",
+              "definition": {
+                "schema_version": 1,
+                "initial": "gray",
+                "inputs": [
+                  {
+                    "id": "wave",
+                    "sensor": "landscape-reach-5",
+                    "actor": "98eab309-364a-59bd-b61a-5aaedb02f606",
+                    "signal": "activated"
+                  }
+                ],
+                "states": [
+                  {
+                    "id": "gray",
+                    "on_enter": [
+                      {
+                        "kind": "set_material_float",
+                        "entity": "bank-colorless-valley-5",
+                        "parameter": "saturation",
+                        "value": 0,
+                        "duration_ticks": 0
+                      }
+                    ],
+                    "transitions": [
+                      {
+                        "when": {
+                          "kind": "signal",
+                          "signal": "activated",
+                          "source": null
+                        },
+                        "next": "colored"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "colored",
+                    "on_enter": [
+                      {
+                        "kind": "set_material_float",
+                        "entity": "bank-colorless-valley-5",
+                        "parameter": "saturation",
+                        "value": 1,
+                        "duration_ticks": 0
+                      }
+                    ],
+                    "transitions": []
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "landscape-reach-5",
+      "name": "Garden wave 5",
+      "transform": {
+        "position": [
+          6,
+          -94.5,
+          0.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "components": [
+        {
+          "id": "collider",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "collider",
+            "collider": {
+              "kind": "box",
+              "half_extents": [
+                1.0,
+                1.45,
+                1.45
+              ],
+              "offset": [
+                0,
+                0,
+                0
+              ],
+              "interaction": {
+                "sensor": true,
+                "layers": 32,
+                "mask": 64
+              }
+            }
+          }
+        }
+      ],
+      "parent": "bank-colorless-valley-5"
+    },
+    {
+      "key": "bank-colorless-valley-9",
+      "name": "Colorless Valley 9 • Ground cover",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/landscape/colorless-valley-9.glb",
+            "asset_id": "b9dbc770-bdcf-5e00-ac77-33c4b2d3c449",
+            "mesh_index": 0,
+            "mesh_id": "6486aed4-3cf4-5ae8-9ff2-71b1ccff0556"
+          }
+        },
+        {
+          "id": "native_behavior",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "native_behavior",
+            "behavior": {
+              "kind": "state_machine",
+              "definition": {
+                "schema_version": 1,
+                "initial": "gray",
+                "inputs": [
+                  {
+                    "id": "wave",
+                    "sensor": "landscape-reach-9",
+                    "actor": "98eab309-364a-59bd-b61a-5aaedb02f606",
+                    "signal": "activated"
+                  }
+                ],
+                "states": [
+                  {
+                    "id": "gray",
+                    "on_enter": [
+                      {
+                        "kind": "set_material_float",
+                        "entity": "bank-colorless-valley-9",
+                        "parameter": "saturation",
+                        "value": 0,
+                        "duration_ticks": 0
+                      }
+                    ],
+                    "transitions": [
+                      {
+                        "when": {
+                          "kind": "signal",
+                          "signal": "activated",
+                          "source": null
+                        },
+                        "next": "colored"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "colored",
+                    "on_enter": [
+                      {
+                        "kind": "set_material_float",
+                        "entity": "bank-colorless-valley-9",
+                        "parameter": "saturation",
+                        "value": 1,
+                        "duration_ticks": 0
+                      }
+                    ],
+                    "transitions": []
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "landscape-reach-9",
+      "name": "Garden wave 9",
+      "transform": {
+        "position": [
+          10,
+          -94.5,
+          0.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "components": [
+        {
+          "id": "collider",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "collider",
+            "collider": {
+              "kind": "box",
+              "half_extents": [
+                1.0,
+                1.45,
+                1.45
+              ],
+              "offset": [
+                0,
+                0,
+                0
+              ],
+              "interaction": {
+                "sensor": true,
+                "layers": 32,
+                "mask": 64
+              }
+            }
+          }
+        }
+      ],
+      "parent": "bank-colorless-valley-9"
+    },
+    {
+      "key": "bank-colorless-valley-14",
+      "name": "Colorless Valley 14 • Ground cover",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/landscape/colorless-valley-14.glb",
+            "asset_id": "15fab46f-4a56-5781-ae14-4c4204976ca3",
+            "mesh_index": 0,
+            "mesh_id": "f30010ec-61f0-5f7b-a330-b8cbb47404e1"
+          }
+        },
+        {
+          "id": "native_behavior",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "native_behavior",
+            "behavior": {
+              "kind": "state_machine",
+              "definition": {
+                "schema_version": 1,
+                "initial": "gray",
+                "inputs": [
+                  {
+                    "id": "wave",
+                    "sensor": "79555901-d450-5c6b-be4e-e89ccb54e9ea",
+                    "actor": "98eab309-364a-59bd-b61a-5aaedb02f606",
+                    "signal": "activated"
+                  }
+                ],
+                "states": [
+                  {
+                    "id": "gray",
+                    "on_enter": [
+                      {
+                        "kind": "set_material_float",
+                        "entity": "bank-colorless-valley-14",
+                        "parameter": "saturation",
+                        "value": 0,
+                        "duration_ticks": 0
+                      }
+                    ],
+                    "transitions": [
+                      {
+                        "when": {
+                          "kind": "signal",
+                          "signal": "activated",
+                          "source": null
+                        },
+                        "next": "colored"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "colored",
+                    "on_enter": [
+                      {
+                        "kind": "set_material_float",
+                        "entity": "bank-colorless-valley-14",
+                        "parameter": "saturation",
+                        "value": 1,
+                        "duration_ticks": 0
+                      }
+                    ],
+                    "transitions": []
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "bank-colorless-valley-20",
+      "name": "Colorless Valley 20 • Ground cover",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/landscape/colorless-valley-20.glb",
+            "asset_id": "98270d61-4531-5541-8786-a119dd6bcbe9",
+            "mesh_index": 0,
+            "mesh_id": "518abf5f-78bd-5867-8a0a-c6d5d354f6bc"
+          }
+        },
+        {
+          "id": "native_behavior",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "native_behavior",
+            "behavior": {
+              "kind": "state_machine",
+              "definition": {
+                "schema_version": 1,
+                "initial": "gray",
+                "inputs": [
+                  {
+                    "id": "wave",
+                    "sensor": "8c5957a1-d424-5391-bbe2-91aba88c4682",
+                    "actor": "98eab309-364a-59bd-b61a-5aaedb02f606",
+                    "signal": "activated"
+                  }
+                ],
+                "states": [
+                  {
+                    "id": "gray",
+                    "on_enter": [
+                      {
+                        "kind": "set_material_float",
+                        "entity": "bank-colorless-valley-20",
+                        "parameter": "saturation",
+                        "value": 0,
+                        "duration_ticks": 0
+                      }
+                    ],
+                    "transitions": [
+                      {
+                        "when": {
+                          "kind": "signal",
+                          "signal": "activated",
+                          "source": null
+                        },
+                        "next": "colored"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "colored",
+                    "on_enter": [
+                      {
+                        "kind": "set_material_float",
+                        "entity": "bank-colorless-valley-20",
+                        "parameter": "saturation",
+                        "value": 1,
+                        "duration_ticks": 0
+                      }
+                    ],
+                    "transitions": []
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "bank-colorless-valley-27",
+      "name": "Colorless Valley 27 • Ground cover",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/landscape/colorless-valley-27.glb",
+            "asset_id": "751c93e5-5f5e-53a5-afc8-de4c315248a3",
+            "mesh_index": 0,
+            "mesh_id": "5f99177c-78f7-52e8-80f0-f2c9a1041b48"
+          }
+        },
+        {
+          "id": "native_behavior",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "native_behavior",
+            "behavior": {
+              "kind": "state_machine",
+              "definition": {
+                "schema_version": 1,
+                "initial": "gray",
+                "inputs": [
+                  {
+                    "id": "wave",
+                    "sensor": "7d4dbf5f-4168-5eec-9131-1957317302b7",
+                    "actor": "98eab309-364a-59bd-b61a-5aaedb02f606",
+                    "signal": "activated"
+                  }
+                ],
+                "states": [
+                  {
+                    "id": "gray",
+                    "on_enter": [
+                      {
+                        "kind": "set_material_float",
+                        "entity": "bank-colorless-valley-27",
+                        "parameter": "saturation",
+                        "value": 0,
+                        "duration_ticks": 0
+                      }
+                    ],
+                    "transitions": [
+                      {
+                        "when": {
+                          "kind": "signal",
+                          "signal": "activated",
+                          "source": null
+                        },
+                        "next": "colored"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "colored",
+                    "on_enter": [
+                      {
+                        "kind": "set_material_float",
+                        "entity": "bank-colorless-valley-27",
+                        "parameter": "saturation",
+                        "value": 1,
+                        "duration_ticks": 0
+                      }
+                    ],
+                    "transitions": []
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "bank-colorless-valley-34",
+      "name": "Colorless Valley 34 • Ground cover",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/landscape/colorless-valley-34.glb",
+            "asset_id": "d6fcee6c-c42c-5e90-aa42-e48b35f85d75",
+            "mesh_index": 0,
+            "mesh_id": "e149d1fa-b7a9-5ec9-85a3-6f69d4dafd44"
+          }
+        },
+        {
+          "id": "native_behavior",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "native_behavior",
+            "behavior": {
+              "kind": "state_machine",
+              "definition": {
+                "schema_version": 1,
+                "initial": "gray",
+                "inputs": [
+                  {
+                    "id": "wave",
+                    "sensor": "5f2beb10-cebc-5abd-b6ad-df09c4424f33",
+                    "actor": "98eab309-364a-59bd-b61a-5aaedb02f606",
+                    "signal": "activated"
+                  }
+                ],
+                "states": [
+                  {
+                    "id": "gray",
+                    "on_enter": [
+                      {
+                        "kind": "set_material_float",
+                        "entity": "bank-colorless-valley-34",
+                        "parameter": "saturation",
+                        "value": 0,
+                        "duration_ticks": 0
+                      }
+                    ],
+                    "transitions": [
+                      {
+                        "when": {
+                          "kind": "signal",
+                          "signal": "activated",
+                          "source": null
+                        },
+                        "next": "colored"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "colored",
+                    "on_enter": [
+                      {
+                        "kind": "set_material_float",
+                        "entity": "bank-colorless-valley-34",
+                        "parameter": "saturation",
+                        "value": 1,
+                        "duration_ticks": 0
+                      }
+                    ],
+                    "transitions": []
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "bank-colorless-valley-39",
+      "name": "Colorless Valley 39 • Ground cover",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/landscape/colorless-valley-39.glb",
+            "asset_id": "d26c1721-bd00-53a2-a9cb-4476bd003b7e",
+            "mesh_index": 0,
+            "mesh_id": "e0fa837b-0d61-55fa-a22a-bf5cacd327df"
+          }
+        },
+        {
+          "id": "native_behavior",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "native_behavior",
+            "behavior": {
+              "kind": "state_machine",
+              "definition": {
+                "schema_version": 1,
+                "initial": "gray",
+                "inputs": [
+                  {
+                    "id": "wave",
+                    "sensor": "61bdb3f1-151e-5668-99af-bad58f94ed2a",
+                    "actor": "98eab309-364a-59bd-b61a-5aaedb02f606",
+                    "signal": "activated"
+                  }
+                ],
+                "states": [
+                  {
+                    "id": "gray",
+                    "on_enter": [
+                      {
+                        "kind": "set_material_float",
+                        "entity": "bank-colorless-valley-39",
+                        "parameter": "saturation",
+                        "value": 0,
+                        "duration_ticks": 0
+                      }
+                    ],
+                    "transitions": [
+                      {
+                        "when": {
+                          "kind": "signal",
+                          "signal": "activated",
+                          "source": null
+                        },
+                        "next": "colored"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "colored",
+                    "on_enter": [
+                      {
+                        "kind": "set_material_float",
+                        "entity": "bank-colorless-valley-39",
+                        "parameter": "saturation",
+                        "value": 1,
+                        "duration_ticks": 0
+                      }
+                    ],
+                    "transitions": []
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
     }
   ],
   "default_game_camera": "934d0b4f-a75a-54af-89f9-27f41183e2da",
@@ -195748,34 +197393,34 @@
         0.0
       ],
       "direction": [
-        -0.41,
-        -0.83,
-        -0.38
+        -0.615838,
+        -0.626455,
+        0.477805
       ],
       "color": [
-        1,
-        0.98,
-        0.945
+        1.0,
+        0.99,
+        0.975
       ],
-      "intensity": 1.32,
+      "intensity": 1.26,
       "range": 10.0
     }
   ],
   "environment": {
     "active_sky": "8104724e-6cd8-5087-a7f4-b2d7a330781d",
     "ambient_linear": [
-      0.3,
-      0.32,
-      0.35
+      0.224,
+      0.231,
+      0.244
     ],
     "fog": {
       "color_linear": [
-        0.42,
-        0.46,
-        0.525
+        0.34,
+        0.38,
+        0.49
       ],
       "base_height": 1.05,
-      "density": 0.033,
+      "density": 0.034,
       "height_falloff": 0.31,
       "start_distance": 4.5
     }
@@ -198732,7 +200377,36 @@
       "3db8c1aa-538d-5596-8cde-52bd993f9f6b": "world",
       "3d8bd931-a870-50c6-bde4-f03dd7038258": "world",
       "10e6cd33-045c-509a-980b-cd9d25ad414b": "world",
-      "19f8f32d-2084-5473-b99f-4810fb6db578": "world"
+      "19f8f32d-2084-5473-b99f-4810fb6db578": "world",
+      "audio-local-22": "audio",
+      "audio-local-23": "audio",
+      "audio-local-36": "audio",
+      "audio-local-42": "audio",
+      "audio-local-50": "audio",
+      "audio-local-52": "audio",
+      "audio-local-53": "audio",
+      "audio-local-56": "audio",
+      "audio-local-57": "audio",
+      "audio-local-58": "audio",
+      "audio-ah-14683903": "audio",
+      "audio-ah-58005895": "audio",
+      "audio-ah-14490258-pickup": "audio",
+      "audio-ah-14509218": "audio",
+      "audio-ah-30014971": "audio",
+      "audio-ah-14642341": "audio",
+      "audio-ah-14663489": "audio",
+      "audio-ah-14620520": "audio",
+      "audio-ah-30002843": "audio",
+      "audio-ah-14619571": "audio",
+      "audio-ah-14619571-back": "audio",
+      "audio-ah-14648400": "audio",
+      "bank-colorless-valley-5": "world",
+      "bank-colorless-valley-9": "world",
+      "bank-colorless-valley-14": "world",
+      "bank-colorless-valley-20": "world",
+      "bank-colorless-valley-27": "world",
+      "bank-colorless-valley-34": "world",
+      "bank-colorless-valley-39": "world"
     },
     "folders": [
       {

@@ -33,7 +33,22 @@ fn campaign_walk() {
         "goat" => ("goat.hp", "goat.dead", 50),
         _ => panic!("unknown encounter {name}"),
     });
-    let entry = if animal.as_deref() == Some("horse") {
+    // Capture the same short control sequence against two different packaged
+    // fingerprints. Only a review recording can end before a chapter is solved.
+    let review = std::env::var_os("MAGICIAN_REVIEW_REPLAY").map(PathBuf::from);
+    let entry = if review.is_some() {
+        match std::env::var("MAGICIAN_REVIEW_REGION").unwrap().as_str() {
+            "valley" => cfg.valley.as_ref(),
+            "forest" => cfg.forest.as_ref(),
+            "mountains" => cfg.mountains.as_ref(),
+            "chapel" => cfg.chapel.as_ref(),
+            "caverns" => cfg.caverns.as_ref(),
+            "lake" => cfg.lake.as_ref(),
+            "city" => cfg.city.as_ref(),
+            "heart" => cfg.heart.as_ref(),
+            region => panic!("Unknown review region {region}"),
+        }
+    } else if animal.as_deref() == Some("horse") {
         cfg.forest.as_ref()
     } else if animal.as_deref() == Some("goat") {
         cfg.mountains.as_ref()
@@ -50,7 +65,9 @@ fn campaign_walk() {
     } else {
         cfg.caverns.as_ref()
     };
-    let recording = if animal.is_some() {
+    let recording = if review.is_some() {
+        review.clone()
+    } else if animal.is_some() {
         Some(PathBuf::from(
             std::env::var_os("MAGICIAN_ANIMAL_REPLAY").unwrap(),
         ))
@@ -119,6 +136,10 @@ fn campaign_walk() {
         .unwrap_or(0);
     let mut reunion = None;
     let mut start = 0;
+    // Optional event trace for synchronising SFX with a deterministic capture.
+    let cue_file = std::env::var_os("MAGICIAN_HEART_CUES");
+    let mut last_audio = None;
+    let mut cues = Vec::new();
     for mut a in actions {
         let ty = a.as_object_mut().unwrap().remove("type").unwrap();
         match ty.as_str().unwrap() {
@@ -172,6 +193,15 @@ fn campaign_walk() {
                         let number =
                             |key: &str| state.values().get(key).copied().unwrap_or_default();
                         if check_heart && cfg.heart.as_ref() == engine.session().play_scene_id() {
+                            if cue_file.is_some() {
+                                let audio = crate::campaign_audio::Campaign::read(&number);
+                                if let Some(previous) = &last_audio {
+                                    audio.events(previous, |key, gain| {
+                                        cues.push((elapsed, key, gain))
+                                    });
+                                }
+                                last_audio = Some(audio);
+                            }
                             let next = number("heart.phase");
                             if next != heart_phase {
                                 println!("Heart phase {next} at tick {elapsed}");
@@ -269,7 +299,16 @@ fn campaign_walk() {
         .play_progress::<Progress>()
         .unwrap()
         .values();
+    if let Some(path) = cue_file {
+        std::fs::write(path, serde_json::to_vec(&cues).unwrap()).unwrap();
+    }
     println!("End {v:?}");
+    if review.is_some() {
+        assert!(elapsed > 0);
+        assert_eq!(engine.session().play_scene_id(), entry);
+        println!("Recorded {elapsed} ticks");
+        return;
+    }
     if let Some((hp, dead, previous)) = damage {
         assert_eq!(engine.session().play_scene_id(), entry);
         assert_eq!(previous, 0, "missed hits on {hp}");

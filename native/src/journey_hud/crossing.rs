@@ -33,6 +33,7 @@ pub(super) fn draw(c: &mut ScreenCanvas, large: bool, sprint_toggle: bool, get: 
     let blocked = get("mountain.invalid") == 1;
     let selected = get("mountain.preview") == 1;
     let direction = get("mountain.direction");
+    let stranded = get("hud.interact") == 5 && get("mountain.standing") == 1;
     let title = if level {
         "LEVEL   CROSS TO THE OTHER SIDE"
     } else if !ready {
@@ -45,8 +46,8 @@ pub(super) fn draw(c: &mut ScreenCanvas, large: bool, sprint_toggle: bool, get: 
         } else {
             "RELEASE SHIFT TO CAST"
         }
-    } else if get("hud.interact") == 5 && get("mountain.standing") == 1 {
-        "F   RETURN TO BANK AND RESET"
+    } else if stranded {
+        "RETURN TO THE BANK TO CAST"
     } else if blocked && !selected {
         "END STONE   AIM ONE STONE INWARD"
     } else if get("mountain.standing") == 1 {
@@ -72,7 +73,7 @@ pub(super) fn draw(c: &mut ScreenCanvas, large: bool, sprint_toggle: bool, get: 
             640. - width * 0.5,
             top,
             width,
-            if level { 84. } else { 138. } * s,
+            if level || stranded { 84. } else { 138. } * s,
         ],
         INK,
     );
@@ -108,7 +109,7 @@ pub(super) fn draw(c: &mut ScreenCanvas, large: bool, sprint_toggle: bool, get: 
             s,
         );
     }
-    if level {
+    if level || stranded {
         return;
     }
     let (line1, line2) = if get("terra_unlocked") == 0 {

@@ -12,6 +12,13 @@ use std::{
     sync::{Arc, LazyLock},
 };
 
+pub(crate) mod ascent;
+mod duet;
+mod glades;
+pub(super) mod hearth;
+use super::lake::ID as LAKE;
+const CITY: &str = "fd94bb67-c207-4d27-ada0-7b66316288a4";
+pub(super) const HEART: &str = "3bcc7424-6421-5eb4-b6b4-6a788c14f768";
 const GEODE: &str = "8e27ffaf-80b2-4246-9b8e-a5e20d66adcf";
 const HILL: &str = "86f09d8d-792b-4314-b152-23f6f044e679";
 const VALLEY: &str = "646b333c-b1c7-5c5b-a6ea-c4e0c7519c12";
@@ -109,7 +116,10 @@ impl<'a> Region<'a> {
         low: bool,
         reduced: bool,
     ) -> Option<Self> {
-        if !matches!(id, HILL | VALLEY | FOREST | RIDGE | GEODE) {
+        if !matches!(
+            id,
+            HILL | VALLEY | FOREST | RIDGE | GEODE | HEART | LAKE | CITY
+        ) {
             return None;
         }
         let wave = if id == VALLEY {
@@ -164,6 +174,36 @@ impl<'a> Region<'a> {
                     sky.horizon = mix(sky.horizon, [0.83, 0.8, 0.71], s);
                     fog.color_linear = mix([0.39, 0.45, 0.54], [0.38, 0.55, 0.67], s);
                 }
+                HEART if get("heart.phase") == 5 => {
+                    sky.zenith = [0.05, 0.32, 0.41];
+                    sky.horizon = [1., 0.62, 0.315];
+                    env.ambient_linear = [0.363, 0.396, 0.315];
+                    fog.color_linear = [0.46, 0.64, 0.514];
+                    fog.density = 0.041;
+                    fog.start_distance = 7.;
+                }
+                HEART if matches!(get("heart.phase"), 0..=4) => {
+                    let phase = get("heart.phase");
+                    let t = get("heart.ms") as f32 * 0.001;
+                    if phase < 3 {
+                        let pressure = if phase == 1 && !self.reduced {
+                            ease((t - 3.) / 16.) * ease((23.9 - t) / 2.4)
+                        } else {
+                            0.
+                        };
+                        sky.zenith = mix([0.007, 0.011, 0.067], [0.065, 0.015, 0.19], pressure);
+                        sky.horizon = mix([0.14, 0.086, 0.34], [0.98, 0.211, 0.083], pressure);
+                        fog.color_linear =
+                            mix([0.073, 0.048, 0.185], [0.39, 0.098, 0.192], pressure);
+                        fog.start_distance = 20.;
+                        fog.density = 0.025;
+                    } else {
+                        let union = if phase == 4 { 1. } else { ease((t - 51.) / 8.) };
+                        sky.horizon = mix([0.21, 0.072, 0.43], [1., 0.51, 0.17], union);
+                        fog.color_linear = mix([0.10, 0.056, 0.22], [0.60, 0.236, 0.125], union);
+                        env.ambient_linear = mix(env.ambient_linear, [0.385, 0.311, 0.286], union);
+                    }
+                }
                 FOREST => {
                     if get("forest.solved") == 1 {
                         let s = ease(1. - get("forest.root") as f32 / 100.);
@@ -190,13 +230,27 @@ impl<'a> Region<'a> {
             state: self.state,
             limit,
         };
+        // Give gameplay effects priority on the hill and around Terra's bridge.
+        if !matches!(self.id, HILL | RIDGE) {
+            f.limit = (f.out.len() + if f.low { 66 } else { 144 }).min(limit);
+            glades::append(self.id, &mut f);
+            f.limit = limit;
+        }
         match self.id {
             HILL => super::dawn::append(&mut f),
             VALLEY => super::grove::valley(&mut f),
             FOREST => super::grove::forest(&mut f),
             RIDGE => super::highlands::append(&mut f),
             GEODE => super::geode::append(&mut f),
+            HEART => match f.get("heart.phase") {
+                0..=2 => ascent::append(&mut f),
+                3 | 4 => duet::append(&mut f),
+                _ => super::grove::spring(&mut f),
+            },
             _ => {}
+        }
+        if matches!(self.id, HILL | RIDGE) {
+            glades::append(self.id, &mut f);
         }
         f.out.truncate(limit);
     }
@@ -205,11 +259,56 @@ impl<'a> Region<'a> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn magic_follows_the_pickup_and_the_return_of_time() {
+        for (id, eye, flag, turn_off) in [
+            (VALLEY, Vec3::new(0., 1.6, 6.), "chroma_unlocked", 1),
+            (HEART, Vec3::new(401., 1.6, 9.), "heart.phase", 6),
+        ] {
+            let vp = Mat4::perspective_rh(1.18, 16. / 9., 0.05, 120.)
+                * Mat4::look_at_rh(eye, eye - Vec3::Z, Vec3::Y);
+            let mut state = BTreeMap::from([("heart.phase".into(), 5), ("heart.cut".into(), 310)]);
+            let samples = |state: &BTreeMap<String, i32>, reduced, low| {
+                let mut out = Vec::new();
+                let mut frame = Frame {
+                    out: &mut out,
+                    eye,
+                    vp,
+                    t: 0.,
+                    low,
+                    reduced,
+                    wave: 0.,
+                    state,
+                    limit: 380,
+                };
+                if id == VALLEY {
+                    super::super::grove::pigment(&mut frame)
+                } else {
+                    super::super::grove::spring(&mut frame)
+                }
+                out.len()
+            };
+            let n = samples(&state, false, true);
+            assert!(n > 0 && n < samples(&state, false, false));
+            assert_eq!(samples(&state, true, false), 0);
+            if id == HEART {
+                state.insert("heart.cut".into(), 200);
+                assert_eq!(samples(&state, false, false), 0);
+                state.insert("heart.cut".into(), 310);
+            }
+            state.insert(flag.into(), turn_off);
+            assert_eq!(samples(&state, false, false), 0);
+        }
+    }
     #[test]
     fn region_budgets_and_reduced_motion() {
         let state = BTreeMap::new();
         for (id, eye) in [
             (HILL, Vec3::new(0., 1.6, 12.)),
+            (HEART, Vec3::new(0., 1.6, 6.)),
+            (LAKE, Vec3::new(12., 1.6, 0.)),
+            (CITY, Vec3::new(2.48, 2., 17.)),
             (GEODE, Vec3::new(2., 3., 23.)),
             (FOREST, Vec3::new(-7.8, 1.6, -32.)),
             (RIDGE, Vec3::new(0., 2., 10.)),

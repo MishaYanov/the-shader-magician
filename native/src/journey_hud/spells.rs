@@ -204,8 +204,15 @@ impl Wheel {
                 diamond(c, CENTER + u * 244., 4., GOLD);
             }
         }
+        // Explain the held defense at selection time without covering play.
+        let help = match hovered.filter(|&i| self.known[i]) {
+            Some(3) => "HOLD RMB TO GUARD   LMB CAN STILL CAST",
+            Some(2) => "HOLD RMB TO REFLECT   RELEASE TO ATTACK",
+            Some(4) => "HOLD RMB TO HEAL   RELEASE TO ATTACK",
+            _ => "RMB  DEFENSE     /     ATTACK  LMB",
+        };
         for (y, label) in [
-            (-282., "RMB  DEFENSE     /     ATTACK  LMB"),
+            (-282., help),
             (282., "RELEASE E TO EQUIP     ESC TO CANCEL"),
         ] {
             let w = (label.len() as f32 * 12. + 36.) * s;

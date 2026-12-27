@@ -1,5 +1,6 @@
 //! Presentation history, local to one play session and scene generation.
 mod body;
+mod lamplight;
 mod protection;
 mod spells;
 mod surge;
@@ -13,6 +14,7 @@ use runtime::{
 use std::collections::BTreeMap;
 type Values = BTreeMap<String, i32>;
 pub(super) type Contact = (Vec3, [f32; 3], Vec3);
+pub(super) const HANDS: &str = "2803b04b-7407-583a-b9eb-a1a3983672e6";
 fn value(v: &Values, k: &str) -> i32 {
     v.get(k).copied().unwrap_or(0)
 }
@@ -72,6 +74,7 @@ struct Print {
 pub(crate) struct Feel {
     generation: Option<u64>,
     chapter: usize,
+    ignition: lamplight::Ignition,
     last: f32,
     eye: Vec3,
     forward: Vec3,
@@ -110,7 +113,8 @@ impl Feel {
         let unlocked = value(v, unlocked) > 0;
         let contact = value(v, "audio.contact");
         let mana = value(v, "player.mana");
-        if self.generation != Some(generation) || self.chapter != map || t < self.last {
+        let reset = self.generation != Some(generation) || self.chapter != map || t < self.last;
+        if reset {
             *self = Self {
                 generation: Some(generation),
                 chapter: map,
@@ -144,6 +148,9 @@ impl Feel {
                     }
                 }
             }
+        }
+        if map == 6 {
+            self.ignition.update(v, t, reset);
         }
         let dt = (t - self.last).clamp(0., 0.075);
         let step = eye - self.eye;
@@ -248,7 +255,20 @@ impl Feel {
         f.limit =
             (f.out.len() + if f.low { 56 } else { 130 }).min(engine_core::particles::MAX_PARTICLES);
         if !matches!(self.chapter, 4 | 6) {
-            let (crystal, grip, book) = self.body.hands(scene, objects, f.state, f.reduced);
+            let depth = if self.chapter == 2 {
+                super::highlands::hand_depth(f.eye, |i| {
+                    point(scene, &format!("mountain-column-{i}")).map(|p| p.y)
+                })
+            } else {
+                1.
+            };
+            let (crystal, grip, book) = self
+                .body
+                .hands(scene, objects, f.state, f.reduced, f.eye, depth);
+            // Protect blocks and confirmed hits before spending the remaining
+            // particle allowance on staff ornament and background motion.
+            protection::draw(scene, f, self.chapter, crystal, book, lights);
+            self.surge.draw(f, crystal, hit, lights);
             spells::cast(
                 f,
                 crystal,
@@ -260,9 +280,14 @@ impl Feel {
                 lights,
                 self.chapter,
             );
-            self.surge.draw(f, crystal, hit, lights);
-            protection::draw(scene, f, self.chapter, crystal, book, lights);
         }
+        let first = f.out.len();
         weather::draw(scene, f, self.chapter, self.wave, &self.prints, lights);
+        if self.chapter == 6 {
+            // The city uses the unused share of the regional particle budget.
+            f.limit =
+                (first + if f.low { 158 } else { 360 }).min(engine_core::particles::MAX_PARTICLES);
+            self.ignition.draw(f, self.wave, lights);
+        }
     }
 }

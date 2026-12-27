@@ -98,14 +98,14 @@
             "kind": "sky",
             "settings": {
               "zenith": [
-                0.015,
-                0.038,
-                0.09
+                0.019,
+                0.008,
+                0.072
               ],
               "horizon": [
-                0.025,
-                0.165,
-                0.285
+                0.085,
+                0.039,
+                0.214
               ],
               "yaw_degrees": 0.0
             }
@@ -4579,6 +4579,1347 @@
           }
         }
       ]
+    },
+    {
+      "key": "audio-local-6",
+      "name": "Spells / Blue crystal",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "2528b403-5111-553e-9fd5-e1f0b8201310"
+              },
+              "gain": 0.22,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-local-16",
+      "name": "Caverns / Falling grit",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "8ed1069e-22b4-52c5-b3aa-fd0850db5cde"
+              },
+              "gain": 0.34,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-local-22",
+      "name": "Spells / Shimmer",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "5b855037-8ae5-5c9c-898e-c94348b87d1b"
+              },
+              "gain": 0.26,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-local-23",
+      "name": "Spells / Staff swish",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "bbecf23b-787b-5c73-afef-8d3af04059d0"
+              },
+              "gain": 0.29,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-local-28",
+      "name": "Caverns / Capture growl",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "8b1c9e94-9713-5be9-86c8-b4a2773f41b2"
+              },
+              "gain": 0.35,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-local-36",
+      "name": "Spells / Passage",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "eaacfa56-eb41-5cfb-a58f-0f3d805c59c4"
+              },
+              "gain": 0.26,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-local-37",
+      "name": "Spells / Air lift",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "1fdf6204-d9f2-530f-acac-c81029646b34"
+              },
+              "gain": 0.24,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-local-47",
+      "name": "Restored / Cavern air",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "4a387464-2fa5-51ff-99af-26b098613fdd"
+              },
+              "gain": 0.13,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-local-52",
+      "name": "Player / Settle",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "feabac42-70c3-5a25-ada2-1113d2ca0891"
+              },
+              "gain": 0.29,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-local-53",
+      "name": "Player / Hard landing",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "7d7e0565-155a-5b76-a1a4-0106e16e549b"
+              },
+              "gain": 0.29,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-local-57",
+      "name": "Player / Selection",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "1df28453-910e-567f-b1eb-7ae72d476239"
+              },
+              "gain": 0.21,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-local-58",
+      "name": "Player / Wood contact",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "d05dec16-87f7-58da-84aa-7425edf0c104"
+              },
+              "gain": 0.31,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-ah-14564915",
+      "name": "Caverns / Giant step",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "859f4bfb-976b-5f01-8b1f-861a8c851b18"
+              },
+              "gain": 0.42,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-ah-14672735",
+      "name": "Caverns / Claw scrape",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "d7c6d7e7-2c5e-5455-b4ec-6e96fcab138b"
+              },
+              "gain": 0.39,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-ah-14513833",
+      "name": "Caverns / Rock fracture",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "f5d10160-08b1-5773-b50c-ed0393b68db4"
+              },
+              "gain": 0.42,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-ah-14591755",
+      "name": "Restored / Mountain air",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "05435dc0-6994-5093-a1fc-23b82dafbce2"
+              },
+              "gain": 0.15,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-ah-14591755-glide",
+      "name": "Spells / Velora glide",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "4f4c1020-d355-5242-b1ab-e0905a128119"
+              },
+              "gain": 0.19,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-ah-30014971",
+      "name": "Player / Damage",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "fa55c5c1-6158-59b7-8f9d-03109a55cefc"
+              },
+              "gain": 0.4,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-ah-29984852",
+      "name": "Spells / Mirror strike",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "93c25ba9-3004-5c2b-9532-32b27bc17b6d"
+              },
+              "gain": 0.36,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-ah-29984852-break",
+      "name": "Caverns / Crystal fragments",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "38bde021-6565-5861-9e01-20fa611469be"
+              },
+              "gain": 0.33,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-ah-30002843",
+      "name": "Player / Robe",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "1ce58b06-61c7-5ea8-bc4a-f7eede7958e1"
+              },
+              "gain": 0.24,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-ah-14619571",
+      "name": "Player / Next page",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "3ebbbdfc-be8b-5118-bee9-8ccb3f4d1478"
+              },
+              "gain": 0.27,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-ah-14619571-back",
+      "name": "Player / Previous page",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "ae014bfb-7919-5983-add8-990824ec1355"
+              },
+              "gain": 0.27,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "air-vapour",
+      "name": "Atmosphere vapour",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "air",
+          "schema_version": 1,
+          "enabled": false,
+          "data": {
+            "kind": "particle_emitter",
+            "settings": {
+              "rate_per_second": 1.0,
+              "lifetime_seconds": 1.0,
+              "speed": 0.0,
+              "spread_degrees": 0.0,
+              "gravity": 0.0,
+              "size": 1.0,
+              "color": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "seed": 1,
+              "sprite_asset_id": "ab567cce-fb74-4475-b5fa-c3cd0415e3e3",
+              "sprite_blend": "alpha"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "bank-crystal-caverns-0",
+      "name": "Crystal Caverns 0 • Ground cover",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/landscape/crystal-caverns-0.glb",
+            "asset_id": "54004beb-9245-5824-9dbd-60d5c845a4e1",
+            "mesh_index": 0,
+            "mesh_id": "642c5945-41db-5849-95a2-a585821c4d06"
+          }
+        }
+      ]
+    },
+    {
+      "key": "bank-crystal-caverns-1",
+      "name": "Crystal Caverns 1 • Ground cover",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/landscape/crystal-caverns-1.glb",
+            "asset_id": "4a0b4ecf-f23e-5604-9b84-2d8abc3fafa4",
+            "mesh_index": 0,
+            "mesh_id": "0afde719-5996-598f-97a6-5bd1fbafd619"
+          }
+        }
+      ]
+    },
+    {
+      "key": "bank-crystal-caverns-2",
+      "name": "Crystal Caverns 2 • Ground cover",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/landscape/crystal-caverns-2.glb",
+            "asset_id": "05b64e1b-7d3a-5972-9128-abb102f7cb2c",
+            "mesh_index": 0,
+            "mesh_id": "d1703d16-c4ee-5f60-a21d-cc86c772900b"
+          }
+        }
+      ]
+    },
+    {
+      "key": "bank-crystal-caverns-3",
+      "name": "Crystal Caverns 3 • Ground cover",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/landscape/crystal-caverns-3.glb",
+            "asset_id": "623259c5-d0e3-52be-9ea4-c06f9a109b9b",
+            "mesh_index": 0,
+            "mesh_id": "248d6e85-6122-5227-bd1f-0e3219273b06"
+          }
+        }
+      ]
+    },
+    {
+      "key": "bank-crystal-caverns-4",
+      "name": "Crystal Caverns 4 • Ground cover",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/landscape/crystal-caverns-4.glb",
+            "asset_id": "c69b728c-7fe6-5bf5-82a1-31f1069bf1be",
+            "mesh_index": 0,
+            "mesh_id": "f6a792aa-a0ed-5545-bcbf-9e4e0e1a33ce"
+          }
+        }
+      ]
+    },
+    {
+      "key": "bank-crystal-caverns-5",
+      "name": "Crystal Caverns 5 • Ground cover",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/landscape/crystal-caverns-5.glb",
+            "asset_id": "9382de94-dba7-53b1-ba4f-0de5e29e136f",
+            "mesh_index": 0,
+            "mesh_id": "63b2c2a9-7ed8-5fec-96fe-081cbdde7428"
+          }
+        }
+      ]
+    },
+    {
+      "key": "landscape-light-0",
+      "name": "Light pool 1",
+      "transform": {
+        "position": [
+          1.85,
+          -0.59,
+          1.97
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "light",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "light",
+            "settings": {
+              "kind": "point",
+              "color": [
+                0.185,
+                1.0,
+                0.65
+              ],
+              "intensity": 2.79,
+              "range": 3.36
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "landscape-light-1",
+      "name": "Light pool 2",
+      "transform": {
+        "position": [
+          8.4,
+          -0.59,
+          1.97
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "light",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "light",
+            "settings": {
+              "kind": "point",
+              "color": [
+                0.185,
+                1.0,
+                0.65
+              ],
+              "intensity": 2.79,
+              "range": 3.36
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "landscape-light-2",
+      "name": "Light pool 3",
+      "transform": {
+        "position": [
+          34.25,
+          -0.59,
+          1.97
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "light",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "light",
+            "settings": {
+              "kind": "point",
+              "color": [
+                0.185,
+                1.0,
+                0.65
+              ],
+              "intensity": 2.79,
+              "range": 3.36
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "landscape-light-3",
+      "name": "Light pool 4",
+      "transform": {
+        "position": [
+          92.6,
+          -0.59,
+          1.97
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "light",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "light",
+            "settings": {
+              "kind": "point",
+              "color": [
+                0.185,
+                1.0,
+                0.65
+              ],
+              "intensity": 2.79,
+              "range": 3.36
+            }
+          }
+        }
+      ]
     }
   ],
   "default_game_camera": "934d0b4f-a75a-54af-89f9-27f41183e2da",
@@ -4593,34 +5934,34 @@
         0.0
       ],
       "direction": [
-        -0.41,
-        -0.83,
-        -0.38
+        -0.353667,
+        -0.772091,
+        -0.528011
       ],
       "color": [
-        0.62,
-        0.83,
-        1
+        0.517,
+        0.895,
+        1.0
       ],
-      "intensity": 1.15,
+      "intensity": 1.24,
       "range": 10.0
     }
   ],
   "environment": {
     "active_sky": "8104724e-6cd8-5087-a7f4-b2d7a330781d",
     "ambient_linear": [
-      0.29,
-      0.36,
-      0.56
+      0.173,
+      0.231,
+      0.437
     ],
     "fog": {
       "color_linear": [
-        0.02,
-        0.155,
-        0.255
+        0.066,
+        0.054,
+        0.241
       ],
       "base_height": 8.0,
-      "density": 0.024,
+      "density": 0.039,
       "height_falloff": 0.016,
       "start_distance": 27.0
     }
@@ -4755,7 +6096,41 @@
       "cavern-rim": "world",
       "cavern-mark": "world",
       "air-radiance": "world",
-      "cavern-hero": "player"
+      "cavern-hero": "player",
+      "audio-local-6": "audio",
+      "audio-local-16": "audio",
+      "audio-local-22": "audio",
+      "audio-local-23": "audio",
+      "audio-local-28": "audio",
+      "audio-local-36": "audio",
+      "audio-local-37": "audio",
+      "audio-local-47": "audio",
+      "audio-local-52": "audio",
+      "audio-local-53": "audio",
+      "audio-local-57": "audio",
+      "audio-local-58": "audio",
+      "audio-ah-14564915": "audio",
+      "audio-ah-14672735": "audio",
+      "audio-ah-14513833": "audio",
+      "audio-ah-14591755": "audio",
+      "audio-ah-14591755-glide": "audio",
+      "audio-ah-30014971": "audio",
+      "audio-ah-29984852": "audio",
+      "audio-ah-29984852-break": "audio",
+      "audio-ah-30002843": "audio",
+      "audio-ah-14619571": "audio",
+      "audio-ah-14619571-back": "audio",
+      "air-vapour": "world",
+      "bank-crystal-caverns-0": "world",
+      "bank-crystal-caverns-1": "world",
+      "bank-crystal-caverns-2": "world",
+      "bank-crystal-caverns-3": "world",
+      "bank-crystal-caverns-4": "world",
+      "bank-crystal-caverns-5": "world",
+      "landscape-light-0": "world",
+      "landscape-light-1": "world",
+      "landscape-light-2": "world",
+      "landscape-light-3": "world"
     },
     "folders": [
       {
@@ -4788,6 +6163,10 @@
         "id": "plants",
         "name": "Plants",
         "parent": "world"
+      },
+      {
+        "id": "audio",
+        "name": "Audio"
       }
     ]
   }

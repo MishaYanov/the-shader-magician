@@ -35,6 +35,16 @@ fn heading(scene: &str, values: &BTreeMap<String, i32>) -> Option<(&'static str,
     Some((id, yaw))
 }
 
+fn ease(t: f32) -> f32 {
+    let t = t.clamp(0., 1.);
+    t * t * (3. - 2. * t)
+}
+
+pub(super) fn ward_recoil(values: &BTreeMap<String, i32>) -> bool {
+    values.get("ward.absorbed").is_some_and(|n| *n > 0)
+        && values.get("player.invuln").is_some_and(|n| *n > 0)
+}
+
 // Gather, strike and settle on the same ticks as the collision window.
 fn pitch(scene: &str, values: &BTreeMap<String, i32>) -> f32 {
     let (animal, ticks, warning) = match scene {
@@ -52,15 +62,33 @@ fn pitch(scene: &str, values: &BTreeMap<String, i32>) -> f32 {
         return 0.;
     }
     let remaining = get("timer") as f32;
+    const RUSH: f32 = 0.135;
     match get("mode") {
+        // Raise the head during the pause before investigating a sound.
+        2 => -0.125 * ease((150. - remaining) / 10.) * ease((remaining - 118.) / 20.),
         4 => {
-            let t = (1. - remaining / ticks).clamp(0., 1.);
-            warning * (std::f32::consts::PI * t).sin()
+            // Plant on the half-second lock, hold the silhouette, then
+            // drive the shoulder forward before the first damaging step.
+            let brace = warning * ease((ticks - remaining) / (ticks - 30.));
+            brace + (RUSH - brace) * ease((18. - remaining) / 18.)
         }
-        5 => 0.135,
+        5 => RUSH,
         6 => {
-            let recovery = 120.;
-            0.135 * (1. - (recovery - remaining) / 15.).clamp(0., 1.)
+            // A deflected animal already rocked back from the ward. Don't
+            // replay the forward skid after the counter window opens.
+            let brake = if ward_recoil(values) {
+                0.
+            } else {
+                RUSH * ease((remaining - 105.) / 15.)
+            };
+            let hp = values.get(&format!("{animal}.hp")).copied().unwrap_or(0);
+            let weak = (1..=if scene == FOREST { 13 } else { 16 }).contains(&hp);
+            let heave = ease((105. - remaining) / 24.) * ease((remaining - 20.) / 44.);
+            brake + if weak { 0.15 * heave } else { 0. }
+        }
+        9 if remaining <= 18. && ward_recoil(values) => {
+            let t = 1. - remaining / 18.;
+            RUSH * (1. - ease(t * 3.)) - 0.29 * (std::f32::consts::PI * t).sin()
         }
         9 => -0.2 * (remaining / 60.).clamp(0., 1.),
         _ => 0.,
@@ -109,7 +137,7 @@ fn skin(
         .max(0);
     let t = tick as f32 / 60.;
     let mode = if enabled { get("mode") } else { 0 };
-    let braking = if mode == 6 {
+    let braking = if mode == 6 && !ward_recoil(values) {
         ((get("timer") - 110) as f32 / 10.).clamp(0., 1.)
     } else {
         0.
@@ -131,11 +159,20 @@ fn skin(
         7 => 0.32 * (t * 1.55).sin(),
         _ => 0.05 * (t * 1.55).sin(),
     };
-    let paw = if mode == 4 && !goat {
-        let beat = ((72 - get("timer")) as f32 / 40.).clamp(0., 1.);
-        (beat * std::f32::consts::PI).sin().max(0.) * (1. - moving)
+    // Two short scrapes for the goat, one raised foreleg for the horse.
+    // Both land on the lock tick. Let the normal stride win while advancing.
+    let (paw, rake) = if mode == 4 && get("timer") > 30 {
+        let beat = (get("timer") - 30) as f32;
+        let free = 1. - moving;
+        if goat {
+            let phase = TAU * (1. - (beat % 18.) / 18.);
+            (phase.sin().max(0.) * free, 0.10 * (1. - phase.cos()) * free)
+        } else {
+            let lift = (beat / 42. * std::f32::consts::PI).sin().max(0.) * free;
+            (lift, 0.12 * lift)
+        }
     } else {
-        0.
+        (0., 0.)
     };
     let mut local: Vec<_> = asset.nodes.iter().map(|n| n.rest.clone()).collect();
     let mut knee_shift = Vec3::ZERO;
@@ -176,7 +213,7 @@ fn skin(
                 } else {
                     (swing * swing * (3. - 2. * swing) - 0.5) * contact
                 };
-                let reach = travel * stride * moving;
+                let reach = travel * stride * moving + if front && left { rake } else { 0. };
                 let height = lift * (0.12 + 0.12 * rush);
                 let bend = lift * if front { 0.4 } else { -0.33 };
                 let a = -(reach / rest.y).atan() - bend;
@@ -309,6 +346,32 @@ mod tests {
             assert!(pitch(scene, &values) * direction > 0.2);
             values.insert(format!("{animal}.ai.enabled"), -1);
             assert_eq!(pitch(scene, &values), 0.);
+        }
+    }
+
+    #[test]
+    fn warning_lands_on_lock_and_recoil_is_visible_before_recovery() {
+        for (scene, name) in [(FOREST, "horse"), (MOUNTAINS, "goat")] {
+            let mut values = BTreeMap::from([
+                (format!("{name}.ai.enabled"), 1),
+                (format!("{name}.ai.mode"), 4),
+                (format!("{name}.ai.timer"), 30),
+            ]);
+            let locked = pitch(scene, &values);
+            values.insert(format!("{name}.ai.timer"), 20);
+            assert!((pitch(scene, &values) - locked).abs() < 0.01);
+            values.insert(format!("{name}.ai.timer"), 1);
+            let launch = pitch(scene, &values);
+            values.insert(format!("{name}.ai.mode"), 5);
+            assert!((pitch(scene, &values) - launch).abs() < 0.02);
+            values.insert(format!("{name}.ai.mode"), 9);
+            values.insert(format!("{name}.ai.timer"), 10);
+            values.insert("ward.absorbed".into(), 12);
+            values.insert("player.invuln".into(), 40);
+            assert!(pitch(scene, &values) < -0.2);
+            values.insert(format!("{name}.ai.mode"), 6);
+            values.insert(format!("{name}.ai.timer"), 120);
+            assert!(pitch(scene, &values).abs() < 0.01);
         }
     }
 

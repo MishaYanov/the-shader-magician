@@ -10,7 +10,7 @@ STANDS = {1: (-5.68, 1.20, -40.24), 2: (-11.75, 1.20, -38.55), 3: (-9.52, 1.20, 
 SOCKETS = {1: (-7.80, 1.02, -39.43), 2: (-7.80, 1.52, -39.43), 3: (-7.80, 2.02, -39.43)}
 
 
-def reconstruct(mode):
+def reconstruct(mode, settle=0):
     actions = []
     yaw, pitch = 0., -.085
 
@@ -25,6 +25,9 @@ def reconstruct(mode):
         dx, dz = x+7.746, -37.472-z
         aim(math.atan2(dx, dz), math.atan2(y-1.64, math.hypot(dx, dz)))
         actions.extend(hold(10, "MouseRight") + hold(2, "MouseRight", "KeyF") + hold(4, "MouseRight"))
+        if settle and position in SOCKETS.values():
+            aim(0., -.055)
+            actions.extend(hold(settle, "MouseRight"))
 
     if mode == "bypass":
         for piece in (1, 2, 3):
@@ -56,17 +59,7 @@ def reconstruct(mode):
     return actions + hold(110)
 
 
-def play(engine,pkg,tmp,mode):
-    whole = mode == "pilgrimage"
-    if whole:
-        mode = "campaign"
-    launch=valley_project(pkg/'project.json',tmp)
-    cfg=json.loads((pkg/'assets/journey.json').read_bytes())
-    if mode not in ('gate','journey','campaign','locked'):
-        path=Path(launch[1])
-        data=json.loads(path.read_bytes())
-        data['startup_scene_id']=cfg['forest']
-        path.write_text(json.dumps(data))
+def route(mode):
     if mode in ('gate','journey','campaign'):
         shot=routes()['pickup']+turn(.718)+hold(8)+hold(7,'MouseLeft')
         actions=solution(shot)+hold(125,'KeyW','ShiftLeft')+hold(20)
@@ -135,6 +128,21 @@ def play(engine,pkg,tmp,mode):
             atlas=hold(2,"KeyQ")+hold(50)+hold(2,"KeyA")+hold(55)+hold(2,"Enter")+hold(90)
             if mode in ('return','roundtrip','journey'):actions+=atlas
             if mode in ('roundtrip','journey'):actions+=atlas
+    return actions
+
+
+def play(engine,pkg,tmp,mode):
+    whole = mode == "pilgrimage"
+    if whole:
+        mode = "campaign"
+    launch=valley_project(pkg/'project.json',tmp)
+    cfg=json.loads((pkg/'assets/journey.json').read_bytes())
+    if mode not in ('gate','journey','campaign','locked'):
+        path=Path(launch[1])
+        data=json.loads(path.read_bytes())
+        data['startup_scene_id']=cfg['forest']
+        path.write_text(json.dumps(data))
+    actions = route(mode)
     if whole:
         import mountain_route, chapel_route
         actions += mountain_route.route("buttons") + chapel_route.route("solve")

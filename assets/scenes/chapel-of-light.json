@@ -958,14 +958,14 @@
             "kind": "sky",
             "settings": {
               "zenith": [
-                0.023,
-                0.042,
-                0.16
+                0.013,
+                0.016,
+                0.129
               ],
               "horizon": [
-                0.42,
-                0.29,
-                0.32
+                0.324,
+                0.17,
+                0.289
               ],
               "yaw_degrees": 0.0
             }
@@ -20478,6 +20478,871 @@
           }
         }
       ]
+    },
+    {
+      "key": "audio-local-22",
+      "name": "Spells / Shimmer",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "5b855037-8ae5-5c9c-898e-c94348b87d1b"
+              },
+              "gain": 0.26,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-local-23",
+      "name": "Spells / Staff swish",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "bbecf23b-787b-5c73-afef-8d3af04059d0"
+              },
+              "gain": 0.29,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-local-24",
+      "name": "Spells / Relay",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "d3ae9daa-1223-5534-b7fa-41e96010a5ee"
+              },
+              "gain": 0.22,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-local-36",
+      "name": "Spells / Passage",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "eaacfa56-eb41-5cfb-a58f-0f3d805c59c4"
+              },
+              "gain": 0.26,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-local-37",
+      "name": "Spells / Air lift",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "1fdf6204-d9f2-530f-acac-c81029646b34"
+              },
+              "gain": 0.24,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-local-42",
+      "name": "Spells / Ward contact",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "06f37d3c-34e1-528b-ba44-ae3492fa6815"
+              },
+              "gain": 0.32,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-local-52",
+      "name": "Player / Settle",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "feabac42-70c3-5a25-ada2-1113d2ca0891"
+              },
+              "gain": 0.29,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-local-53",
+      "name": "Player / Hard landing",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "7d7e0565-155a-5b76-a1a4-0106e16e549b"
+              },
+              "gain": 0.29,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-local-57",
+      "name": "Player / Selection",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "1df28453-910e-567f-b1eb-7ae72d476239"
+              },
+              "gain": 0.21,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-local-58",
+      "name": "Player / Wood contact",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "d05dec16-87f7-58da-84aa-7425edf0c104"
+              },
+              "gain": 0.31,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-ah-14490258-pickup",
+      "name": "Player / Glass pickup",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "151f2b2d-7cac-5f0a-ae41-0f34f7c5b3b8"
+              },
+              "gain": 0.24,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-ah-14562559",
+      "name": "Spells / Bell",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "5eae8724-2551-563f-80cf-2ccbc3f87fa5"
+              },
+              "gain": 0.37,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-ah-14652757",
+      "name": "Restored / Canopy",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "a04ea4d3-78a0-56c1-bf9d-6eeac710ae9a"
+              },
+              "gain": 0.16,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-ah-30014971",
+      "name": "Player / Damage",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "fa55c5c1-6158-59b7-8f9d-03109a55cefc"
+              },
+              "gain": 0.4,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-ah-14620520",
+      "name": "Spells / Unfold barrier",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "b16d339a-9cc4-597f-aa6c-4b3bd7995fa2"
+              },
+              "gain": 0.35,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-ah-30002843",
+      "name": "Player / Robe",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "1ce58b06-61c7-5ea8-bc4a-f7eede7958e1"
+              },
+              "gain": 0.24,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-ah-14619571",
+      "name": "Player / Next page",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "3ebbbdfc-be8b-5118-bee9-8ccb3f4d1478"
+              },
+              "gain": 0.27,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-ah-14619571-back",
+      "name": "Player / Previous page",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "ae014bfb-7919-5983-add8-990824ec1355"
+              },
+              "gain": 0.27,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-ah-14648400",
+      "name": "Player / Uncork",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "55b52e4d-ced7-53b0-823f-6ecfe005d01d"
+              },
+              "gain": 0.31,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "bank-chapel-of-light-0",
+      "name": "Chapel Of Light 0 • Ground cover",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/landscape/chapel-of-light-0.glb",
+            "asset_id": "66840d63-4214-5787-b439-55f9e38d7d58",
+            "mesh_index": 0,
+            "mesh_id": "3a90d940-dd93-53ce-b3ce-52922d5ab144"
+          }
+        }
+      ]
+    },
+    {
+      "key": "bank-chapel-of-light-1",
+      "name": "Chapel Of Light 1 • Ground cover",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/landscape/chapel-of-light-1.glb",
+            "asset_id": "561b6bdf-f94d-5682-a1cf-13581998adee",
+            "mesh_index": 0,
+            "mesh_id": "f339dce3-e2d7-5579-999f-e5ab1beae6f9"
+          }
+        }
+      ]
+    },
+    {
+      "key": "bank-chapel-of-light-2",
+      "name": "Chapel Of Light 2 • Ground cover",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/landscape/chapel-of-light-2.glb",
+            "asset_id": "d4d64b69-cbf9-5e46-a66e-4098903d3910",
+            "mesh_index": 0,
+            "mesh_id": "cc86cb34-4c5d-5de0-ad11-3ccf4787ce50"
+          }
+        }
+      ]
     }
   ],
   "default_game_camera": "934d0b4f-a75a-54af-89f9-27f41183e2da",
@@ -20485,18 +21350,18 @@
   "environment": {
     "active_sky": "8104724e-6cd8-5087-a7f4-b2d7a330781d",
     "ambient_linear": [
-      0.14,
-      0.16,
-      0.26
+      0.115,
+      0.146,
+      0.285
     ],
     "fog": {
       "color_linear": [
-        0.22,
-        0.24,
-        0.43
+        0.132,
+        0.135,
+        0.35
       ],
       "base_height": 5.0,
-      "density": 0.018,
+      "density": 0.021,
       "height_falloff": 0.056,
       "start_distance": 6.5
     }
@@ -21058,7 +21923,29 @@
       "audio-transfer": "audio",
       "audio-dawn": "audio",
       "air-radiance": "world",
-      "air-vapour": "world"
+      "air-vapour": "world",
+      "audio-local-22": "audio",
+      "audio-local-23": "audio",
+      "audio-local-24": "audio",
+      "audio-local-36": "audio",
+      "audio-local-37": "audio",
+      "audio-local-42": "audio",
+      "audio-local-52": "audio",
+      "audio-local-53": "audio",
+      "audio-local-57": "audio",
+      "audio-local-58": "audio",
+      "audio-ah-14490258-pickup": "audio",
+      "audio-ah-14562559": "audio",
+      "audio-ah-14652757": "audio",
+      "audio-ah-30014971": "audio",
+      "audio-ah-14620520": "audio",
+      "audio-ah-30002843": "audio",
+      "audio-ah-14619571": "audio",
+      "audio-ah-14619571-back": "audio",
+      "audio-ah-14648400": "audio",
+      "bank-chapel-of-light-0": "world",
+      "bank-chapel-of-light-1": "world",
+      "bank-chapel-of-light-2": "world"
     },
     "folders": [
       {

@@ -23,18 +23,28 @@ def route():
     # Take the safe route, never firing on the stairs.
     for second, key in zip((2, 8, 10, 12, 15, 17, 19, 21), "ADADDAAD"):
         tap(10 + second * 60, "Key" + key)
-    actions += hold(1451-sum(a.get("count",0) for a in actions))+hold(120,"KeyW")
-    wheel = 10 + 24 * 60 + 120
-    for tick, key in [(336, "Space"), (756, "KeyC"), (1416, "KeyC"), (1956, "Space")]:
-        tap(wheel + tick, key)
-    # Experiment with erasing a bridge, then cooperate.
-    for tick,key in [(2640,"MouseLeft"),(3276,"KeyC"),(4116,"Space"),(5070,"MouseLeft"),
-                     (5670,"MouseLeft"),(6036,"KeyC"),(7140,"MouseLeft")]:
-        tap(wheel+tick,key)
+    landing = 10 + 24 * 60
+    actions += hold(landing + 1 - sum(a.get("count", 0) for a in actions))
+    actions += hold(120, "KeyW")
+    duet = landing + 120
+    # Lead each obstacle by 400 ms. Release between all six handoffs.
+    for first, second, handoff in [
+        ("Space", "KeyC", 10),
+        ("KeyC", "Space", 20),
+        ("Space", "KeyC", 30),
+        ("KeyC", "Space", 40),
+        ("Space", "KeyC", 50),
+    ]:
+        tap(duet + (handoff - 7) * 60 - 24, first)
+        tap(duet + (handoff - 4) * 60 - 24, second)
+        tap(duet + handoff * 60 + 30, "MouseLeft")
+    tap(duet + 54 * 60 - 24, "Space")
+    reunion = duet + 60 * 60
+    tap(reunion, "MouseLeft")
 
     # Wait for 3 s of reunion and 7 s at the tree. First miss deliberately,
     # return the aim to centre, then apply a mixed green to the flower.
-    tap(wheel + 7140 + 600 + 24, "MouseRight")
+    tap(reunion + 600 + 24, "MouseRight")
     actions += hold(12, "KeyW") + hold(2, "MouseLeft") + hold(25)
     actions += hold(12, "KeyS") + hold(2, "MouseLeft") + hold(560)
     return actions

@@ -9,6 +9,7 @@ fn status(hint: i32, held: bool, mana: i32, absorbed: i32) -> Option<&'static st
         (_, _, _, 15) => Some("TEXTURA   15 DAMAGE BLOCKED"),
         (1, ..) => Some("DEFENSE LOCKED   FIND TEXTURA"),
         (2, ..) => Some("STOP SPRINTING TO DEFEND"),
+        (3, ..) => Some("PRESS RMB AGAIN TO DEFEND"),
         (_, true, ..=14, _) => Some("REVEAL ONLY   ARMOR NEEDS 15 MANA"),
         (_, true, _, _) => Some("TEXTURA   ARMOR ACTIVE"),
         _ => None,

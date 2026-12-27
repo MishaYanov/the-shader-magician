@@ -19,7 +19,7 @@ fn ward(f: &mut Frame, lights: &mut Vec<Light>) {
     let inv = f.vp.inverse();
     let eye = f.eye;
     let ray = |x: f32, y: f32| (inv.project_point3(Vec3::new(x, y, 0.5)) - eye).normalize_or_zero();
-    let pulse = if f.reduced { 0. } else { hit.powi(3) };
+    let pulse = if f.reduced { 0. } else { hit.powi(4) };
     let open = if f.reduced {
         1.
     } else {
@@ -35,33 +35,76 @@ fn ward(f: &mut Frame, lights: &mut Vec<Light>) {
         0.32 + pulse * 1.65,
         2.5,
     );
-    let count = if f.low { 12 } else { 28 };
+    // Keep both edges visible while countercasting. Never let the first
+    // edge consume all of the Low quality particle allowance.
+    let count = if f.low { 7 } else { 14 };
     for side in [-1., 1.] {
         for k in 0..count {
             let y = k as f32 / (count - 1) as f32 * 2. - 1.;
-            let x = side * (radius - 0.22 * y * y);
+            let weave = 0.045 * (y * 8. - t * 2.7).cos();
+            let x = side * (radius - 0.22 * y * y + weave);
             let p = f.eye + ray(x, y) * 1.08;
             f.glow(
                 p,
-                0.42,
+                if f.low { 0.47 } else { 0.36 },
                 JADE,
-                (0.19 + 0.085 * (5. * y - t * 3.).cos() + pulse * 0.23) * open,
+                (0.32 + 0.095 * (5. * y - t * 3.).cos() + pulse * 0.24) * open,
             );
-            if !f.low && k % 2 == 0 {
-                f.glow(p, 0.063, [0.59, 1., 0.9], 0.62 * open);
+            if k % 3 == 1 {
+                let q = f.eye + ray(x - side * (0.10 + 2. * weave), y) * 1.08;
+                f.glow(q, 0.084, [0.59, 1., 0.9], 0.88 * open);
             }
         }
     }
-    if pulse > 0.04 {
-        for k in 0..24 {
-            let a = k as f32 * TAU / 24.;
-            let r = 0.18 + (1. - pulse) * 0.8;
-            f.glow(
-                f.eye + ray(a.cos() * r * 0.62, a.sin() * r) * 0.88,
-                0.16,
-                JADE,
-                pulse * 0.72,
-            );
+    if hit > 0.42 {
+        // A gold seam splits at the blocked strike. Its two halves
+        // travel out to the ward rim, leaving the aim point clear.
+        let u = if f.reduced { 0.38 } else { 1. - pulse };
+        let count = if f.low { 5 } else { 10 };
+        for side in [-1., 1.] {
+            for k in 0..count {
+                let h = k as f32 / (count - 1) as f32 * 2. - 1.;
+                let x = 0.10 + 0.60 * u + 0.10 * (h * PI).cos();
+                let p = f.eye + ray(x * side, h * (0.31 + 0.45 * u)) * 1.04;
+                f.glow(p, 0.19, if k % 2 == 0 { SUN } else { JADE }, hit * 0.94);
+            }
+        }
+    }
+}
+
+// A successful Terra shove moves the target over twelve ticks. Pin the
+// pressure front to the advancing hooves even if they meet an obstruction.
+fn shove(scene: &Scene, f: &mut Frame, lights: &mut Vec<Light>) {
+    let age = 120 - f.get("terra.cooldown");
+    if !(0..24).contains(&age) || f.get("goat.ai.mode") != 9 {
+        return;
+    }
+    let Some(base) = point(scene, "mountain-goat") else {
+        return;
+    };
+    let front = ((f.eye - base) * Vec3::new(1., 0., 1.)).normalize_or_zero();
+    let side = front.cross(Vec3::Y);
+    let u = if f.reduced { 0.36 } else { age as f32 / 24. };
+    let fade = 1. - u * u;
+    let center = base + front * 0.46 + Vec3::Y * 0.14;
+    spells::light(
+        lights,
+        f.eye,
+        center + Vec3::Y * 0.44,
+        GOLD,
+        3.4 * fade,
+        3.6,
+    );
+    let count = if f.low { 11 } else { 21 };
+    for i in 0..count {
+        let angle = (i as f32 / (count - 1) as f32 - 0.5) * PI;
+        let outward = side * angle.sin() + front * angle.cos();
+        let q = center + outward * (0.26 + 1.17 * u.sqrt());
+        f.glow(q, 0.31, GOLD, fade);
+        if i % 2 == 0 {
+            let lift = (0.48 + 0.54 * (angle * 3.).cos().abs()) * (PI * u).sin();
+            f.glow(q + Vec3::Y * lift, 0.14, SUN, fade);
+            f.mote(q + Vec3::Y * (lift * 0.83), 0.085, [0.57, 0.25, 0.08], fade);
         }
     }
 }
@@ -79,6 +122,9 @@ pub(super) fn draw(
     let heal = f.get("lumina.cooldown");
     if mode == 0 {
         ward(f, lights);
+    }
+    if map == 2 {
+        shove(scene, f, lights);
     }
     if mode == 0 && life <= 0 && heal <= 144 {
         return;

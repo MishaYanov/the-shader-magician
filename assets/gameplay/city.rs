@@ -44,8 +44,9 @@ pub fn init(g: &mut Game<'_>) -> Result<(), String> {
 fn reset(g: &mut Game<'_>) {
     for k in [
         "hover", "pending", "fiery", "old", "new", "cast", "fail", "bull", "redirect", "delay",
-        "path", "tick", "jump", "echo", "wind", "cool", "bolt", "cover", "flash", "ward", "hot",
-        "burn", "heal", "offer", "flight", "hit0", "hit1",
+        "gait", "turn",
+        "path", "tick", "jump", "echo", "wind", "cool", "bolt", "cover", "flash", "ward", "defense",
+        "burn", "heal", "offer", "flight", "hit0", "hit1", "vx", "vz", "buffer",
     ] {
         set(g, &format!("city.{k}"), 0)
     }
@@ -185,38 +186,34 @@ fn interact(g: &mut Game<'_>, p: Point, ready: bool) -> bool {
     false
 }
 fn advance(g: &mut Game<'_>, locked: bool) -> (Point, bool, f32) {
-    let mut p = read(g, "");
-    let start = p;
+    let start = read(g, "");
     let running = !locked && g.held("sprint");
-    let axis = [
-        g.held("page_right") as i32 - g.held("page_left") as i32,
-        g.held("city_down") as i32 - g.held("city_up") as i32,
-    ];
-    let speed = if running { 7.8 } else { 4.8 } * g.step_seconds()
-        / if axis[0] * axis[1] != 0 {
-            std::f32::consts::SQRT_2
-        } else {
-            1.
-        };
-    if !locked {
-        for i in 0..2 {
-            let mut q = p;
-            q[i] += axis[i] as f32 * speed;
-            if walkable(q, 0.32)
-                && !COVER
-                    .iter()
-                    .enumerate()
-                    .any(|(j, c)| g.get("city.cover") & (1 << j) != 0 && dist(q, *c) < 1.1)
-            {
-                p = q
-            }
-        }
-        if g.pressed("jump") && g.get("city.jump") == 0 {
-            set(g, "city.jump", 46)
-        }
-    }
-    let j = g.get("city.jump");
-    let h = 1.45 * (std::f32::consts::PI * j as f32 / 46.).sin().max(0.);
+    let axis = if locked {
+        [0, 0]
+    } else {
+        [
+            g.held("page_right") as i32 - g.held("page_left") as i32,
+            g.held("city_down") as i32 - g.held("city_up") as i32,
+        ]
+    };
+    let mut motion = Motion {
+        velocity: if locked { [0.; 2] } else { read(g, "v") },
+        jump: g.get("city.jump"),
+        buffered: !locked && g.get("city.buffer") != 0,
+    };
+    let p = motion.step(
+        start,
+        axis,
+        running,
+        !locked && g.pressed("jump"),
+        g.get("city.cover"),
+        g.step_seconds(),
+    );
+    let j = motion.jump;
+    write(g, "v", motion.velocity);
+    set(g, "city.jump", j);
+    set(g, "city.buffer", motion.buffered as i32);
+    let h = 1.45 * (std::f32::consts::PI * j as f32 / JUMP_TICKS as f32).sin().max(0.);
     let hover = running && j == 0 && p != start;
     set(g, "city.hover", hover as i32);
     movement_audio::update(
@@ -304,6 +301,20 @@ fn bull(g: &mut Game<'_>, p: Point) -> bool {
             }
         }
     }
+    // Keep the exact collision heading for the chevrons. The body instead
+    // pivots into that heading and plants its feet before the committed rush.
+    let dir = read(g, "dir");
+    let aim = -dir[1].atan2(dir[0]);
+    let yaw = g.get("city.turn") as f32 * 0.001;
+    let turn = (aim - yaw).sin().atan2((aim - yaw).cos());
+    let pose = if g.get("city.tick") <= 1 || g.get("city.bull") == 2 {
+        aim
+    } else {
+        yaw + turn.clamp(-0.21, 0.21)
+    };
+    set(g, "city.turn", (pose.sin().atan2(pose.cos()) * 1000.).round() as i32);
+    let distance = (dist(read(g, "b"), b) * 1000.).round() as i32;
+    set(g, "city.gait", (g.get("city.gait") + distance) % 120000);
     write(g, "b", b);
     false
 }
@@ -428,13 +439,16 @@ fn cast(g: &mut Game<'_>, p: Point, ready: bool) {
     }
     set(g, "city.target", id);
     place(g, "city-cursor", q, 0., g.get("fps.pose") == 0);
-    let ward = ready && g.held("defend");
-    set(
-        g,
-        "city.ward",
-        (ward && g.get("specula.equipped") == 1) as i32,
+    let defense = Defense::held(
+        g.get("city.defense"),
+        ready,
+        g.held("defend"),
+        g.get("specula.equipped") == 1,
+        g.get("lumina.equipped") == 1,
     );
-    if ward && g.get("lumina.equipped") == 1 && g.get("player.hp") < 100 {
+    set(g, "city.defense", defense as i32);
+    set(g, "city.ward", (defense == Defense::Specula) as i32);
+    if defense == Defense::Lumina && g.get("player.hp") < 100 {
         set(g, "city.heal", g.get("city.heal") + 1);
         if g.get("city.heal") >= 60 && spend(g, 25) {
             set(g, "player.hp", (g.get("player.hp") + 35).min(100));
@@ -444,6 +458,7 @@ fn cast(g: &mut Game<'_>, p: Point, ready: bool) {
         set(g, "city.heal", 0)
     }
     if !ready
+        || !defense.allows_attack()
         || !g.pressed("cast")
         || g.get("city.cast") > 0
         || dist(p, q) > 15.
@@ -562,23 +577,25 @@ fn stage(g: &mut Game<'_>, p: Point, h: f32) {
             done || old || g.get("city.new") == i as i32 + 1,
         );
     }
+    let reveal = g.get("city.defense") == Defense::Textura as i32;
     for (i, q) in GRATES.into_iter().enumerate() {
+        let (phase, left) = jet_clock(t, i);
+        // During cooling, only the rising sparks peek through the grate.
+        // Leave the full amber warning and active flames unambiguous.
+        let warming = reveal && phase == 0 && dist(p, q) <= REVEAL_RANGE;
         place(
             g,
             &format!("city-warning-{i}"),
             q,
-            0.,
-            !done
-                && (jet(t, i) == 1
-                    || g.held("defend")
-                        && g.get("specula.equipped") + g.get("lumina.equipped") == 0),
+            if warming { -0.29 - 0.005 * (left - 48) as f32 } else { 0. },
+            !done && (phase == 1 || warming),
         );
         place(
             g,
             &format!("city-jet-{i}"),
             q,
             0.09 * (t as f32 * 0.57).sin(),
-            !done && jet(t, i) == 2,
+            !done && phase == 2,
         )
     }
     for (i, q) in ECHO.into_iter().enumerate() {
@@ -623,7 +640,6 @@ pub fn step(g: &mut Game<'_>) -> Result<(), String> {
     }
     for k in [
         "city.delay",
-        "city.jump",
         "city.cast",
         "city.cool",
         "city.flash",

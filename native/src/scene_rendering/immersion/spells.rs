@@ -34,7 +34,11 @@ fn hue(v: &Values) -> [f32; 3] {
         20 => COLORS[5],
         21 => COLORS[4],
         _ if value(v, "mountain.attack") == 1 && value(v, "terra_unlocked") == 1 => COLORS[2],
-        _ => match value(v, "chroma.sample") {
+        _ => match if value(v, "fps.pose") == 11 && value(v, "fx.shot") > 0 {
+            value(v, "fx.shot") % 4
+        } else {
+            value(v, "chroma.sample")
+        } {
             1 => [1., 0.58, 0.045],
             2 => [0.06, 0.3, 1.],
             3 => [1., 0.04, 0.025],
@@ -57,7 +61,9 @@ pub(super) fn cast(
     let pose = f.get("fps.pose");
     let steady = f.reduced;
     let t = if steady { 0. } else { f.t };
-    if let Some((p, dye, n)) = hit {
+    if f.get("stream.hit") == 0
+        && let Some((p, dye, n)) = hit
+    {
         let wood = map == 1 || map == 5;
         let rock = map == 2 || map == 3;
         light(
@@ -150,6 +156,28 @@ pub(super) fn cast(
         0.26
     };
     let gain = force * charge;
+    // Draw the sampled pigment into the staff during windup, then throw
+    // it outward with the painted stroke on the twelfth frame.
+    if pose == 11 && !steady && f.get("hud.reject") == 0 {
+        let age = 42 - f.get("fps.left");
+        if (0..24).contains(&age) {
+            let u = (age - 12) as f32 / 12.;
+            let pulse = 1. - u.abs();
+            let view = (f.eye - p).normalize_or_zero();
+            let side = view.cross(Vec3::Y).normalize_or_zero();
+            let up = side.cross(view);
+            let at = p + view * 0.045;
+            f.glow(at, 0.58, color, 0.97 * pulse);
+            f.glow(at, 0.19, [1., 1., 0.89], pulse);
+            light(lights, f.eye, at, color, 1.12 * pulse, 2.4);
+            for i in 0..6 {
+                let a = i as f32 * std::f32::consts::TAU / 6. + u * 1.7;
+                let ray = side * a.cos() + up * a.sin();
+                let radius = 0.05 + u.abs() * if u < 0. { 0.12 } else { 0.18 };
+                f.glow(at + ray * radius, 0.085, color, 0.9 * pulse);
+            }
+        }
+    }
     light(lights, f.eye, p, color, gain * 0.59, 1.85);
     aura::staff(f, p, grip, color, gain, pose);
     if hold && !steady {

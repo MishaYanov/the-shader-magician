@@ -10,6 +10,11 @@ pub const SPARKS: [&str; 4] = [
 	"chroma-glint-2",
 	"chroma-glint-3",
 ];
+
+fn hover(phase: f32) -> f32 {
+	0.065 * phase.sin()
+}
+
 fn extinguish(g: &mut Game<'_>) {
 	for key in SPARKS {
 		g.position(key, [0., -120., 0.]);
@@ -19,11 +24,18 @@ fn extinguish(g: &mut Game<'_>) {
 }
 
 pub fn enter(g: &mut Game<'_>) {
+	if g.get("valley.reject") != 0 {
+		g.set("valley.reject", 0);
+	}
 	if g.get("chroma_unlocked") == 1 || g.get("valley_solved") == 1 {
 		g.visible(SIGIL, false);
 		extinguish(g);
 	} else {
 		g.visible("chroma-marker", false);
+		// Casting takes ownership of these four motes on first contact.
+		for (i, key) in SPARKS.into_iter().enumerate() {
+			g.tint(key, crate::paint_fx::color(i as i32 + 1));
+		}
 	}
 }
 
@@ -64,6 +76,10 @@ fn tutorial_cue(g: &mut Game<'_>, m: &motor::Motion) {
 }
 
 pub fn step(g: &mut Game<'_>) -> Result<(), String> {
+	let rejected = g.get("valley.reject");
+	if rejected > 0 {
+		g.set("valley.reject", rejected - 1);
+	}
 	let m = motor::update(g)?;
 	crate::hands::update(g, &m);
 	tutorial_cue(g, &m);
@@ -78,11 +94,18 @@ pub fn step(g: &mut Game<'_>) -> Result<(), String> {
 		if left > 0 {
 			let t = 1. - (left - 1) as f32 / LIFT_TICKS as f32;
 			let u = t * t * (3. - 2. * t);
+			// Leave the painting at the exact height reached on the pickup tick.
+			let start = hover(std::f32::consts::TAU * g.get("chroma.pulse") as f32 / 144.);
+			let arc = if g.held("reduce_motion") {
+				0.
+			} else {
+				1.6 * u * (1. - u)
+			};
 			g.position(
 				SIGIL,
 				[
 					-0.236 - 0.21 * u,
-					1.84 + 0.78 * u * (1. - u) - 0.94 * u,
+					1.84 + start * (1. - u) + arc - 0.94 * u,
 					3.68 + 0.34 * u,
 				],
 			);
@@ -95,23 +118,36 @@ pub fn step(g: &mut Game<'_>) -> Result<(), String> {
 	}
 	let [x, _, z] = m.eye;
 	if (x + 0.236).hypot(z - 3.53) < 32. {
-		let tick = (g.get("chroma.pulse") + 1) % 144;
-		let pulse = (std::f32::consts::TAU * tick as f32 / 144.).sin();
+		let reduced = g.held("reduce_motion");
+		let tick = if reduced {
+			0
+		} else {
+			(g.get("chroma.pulse") + 1) % 144
+		};
+		let phase = std::f32::consts::TAU * tick as f32 / 144.;
+		let height = 1.84 + hover(phase);
 		g.set("chroma.pulse", tick);
+		// Tilt the orbit toward the viewer and keep its far edge clear of the canvas.
 		for (i, key) in SPARKS.into_iter().enumerate() {
-			let angle = std::f32::consts::TAU * (tick as f32 / 144. + i as f32 / 4.);
-			let radius = 0.32 + 0.04 * (2. * angle).sin();
+			let angle = phase + i as f32 * std::f32::consts::FRAC_PI_2;
+			let (sin, cos) = angle.sin_cos();
+			let radius = 0.31 + 0.045 * (2. * phase + i as f32).sin();
 			g.position(
 				key,
 				[
-					-0.236 + radius * angle.cos(),
-					1.84 + 0.065 * pulse + radius * angle.sin(),
-					3.68 + 0.06 * angle.sin(),
+					-0.236 + radius * cos,
+					height + radius * (0.62 * sin + 0.32 * cos),
+					3.81 + 0.18 * sin,
 				],
 			);
 		}
-		g.light("chroma-light", true, 4.5 + 2.4 * pulse, [1., 0.55, 0.08]);
-		g.position(SIGIL, [-0.236, 1.84 + 0.065 * pulse, 3.68]);
+		g.light(
+			"chroma-light",
+			true,
+			4.5 + 2.4 * phase.sin(),
+			[1., 0.55, 0.08],
+		);
+		g.position(SIGIL, [-0.236, height, 3.68]);
 	}
 	// Approach from the front of the painting. The script receives no view ray.
 	let within = (x + 0.236).hypot(z - 3.53) <= 1.5 && z >= 3.53;

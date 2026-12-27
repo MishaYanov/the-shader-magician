@@ -15,6 +15,10 @@ const POTIONS: [(&str, f32, f32, usize); 3] = [
     ("lake-health-2", 11., -8., 0),
 ];
 const HITS: [&str; 3] = ["lake.h0", "lake.h1", "lake.h2"];
+// One transient clock at 60 Hz. Positive ticks arm the catch, negative ticks
+// show its afterglow. Neither timer affects whether the mirror protects.
+const GUARD_TICKS: i32 = 12;
+const RIPPLE_TICKS: i32 = 24;
 fn set(g: &mut Game<'_>, k: &str, v: i32) {
     if g.get(k) != v {
         g.set(k, v)
@@ -33,7 +37,7 @@ pub fn holding(g: &Game<'_>) -> bool {
     g.scene() == crate::LAKE
         && g.get("specula_unlocked") == 1
         && g.get("specula.equipped") == 1
-        && g.held("defend")
+        && hands::defending(g)
 }
 fn spans(g: &mut Game<'_>, stage: i32) {
     for i in 1..=3 {
@@ -45,7 +49,13 @@ fn spans(g: &mut Game<'_>, stage: i32) {
     set(g, "lake.bells", stage);
 }
 fn stop(g: &mut Game<'_>) {
-    for k in ["lake.bolt", "lake.wind", "lake.sender", "lake.cooldown"] {
+    for k in [
+        "lake.bolt",
+        "lake.wind",
+        "lake.sender",
+        "lake.cooldown",
+        "lake.guard",
+    ] {
         set(g, k, 0)
     }
 }
@@ -81,6 +91,8 @@ fn arrive(g: &mut Game<'_>) {
         "motor.x",
         "motor.z",
         "motor.vy",
+        "motor.jump",
+        "motor.glide",
         "motor.stance",
         "audio.distance",
         "player.invuln",
@@ -166,6 +178,9 @@ fn pickup(g: &mut Game<'_>, m: &Motion) {
             set(g, "specula_unlocked", 1);
             set(g, "specula.equipped", 1);
             set(g, "lumina.equipped", 0);
+            // Before the first bell, the same transient clock animates
+            // the offered page. A quick cast can interrupt it immediately.
+            set(g, "lake.flash", 42);
         } else {
             set(g, "lake.float", 1);
             g.position("lake-float", PARK)
@@ -215,6 +230,19 @@ fn bells(g: &mut Game<'_>, m: &Motion) {
     let [x, _, z] = m.eye;
     let stage = g.get("lake.bells");
     let mirror = holding(g) && !m.sprinting && !hands::reading(g);
+    // A held button crossing the end of a sprint, a page turn or an equip
+    // change cannot prime the window. A confirmed catch survives release.
+    let guard = g.get("lake.guard");
+    let next = if guard < 0 {
+        guard + 1
+    } else if !mirror || g.get("lake.echo") == 0 {
+        0
+    } else if g.pressed("defend") && g.get("lake.mirror") == 0 {
+        GUARD_TICKS
+    } else {
+        (guard - 1).max(0)
+    };
+    set(g, "lake.guard", next);
     set(g, "lake.mirror", mirror as i32);
     let aimed =
         if stage < 3 && g.get("specula.equipped") == 1 && g.get("lake.mask") & (1 << stage) != 0 {
@@ -311,6 +339,9 @@ fn projectile(g: &mut Game<'_>, m: &Motion, i: usize) {
             if mode != 0 {
                 set(g, "player.mana", mana - 10);
                 set(g, "player.regen", -60);
+                if g.get("lake.guard") > 0 {
+                    set(g, "lake.guard", -RIPPLE_TICKS);
+                }
                 let goal = if mode == 2 {
                     ECHOES[i]
                 } else {
@@ -391,6 +422,8 @@ pub fn step(g: &mut Game<'_>) -> Result<(), String> {
         g.position("walker", SPAWN);
         set(g, "lake.reset", 1);
         set(g, "motor.vy", 0);
+        set(g, "motor.jump", 0);
+        set(g, "motor.glide", 0);
         set(g, "motor.stance", 0);
         stop(g);
         if g.get("player.hp") <= 0 {

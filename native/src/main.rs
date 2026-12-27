@@ -23,6 +23,8 @@ mod playtrace;
 mod portable_playtest;
 mod project_checkpoint;
 mod project_sound;
+mod campaign_audio;
+mod contact_time;
 mod movement_audio;
 mod scene_documents;
 mod scene_prefetch;
@@ -140,6 +142,7 @@ struct GameApp {
     feedback_captions: feedback_captions::FeedbackCaptions,
     project_sound: project_sound::ProjectSound,
     movement_audio: movement_audio::MovementAudio,
+    impact_time: contact_time::Impact,
     cavern_blend: scene_rendering::cavern_actor::Blend,
     immersion: scene_rendering::immersion::Feel,
     null_skins: scene_rendering::null_fx::skins::Library,
@@ -270,6 +273,14 @@ impl GameApp {
                     path,
                 )
             });
+        // Title screens do not advance the simulation clock.
+        if self.flow.title() && self.flow.flower.is_some() && active_window
+            && self.flow.loading().is_none() && !self.smoke_test
+            && let Some((owner, scene, _)) = &active
+            && let Some(sound) = self.movement_audio.title(owner, scene)
+        {
+            self.scene_audio.queue_onsets(owner.clone(), vec![sound]);
+        }
         let camera = self.editor.render_camera();
         self.scene_audio.synchronize(
             active,

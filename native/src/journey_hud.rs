@@ -159,7 +159,7 @@ pub(super) fn draw(
     }
     let scale = if large { 1.4 } else { 1. };
     if get("city.active") == 1 {
-        city::draw(c, scale, get);
+        city::draw(c, scale, get, Mat4::from_cols_array(&camera.view_projection));
         return;
     }
     if get("caverns.active") == 1 {
@@ -171,7 +171,10 @@ pub(super) fn draw(
                 && get("chapter.end") == 0 => "D   TO MIRROR LAKE",
             _ if get("caverns.solved") == 1 && get("cav.x") > 295000 => "Q   GRIMOIRE     A   ATLAS",
             _ if get("velora.unlocked") == 0 => "A  D   MOVE",
-            _ if get("cav.x") < 26000 => "WALK   BLUE      SHIFT   VIOLET      Q   GRIMOIRE",
+            _ if get("cav.x") < 8500 => "HOLD SHIFT THROUGH THE BLUE WALL",
+            _ if get("cav.x") < 14000 => "RELEASE SHIFT   WALK ON BLUE",
+            _ if get("cav.x") < 17500 => "WALK THROUGH THE PURPLE WALL",
+            _ if get("cav.x") < 26000 => "HOLD SHIFT ON PURPLE     Q   GRIMOIRE",
             _ if (56000..62500).contains(&get("cav.x")) => "SPACE   JUMP OVER GOLD",
             _ if get("cav.y") < -2200 && get("cav.x") < 278000 => "SPACE   JUMP",
             _ => return,
@@ -304,7 +307,16 @@ pub(super) fn draw(
     } else {
         get("hud.movement")
     };
-    tutorial::draw(c, prompt, scale);
+    // Keep the tutorial available after a fight. Never cover the charge
+    // with a reading prompt or hide an actionable pickup or armor control.
+    let threat = match prompt {
+        5 => get("deer.ai.mode"),
+        14 => get("horse.ai.mode"),
+        _ => 0,
+    };
+    if !matches!(threat, 3..=6 | 9) {
+        tutorial::draw(c, prompt, scale);
+    }
     bag.prompt(c, scale);
     cue(
         c,

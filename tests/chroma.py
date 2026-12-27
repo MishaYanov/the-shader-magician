@@ -9,7 +9,7 @@ from pathlib import Path
 from sanctuary import valley_project, hold, routes, turn
 
 
-def solution(first_shot):
+def solution(first_shot, swap_seals=False):
     def aim(yaw, pitch):
         return [dict(type="camera_input", yaw_delta=yaw, pitch_delta=pitch, log_distance_delta=0.)]
 
@@ -23,9 +23,11 @@ def solution(first_shot):
 
     # Exit left of the bench. Aim while stationary to catch stale camera contacts.
     path = first_shot + aim(-.718, .265) + hold(46)
-    path += leg(29, "KeyA") + leg(134, "KeyW") + shoot(1.05, .49, -3.175)
+    # Exchange the first two targets to exercise the whole-set rejection.
+    offset = 1.23 if swap_seals else 0.
+    path += leg(29, "KeyA") + leg(134, "KeyW") + shoot(1.05 + offset, .49, -3.175)
     path += leg(43, "KeyA") + leg(33, "KeyS") + shoot(-.63, -.48, 3.7)
-    path += leg(33, "KeyW") + leg(74, "KeyD") + shoot(0, .49, -3.02)
+    path += leg(33, "KeyW") + leg(74, "KeyD") + shoot(-offset, .49, -3.02)
     path += leg(74, "KeyD") + leg(33, "KeyS") + shoot(.46, -.72, 2.86)
     return path + leg(33, "KeyW") + leg(74, "KeyA") + shoot(1.2, .49, -3.02) + hold(240)
 

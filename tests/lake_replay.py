@@ -42,6 +42,9 @@ def route(case="solve"):
     if case=="shore":
         return actions
     actions+=hold(3,"KeyF")+hold(8)
+    if case=="handoff":
+        # Keep watching the offered sheet after it breaks the water surface.
+        return actions+hold(17)
     if case=="fall":
         walk(2.,0.)
         return actions+hold(36)
@@ -58,7 +61,21 @@ def route(case="solve"):
         walk(3.6,-2.48)
         if case=="hurt":
             return actions+hold(131)
-        mirror(8,-5.55,2.4,152)
+        if case in ("precise", "catch", "held", "tap", "focus"):
+            # The first bolt reaches the stationary walker on tick 417.
+            # Test both edges of the 12-tick window with ordinary controls.
+            look(8,-5.55,2.4)
+            if case=="tap":
+                return actions+hold(60)+hold(1,"MouseRight")+hold(1)
+            if case=="focus":
+                return actions+hold(54)+hold(7,"MouseRight","MouseLeft")
+            if case in ("catch","held"):
+                age=12 if case=="catch" else 13
+                return actions+hold(61-age)+hold(age,"MouseRight")
+            # Match the original solve route's departure time and aim.
+            actions+=hold(54)+hold(112,"MouseRight")+hold(15)
+        else:
+            mirror(8,-5.55,2.4,152)
         if case=="return":
             return actions
     else:
@@ -104,7 +121,7 @@ def play(engine,pkg,tmp,case):
     report=json.loads(proc.stdout)
     v=report["gameplay_values"]
     print(case,report["camera_runtime"]["pose"],{k:n for k,n in v.items() if k.startswith(("lake.","player.","specula","chapter.")) and n},flush=True)
-    if case in ("solve","dodge") and "city" in journey:
+    if case in ("solve","dodge","precise") and "city" in journey:
         assert report["play_scene_id"] == journey["city"]
         assert v["city.active"] == 1 and not v.get("lake.active")
         assert v["lake.solved"] == v["specula_unlocked"] == 1
@@ -121,19 +138,26 @@ def play(engine,pkg,tmp,case):
 
 
 FINISH={'chapter.end':1,'lake.bells':3,'lake.echo':0,'lake.solved':1,'player.hp':100}
+CATCH={'lake.bells':1,'lake.echo':1,'lake.bolt':2,'player.hp':100,'player.mana':90}
 CASES={
     'shore':{'lake.offer':1,'specula_unlocked':0},
+    'handoff':{'lake.offer':0,'specula_unlocked':1,'lake.flash':15,'lake.bells':0},
     'float':{'lake.float':1},
     'attack':{'lake.bells':0,'lake.aim':1},
     'fall':{'specula_unlocked':1,'lake.bells':0,'player.hp':100},
     'first':{'lake.bells':1,'lake.echo':1,'player.mana':100},
     'reset':{'lake.bells':0,'lake.echo':0,'specula_unlocked':1},
     'hurt':{'player.hp':85},
+    'catch':{**CATCH,'lake.guard':-24},
+    'held':{**CATCH,'lake.guard':0},
+    'tap':{**CATCH,'lake.guard':-23,'lake.mirror':0},
+    'focus':{**CATCH,'lake.guard':-24,'stream.active':0,'forest.defend':0},
     'return':{'lake.echo':0,'lake.bells':1},
     'blocked':{'lake.bells':1,'lake.aim':2},
     'second':{'lake.bells':2,'lake.echo':6},
     'pair':{'lake.bells':2,'lake.echo':0},
     'solve':FINISH,
+    'precise':FINISH,
     'dodge':FINISH,
 }
 

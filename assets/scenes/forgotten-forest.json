@@ -393,9 +393,9 @@
           "enabled": true,
           "data": {
             "kind": "mesh_renderer",
-            "asset_id": "21610fe0-8b88-49ec-a998-d643c62043fc",
-            "model_path": "models/primitives/v1/cube.glb",
-            "mesh_id": "93a428c4-e24b-4858-b929-86eab94db7d6",
+            "asset_id": "2a182038-deba-5b4d-8f87-dda3108f1f6a",
+            "model_path": "models/tutorial/chroma-flake.glb",
+            "mesh_id": "2094bdd7-de57-51aa-b0f8-32be15b2535a",
             "mesh_index": 0,
             "material": {
               "base_color_factor": [
@@ -437,9 +437,9 @@
           "enabled": true,
           "data": {
             "kind": "mesh_renderer",
-            "asset_id": "21610fe0-8b88-49ec-a998-d643c62043fc",
-            "model_path": "models/primitives/v1/cube.glb",
-            "mesh_id": "93a428c4-e24b-4858-b929-86eab94db7d6",
+            "asset_id": "2a182038-deba-5b4d-8f87-dda3108f1f6a",
+            "model_path": "models/tutorial/chroma-flake.glb",
+            "mesh_id": "2094bdd7-de57-51aa-b0f8-32be15b2535a",
             "mesh_index": 0,
             "material": {
               "base_color_factor": [
@@ -481,9 +481,9 @@
           "enabled": true,
           "data": {
             "kind": "mesh_renderer",
-            "asset_id": "21610fe0-8b88-49ec-a998-d643c62043fc",
-            "model_path": "models/primitives/v1/cube.glb",
-            "mesh_id": "93a428c4-e24b-4858-b929-86eab94db7d6",
+            "asset_id": "2a182038-deba-5b4d-8f87-dda3108f1f6a",
+            "model_path": "models/tutorial/chroma-flake.glb",
+            "mesh_id": "2094bdd7-de57-51aa-b0f8-32be15b2535a",
             "mesh_index": 0,
             "material": {
               "base_color_factor": [
@@ -525,9 +525,9 @@
           "enabled": true,
           "data": {
             "kind": "mesh_renderer",
-            "asset_id": "21610fe0-8b88-49ec-a998-d643c62043fc",
-            "model_path": "models/primitives/v1/cube.glb",
-            "mesh_id": "93a428c4-e24b-4858-b929-86eab94db7d6",
+            "asset_id": "2a182038-deba-5b4d-8f87-dda3108f1f6a",
+            "model_path": "models/tutorial/chroma-flake.glb",
+            "mesh_id": "2094bdd7-de57-51aa-b0f8-32be15b2535a",
             "mesh_index": 0,
             "material": {
               "base_color_factor": [
@@ -569,9 +569,9 @@
           "enabled": true,
           "data": {
             "kind": "mesh_renderer",
-            "asset_id": "21610fe0-8b88-49ec-a998-d643c62043fc",
-            "model_path": "models/primitives/v1/cube.glb",
-            "mesh_id": "93a428c4-e24b-4858-b929-86eab94db7d6",
+            "asset_id": "2a182038-deba-5b4d-8f87-dda3108f1f6a",
+            "model_path": "models/tutorial/chroma-flake.glb",
+            "mesh_id": "2094bdd7-de57-51aa-b0f8-32be15b2535a",
             "mesh_index": 0,
             "material": {
               "base_color_factor": [
@@ -742,9 +742,9 @@
           "enabled": true,
           "data": {
             "kind": "mesh_renderer",
-            "asset_id": "21610fe0-8b88-49ec-a998-d643c62043fc",
-            "model_path": "models/primitives/v1/cube.glb",
-            "mesh_id": "93a428c4-e24b-4858-b929-86eab94db7d6",
+            "asset_id": "2a182038-deba-5b4d-8f87-dda3108f1f6a",
+            "model_path": "models/tutorial/chroma-flake.glb",
+            "mesh_id": "2094bdd7-de57-51aa-b0f8-32be15b2535a",
             "mesh_index": 0,
             "material": {
               "base_color_factor": [
@@ -785,9 +785,9 @@
           "enabled": true,
           "data": {
             "kind": "mesh_renderer",
-            "asset_id": "21610fe0-8b88-49ec-a998-d643c62043fc",
-            "model_path": "models/primitives/v1/cube.glb",
-            "mesh_id": "93a428c4-e24b-4858-b929-86eab94db7d6",
+            "asset_id": "2a182038-deba-5b4d-8f87-dda3108f1f6a",
+            "model_path": "models/tutorial/chroma-flake.glb",
+            "mesh_id": "2094bdd7-de57-51aa-b0f8-32be15b2535a",
             "mesh_index": 0,
             "material": {
               "base_color_factor": [
@@ -828,9 +828,9 @@
           "enabled": true,
           "data": {
             "kind": "mesh_renderer",
-            "asset_id": "21610fe0-8b88-49ec-a998-d643c62043fc",
-            "model_path": "models/primitives/v1/cube.glb",
-            "mesh_id": "93a428c4-e24b-4858-b929-86eab94db7d6",
+            "asset_id": "2a182038-deba-5b4d-8f87-dda3108f1f6a",
+            "model_path": "models/tutorial/chroma-flake.glb",
+            "mesh_id": "2094bdd7-de57-51aa-b0f8-32be15b2535a",
             "mesh_index": 0,
             "material": {
               "base_color_factor": [
@@ -871,9 +871,9 @@
           "enabled": true,
           "data": {
             "kind": "mesh_renderer",
-            "asset_id": "21610fe0-8b88-49ec-a998-d643c62043fc",
-            "model_path": "models/primitives/v1/cube.glb",
-            "mesh_id": "93a428c4-e24b-4858-b929-86eab94db7d6",
+            "asset_id": "2a182038-deba-5b4d-8f87-dda3108f1f6a",
+            "model_path": "models/tutorial/chroma-flake.glb",
+            "mesh_id": "2094bdd7-de57-51aa-b0f8-32be15b2535a",
             "mesh_index": 0,
             "material": {
               "base_color_factor": [
@@ -916,14 +916,14 @@
             "kind": "sky",
             "settings": {
               "zenith": [
-                0.13,
-                0.35,
-                0.5
+                0.034,
+                0.177,
+                0.245
               ],
               "horizon": [
-                0.67,
-                0.75,
-                0.76
+                0.78,
+                0.615,
+                0.37
               ],
               "yaw_degrees": 0.0
             }
@@ -43014,6 +43014,1391 @@
           }
         }
       ]
+    },
+    {
+      "key": "audio-local-22",
+      "name": "Spells / Shimmer",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "5b855037-8ae5-5c9c-898e-c94348b87d1b"
+              },
+              "gain": 0.26,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-local-23",
+      "name": "Spells / Staff swish",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "bbecf23b-787b-5c73-afef-8d3af04059d0"
+              },
+              "gain": 0.29,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-local-36",
+      "name": "Spells / Passage",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "eaacfa56-eb41-5cfb-a58f-0f3d805c59c4"
+              },
+              "gain": 0.26,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-local-42",
+      "name": "Spells / Ward contact",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "06f37d3c-34e1-528b-ba44-ae3492fa6815"
+              },
+              "gain": 0.32,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-local-50",
+      "name": "Animals / Skid",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "0eb02d38-2a87-5cb0-b34b-30e68a1bdda4"
+              },
+              "gain": 0.29,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-local-52",
+      "name": "Player / Settle",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "feabac42-70c3-5a25-ada2-1113d2ca0891"
+              },
+              "gain": 0.29,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-local-53",
+      "name": "Player / Hard landing",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "7d7e0565-155a-5b76-a1a4-0106e16e549b"
+              },
+              "gain": 0.29,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-local-56",
+      "name": "Forest / Leaves",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "7fde4468-5882-539c-a5c3-9a4679bc8677"
+              },
+              "gain": 0.23,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-local-57",
+      "name": "Player / Selection",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "1df28453-910e-567f-b1eb-7ae72d476239"
+              },
+              "gain": 0.21,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-local-58",
+      "name": "Player / Wood contact",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "d05dec16-87f7-58da-84aa-7425edf0c104"
+              },
+              "gain": 0.31,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-ah-14683903",
+      "name": "Animals / Hoof stamp",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "d6b2c0ef-53ac-5bc6-91c0-31b493a84dbd"
+              },
+              "gain": 0.43,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-ah-58005895",
+      "name": "Animals / Passing charge",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "60d9ab58-c090-50b0-9f4b-98b45f7b8297"
+              },
+              "gain": 0.37,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-ah-14558218",
+      "name": "Animals / Horse toss",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "15907bd2-90f3-5c67-9422-33a05ee4aca3"
+              },
+              "gain": 0.34,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-ah-14490258-pickup",
+      "name": "Player / Glass pickup",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "151f2b2d-7cac-5f0a-ae41-0f34f7c5b3b8"
+              },
+              "gain": 0.24,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-ah-14639725",
+      "name": "Awakening / Wing flutter",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "2511a396-0861-5190-9938-dee42eea113d"
+              },
+              "gain": 0.29,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-ah-14685929",
+      "name": "Awakening / Swallow",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "2e91dd70-b4a6-5a82-afbe-ebeccfd0df62"
+              },
+              "gain": 0.26,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-ah-14584458",
+      "name": "Awakening / River ripple",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "1d2a955e-234b-512d-be19-afd65a304149"
+              },
+              "gain": 0.27,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-ah-14633503",
+      "name": "Restored / Painted river",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "b6fdb064-bfa4-50d9-a849-b9402c9a85c2"
+              },
+              "gain": 0.15,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-ah-14652757",
+      "name": "Restored / Canopy",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "a04ea4d3-78a0-56c1-bf9d-6eeac710ae9a"
+              },
+              "gain": 0.16,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-ah-14509218",
+      "name": "Restored / Garden birds",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "ee23c882-762b-529f-95e9-d04dc8d64766"
+              },
+              "gain": 0.15,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-ah-30014971",
+      "name": "Player / Damage",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "fa55c5c1-6158-59b7-8f9d-03109a55cefc"
+              },
+              "gain": 0.4,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-ah-14620520",
+      "name": "Spells / Unfold barrier",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "b16d339a-9cc4-597f-aa6c-4b3bd7995fa2"
+              },
+              "gain": 0.35,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-ah-30002843",
+      "name": "Player / Robe",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "1ce58b06-61c7-5ea8-bc4a-f7eede7958e1"
+              },
+              "gain": 0.24,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-ah-14619571",
+      "name": "Player / Next page",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "3ebbbdfc-be8b-5118-bee9-8ccb3f4d1478"
+              },
+              "gain": 0.27,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-ah-14619571-back",
+      "name": "Player / Previous page",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "ae014bfb-7919-5983-add8-990824ec1355"
+              },
+              "gain": 0.27,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-ah-14648400",
+      "name": "Player / Uncork",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "55b52e4d-ced7-53b0-823f-6ecfe005d01d"
+              },
+              "gain": 0.31,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "bank-forgotten-forest-0",
+      "name": "Forgotten Forest 0 • Ground cover",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/landscape/forgotten-forest-0.glb",
+            "asset_id": "b4963ac4-e852-5ce8-81c9-27c9aaff978d",
+            "mesh_index": 0,
+            "mesh_id": "7af88183-ab61-569e-ac4a-d6cd660ed195"
+          }
+        }
+      ]
+    },
+    {
+      "key": "bank-forgotten-forest-1",
+      "name": "Forgotten Forest 1 • Ground cover",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/landscape/forgotten-forest-1.glb",
+            "asset_id": "445847f7-101c-5e7f-9221-596e734bc84a",
+            "mesh_index": 0,
+            "mesh_id": "31319221-b0c8-5d5a-9d94-19b17b14bde7"
+          }
+        }
+      ]
+    },
+    {
+      "key": "bank-forgotten-forest-2",
+      "name": "Forgotten Forest 2 • Ground cover",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/landscape/forgotten-forest-2.glb",
+            "asset_id": "330a431b-4e75-5887-abd3-2687409ec37b",
+            "mesh_index": 0,
+            "mesh_id": "ffa1edfe-4c0f-5ba8-8182-99bed724439e"
+          }
+        }
+      ]
+    },
+    {
+      "key": "bank-forgotten-forest-3",
+      "name": "Forgotten Forest 3 • Ground cover",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/landscape/forgotten-forest-3.glb",
+            "asset_id": "40480130-a3ee-5341-9263-0c9e83fcb030",
+            "mesh_index": 0,
+            "mesh_id": "7e902ab2-aca5-5153-b0f5-b16786cea02e"
+          }
+        }
+      ]
+    },
+    {
+      "key": "landscape-light-0",
+      "name": "Light pool 1",
+      "transform": {
+        "position": [
+          -4.71,
+          1.4,
+          38.6
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "light",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "light",
+            "settings": {
+              "kind": "point",
+              "color": [
+                0.185,
+                1.0,
+                0.65
+              ],
+              "intensity": 2.8,
+              "range": 4.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "landscape-light-1",
+      "name": "Light pool 2",
+      "transform": {
+        "position": [
+          0.6,
+          2.7,
+          19.57
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "light",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "light",
+            "settings": {
+              "kind": "point",
+              "color": [
+                1.0,
+                0.396,
+                0.082
+              ],
+              "intensity": 4.8,
+              "range": 6.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "landscape-light-2",
+      "name": "Light pool 3",
+      "transform": {
+        "position": [
+          -21.3,
+          2.7,
+          -5.15
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "light",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "light",
+            "settings": {
+              "kind": "point",
+              "color": [
+                1.0,
+                0.396,
+                0.082
+              ],
+              "intensity": 5.8,
+              "range": 6.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "landscape-light-3",
+      "name": "Light pool 4",
+      "transform": {
+        "position": [
+          20.45,
+          2.65,
+          -22.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "light",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "light",
+            "settings": {
+              "kind": "point",
+              "color": [
+                1.0,
+                0.396,
+                0.082
+              ],
+              "intensity": 4.8,
+              "range": 6.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "landscape-light-4",
+      "name": "Light pool 5",
+      "transform": {
+        "position": [
+          -7.87,
+          2.6,
+          -38.35
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "light",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "light",
+            "settings": {
+              "kind": "point",
+              "color": [
+                0.185,
+                1.0,
+                0.65
+              ],
+              "intensity": 5.0,
+              "range": 5.7
+            }
+          }
+        }
+      ]
     }
   ],
   "default_game_camera": "934d0b4f-a75a-54af-89f9-27f41183e2da",
@@ -43028,34 +44413,34 @@
         0.0
       ],
       "direction": [
-        -0.395,
-        -0.736,
-        -0.55
+        -0.674282,
+        -0.547854,
+        0.495176
       ],
       "color": [
-        1,
-        0.9,
-        0.73
+        1.0,
+        0.763,
+        0.43
       ],
-      "intensity": 1.56,
+      "intensity": 1.84,
       "range": 10.0
     }
   ],
   "environment": {
     "active_sky": "8104724e-6cd8-5087-a7f4-b2d7a330781d",
     "ambient_linear": [
-      0.37,
-      0.42,
-      0.46
+      0.185,
+      0.28,
+      0.304
     ],
     "fog": {
       "color_linear": [
-        0.31,
-        0.48,
-        0.54
+        0.12,
+        0.37,
+        0.375
       ],
       "base_height": 1.5,
-      "density": 0.036,
+      "density": 0.049,
       "height_falloff": 0.18,
       "start_distance": 7.0
     }
@@ -44247,7 +45632,42 @@
       "forest-piece-3": "world",
       "stand-base-3": "world",
       "air-radiance": "world",
-      "air-vapour": "world"
+      "air-vapour": "world",
+      "audio-local-22": "audio",
+      "audio-local-23": "audio",
+      "audio-local-36": "audio",
+      "audio-local-42": "audio",
+      "audio-local-50": "audio",
+      "audio-local-52": "audio",
+      "audio-local-53": "audio",
+      "audio-local-56": "audio",
+      "audio-local-57": "audio",
+      "audio-local-58": "audio",
+      "audio-ah-14683903": "audio",
+      "audio-ah-58005895": "audio",
+      "audio-ah-14558218": "audio",
+      "audio-ah-14490258-pickup": "audio",
+      "audio-ah-14639725": "audio",
+      "audio-ah-14685929": "audio",
+      "audio-ah-14584458": "audio",
+      "audio-ah-14633503": "audio",
+      "audio-ah-14652757": "audio",
+      "audio-ah-14509218": "audio",
+      "audio-ah-30014971": "audio",
+      "audio-ah-14620520": "audio",
+      "audio-ah-30002843": "audio",
+      "audio-ah-14619571": "audio",
+      "audio-ah-14619571-back": "audio",
+      "audio-ah-14648400": "audio",
+      "bank-forgotten-forest-0": "world",
+      "bank-forgotten-forest-1": "world",
+      "bank-forgotten-forest-2": "world",
+      "bank-forgotten-forest-3": "world",
+      "landscape-light-0": "world",
+      "landscape-light-1": "world",
+      "landscape-light-2": "world",
+      "landscape-light-3": "world",
+      "landscape-light-4": "world"
     },
     "folders": [
       {

@@ -1,6 +1,8 @@
 //! Lake-specific submissions to the stock horizontal reflection pass.
 //! Lights live above y=0. The gameplay targets are their virtual images below it.
+mod motion;
 use glam::{Mat4, Quat, Vec3};
+pub(super) use motion::Motion;
 use renderer::vulkan::{ModelPushConstants, RenderObject};
 use runtime::{EntityKey, scene::Scene};
 use std::collections::BTreeMap;
@@ -52,6 +54,11 @@ pub(super) fn reflected_view<'a>(
 fn face(eye: Vec3, target: Vec3) -> Quat {
     let away = target - eye;
     Quat::from_rotation_y(away.x.atan2(away.z))
+}
+
+fn water_contact(eye: Vec3, bell: Vec3) -> Vec3 {
+    let image = bell * Vec3::new(1., -1., 1.);
+    eye.lerp(image, eye.y / (eye.y - image.y))
 }
 
 pub(super) struct Draw<'a, 'b> {
@@ -124,6 +131,107 @@ impl Draw<'_, '_> {
             p = q;
         }
     }
+
+    fn chime(&mut self, eye: Vec3, bell: Vec3, ticks: i32, low: bool, reduced: bool) {
+        let life = (ticks as f32 / 45.).clamp(0., 1.);
+        let t = 1. - life;
+        let center = water_contact(eye, bell).with_y(0.018);
+        let radius = if reduced { 0.73 } else { 0.18 + 1.88 * t };
+        self.ring(
+            center,
+            Vec3::X * radius,
+            Vec3::Z * radius,
+            0.036 * life,
+            GOLD,
+        );
+        if reduced {
+            return;
+        }
+
+        // The spent bell swings on its hanger only in the reflection pass.
+        // It folds away before the last ripple reaches the shore.
+        let scale = (2.35 - 3.6 * t).clamp(0., 1.);
+        if scale > 0.01 {
+            let swing = (t * 17.).sin() * 0.44 * life.powi(3);
+            let q = face(eye, bell) * Quat::from_rotation_z(swing);
+            let pivot = Vec3::Y * 0.6;
+            self.model(
+                "lake-bell",
+                Mat4::from_scale_rotation_translation(
+                    Vec3::splat(scale),
+                    q,
+                    bell + pivot - q * pivot * scale,
+                ),
+                [1., 0.92, 0.68, 1.],
+                false,
+                true,
+            );
+        }
+        if !low && t > 0.13 {
+            let r = (t - 0.13) * 1.46;
+            self.ring(center, Vec3::X * r, Vec3::Z * r, 0.026 * life, SILVER);
+        }
+        // Individual droplets leave the water at the ray's intersection,
+        // not at the bell's world XZ, which can be metres farther away.
+        for i in 0..if low { 8 } else { 16 } {
+            let (x, z) = (i as f32 * 2.39996).sin_cos();
+            let age = t * (1.35 + 0.24 * x);
+            if age >= 1. {
+                continue;
+            }
+            let p = center + Vec3::new(x, 0., z) * (0.12 + age * (0.74 + 0.25 * z));
+            let h = age * (1. - age) * (1.28 + 0.72 * x);
+            self.spark(
+                p + Vec3::Y * h,
+                0.043 * (1. - age),
+                if i % 3 == 0 { GOLD } else { SILVER },
+            );
+        }
+    }
+
+    // Broken crests open around the returning bolt. Use apparent size so
+    // a point-blank catch leaves the Echo and the reticle visible.
+    fn ripple(&mut self, eye: Vec3, p: Vec3, ticks: i32, low: bool, reduced: bool) {
+        let ray = p - eye;
+        let right = ray.cross(Vec3::Y).normalize_or_zero();
+        let up = right.cross(ray).normalize_or_zero();
+        let distance = ray.length();
+        if distance < 0.1 || right == Vec3::ZERO {
+            return;
+        }
+        let life = (ticks as f32 / 24.).clamp(0., 1.);
+        let spread = if reduced { 0.45 } else { 1. - life.powi(3) };
+        let radius = distance * (0.115 + 0.17 * spread);
+        let width = distance * 0.005 * life * (2. - life);
+        let pearl = [0.95, 1., 1., 1.];
+        for i in 0..4 {
+            let angle = std::f32::consts::FRAC_PI_4 + i as f32 * std::f32::consts::FRAC_PI_2;
+            let (s, c) = angle.sin_cos();
+            let outward = right * c + up * s;
+            let tangent = up * c - right * s;
+            let crest = p + outward * radius;
+            for side in [-1., 1.] {
+                let tip = p + (outward * 0.77 + tangent * side * 0.55) * radius;
+                if low {
+                    self.stroke(crest, tip, width, SILVER);
+                } else {
+                    let mid = p + (outward * 0.92 + tangent * side * 0.29) * radius;
+                    self.stroke(crest, mid, width, pearl);
+                    self.stroke(mid, tip, width * 0.72, SILVER);
+                }
+            }
+            let length = radius * (0.32 - spread * 0.19);
+            self.stroke(
+                crest - outward * length * 0.2,
+                crest + outward * length,
+                width * 1.35,
+                GOLD,
+            );
+            if !low {
+                self.spark(crest, width * 2.2, pearl);
+            }
+        }
+    }
 }
 
 pub(super) fn append<'a>(
@@ -133,28 +241,26 @@ pub(super) fn append<'a>(
     eye: Vec3,
     vp: Mat4,
     clock: f32,
+    low: bool,
+    reduced: bool,
 ) {
     let get = |k: &str| state.get(k).copied().unwrap_or_default();
     let mut draw = Draw { scene, objects };
     let bells = get("lake.bells").clamp(0, 3) as usize;
-    if get("specula_unlocked") == 0 {
-        let p = Vec3::new(2.65, 0.06, 0.);
-        draw.model(
-            "lake-mage",
-            Mat4::from_rotation_translation(face(eye, p), p),
-            [1.; 4],
-            false,
-            true,
-        );
-        // Ripples point down to the offered page even at a shallow approach angle.
-        let u = eye.y / (eye.y + 1.4);
-        let mut center = eye.lerp(Vec3::new(2.2, -1.4, 0.4), u);
-        center.y = 0.018;
-        if center.x > 0.1 {
-            let radius = 0.33 + 0.045 * (clock * 2.).sin();
-            draw.ring(center, Vec3::X * radius, Vec3::Z * radius, 0.008, SILVER);
-        }
-    } else if let Some(&p) = BELLS.get(bells) {
+    let motion = Motion {
+        eye,
+        state,
+        clock,
+        low,
+        reduced,
+    };
+    motion.glints(&mut draw);
+    if get("specula_unlocked") == 0 || (bells == 0 && get("lake.flash") > 0) {
+        motion.offering(&mut draw, vp);
+    }
+    if get("specula_unlocked") != 0
+        && let Some(&p) = BELLS.get(bells)
+    {
         draw.model(
             "lake-bell",
             Mat4::from_rotation_translation(face(eye, p), p),
@@ -162,39 +268,30 @@ pub(super) fn append<'a>(
             false,
             true,
         );
+        // The bell and its sightline stay fixed. Float pearls just outside
+        // the baked 0.78 m halo, visible only in the same reflected pass.
+        let facing = face(eye, p);
+        for i in 0..8 {
+            let angle = i as f32 * std::f32::consts::FRAC_PI_4 + clock * 0.23;
+            let pulse = 0.5 + 0.5 * (clock * 2.2 - angle * 2.).cos();
+            let radial = facing * Quat::from_rotation_z(angle);
+            let center = p + radial * Vec3::Y * (0.9 + 0.045 * pulse);
+            let scale = Vec3::new(0.029, 0.065 + 0.06 * pulse, 0.029);
+            draw.model(
+                "lake-spark",
+                Mat4::from_scale_rotation_translation(scale, radial, center),
+                if i % 2 == 0 { GOLD } else { SILVER },
+                false,
+                true,
+            );
+        }
     }
     let bolt = get("lake.bolt");
     if bolt > 0 {
-        let p = Vec3::new(
-            get("lake.bx") as f32,
-            get("lake.by") as f32,
-            get("lake.bz") as f32,
-        ) * 0.001;
-        let c = if bolt == 1 { VIOLET } else { SILVER };
-        // Keep the caster readable through the approaching projectile.
-        draw.spark(p, (eye.distance(p) * 0.035).min(0.068), c);
-        let q = face(eye, p);
-        draw.ring(
-            p,
-            q * Vec3::X * 0.2,
-            Vec3::Y * 0.2,
-            0.013,
-            if bolt == 1 { [1., 0.74, 1., 1.] } else { GOLD },
-        );
+        motion.bolt(&mut draw, bolt);
     }
     if bells > 0 && get("lake.flash") > 0 {
-        let progress = 1. - (get("lake.flash") as f32 / 45.).min(1.);
-        let p = BELLS[bells - 1] * Vec3::new(1., -1., 1.);
-        let mut center = eye.lerp(p, eye.y / (eye.y - p.y));
-        center.y = 0.015;
-        let r = 0.18 + progress * 1.55;
-        draw.ring(
-            center,
-            Vec3::X * r,
-            Vec3::Z * r,
-            0.035 * (1. - progress),
-            GOLD,
-        );
+        draw.chime(eye, BELLS[bells - 1], get("lake.flash"), low, reduced);
     }
     if get("lake.mirror") == 0 {
         return;
@@ -209,11 +306,41 @@ pub(super) fn append<'a>(
         2 => [1., 0.3, 0.09, 1.],
         _ => SILVER,
     };
-    draw.ring(center, right * 0.124, up * 0.141, 0.0038, color);
+    // The rim draws in as the moonbeam focuses, springs back on contact
+    // and opens around returning magic. Its motion never moves the aim ray.
+    let lock = get("lake.lock") as f32 / 10.;
+    let guard = get("lake.guard").max(0) as f32 / 12.;
+    let rebound = if bolt > 1 {
+        ((get("lake.life") as f32 - 128.) / 17.).clamp(0., 1.)
+    } else {
+        0.
+    };
+    let width = if reduced {
+        1.
+    } else {
+        1. - 0.18 * lock - 0.28 * guard * guard + 0.19 * rebound
+    };
+    let rx = right * (0.124 * width);
+    let ry = up * (0.141 * width);
+    draw.ring(center, rx, ry, 0.0038 + 0.0018 * lock, color);
     for i in 0..8 {
-        let (s, c) = (i as f32 * std::f32::consts::FRAC_PI_4).sin_cos();
-        let spoke = right * (0.124 * c) + up * (0.141 * s);
-        draw.stroke(center + spoke * 0.94, center + spoke * 1.11, 0.005, GOLD);
+        let phase = if reduced {
+            0.
+        } else {
+            clock * 0.61 + 0.58 * lock - 0.65 * rebound
+        };
+        let (s, c) = (i as f32 * std::f32::consts::FRAC_PI_4 + phase).sin_cos();
+        let spoke = rx * c + ry * s;
+        let accent = if i % 2 == 0 { GOLD } else { SILVER };
+        draw.stroke(
+            center + spoke * 0.94,
+            center + spoke * (1.11 + lock * 0.16),
+            0.005,
+            accent,
+        );
+        if !low {
+            draw.spark(center + spoke * 1.19, 0.0048 + 0.0022 * rebound, accent);
+        }
     }
     // Keep the opening clear when an Echo is lined up for the return.
     if get("lake.mask") >> 3 & get("lake.echo") != 0 || bells == 3 {
@@ -229,7 +356,7 @@ pub(super) fn append<'a>(
         29.
     };
     let end = eye + forward * range;
-    draw.stroke(center, end, 0.009, color);
+    draw.stroke(center, end, 0.009 + 0.008 * lock, color);
     for j in 0..9 {
         let u = (clock * 0.66 + j as f32 / 9.).fract();
         draw.spark(center.lerp(end, u), 0.009 + u * 0.02, [1.; 4]);
@@ -261,8 +388,7 @@ fn virtual_bells_share_the_water_pixel() {
     .into_iter()
     .zip(BELLS)
     {
-        let virtual_bell = bell * Vec3::new(1., -1., 1.);
-        let hit = eye.lerp(virtual_bell, eye.y / (eye.y + bell.y));
+        let hit = water_contact(eye, bell);
         assert!(hit.y.abs() < 1e-5);
         let outgoing = (hit - eye).normalize().reflect(Vec3::Y);
         assert!(outgoing.dot((bell - hit).normalize()) > 0.99999);

@@ -321,6 +321,8 @@ impl Gameplay for Magician {
 					"motor.z",
 					"motor.stance",
 					"motor.vy",
+					"motor.jump",
+					"motor.glide",
 					"garden.pose",
 					"chroma.aim",
 					"chroma.lift",
@@ -361,6 +363,7 @@ impl Gameplay for Magician {
 			match evaluate(paint) {
 				ResultSet::Incomplete => return Ok(()),
 				ResultSet::Reject => {
+					g.set("valley.reject", 42);
 					for id in SEALS {
 						g.tint(id, NEUTRAL);
 					}

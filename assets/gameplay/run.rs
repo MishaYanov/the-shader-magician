@@ -25,6 +25,7 @@ fn reset(g: &mut Game<'_>, phase: i32) {
         "heart.shot",
         "heart.cool",
         "heart.hop",
+        "heart.queue",
         "heart.from",
         "heart.kills",
         "heart.travel",
@@ -33,10 +34,12 @@ fn reset(g: &mut Game<'_>, phase: i32) {
         "heart.done",
         "heart.miss",
         "heart.cast",
+        "heart.success",
         "heart.bridge",
         "heart.erased",
         "heart.shader",
         "heart.stumble",
+        "heart.land",
         "heart.jump",
         "heart.slide",
     ] {
@@ -65,13 +68,16 @@ pub fn step(g: &mut Game<'_>) {
     let old = g.get("heart.ms");
     let now = old + dt;
     set(g, "heart.ms", now);
+    let jump = g.get("heart.jump");
     for k in [
         "heart.shot",
         "heart.cool",
         "heart.hop",
         "heart.cast",
+        "heart.success",
         "heart.bridge",
         "heart.stumble",
+        "heart.land",
         "heart.jump",
         "heart.slide",
     ] {
@@ -80,7 +86,11 @@ pub fn step(g: &mut Game<'_>) {
     if phase == 1 {
         stairs(g, old, now)
     } else {
-        wheels(g, old, now)
+        // Only natural expiry counts. A retry can also cancel an airborne jump.
+        if jump > 0 && jump <= dt {
+            set(g, "heart.land", 210);
+        }
+        duet(g, old, now)
     }
 }
 
@@ -98,11 +108,27 @@ pub fn alive(g: &Game<'_>, row: usize, lane: usize) -> bool {
     ROWS[row].1.as_bytes()[lane] == b'E' && g.get("heart.kills") & (1 << (3 * row + lane)) == 0
 }
 
+// One fresh direction or pose can wait for the last 100 ms of a move.
+// A later edge wins. The queue never contains an attack or a handoff.
+fn movement(g: &mut Game<'_>, remaining: i32, edge: i32) -> i32 {
+    if remaining > 0 {
+        if remaining <= 100 && edge != 0 {
+            set(g, "heart.queue", edge);
+        }
+        return 0;
+    }
+    let queued = g.get("heart.queue");
+    set(g, "heart.queue", 0);
+    if edge != 0 { edge } else { queued }
+}
+
 fn stairs(g: &mut Game<'_>, old: i32, now: i32) {
     let side = g.pressed("page_right") as i32 - g.pressed("page_left") as i32;
+    let remaining = g.get("heart.hop");
+    let side = movement(g, remaining, side);
     let from = g.get("heart.lane");
     let to = (from + side).clamp(0, 2);
-    if g.get("heart.hop") == 0 && from != to {
+    if from != to {
         set(g, "heart.from", from);
         set(g, "heart.lane", to);
         set(g, "heart.hop", HOP);
@@ -142,15 +168,19 @@ fn stairs(g: &mut Game<'_>, old: i32, now: i32) {
         reset(g, 2)
     }
 }
-// Lower track jumps at true entries. The far track reverses after the first two.
-pub const PAIRS: [(i32, bool); 7] = [
-    (6000, true),
+// The lower path jumps at true entries. The upper path reverses after the first two.
+pub const PAIRS: [(i32, bool); 11] = [
+    (3000, true),
+    (6000, false),
     (13000, false),
-    (24000, false),
-    (33000, true),
-    (55000, false),
-    (69000, true),
-    (101000, false),
+    (16000, true),
+    (23000, true),
+    (26000, false),
+    (33000, false),
+    (36000, true),
+    (43000, true),
+    (46000, false),
+    (54000, true),
 ];
 const MOVE: i32 = 900;
 pub fn mirror(g: &mut Game<'_>) {
@@ -179,45 +209,60 @@ pub fn pose(g: &Game<'_>, upper: bool) -> (f32, bool) {
         }
     }
     // Velora carries the original across the repaired bridge.
-    if (51000..57000).contains(&now) {
+    if (23500..25500).contains(&now) {
         return (
-            0.75 * ((now - 51000).min(57000 - now) as f32 / 1000.).min(1.),
+            0.75 * ((now - 23500).min(25500 - now) as f32 / 500.).min(1.),
             false,
         );
     }
     (0., false)
 }
 
-fn wheels(g: &mut Game<'_>, old: i32, now: i32) {
+fn duet(g: &mut Game<'_>, old: i32, now: i32) {
     advance_track(g, old, now);
-    if g.get("heart.jump") == 0 && g.get("heart.slide") == 0 {
-        if g.pressed("jump") {
-            set(g, "heart.jump", MOVE)
-        } else if g.pressed("crouch") {
-            set(g, "heart.slide", MOVE)
-        }
+    let remaining = g.get("heart.jump").max(g.get("heart.slide"));
+    let edge = if g.pressed("jump") {
+        1
+    } else if g.pressed("crouch") {
+        -1
+    } else {
+        0
+    };
+    match movement(g, remaining, edge) {
+        1 => set(g, "heart.jump", MOVE),
+        -1 => set(g, "heart.slide", MOVE),
+        _ => (),
     }
-    cooperate(g, now);
     for (at, gap) in PAIRS {
         if old < at && at <= now {
             if gap && g.get("heart.jump") <= 0 {
                 return fail(g);
             }
             if !gap && g.get("heart.slide") <= 0 {
-                // Replay the approach on the next segment without rewinding the wheels.
                 set(g, "heart.stumble", 550);
-                set(g, "heart.ms", at - 4500);
-                return;
+                // The 13s and 33s arches leave just 1.5s after the previous slowdown.
+                return retry(g, at - 1500);
             }
         }
     }
+    cooperate(g, now);
 }
 
-pub const BEATS: [i32; 3] = [84000, 94000, 118500];
+// Repeat only the missed approach. Keep the track moving and completed casts intact.
+fn retry(g: &mut Game<'_>, from: i32) {
+    set(g, "heart.ms", from);
+    set(g, "heart.queue", 0);
+    set(g, "heart.land", 0);
+    set(g, "heart.jump", 0);
+    set(g, "heart.slide", 0);
+    set(g, "heart.cast", 0);
+}
+
+pub const BEATS: [i32; 6] = [10000, 20000, 30000, 40000, 50000, 59000];
 const WINDOW: i32 = 1500;
 
 // Time spent within a handoff still counts toward its real-time deadline.
-// Keep the remainder so 1.5 seconds always rolls exactly 375 ms of slats.
+// Keep the remainder so 1.5 seconds always advances both paths by exactly 375 ms.
 fn advance_track(g: &mut Game<'_>, old: i32, now: i32) {
     let mut quarters = 4 * (now - old) + g.get("heart.quarter");
     for start in BEATS {
@@ -230,24 +275,19 @@ fn advance_track(g: &mut Game<'_>, old: i32, now: i32) {
 
 fn cooperate(g: &mut Game<'_>, now: i32) {
     let shader = match now {
-        ..18000 => 1,  // Chroma
-        ..38000 => 2,  // Textura
-        ..51000 => 3,  // Terra
-        ..60000 => 5,  // Velora
-        ..68000 => 4,  // Lumina
-        ..76000 => 6,  // Specula
-        ..90000 => 3,  // Terra
-        ..100000 => 7, // Ignis
+        ..8000 => 1,  // Chroma
+        ..15000 => 2, // Textura
+        ..22000 => 3, // Terra
+        ..27000 => 5, // Velora
+        ..34000 => 4, // Lumina
+        ..43000 => 6, // Specula
+        ..53000 => 7, // Ignis
         _ => 0,
     };
     set(g, "heart.shader", shader);
     let click = g.pressed("cast");
     if click {
         set(g, "heart.cast", 350);
-        if (43000..48000).contains(&now) && g.get("heart.erased") == 0 {
-            set(g, "heart.erased", 1);
-            set(g, "heart.bridge", 2400);
-        }
     }
     let done = g.get("heart.done");
     let start = BEATS[done as usize];
@@ -257,15 +297,21 @@ fn cooperate(g: &mut Game<'_>, now: i32) {
     if now >= start + WINDOW {
         set(g, "heart.beat", 0);
         set(g, "heart.miss", done + 1);
-        set(g, "heart.ms", start - 3500);
-        return;
+        return retry(g, start - 2000);
     }
     set(g, "heart.miss", 0);
     if click {
         set(g, "heart.done", done + 1);
         set(g, "heart.beat", 0);
-        if done == 2 {
-            set(g, "heart.phase", 4)
+        set(g, "heart.success", 1100);
+        match done {
+            0 => set(g, "heart.erased", 1),
+            1 => set(g, "heart.bridge", 2400),
+            5 => {
+                set(g, "heart.queue", 0);
+                set(g, "heart.phase", 4);
+            }
+            _ => (),
         }
     } else {
         set(g, "heart.beat", done + 1);

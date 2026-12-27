@@ -8,16 +8,39 @@ pub(super) struct Surge {
     pose: i32,
     onset: Option<f32>,
     surface: Option<(f32, Contact)>,
+    hp: [i32; 3],
+    struck: bool,
+    burst: Option<(f32, bool)>,
 }
 
 impl Surge {
     pub(super) fn step(&mut self, v: &Values, t: f32, reset: bool) {
         let pose = value(v, "fps.pose");
+        let hp = ["deer.hp", "horse.hp", "goat.hp"].map(|key| value(v, key));
+        let struck = value(v, "stream.hit") == 1;
         if reset || matches!(pose, 7..=10 | 13) {
             *self = Self::default();
-        } else if self.pose != pose && matches!(pose, 14..=20) {
-            self.onset = Some(t);
+        } else {
+            if self.pose != pose
+                && matches!(pose, 14..=20)
+                && !(pose == 19 && value(v, "ward.age") > 5)
+            {
+                self.onset = Some(t);
+            }
+            if struck {
+                let fracture = [30, 40, 50]
+                    .into_iter()
+                    .enumerate()
+                    .any(|(i, max)| crate::contact_time::fractured(self.hp[i], hp[i], max));
+                if !self.struck || fracture {
+                    self.burst = Some((t, fracture));
+                }
+            } else {
+                self.burst = None;
+            }
         }
+        self.struck = struck;
+        self.hp = hp;
         self.pose = pose;
     }
     pub(super) fn kick(&self, base: Mat4, t: f32, pose: i32) -> Mat4 {
@@ -26,10 +49,10 @@ impl Surge {
         if !(0.0..1.).contains(&u) || matches!(pose, 7..=10 | 13) {
             return base;
         }
-        let force = if matches!(pose, 17..=20) {
-            0.019
-        } else {
-            0.041
+        let force = match self.pose {
+            15 | 16 => 0.051,
+            14 => 0.028,
+            _ => 0.013,
         };
         let zoom = 1. - force * (u * TAU).sin() * (1. - u).powi(2);
         Mat4::from_scale(Vec3::new(zoom, zoom, 1.)) * base
@@ -41,6 +64,12 @@ impl Surge {
         hit: Option<Contact>,
         lights: &mut Vec<Light>,
     ) {
+        if let Some(contact) = hit
+            && f.get("stream.hit") == 1
+        {
+            let burst = self.burst.map(|(t, fracture)| ((f.t - t) / 0.32, fracture));
+            strike(f, contact, burst, lights);
+        }
         if f.reduced {
             return;
         }
@@ -52,7 +81,7 @@ impl Surge {
             };
             let Some(start) = tip else { return };
             let age = (f.t - self.onset.unwrap_or(f.t)).max(0.);
-            let phase = (age * 2.15).fract();
+            let phase = (age * 3.3).fract();
             let delta = p - start;
             let Some(dir) = delta.try_normalize() else {
                 return;
@@ -74,7 +103,7 @@ impl Surge {
                     f.glow(q, 0.075, [1., 1., 0.96], 0.98);
                 }
             }
-            if age < 0.31 {
+            if age < 0.31 && !self.struck {
                 let u = age / 0.31;
                 let force = (1. - u).powi(2);
                 spells::light(lights, f.eye, p + n * 0.4, color, 3.2 * force, 3.3);
@@ -102,6 +131,88 @@ impl Surge {
         }
     }
 }
+
+// Four inward strokes mark an acquired target. On a broken layer the
+// outer violet fragments peel away from the beam in the opposite direction.
+fn strike(
+    f: &mut Frame,
+    (p, color, normal): Contact,
+    burst: Option<(f32, bool)>,
+    lights: &mut Vec<Light>,
+) {
+    let view = (f.eye - p).try_normalize().unwrap_or(normal);
+    let x = view.cross(Vec3::Y).normalize_or_zero();
+    let y = x.cross(view);
+    let span = (f.eye.distance(p) * 0.116).clamp(0.095, 0.86);
+    let at = p + view * (0.13 * span);
+    let (u, fracture) = if f.reduced {
+        (1., false)
+    } else {
+        burst.unwrap_or((1., false))
+    };
+    let u = u.clamp(0., 1.);
+    let force = (1. - u).powi(2) * if fracture { 1.4 } else { 1. };
+    let white = [1., 0.99, 0.84];
+    spells::light(
+        lights,
+        f.eye,
+        at + view * 0.22,
+        color,
+        1.4 + force * 2.3,
+        2.7,
+    );
+    f.glow(at, span * (1.4 + force), color, 0.88);
+    f.glow(at, span * 0.42, white, 0.96);
+    let steps = if f.low { 2 } else { 4 };
+    for arm in 0..4 {
+        let a = (arm as f32 + 0.5) * TAU * 0.25;
+        let dir = x * a.cos() + y * a.sin();
+        for j in 0..steps {
+            let k = j as f32 / steps as f32;
+            let q = at + dir * span * (0.38 + 0.48 * force + 0.39 * k);
+            f.glow(
+                q,
+                span * (0.32 - 0.12 * k),
+                if j == 0 { white } else { color },
+                0.94,
+            );
+        }
+    }
+    if fracture && u < 1. {
+        for i in 0..if f.low { 6 } else { 12 } {
+            let a = i as f32 * 2.4;
+            let ray = x * a.cos() + y * a.sin();
+            let q = at + span * (ray * (0.35 + 1.65 * u.sqrt()) + view * u - Vec3::Y * u * u);
+            f.glow(q, span * 0.53, [0.65, 0.27, 1.], 1. - u);
+            f.mote(q, span * 0.074, white, 1. - u);
+        }
+    }
+}
+#[test]
+fn cracks_only_at_confirmed_layers_and_release_resets() {
+    let mut s = Surge::default();
+    let mut v = Values::from([
+        ("fps.pose".into(), 14),
+        ("stream.hit".into(), 1),
+        ("horse.hp".into(), 28),
+    ]);
+    s.step(&v, 1., false);
+    assert_eq!(s.burst, Some((1., false)));
+    v.insert("horse.hp".into(), 27);
+    s.step(&v, 1.1, false);
+    assert_eq!(s.burst, Some((1., false)));
+    v.insert("horse.hp".into(), 26);
+    s.step(&v, 1.2, false);
+    assert_eq!(s.burst, Some((1.2, true)));
+    v.insert("stream.hit".into(), 0);
+    s.step(&v, 1.3, false);
+    assert_eq!(s.burst, None);
+    v.insert("stream.hit".into(), 1);
+    s.step(&v, 1.4, true);
+    assert_eq!(s.burst, None);
+    assert_eq!(s.kick(Mat4::IDENTITY, 1.45, 14), Mat4::IDENTITY);
+}
+
 #[test]
 fn sustained_beam_kicks_once_and_preserves_aim() {
     let mut s = Surge::default();

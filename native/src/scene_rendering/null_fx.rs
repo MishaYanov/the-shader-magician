@@ -68,6 +68,7 @@ pub(crate) struct NullFx {
     scene: String,
     previous_hp: i32,
     last_hit: Option<f32>,
+    fracture: drift::Fracture,
     hit_offset: Vec3,
     last_center: Vec3,
     last_strength: f32,
@@ -205,7 +206,9 @@ impl NullFx {
             val("hp")
         };
         let damaged = hp < self.previous_hp && f.get(solved) == 0;
-        if hp > self.previous_hp {
+        let fracture = damaged && crate::contact_time::fractured(self.previous_hp, hp, max as i32);
+        if hp > self.previous_hp || hp == 0 {
+            self.fracture = drift::Fracture::default();
             self.last_hit = None;
         }
         if hp == 0 && self.previous_hp > 0 {
@@ -238,6 +241,9 @@ impl NullFx {
             6 => ((val("ai.timer") as f32 - 108.) / 12.).clamp(0., 1.),
             _ => 0.,
         };
+        // Commit to the heading on the same tick as the planted foreleg.
+        let locked = mode == 4 && val("ai.timer") <= 30;
+        let deflected = mode == 9 && super::animal_motion::ward_recoil(f.state);
         let launch = if mode == 5 { 1. } else { 0. };
         let facing = Quat::from_rotation_y(val("ai.yaw") as f32 * 0.001);
 
@@ -249,11 +255,35 @@ impl NullFx {
             self.hit_offset = impact_offset(d.scene, center, 0.69 * size)
                 .unwrap_or_else(|| (f.eye - center).normalize_or_zero() * 0.69 * size);
         }
+        if fracture {
+            self.fracture = drift::Fracture::at(f.time, center, self.hit_offset);
+        }
         let hit = fade(self.last_hit, f.time, 0.2);
         let incoming = self.hit_offset.normalize_or_zero();
         // Depth-tested mist at staggered depths around the ribs. Keep the
         // close approach clear even when the camera crosses the charge.
         let proximity = ((center.distance(f.eye) - 0.85 * size) / size).clamp(0., 1.);
+        if locked || deflected {
+            let color = if deflected {
+                [0.16, 1., 0.68]
+            } else {
+                [1., 0.16, 0.32]
+            };
+            let timer = val("ai.timer") as f32;
+            let intensity = if fog.reduced {
+                0.62
+            } else if deflected {
+                (timer / 18.).clamp(0., 1.)
+            } else {
+                0.48 + 0.42 * ((timer - 20.) / 10.).clamp(0., 1.)
+            };
+            for side in [-1., 1.] {
+                let p = center + facing * Vec3::new(side * 0.38, 0.08, 0.62) * radius;
+                fog.glow(p, size * 0.49, color, intensity * proximity * remaining);
+            }
+        }
+        self.fracture
+            .append(d, f, fog, library.shard.as_deref(), size, proximity);
         let count = if low { 12 } else { 24 };
         for i in 0..count {
             let seed = i as f32 * 2.39996;
@@ -281,7 +311,11 @@ impl NullFx {
             let width = (if veil { 1.22 } else { 1.63 + 0.37 * seed.cos() })
                 * radius
                 * (0.55 + 0.45 * strength);
-            let shade = if i % 5 == 0 {
+            let shade = if deflected && veil {
+                [0.025, 0.34, 0.28]
+            } else if locked && veil {
+                [0.39, 0.014, 0.16]
+            } else if i % 5 == 0 {
                 [0.16 + warn * 0.16, 0.012, 0.32]
             } else {
                 [0.034, 0.005, 0.086]
@@ -383,6 +417,16 @@ impl NullFx {
             if r <= 0. {
                 continue;
             }
+            if !city {
+                lake::Motion {
+                    eye: f.eye,
+                    state: f.state,
+                    clock: f.drift,
+                    low: f.low,
+                    reduced: f.drift == 0.,
+                }.echo(d, i, alive, r);
+                continue;
+            }
             let casting = alive && sender == i as i32 && wind > 0.;
             let charge = if casting { 1. - wind } else { 0. };
             let exposed = alive && sender == i as i32 && bolt != 0;
@@ -394,16 +438,6 @@ impl NullFx {
             } else {
                 Quat::from_rotation_y(away.x.atan2(away.z))
             };
-            if !city {
-                let scale = Vec3::new(1. - 0.14 * charge, 1. + 0.09 * charge, 1.) * r;
-                d.model(
-                    "lake-echo",
-                    Mat4::from_scale_rotation_translation(scale, face, p),
-                    [1.; 4],
-                    true,
-                    true,
-                );
-            }
             let key = if city { "city-bolt" } else { "lake-spark" };
             let unit = if city { 3. } else { 1. };
             let radius = if city { 1.3 } else { 0.54 };

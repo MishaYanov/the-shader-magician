@@ -34,6 +34,7 @@ fn read(g: &Game<'_>) -> Motion {
         grace: val(g, "cav.grace"),
         buffer: val(g, "cav.buffer"),
         grounded: g.get("cav.ground") == 1,
+        gate: g.get("cav.gate"),
         velora: g.get("velora.unlocked") == 1,
         hovering: g.get("cav.hover") == 1,
         ducking: g.get("cav.duck") == 1,
@@ -66,6 +67,7 @@ fn write(g: &mut Game<'_>, m: &Motion) {
         ("cav.phase", m.phase as i32),
         ("cav.threat", m.threat as i32),
         ("cav.ground", m.grounded as i32),
+        ("cav.gate", m.gate),
         ("cav.hover", m.hovering as i32),
         ("cav.duck", m.ducking as i32),
         ("velora.unlocked", m.velora as i32),
@@ -276,6 +278,7 @@ fn arrive(g: &mut Game<'_>) -> Result<(), String> {
         "chapter.end",
         "atlas.target",
         "cav.restore",
+        "cav.chime",
         "cav.tick",
         "cav.lock",
         "audio.distance",
@@ -347,6 +350,10 @@ pub fn step(g: &mut Game<'_>) -> Result<(), String> {
         set(g, "cav.lock", 0)
     }
     let locked = reading || g.get("cav.lock") == 1;
+    if locked {
+        // A jump tapped before opening the journal must not launch on landing.
+        m.buffer = 0.;
+    }
     let mut save = false;
     if !reading && g.pressed("interact") {
         match g.get("cav.offer") {
@@ -377,10 +384,17 @@ pub fn step(g: &mut Game<'_>) -> Result<(), String> {
     if died {
         let count = g.get("caverns.deaths") + 1;
         set(g, "caverns.deaths", count);
-        for key in ["fps.pose", "fps.page", "cav.lock", "cav.tick"] {
+        for key in ["fps.pose", "fps.page", "cav.lock", "cav.tick", "cav.chime"] {
             set(g, key, 0)
         }
         set(g, "player.mana", 100)
+    }
+    // Keep the impact fixed to the exact landing even when the mage has
+    // already travelled several metres by the time the wave reaches the rim.
+    if !died && m.touched_down(&prev) {
+        set(g, "cav.chime", tick);
+        put(g, "cav.chimex", m.x);
+        put(g, "cav.chimey", m.y);
     }
     let remaining = g.get("cav.restore");
     if remaining > 0 {

@@ -9,7 +9,7 @@ sys.path.insert(0,str(Path.cwd()/'tools'))
 from null_cloud import imported_normal
 
 root=Path('assets')
-stage=Path('target/last/scene')
+stage=Path('target/duet/bake' if '--duet-only' in sys.argv else 'target/heart-view/bake' if '--keepsakes-only' in sys.argv or '--relics-only' in sys.argv or '--ascent-only' in sys.argv else 'target/last/scene')
 stage.mkdir(parents=True,exist_ok=True)
 (root/'models/heart').mkdir(exist_ok=True)
 scene=bpy.context.scene
@@ -68,7 +68,14 @@ tiles={}
 def texture(img):
     if img not in tiles:
         copy=img.copy()
-        limit=1024 if 'StoneWall' in img.name else 512
+        if img.name.startswith('Vesper'):
+            # Generated images lose unsaved pixels on Image.copy().
+            import numpy as np
+            pixels=np.empty(len(img.pixels),dtype=np.float32)
+            img.pixels.foreach_get(pixels)
+            copy.pixels.foreach_set(pixels)
+            copy.update()
+        limit=1536 if img.name.startswith('Vesper') else 1024 if 'StoneWall' in img.name else 512
         if max(copy.size)>limit:
             ratio=limit/max(copy.size)
             copy.scale(*(max(1,int(a*ratio)) for a in copy.size))
@@ -200,44 +207,82 @@ def disc(rx,ry,z,m,width=0):
     else:faces=[tuple(range(32))]
     return shape('pool',verts,faces,m)
 
-# Replace preview stair breaks with holes at the actual encounter beats.
-# Keep the original edge lanterns, inlaid marble and cap stones.
-bake('threshold',[o for o in cols[1] if not o.name.startswith(('The suspended leaf','Petiole'))])
-stairs=[o for o in cols[2] if o.name.startswith(('Beacon','Collar','Still spark'))]
-templates=[o for o in cols[2] if o.name.startswith(('Tread','Inlay','Nosing')) and abs(o.location.x)<1.6 and o.location.y<.66]
-assert len(templates)==4
-gaps={0:7,1:11,-1:13}
-for lane,t in gaps.items():
-    for i in range(97):
-        distance=(i+.5)*.66
-        if abs(distance-t*64/24)<.67:continue
-        for src in templates:
-            if src.name.startswith('Nosing') and i%4:continue
-            o=src.copy()
-            o.matrix_world=Matrix.Translation((lane*3.25,i*.66,i*.165))@src.matrix_world
-            stairs.append(o)
-    for sign in (-1,1):
-        edge=round((t*64/24+sign*.67)/.66)*.66
-        stairs.append(box((lane*3.25,edge+sign*.067,edge*.25+.018+(.165 if sign>0 else 0)),(3.14,.11,.03),'Blush'))
-stairs.append(box((0,68,15.65),(10,8,.7),'Ash'))
-bake('steps',stairs)
-bake('clock',[o for o in cols[3] if not o.name.startswith(('Top landing','Converge'))])
-bake('mirror',[o for o in cols[4] if 'Original' not in o.name])
+if '--keepsakes-only' in sys.argv:
+    from keepsakes import build
+    root=stage
+    (root/'models/heart').mkdir(parents=True,exist_ok=True)
+    for key,parts in build(shape).items():
+        name=key.split('/')[-1]
+        path='models/'+key+'.glb'
+        previous=catalog[path]
+        glb(name,parts)
+        rec=assets[-1]
+        (root/path).parent.mkdir(parents=True,exist_ok=True)
+        (root/rec['path']).replace(root/path)
+        rec.update(path=path,id=previous['id'],revision=previous['revision']+int(rec['fingerprint']!=previous['fingerprint']))
+        rec['meshes'][0]['identity']['id']=previous['meshes'][0]['identity']['id']
+    (stage/'keepsakes.json').write_text(json.dumps(assets),encoding='utf8')
+    sys.exit(0)
+
+from heart_relics import relics
+relic_parts=relics(shape,box)
+if '--relics-only' in sys.argv:
+    root=stage
+    (root/'models/heart').mkdir(parents=True,exist_ok=True)
+    for name,parts in relic_parts.items():
+        previous=catalog['models/heart/'+name+'.glb']
+        glb(name,parts)
+        rec=assets[-1]
+        assert rec['id']==previous['id'] and rec['meshes'][0]['identity']['id']==previous['meshes'][0]['identity']['id']
+        rec['revision']=previous['revision']+int(rec['fingerprint']!=previous['fingerprint'])
+    (stage/'relics.json').write_text(json.dumps(assets),encoding='utf8')
+    sys.exit(0)
+
+from heart_duet import build as duet
+tracks=duet(shape)
+if '--duet-only' in sys.argv:
+    root=stage
+    (root/'models/heart').mkdir(parents=True,exist_ok=True)
+    for name,parts in tracks.items():
+        previous=catalog['models/heart/'+name+'.glb']
+        glb(name,parts)
+        rec=assets[-1]
+        assert rec['id']==previous['id'] and rec['meshes'][0]['identity']['id']==previous['meshes'][0]['identity']['id']
+        rec['revision']=previous['revision']+int(rec['fingerprint']!=previous['fingerprint'])
+    (stage/'duet.json').write_text(json.dumps(assets),encoding='utf8')
+    sys.exit(0)
+
+from heart_ascent import build as ascent
+approach=ascent(shape,box,cols)
+if '--ascent-only' in sys.argv:
+    root=stage
+    (root/'models/heart').mkdir(parents=True,exist_ok=True)
+    for name,parts in approach.items():
+        previous=catalog.get('models/heart/'+name+'.glb')
+        glb(name,parts)
+        rec=assets[-1]
+        if previous is None:
+            assert name=='lanterns'
+            continue
+        assert rec['id']==previous['id'] and rec['meshes'][0]['identity']['id']==previous['meshes'][0]['identity']['id']
+        rec['revision']=previous['revision']+int(rec['fingerprint']!=previous['fingerprint'])
+    (stage/'ascent.json').write_text(json.dumps(assets),encoding='utf8')
+    sys.exit(0)
+for name in ['threshold','steps','lanterns','clock','mirror','city']:
+    bake(name,approach[name],folder='buildings' if name=='city' else 'world')
 bake('reflection',[bl['Original · Reunion']],(0,16,-69.21))
-bake('city',cols[5],folder='buildings')
-echo=glb('echo',[bl['Echo']],xyz(center(bl['Echo'])))
+echo=glb('echo',approach['echo'])
 for i in range(11):
     obj('heart-echo-'+str(i),echo,off,folder='monsters')
 
-# Spin only the two drums about their local Z axes. Both runners use
-# imported skins, so the same 32 clips remain addressable on both tracks.
-bake('vault',cols[9],(200,0,0))
-bake('spindle',cols[12],(200,5.6,0))
-for i,(name,z) in enumerate([('null',6.8),('original',-6.8)]):
-    bake('wheel-'+name,cols[13+i],(200,5.6,z))
+# Keep serialized model IDs stable across existing saves and scene bindings.
+for name in ('vault','spindle'):
+    bake(name,tracks[name],start=(200,0,0))['name']='Vesper sky' if name=='vault' else 'City of bells'
+for i,(name,z) in enumerate([('null',1.5),('original',-1.5)]):
+    bake('wheel-'+name,tracks['wheel-'+name],start=(200,.17+3.3*i,z))['name']='Sunstone causeway' if i else 'Moonstone causeway'
     actor=deepcopy(old['city-mage'])
     actor.update(key='heart-'+name,name=name.title())
-    actor['transform'].update(position=[200,.17,z],rotation=[0,pi/2,0],scale=[1,1,1])
+    actor['transform'].update(position=[201 if i else 197,.17+3.3*i,z],rotation=[0,pi/2,0],scale=[1,1,1])
     if i:
         original=catalog['models/magician/MagicianOriginal.glb']
         actor['components'][0]['data'].update(asset_id=original['id'],model_path=original['path'],mesh_id=original['meshes'][0]['identity']['id'])
@@ -252,40 +297,12 @@ for i,(name,z) in enumerate([('null',6.8),('original',-6.8)]):
         assets.append(dict(id=uid(path),path=path,kind='animator_graph',revision=1,fingerprint=sha256(data).hexdigest(),bytes=len(data),dependencies=[original['id']]))
     add(actor,'player')
 
-# Tangent-space obstacles with clear contrasting silhouettes. The side
-# rails leave the near runner visible as the lintel rolls over their hat.
-arch=[]
-gap=[box((0,0,.05),(2.55,2.42,.1),'Abyss')]
-for side in (-1,1):
-    arch.extend([box((0,side*1.16,1.11),(.3,.22,2.22),'Brass'),
-                 box((0,side*1.16,.17),(.49,.32,.34),'Obsidian')])
-    gap.append(box((side*1.25,0,.115),(.1,2.42,.04),'Blush'))
-    for x in (-.8,-.4,0,.4,.8):
-        gap.append(shape('tooth',[(x-.18,side*.86,.1),(x+.18,side*.86,.1),(x,side*.86,.51),
-                                  (x,side*1.08,.1)],[(0,1,2),(1,3,2),(0,2,3)],'Amethyst'))
-arch.extend([box((0,0,1.83),(.62,2.54,1.1),'Obsidian'),box((0,0,1.28),(.65,2.57,.1),'Blush'),
-             box((0,0,2.36),(.65,2.57,.11),'Brass')])
-for sign in (-1,1):
-    chevron=box((sign*.16,-1.285,1.84),(.1,.055,.56),'Light')
-    chevron.matrix_world=Matrix.Translation((sign*.16,0,1.84))@Matrix.Rotation(sign*.62,4,'Y')@Matrix.Translation((-sign*.16,0,-1.84))
-    arch.append(chevron)
-for name,parts in [('arch',arch),('gap',gap)]:
+for name in ('arch','gap'):
+    parts=tracks[name]
     model=glb(name,parts)
     for i in range(2):obj(f'heart-{name}-{i}',model,off)
-bake('prism',[o for o in cols[10] if o.name.startswith(('Terra prism','Prism bevel'))],(196.55,3.15,-24),off)
-bake('fire',[bl['Ignis']],xyz(center(bl['Ignis'])),off)
-bake('glow',[bl['First second']],xyz(center(bl['First second'])),off)
-bake('bridge',[box((i*.68,0,0),(.65,2.3,.35),'Ash') for i in range(-2,3)]+
-     [box((0,s*1.02,.18),(3.35,.1,.05),'Light') for s in (-1,1)],start=off)
-for name,width,height in [('barrier',1.15,2.8),('clamp',1.7,.88)]:
-    pieces=[box((0,0,0),(width,.66,height),'Obsidian')]
-    for sign in (-1,1):
-        pieces.append(box((0,0,sign*height*.45),(width*1.04,.72,height*.11),'Indigo'))
-    for i in range(4):
-        tooth=box((0,0,0),(.098,.75,height*.3),'Blush')
-        tooth.matrix_world=Matrix.Translation((0,0,(i-1.5)*height*.234))@Matrix.Rotation((-1)**i*.52,4,'Y')
-        pieces.append(tooth)
-    bake(name,pieces,start=off)
+for name,parts in relic_parts.items():
+    bake(name,parts,start=off)
 
 # Reprise the forest composition in a separate camera volume. Reuse the
 # exact terrain, oak, distant grove, fern beds and frozen bird placements.
@@ -299,6 +316,9 @@ for e in forest['entities']:
         c=e['components'][0]['data']
         new=obj('heart-'+k,c['model_path'][7:-4],[400+dx,y,dz],folder='trees')
         new['transform'].update(scale=e['transform']['scale'],rotation=e['transform']['rotation'])
+# The three recovered boughs in solved order, without the puzzle sensors.
+for i in range(3):
+    obj(f'heart-bough-{i+1}',f'forgotten-forest/Bough{i+1}',[0,1.02+.5*i,2.095],parent='heart-forest-oak')
 obj('heart-bird','stillwind/Seagull2',off,.82,.48,'trees')
 leaf=bl['The suspended leaf']
 bake('leaf',[leaf,bl['Petiole']],xyz(center(leaf)),off)

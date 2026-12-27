@@ -8,7 +8,8 @@ import tempfile
 
 from sanctuary import hold
 
-CASES = ("pickup", "duck", "jump", "hover", "journal", "sandglass", "capture", "late", "solve", "stairs", "atlas")
+CASES = ("blue-stop", "blue-tap", "blue-pass", "purple-stop", "purple-pass", "gates",
+         "pickup", "duck", "jump", "hover", "journal", "sandglass", "capture", "late", "solve", "stairs", "atlas")
 
 
 def route(case):
@@ -23,10 +24,29 @@ def route(case):
         return events + hold(10, "KeyC")
     if case == "jump":
         return events + hold(2, "Space") + hold(15)
+    if case in ("blue-stop", "blue-tap", "blue-pass", "purple-stop", "purple-pass", "gates"):
+        # First walk against the stripes. A momentary hover gets us inside,
+        # but the next walking step closes the wall and sends us back.
+        events += hold(112, right)
+        if case == "blue-stop":
+            return events
+        events += hold(9, right, shift) + hold(32, right)
+        if case == "blue-tap":
+            return events
+        events += hold(24, right, shift)
+        if case == "blue-pass":
+            return events
+        events += hold(93, right) + hold(44, right, shift)
+        if case == "purple-stop":
+            return events
+        events += hold(43, right)
+        if case == "purple-pass":
+            return events
+        return events + hold(28, right, shift) + hold(60, shift)
     # Cross the solid blue wall in Velora. Release before the striped floor,
     # walk across and through the violet wall, then change mode on basalt.
     pickup = events.copy()
-    events += hold(44, right, shift) + hold(167, right)
+    events += hold(44, right, shift) + hold(175, right)
     if case in ("hover", "journal"):
         events += hold(31, right, shift) + hold(20, shift)
         if case == "journal":
@@ -40,7 +60,7 @@ def route(case):
     # Key changes in 60 Hz ticks after the pickup. Coordinates come from
     # the side view: 26 wakes the giant, 99 the climber, 191 the tunneler.
     events = pickup
-    switches = [(26,61),(207,275),(346,389),(610,720),(1036,1246),
+    switches = [(26,61),(217,285),(346,389),(610,720),(1036,1246),
                 (1599,1709),(2043,2153),(2525,2752),(3067,3185),
                 (3544,3643),(3770,3895)]
     jumps = [753,1288,1732,2608,3199,3501]
@@ -82,7 +102,8 @@ def play(engine, pkg, tmp, case):
         raise RuntimeError((proc.stderr[-950:], proc.stdout[:280]))
     report = json.loads(proc.stdout)
     values = report["gameplay_values"]
-    print(case, {k: v for k, v in values.items()
+    assert len(values) <= 128, len(values)
+    print(case, len(values), {k: v for k, v in values.items()
                  if k.startswith(("cav", "velora", "fps.page", "player.mana"))}, flush=True)
     if case == "atlas":
         chapel = next(s["id"] for s in data["scenes"] if s["asset_path"]=="scenes/chapel-of-light.json")
@@ -101,11 +122,25 @@ def play(engine, pkg, tmp, case):
         assert y > 750 and not values.get("cav.ground")
         return
     assert values["cav.ground"] == 1
-    if case == "duck":
+    if case in ("blue-stop", "blue-tap", "purple-stop"):
+        purple = case == "purple-stop"
+        assert x == (15660 if purple else 6660)
+        assert values.get("cav.gate") == (2 if purple else 1)
+        assert bool(values.get("cav.hover")) == purple
+        assert not values.get("cav.vx")
+    elif case in ("blue-pass", "purple-pass"):
+        assert (8500 < x < 10000 if case == "blue-pass" else 17420 < x < 19000)
+        assert not values.get("cav.gate")
+    elif case == "gates":
+        assert 19000 < x < 24000 and values.get("cav.hover")
+    elif case == "duck":
         assert values["cav.duck"] == 1
     elif case in ("hover", "journal"):
         assert 19000 < x < 24000 and y > 30 and values["cav.hover"]
         assert not values.get("cav.vx")
+        # Holding Shift (including under the journal) does not re-trigger contact.
+        assert 19000 <= values["cav.chimex"] < 19125 and values.get("cav.chimey", 0) >= 0
+        assert values["cav.tick"] - values["cav.chime"] >= 20
     elif case == "sandglass":
         assert values.get("caverns.hourglass") == 1
     elif case == "stairs":
@@ -113,8 +148,10 @@ def play(engine, pkg, tmp, case):
     elif case in ("capture","late"):
         assert abs(x - 1000) < 50 and not values.get("cav.phase")
         assert values["player.mana"] == 100
+        assert not values.get("cav.chime")
     elif case == "solve":
         assert x >= 290000 and abs(y + 4000) < 50
+        assert 278000 < values["cav.chimex"] < 290000 and values["cav.chimey"] <= -3900
     else:
         assert 3000 < x < 5000
 

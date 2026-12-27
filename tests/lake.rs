@@ -48,6 +48,7 @@ pub struct Game<'a> {
     values: BTreeMap<String, i32>,
     objects: BTreeMap<String, [f32; 3]>,
     action: &'a str,
+    previous: &'a str,
     aiming: i32,
 }
 impl Game<'_> {
@@ -72,7 +73,7 @@ impl Game<'_> {
         LAKE
     }
     fn pressed(&self, k: &str) -> bool {
-        k == self.action
+        k == self.action && k != self.previous
     }
     fn held(&self, k: &str) -> bool {
         k == self.action
@@ -87,7 +88,8 @@ impl Game<'_> {
         self.position("walker", [x, 2.17, z]);
         self.aiming = target;
         for _ in 0..n {
-            lake::step(self).unwrap()
+            lake::step(self).unwrap();
+            self.previous = self.action;
         }
     }
 }
@@ -106,6 +108,9 @@ mod motor {
     }
 }
 mod hands {
+    pub fn defending(g: &crate::Game) -> bool {
+        g.held("defend") && g.get("ward.rearm") == 0
+    }
     pub fn reading(_: &crate::Game) -> bool {
         false
     }
@@ -135,6 +140,19 @@ fn start() -> Game<'static> {
     g
 }
 #[test]
+fn page_handoff_never_delays_the_first_bell() {
+    let mut g = start();
+    assert_eq!(g.get("lake.flash"), 42);
+    g.advance(-1., 0., 0, 9);
+    assert_eq!(g.get("lake.flash"), 33);
+    assert_eq!(g.get("lake.bells"), 0);
+    g.advance(-1., 0., 0, 1);
+    assert_eq!(g.get("lake.flash"), 45);
+    assert_eq!(g.get("lake.bells"), 1);
+    assert_eq!(g.get("lake.echo"), 1);
+}
+
+#[test]
 fn three_bells_free_and_persistent() {
     let mut g = start();
     g.set("player.mana", 0);
@@ -143,6 +161,9 @@ fn three_bells_free_and_persistent() {
     g.advance(-1., 0., 0, 12);
     assert_eq!(g.get("lake.bells"), 0);
     g.set("sprint", 0);
+    g.action = "";
+    g.advance(-1., 0., 0, 1);
+    g.action = "defend";
     g.advance(-1., 0., 0, 12);
     assert_eq!(g.get("lake.bells"), 1);
     g.advance(12., -7., 1, 15);
@@ -165,10 +186,73 @@ fn reflected_bolt_returns_through_ring() {
     g.advance(-1., 0., 0, 12);
     g.advance(3.6, -2.48, 3, 130);
     assert_eq!(g.get("lake.bolt"), 2);
+    assert_eq!(g.get("lake.guard"), 0);
     assert_eq!(g.get("player.mana"), 90);
     g.advance(3.6, -2.48, 3, 60);
     assert_eq!(g.get("lake.echo"), 0);
     assert_eq!(g.get("player.hp"), 100);
+}
+
+fn incoming(lead: i32) -> Game<'static> {
+    let mut g = start();
+    g.advance(-1., 0., 0, 12);
+    g.action = "";
+    // This stationary target is hit 122 ticks after entering the first span.
+    g.advance(3.6, -2.48, 3, 122 - lead);
+    assert_eq!(g.get("lake.bolt"), 1);
+    g.action = "defend";
+    g
+}
+
+#[test]
+fn a_timed_return_adds_a_short_ripple_without_changing_the_shot() {
+    for lead in [1, 12, 13] {
+        let mut g = incoming(lead);
+        g.advance(3.6, -2.48, 3, lead);
+        assert_eq!(g.get("lake.guard"), if lead <= 12 { -24 } else { 0 });
+        assert_eq!(g.get("lake.bolt"), 2);
+        assert_eq!(g.get("player.mana"), 90);
+        assert_eq!(g.get("player.hp"), 100);
+        g.action = "";
+        g.advance(3.6, -2.48, 3, 23);
+        assert_eq!(g.get("lake.guard"), if lead <= 12 { -1 } else { 0 });
+        g.advance(3.6, -2.48, 3, 1);
+        assert_eq!(g.get("lake.guard"), 0);
+        g.advance(3.6, -2.48, 3, 30);
+        assert_eq!(g.get("lake.echo"), 0);
+        assert_eq!(g.get("lake.bells"), 1);
+    }
+}
+
+#[test]
+fn contact_requires_an_active_paid_guard_and_a_return_requires_alignment() {
+    for (target, mana, locked) in [(3, 9, 0), (4, 100, 0), (3, 100, 1)] {
+        let mut g = incoming(1);
+        g.set("player.mana", mana);
+        g.set("ward.rearm", locked);
+        g.advance(3.6, -2.48, target, 1);
+        assert_eq!(g.get("player.hp"), 85);
+        assert_eq!(g.get("player.mana"), mana);
+        assert!(g.get("lake.guard") >= 0);
+    }
+    let mut g = incoming(1);
+    g.advance(3.6, -2.48, 6, 1);
+    assert_eq!(g.get("lake.bolt"), 3);
+    assert_eq!(g.get("lake.guard"), -24);
+    assert_eq!(g.get("player.mana"), 90);
+    g.advance(3.6, -2.48, 6, 55);
+    assert_eq!(g.get("lake.echo"), 1);
+}
+
+#[test]
+fn falling_clears_the_catch_before_the_next_arrival() {
+    let mut g = incoming(1);
+    g.advance(3.6, -2.48, 3, 1);
+    assert_eq!(g.get("lake.guard"), -24);
+    g.position("walker", [4., 0.5, 0.]);
+    lake::step(&mut g).unwrap();
+    assert_eq!(g.get("lake.guard"), 0);
+    assert_eq!(g.get("lake.bolt"), 0);
 }
 #[test]
 fn dodge_and_fall() {

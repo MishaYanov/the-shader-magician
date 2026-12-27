@@ -162,6 +162,12 @@ impl JourneyUi {
         None
     }
 
+    fn panel_scale(&self) -> [f32; 2] {
+        let [_, _, w, h] = self.viewport;
+        let aspect = w.max(1) as f32 / h.max(1) as f32;
+        [((16. / 9.) / aspect).min(1.), (aspect * (9. / 16.)).min(1.)]
+    }
+
     pub(super) fn coords(&self, pos: Option<[f64; 2]>) -> Option<[f32; 2]> {
         let [x, y] = pos?;
         let [left, top, w, h] = self.viewport;
@@ -174,15 +180,21 @@ impl JourneyUi {
         ])
     }
 
-    fn hit(&self, pos: Option<[f64; 2]>) -> Option<usize> {
+    fn panel_coords(&self, pos: Option<[f64; 2]>) -> Option<[f32; 2]> {
         let [x, y] = self.coords(pos)?;
+        let [sx, sy] = self.panel_scale();
+        Some([640. + (x - 640.) / sx, 360. + (y - 360.) / sy])
+    }
+
+    fn hit(&self, pos: Option<[f64; 2]>) -> Option<usize> {
+        let [x, y] = self.panel_coords(pos)?;
         self.buttons
             .iter()
             .position(|[l, t, w, h]| x >= *l && x < l + w && y >= *t && y < t + h)
     }
 
     fn drag(&mut self, pos: Option<[f64; 2]>) {
-        if let Some([x, _]) = self.coords(pos) {
+        if let Some([x, _]) = self.panel_coords(pos) {
             let value =
                 (((x - visual::SLIDER_X) / visual::SLIDER_W).clamp(0., 1.) * 20.).round() as u8 * 5;
             self.adjust(0, Some(value));
@@ -218,7 +230,7 @@ impl JourneyUi {
         }
         self.focus = i;
         if self.panel == Panel::Settings && i < 3 {
-            if self.coords(pos)?[0] >= visual::SLIDER_X - 12. {
+            if self.panel_coords(pos)?[0] >= visual::SLIDER_X - 12. {
                 self.dragging = Some(i);
                 self.drag(pos);
             }
@@ -283,6 +295,17 @@ mod tests {
         );
         assert!(ui.panel == Panel::Root);
         assert_eq!(ui.focus, 2);
+    }
+
+    #[test]
+    fn ultrawide_hitboxes_follow_the_centered_menu() {
+        let ui = JourneyUi {
+            viewport: [0, 0, 3440, 1440],
+            buttons: vec![[40., 40., 100., 80.]],
+            ..Default::default()
+        };
+        assert_eq!(ui.hit(Some([560., 100.])), Some(0));
+        assert_eq!(ui.hit(Some([120., 100.])), None);
     }
 
     #[test]

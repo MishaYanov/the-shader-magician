@@ -1,4 +1,4 @@
-//! Temporary script motor for the sanctuary. The native controller on an
+//! First-person movement across the five walking regions. The native controller on an
 //! isolated plane supplies accelerated camera-relative intent. Only the
 //! walker moves through the level. Coordinates are metres, Y up, north -Z.
 use engine_script_sdk::Game;
@@ -21,6 +21,9 @@ const STEP: f32 = 0.35;
 const ROCK_RISE: f32 = 0.68;
 const ROCK_GRADE: f32 = 1.428;
 const SPEED: f32 = 4.8;
+// At 60 Hz, allow 100 ms after walking off a lip and 117 ms before touchdown.
+const COYOTE_TICKS: i32 = 6;
+const BUFFER_TICKS: i32 = 7;
 
 use crate::forest_map::{BINS, BLOCKS, ROAD, ROCK};
 // Sample the same half-metre road cross-sections as the native triangle strip.
@@ -46,7 +49,11 @@ fn props(x: f32, z: f32, foot: f32, head: f32, base: f32) -> (f32, bool) {
 		}
 		if ROCK[i] && hi - section(cz)[1] <= ROCK_RISE && lo <= section(cz)[1] + STEP {
 			ground = ground.max(hi.min(base + inset * ROCK_GRADE));
-		} else if head > lo && foot < hi {
+		} else if foot + 0.001 >= hi {
+			// A jump can clear a log at the edge of the path. Keep its top
+			// solid on descent without letting a walker climb the side.
+			ground = ground.max(hi);
+		} else if head > lo {
 			return (ground, true);
 		}
 	}
@@ -57,10 +64,10 @@ fn trail_props(z: f32) -> bool {
 	z > 17. && z < 63.6 && !under_beam(z) && !(50.5..=53.).contains(&z)
 }
 
-fn surface(x: f32, z: f32) -> f32 {
+fn surface(x: f32, z: f32, foot: f32) -> f32 {
 	let base = terrain(x, z);
 	if trail_props(z) {
-		props(x, z, f32::MAX, f32::MIN, base).0
+		props(x, z, foot, f32::MIN, base).0
 	} else {
 		base
 	}
@@ -210,6 +217,26 @@ fn stride(g: &mut Game<'_>, key: &str, value: f32) -> f32 {
 	}
 }
 
+// One transient value holds the accepted X/Z step in the stride sampler's
+// 0.1 mm units. A full 60 Hz sprint advances 800 units along one axis.
+fn pack_glide(dx: f32, dz: f32) -> i32 {
+	let [x, z] = [dx, dz].map(|d| (d * 10000.).round() as i16);
+	(x as u16 as i32) | ((z as i32) << 16)
+}
+
+fn coast(last: i32, dx: f32, dz: f32, limit: f32) -> Option<[f32; 2]> {
+	let [vx, vz] = [last as i16, (last >> 16) as i16].map(|v| v as f32 / 10000.);
+	// Retain the controller's steering. Opposing input brakes the jump.
+	if last == 0 || vx * dx + vz * dz < 0. {
+		return None;
+	}
+	let speed = vx.hypot(vz).min(limit);
+	let (x, z) = if dx == 0. && dz == 0. { (vx, vz) } else { (dx, dz) };
+	let input = x.hypot(z);
+	let scale = speed.max(input).min(limit) / input;
+	Some([x * scale, z * scale])
+}
+
 pub fn update(g: &mut Game<'_>) -> Result<Motion, String> {
 	let dt = g.step_seconds();
 	let [sx, _, sz] = g
@@ -217,8 +244,7 @@ pub fn update(g: &mut Game<'_>) -> Result<Motion, String> {
 		.ok_or("Missing stride controller")?;
 	let dx = stride(g, "motor.x", sx);
 	let dz = stride(g, "motor.z", sz);
-	let reading = crate::hands::reading(g);
-	let (dx, dz) = if reading { (0., 0.) } else { (dx, dz) };
+	let reading = crate::hands::reading(g) || g.pressed("journal");
 	let previous = g.local_position("walker").ok_or("Missing walker")?;
 	let [mut x, y, mut z] = previous;
 	let old_stance = g.get("motor.stance").clamp(0, 1000);
@@ -230,8 +256,8 @@ pub fn update(g: &mut Game<'_>) -> Result<Motion, String> {
 	// Consume stride deltas even while selecting so releasing A/D cannot cause a jump.
 	let selecting = mountain && !g.held("sprint") && (g.held("page_left") || g.held("page_right"))
 		&& crate::mountains::selecting(g,x,z);
-	let (dx,dz) = if selecting { (0.,0.) } else { (dx,dz) };
-	let terrain = |game: &Game<'_>, x, z| {
+	let (dx, dz) = if reading || selecting { (0., 0.) } else { (dx, dz) };
+	let terrain = |game: &Game<'_>, x, z, foot| {
 		if lake {
 			if crate::lake_route::supported(game.get("lake.bells"), x, z) { 0.53 } else { -80. }
 		} else if chapel {
@@ -241,14 +267,15 @@ pub fn update(g: &mut Game<'_>) -> Result<Motion, String> {
 		} else if forest {
 			0.
 		} else {
-			surface(x, z)
+			surface(x, z, foot)
 		}
 	};
-	let ground = terrain(g, x, z);
-	let mut foot = (y - height(old_stance)).max(ground);
+	let mut foot = y - height(old_stance);
+	let ground = terrain(g, x, z, foot);
+	foot = foot.max(ground);
 	let mut vy = g.get("motor.vy") as f32 / 1000.;
 	let on_floor = foot <= ground + 0.001 && vy <= 0.;
-	let duck = g.held("crouch") || (!chapel && !forest && !mountain && under_beam(z));
+	let duck = g.held("crouch") || (!lake && !chapel && !forest && !mountain && under_beam(z));
 	let amount = (dt * 6666.67).round() as i32;
 	let stance = (old_stance + if duck { amount } else { -amount }).clamp(0, 1000);
 	store(g, "motor.stance", stance);
@@ -262,18 +289,33 @@ pub fn update(g: &mut Game<'_>) -> Result<Motion, String> {
 	};
 	let step = speed / SPEED;
 	let eye_height = height(stance);
-	let jump = !reading && g.pressed("jump") && on_floor && !duck;
+	// Negative ticks remember a lost support, positive ticks a fresh press.
+	// The two windows never overlap. Neither survives another input owner.
+	let allowed = !reading && !selecting && !duck;
+	let window = g.get("motor.jump");
+	let press = allowed && g.pressed("jump");
+	let jump = allowed && (press || window > 0) && (on_floor || window < 0);
 	if jump {
 		vy = 6.3;
 	}
+	// Shift alone owns cast suppression. A Velora jump can carry the last
+	// accepted sprint step even when Shift is released on the takeoff tick.
+	let velora = allowed && g.get("velora.unlocked") == 1;
+	let attempting = dx.hypot(dz) > 0.001;
+	let glide = if velora && !sprinting && (jump || !on_floor) {
+		coast(g.get("motor.glide"), dx * step, dz * step, SPEED * dt)
+	} else {
+		None
+	};
+	let [dx, dz] = glide.unwrap_or([dx * step, dz * step]);
 	let clear = |x: f32, z: f32, foot: f32, height: f32| {
 		if lake {
-			crate::lake_route::clear(x, z) && terrain(g, x, z) <= foot + STEP
+			crate::lake_route::clear(x, z) && terrain(g, x, z, foot) <= foot + STEP
 		} else if chapel {
 			// The terrain tapers into the first stair. Include a full sprint stride
 			// of slope below its 35 cm rise so the approach does not snag.
 			crate::chapel_map::walkable(x, z, g.get("chapel.solved") == 1)
-				&& terrain(g, x, z) <= foot + 0.45
+				&& terrain(g, x, z, foot) <= foot + 0.45
 		} else if mountain {
 			crate::mountains::clear(g, previous, x, z, foot + STEP, on_floor && !jump)
 		} else if forest {
@@ -281,22 +323,25 @@ pub fn update(g: &mut Game<'_>) -> Result<Motion, String> {
 		} else if z < -8.15 && g.get("valley.gate") == 1 {
 			z >= -12. && x.abs() <= 1.89
 		} else {
-			clear(x, z, foot, height)
+			// Releasing crouch at the threshold must not let a rising head
+			// through the beam before this tick's vertical step is applied.
+			let rise = if under_beam(z) { vy.max(0.) * dt } else { 0. };
+			clear(x, z, foot, height + rise)
 		}
 	};
-	let unobstructed = clear(x + dx * step, z + dz * step, foot, eye_height);
+	let unobstructed = clear(x + dx, z + dz, foot, eye_height);
 	if unobstructed {
-		x += dx * step;
-		z += dz * step;
+		x += dx;
+		z += dz;
 	} else {
-		if clear(x + dx * step, z, foot, eye_height) {
-			x += dx * step;
+		if clear(x + dx, z, foot, eye_height) {
+			x += dx;
 		}
-		if clear(x, z + dz * step, foot, eye_height) {
-			z += dz * step;
+		if clear(x, z + dz, foot, eye_height) {
+			z += dz;
 		}
 	}
-	let floor = terrain(g, x, z);
+	let floor = terrain(g, x, z, foot);
 	if on_floor && !jump && ground - floor <= STEP {
 		foot = floor;
 		vy = 0.;
@@ -316,6 +361,26 @@ pub fn update(g: &mut Game<'_>) -> Result<Motion, String> {
 	let distance = (x - previous[0]).hypot(z - previous[2]);
 	let moving = distance > 0.0002;
 	let grounded = foot <= floor + 0.001 && vy <= 0.;
+	let carry = if velora && (sprinting || (glide.is_some() && !grounded)) {
+		pack_glide(x - previous[0], z - previous[2])
+	} else {
+		0
+	};
+	store(g, "motor.glide", carry);
+	// Keep the touchdown tick for contact audio and the rig's landing dip.
+	// A buffered press launches on the first grounded input sample.
+	let next = if !allowed || jump {
+		0
+	} else if on_floor && !grounded {
+		-COYOTE_TICKS
+	} else if press && vy <= 0. {
+		BUFFER_TICKS
+	} else if grounded && window < 0 {
+		0
+	} else {
+		window - window.signum()
+	};
+	store(g, "motor.jump", next);
 	let surface = contact_surface(g, x, z, floor);
 	movement_audio::update(
 		g,
@@ -327,9 +392,9 @@ pub fn update(g: &mut Game<'_>) -> Result<Motion, String> {
 	);
 	Ok(Motion {
 		moving,
-		blocked: !unobstructed && dx.hypot(dz) > 0.001,
+		blocked: !unobstructed && attempting,
 		eye,
-		grounded: foot <= floor + 0.001 && vy <= 0.,
+		grounded,
 		sprinting,
 	})
 }

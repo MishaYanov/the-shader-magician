@@ -52,7 +52,10 @@ fn display(g: &mut Game<'_>, rod: usize, rays: i32) {
 	if rays > 0 && rod != 15 {
 		let [x, y, z] = p;
 		g.position("chroma-light", [x, y - 0.39, z]);
-		g.light("chroma-light", true, 3.6, [1., 0.64, 0.18]);
+		// Each spent ray shrinks the pool of light on the stone. The last
+		// usable ray still illuminates its own pedestal.
+		let charge = (rays - 1) as f32 / 5.;
+		g.light("chroma-light", true, 1.2 + 2.4 * charge, [1., 0.52 + 0.12 * charge, 0.18]);
 	}
 	for i in 0..6 {
 		g.position(&format!("chapel-ray-{i}"), if i < rays { p } else { PARK });
@@ -220,6 +223,8 @@ fn arrive(g: &mut Game<'_>) {
 		"motor.x",
 		"motor.z",
 		"motor.vy",
+		"motor.jump",
+		"motor.glide",
 		"motor.stance",
 		"audio.distance",
 		"player.invuln",
@@ -347,7 +352,7 @@ pub fn step(g: &mut Game<'_>) -> Result<(), String> {
 }
 
 pub fn holding(g: &Game<'_>) -> bool {
-	g.get("lumina_unlocked") == 1 && g.get("lumina.equipped") == 1 && g.held("defend")
+	g.get("lumina_unlocked") == 1 && g.get("lumina.equipped") == 1 && hands::defending(g)
 }
 fn body(g: &mut Game<'_>, m: &motor::Motion) -> bool {
 	if g.get("time_restored")==1 { return false; }

@@ -74,6 +74,8 @@ fn city(scene: &Scene, f: &mut Frame, lights: &mut Vec<Light>) {
         let Some(p) = point(scene, &key) else {
             continue;
         };
+        let still = f.get("city.solved") == 1 && f.get("journey.complete") == 0;
+        let fading = i < 6 && f.get("city.solved") == 0 && f.get("city.old") == i + 1;
         let c = if i < 6 {
             [1., 0.41, 0.054]
         } else {
@@ -84,16 +86,38 @@ fn city(scene: &Scene, f: &mut Frame, lights: &mut Vec<Light>) {
             f.eye,
             p + Vec3::Y * 1.7,
             c,
-            if i < 6 { 3.6 } else { 6.2 },
+            if fading {
+                2.4
+            } else if i < 6 {
+                6.5
+            } else {
+                6.2
+            },
             4.2,
         );
+        if i < 6 {
+            let strength = if fading {
+                0.47 + 0.11 * (t * 14.).cos()
+            } else {
+                0.83
+            };
+            f.glow(p + Vec3::Y * 2.08, 4.6, c, strength);
+            f.glow(p + Vec3::Y * 2.11, 1.46, [1., 0.78, 0.19], strength);
+        }
+        if still {
+            continue;
+        }
         for k in 0..if f.low { 4 } else { 9 } {
             let seed = (i * 9 + k) as f32 * 2.399;
             let u = (seed + t * (0.36 + 0.09 * seed.cos())).fract();
             let r = if i < 6 { 0.48 } else { 1.5 };
             let off = Vec3::new(
                 seed.cos() * r + u * 0.44,
-                0.8 + u * 2.24,
+                if fading {
+                    1.83 - 1.48 * u
+                } else {
+                    0.8 + u * 2.24
+                },
                 seed.sin() * 0.39 + 0.15 * (seed + t).sin(),
             );
             f.mote(p + off, 0.095 * (1. - 0.62 * u), c, 0.92 * (1. - u * u));
@@ -184,7 +208,9 @@ pub(super) fn draw(
     prints: &[Print],
     lights: &mut Vec<Light>,
 ) {
-    if let Some((start, p)) = wave {
+    if map != 6
+        && let Some((start, p)) = wave
+    {
         let u = (f.t - start) / 2.45;
         if (0. ..1.).contains(&u) {
             let c = COLORS[map];
@@ -204,11 +230,7 @@ pub(super) fn draw(
                         )
                     };
                     let p = p + offset;
-                    if map == 6 {
-                        f.mote(p, 0.12, c, 1. - u)
-                    } else {
-                        f.glow(p, 0.33, c, 0.76 * (1. - u))
-                    }
+                    f.glow(p, 0.33, c, 0.76 * (1. - u))
                 }
             }
         }

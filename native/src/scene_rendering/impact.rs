@@ -13,9 +13,31 @@ const START: f32 = 0.881;
 const LENGTH: f32 = 3.78;
 const BEAM: &str = "paint-stream";
 const MOTE: &str = "paint-tail-0";
+const SOURCE: Vec3 = Vec3::new(0.228, -0.092, -START);
+
+// Follow the animated transition from idle or ward to a channel. The
+// original mesh begins at a fixed socket in the fully extended pose.
+fn crystal(scene: &Scene, camera: Mat4) -> Option<Vec3> {
+    let id = scene.entity_by_key(&EntityKey::new(super::immersion::HANDS).ok()?)?;
+    let item = scene.get(id)?;
+    let rig = item.model().animation_asset()?;
+    let i = rig
+        .skin
+        .joints
+        .iter()
+        .position(|&j| rig.nodes[j as usize].name.as_deref() == Some("Crystal"))?;
+    let joint = Mat4::from_cols_array(item.animation_palette()?.get(i)?)
+        * rig.skin.inverse_bind[i].inverse();
+    let local =
+        camera.inverse() * scene.world_matrix(id).ok()? * item.animation_mesh_matrix() * joint;
+    let tip = local.w_axis.truncate();
+    (tip.is_finite() && tip.z < -0.1 && tip.length_squared() < 4.).then_some(tip)
+}
 
 pub(super) struct Stream {
     camera: Mat4,
+    reduced: bool,
+    tip: Vec3,
     tick: f32,
     dye: [f32; 4],
     animal: Option<(Vec3, f32)>,
@@ -26,6 +48,7 @@ impl Stream {
         scene: &Scene,
         visibility: &mut RenderVisibility,
         state: &BTreeMap<String, i32>,
+        reduced: bool,
     ) -> Option<Self> {
         if state.get("stream.active") != Some(&1) {
             return None;
@@ -81,8 +104,14 @@ impl Stream {
         Some(Self {
             animal,
             camera,
+            reduced,
+            tip: crystal(scene, camera).unwrap_or(Vec3::new(1.53 * SOURCE.x, SOURCE.y, SOURCE.z)),
             dye,
-            tick: state.get("stream.clock").copied().unwrap_or_default() as f32,
+            tick: if reduced {
+                0.
+            } else {
+                state.get("stream.clock").copied().unwrap_or_default() as f32
+            },
         })
     }
 
@@ -152,9 +181,9 @@ impl Stream {
                 );
             }
         };
-        let pose = self.camera * ribbon(distance);
+        let pose = self.camera * ribbon(distance, self.tip);
         draw(BEAM, pose, self.dye);
-        for i in 0..5 {
+        for i in 0..if self.reduced { 0 } else { 5 } {
             let u = (self.tick / 25. + i as f32 * 0.2).fract();
             let angle = u * 15. + self.tick * 0.28;
             let r = 0.009 + 0.025 * u;
@@ -189,7 +218,7 @@ impl Stream {
             ),
             self.dye,
         );
-        for i in 0..12 {
+        for i in 0..if self.reduced { 0 } else { 12 } {
             let age = (self.tick / 20. + i as f32 * 0.37).fract();
             let angle = i as f32 * 2.4 + self.tick * 0.027;
             let radial = tangent * angle.cos() + bitangent * angle.sin();
@@ -211,28 +240,31 @@ impl Stream {
     }
 }
 
-// Keep the authored staff end stationary and move the opposite end along
-// camera -Z. A tiny minimum scale keeps the matrix invertible at arm's length.
-fn ribbon(distance: f32) -> Mat4 {
-    let stretch = (distance - START) / LENGTH;
-    let stretch = if stretch.abs() < 0.001 {
-        0.001
-    } else {
-        stretch
-    };
-    Mat4::from_scale_rotation_translation(
-        Vec3::new(1.53, 1., stretch),
-        Quat::IDENTITY,
-        Vec3::Z * START * (stretch - 1.),
+// Shear the three authored filaments together. The far end stays on
+// the reticle even when the staff moves sideways or a hit is very close.
+fn ribbon(distance: f32, tip: Vec3) -> Mat4 {
+    let end = Vec3::NEG_Z * distance;
+    let mut axis = (tip - end - Vec3::new(1.53 * SOURCE.x, SOURCE.y, 0.)) / LENGTH;
+    if axis.z.abs() < 0.001 {
+        axis.z = 0.001;
+    }
+    Mat4::from_cols(
+        (Vec3::X * 1.53).extend(0.),
+        Vec3::Y.extend(0.),
+        axis.extend(0.),
+        (end + axis * (START + LENGTH)).extend(1.),
     )
 }
 
 #[test]
 fn staff_stays_fixed_for_close_and_distant_contacts() {
     for d in [0.3, START, 2., 4.661, REACH] {
-        let pose = ribbon(d);
-        assert!(pose.inverse().is_finite());
-        assert!((pose.transform_point3(Vec3::NEG_Z * START).z + START).abs() < 1e-5);
-        assert!((pose.transform_point3(Vec3::NEG_Z * 4.661).z + d).abs() < 0.004);
+        for tip in [Vec3::new(0.36, 0.07, -0.6), Vec3::new(0.37, -0.11, -START)] {
+            let pose = ribbon(d, tip);
+            assert!(pose.inverse().is_finite());
+            assert!(pose.transform_point3(SOURCE).distance(tip) < 0.004);
+            let end = pose.transform_point3(Vec3::NEG_Z * (START + LENGTH));
+            assert!(end.distance(Vec3::NEG_Z * d) < 0.00001);
+        }
     }
 }

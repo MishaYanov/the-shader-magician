@@ -184,9 +184,12 @@ pub fn step(g: &mut Game<'_>, m: &Motion) {
 		Mode::Idle if g.get("deer.ai.alert") == 0 => 5,
 		Mode::Warn => 3,
 		Mode::Attack => 4,
+		// Back away with the face still on the player. A crossfade to the
+		// half-turned return clip would flip the torso during recoil.
+		Mode::Recover if (nx - x).hypot(nz - z) > 0.0005 => 1,
 		// GardenReturn faces -Z in Editor Play. The native renderer offsets
 		// its baked half-turn when it applies the brain's continuous heading.
-		Mode::Patrol | Mode::Investigate | Mode::Chase | Mode::Search | Mode::Return | Mode::Recover
+		Mode::Patrol | Mode::Investigate | Mode::Chase | Mode::Search | Mode::Return
 			if (nx - x).hypot(nz - z) > 0.0005 =>
 		{
 			if nz > z {

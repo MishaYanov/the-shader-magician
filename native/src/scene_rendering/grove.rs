@@ -4,6 +4,11 @@ use super::{ambience::Frame, pollen};
 use glam::Vec3;
 use std::f32::consts::TAU;
 
+mod carving;
+mod seals;
+#[cfg(test)]
+mod feedback_tests;
+
 #[allow(dead_code)]
 #[path = "../../../assets/gameplay/forest_map.rs"]
 mod trail;
@@ -45,7 +50,76 @@ fn bank(f: &mut Frame<'_>, p: Vec3, phase: f32, color: [f32; 3]) {
     }
 }
 
+// A short tail on the four real pigment sparks. Keep their phase locked to
+// the pickup script, even if a player stops to read at the easel.
+pub(super) fn pigment(f: &mut Frame<'_>) {
+    if f.reduced || f.wave > 0. || f.get("chroma_unlocked") != 0 {
+        return;
+    }
+    let center = Vec3::new(-0.236, 1.84, 3.68);
+    let distance = center.distance(f.eye);
+    let strength = ((16. - distance) / 6.).clamp(0., 1.);
+    if strength == 0. {
+        return;
+    }
+    let phase = TAU * f.get("chroma.pulse") as f32 / 144.;
+    let count = if f.low { 5 } else { 10 };
+    for (i, color) in [HONEY, [0.18, 0.55, 1.], [1., 0.18, 0.13], HONEY]
+        .into_iter()
+        .enumerate()
+    {
+        for j in 0..count {
+            let u = j as f32 / count as f32;
+            let t = phase - 0.72 * u;
+            let (s, c) = (t + i as f32 * TAU / 4.).sin_cos();
+            let r = 0.31 + 0.045 * (2. * t + i as f32).sin();
+            let p = center
+                + Vec3::new(
+                    r * c,
+                    0.065 * t.sin() + r * (0.62 * s + 0.32 * c),
+                    0.13 + 0.18 * s,
+                );
+            let a = strength * (1. - u).powi(2);
+            f.glow(p, 0.087 - 0.05 * u, color, 0.65 * a);
+            if j == 0 {
+                f.glow(p, 0.25, color, 0.30 * a);
+            }
+        }
+    }
+}
+
+// Only the falling leaf breaks the stillness. The first ripple passes
+// through the lilies, then pinpricks of light lift off the water.
+pub(super) fn spring(f: &mut Frame<'_>) {
+    let t = f.get("heart.cut") as f32 / 60.;
+    if f.reduced || f.get("heart.phase") != 5 || !(4.1..7.).contains(&t) {
+        return;
+    }
+    let center = Vec3::new(401., 0.091, 4.5);
+    let count = if f.low { 32 } else { 68 };
+    for i in 0..count {
+        let a = i as f32 * 2.39996;
+        let d = t - 4.1 - 0.78 * random(i + 8);
+        if d <= 0. {
+            continue;
+        }
+        let u = (d / (1.1 + random(i + 19))).min(1.);
+        let alpha = (4. * u * (1. - u)).powi(2);
+        let r = 0.12 + 0.64 * random(i + 8) + u * 0.41;
+        let (s, c) = (a + 0.65 * u).sin_cos();
+        let y = u * u * (0.45 + 1.53 * random(i + 77));
+        let p = center + Vec3::new(1.56 * r * c, y, 0.91 * r * s);
+        let hue = if i % 3 == 0 { JADE } else { HONEY };
+        f.mote(p, 0.024, hue, alpha);
+        f.glow(p, 0.19, hue, alpha * 0.61);
+    }
+    let pulse = (1. - (t - 4.1) / 0.84).max(0.);
+    f.glow(center, 0.84 - 0.54 * pulse, HONEY, pulse * 0.61);
+}
+
 pub(super) fn valley(f: &mut Frame<'_>) {
+    seals::draw(f);
+    pigment(f);
     let radius = f.wave;
     // The same front as the existing statue arcs. Gold, blue and red echo
     // the crown, mantle and flower without marking a correct seal for the player.
@@ -149,6 +223,7 @@ fn shaft(f: &mut Frame<'_>, base: Vec3, phase: f32) {
 }
 
 pub(super) fn forest(f: &mut Frame<'_>) {
+    carving::draw(f);
     if f.eye.distance(TREE) < 25. {
         let revealing = f.get("forest.defend") == 1 || f.get("forest.solved") == 1;
         for i in 0..if f.low { 26 } else { 52 } {

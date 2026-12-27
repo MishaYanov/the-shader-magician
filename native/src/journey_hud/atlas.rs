@@ -91,8 +91,8 @@ pub(super) fn spread(c: &mut ScreenCanvas, large: bool, get: impl Fn(&str) -> i3
         c.rect([640. - 250. * s, 360. - 64. * s, 500. * s, 128. * s], INK);
         if velora {
             for (i, label) in [
-                "WALK ON BLUE STRIPES.",
-                "HOVER ON PURPLE DIAMONDS.",
+                "BLUE     WALK ON IT. HOVER THROUGH.",
+                "PURPLE   HOVER ON IT. WALK THROUGH.",
                 "BASALT HOLDS IN BOTH STATES.",
             ].iter().enumerate() {
                 text(c, at(0., (i as f32 - 1.) * 32.), label, GOLD, s);

@@ -1,7 +1,48 @@
 //! Camera and rig follow-through. Only the submitted palette moves.
 use super::*;
 use renderer::vulkan::RenderObject;
-const HANDS: &str = "2803b04b-7407-583a-b9eb-a1a3983672e6";
+
+// Scale about the actual camera in skin space. This changes depth alone
+// in the projected image, including the HUD anchored to the book joints.
+fn hand_projection(world: Mat4, eye: Vec3, depth: f32) -> Mat4 {
+    if depth == 1. {
+        return Mat4::IDENTITY;
+    }
+    let center = world.inverse().transform_point3(eye);
+    Mat4::from_translation(center * (1. - depth)) * Mat4::from_scale(Vec3::splat(depth))
+}
+
+// Follow the release in the authored clip. The ward takes the load in
+// the book hand even when the other hand is channeling Chroma.
+fn impulse(v: &Values, left: bool) -> Vec3 {
+    let pulse = |age: i32, frames: f32| {
+        let u = (age as f32 / frames).clamp(0., 1.);
+        (u * 8.4).sin() * (1. - u).powi(2)
+    };
+    if left && value(v, "ward.absorbed") > 0 {
+        return Vec3::new(0.038, -0.065, 0.053) * pulse(48 - value(v, "player.invuln"), 20.);
+    }
+    if left {
+        return Vec3::ZERO;
+    }
+    match value(v, "fps.pose") {
+        11 => Vec3::new(0.018, 0.027, 0.03) * pulse(30 - value(v, "fps.left"), 13.),
+        15 | 16 => {
+            let age = if value(v, "mountain.moving") > 0 {
+                18 - value(v, "mountain.moving")
+            } else {
+                120 - value(v, "terra.cooldown")
+            };
+            let lift = if value(v, "fps.pose") == 15 {
+                0.072
+            } else {
+                -0.072
+            };
+            Vec3::new(0.025, lift, 0.057) * pulse(age, 17.)
+        }
+        _ => Vec3::ZERO,
+    }
+}
 
 #[derive(Default)]
 pub(super) struct Body {
@@ -62,6 +103,8 @@ impl Body {
         objects: &mut [RenderObject<'a>],
         v: &Values,
         steady: bool,
+        eye: Vec3,
+        depth: f32,
     ) -> (Option<Vec3>, Option<Vec3>, Option<Vec3>) {
         self.grip = None;
         self.crystal = None;
@@ -84,9 +127,12 @@ impl Body {
         let world = root * item.animation_mesh_matrix();
         let pose = value(v, "fps.pose");
         let reading = matches!(pose, 7..=10 | 13);
-        if reading {
+        if reading && depth == 1. {
             return (self.crystal, self.grip, self.book);
         }
+        let projection = hand_projection(world, eye, depth);
+        let left_kick = impulse(v, true);
+        let right_kick = impulse(v, false);
         self.overlay.clear();
         let breathe = self.phase.sin() * (0.002 + 0.005 * self.effort);
         let strafe = 0.012 * self.lateral + 0.014 * self.turn.clamp(-1., 1.);
@@ -115,12 +161,15 @@ impl Body {
                     -self.fall.clamp(-8., 8.) * 0.0012,
                 )
             };
-            if steady {
+            offset += if left { left_kick } else { right_kick };
+            if steady || reading {
                 offset = Vec3::ZERO
             }
             let m = Mat4::from_translation(offset) * Mat4::from_cols_array(raw);
-            self.overlay.push(m.to_cols_array());
-            if matches!(name, "Crystal" | "Book.L" | "Staff.R") {
+            self.overlay.push((projection * m).to_cols_array());
+            // Lights and spell trails still use the original world-space
+            // sockets. Their size and trajectories are independent of depth.
+            if !reading && matches!(name, "Crystal" | "Book.L" | "Staff.R") {
                 let point = (world * m * rig.skin.inverse_bind[i].inverse())
                     .w_axis
                     .truncate();
@@ -133,7 +182,7 @@ impl Body {
                 }
             }
         }
-        if steady {
+        if steady && depth == 1. {
             return (self.crystal, self.grip, self.book);
         }
         for obj in objects {
@@ -155,6 +204,45 @@ impl Body {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn shove_and_absorbed_hit_move_separate_hands_and_settle() {
+        let mut v = Values::from([
+            ("fps.pose".into(), 15),
+            ("terra.cooldown".into(), 117),
+            ("player.invuln".into(), 45),
+        ]);
+        assert!(impulse(&v, false).y > 0.04);
+        assert_eq!(impulse(&v, true), Vec3::ZERO);
+        v.insert("ward.absorbed".into(), 15);
+        assert!(impulse(&v, true).y < -0.035);
+        v.insert("player.invuln".into(), 28);
+        v.insert("terra.cooldown".into(), 103);
+        assert_eq!(impulse(&v, true), Vec3::ZERO);
+        assert_eq!(impulse(&v, false), Vec3::ZERO);
+    }
+
+    #[test]
+    fn close_hands_keep_the_same_screen_rays() {
+        let eye = Vec3::new(-13.50, 4.84, 23.8);
+        let camera = Mat4::from_translation(eye)
+            * Mat4::from_rotation_y(1.57)
+            * Mat4::from_rotation_x(-0.36);
+        let world = camera * Mat4::from_translation(Vec3::new(0., -0.024, -0.043));
+        let depth = 0.24;
+        let viewmodel = world * hand_projection(world, eye, depth);
+        for joint in [
+            Vec3::new(-0.49, -0.18, -0.75),
+            Vec3::new(0.36, 0.07, -0.60),
+            Vec3::new(0.07, -0.03, -0.41),
+        ] {
+            let before = world.transform_point3(joint) - eye;
+            let after = viewmodel.transform_point3(joint) - eye;
+            assert!((before * depth - after).length() < 1e-5);
+            assert!(after.length() < 0.30);
+            assert!(after.dot(-camera.z_axis.truncate()) > 0.045);
+        }
+    }
+
     #[test]
     fn bank_preserves_cast_ray_and_settles() {
         let mut b = Body::default();

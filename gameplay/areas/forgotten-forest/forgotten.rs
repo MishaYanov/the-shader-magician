@@ -180,6 +180,8 @@ fn arrive(g: &mut Game<'_>) {
 		"motor.x",
 		"motor.z",
 		"motor.vy",
+		"motor.jump",
+		"motor.glide",
 		"motor.stance",
 		"fps.pose",
 		"fps.left",
@@ -199,6 +201,7 @@ fn arrive(g: &mut Game<'_>) {
 		"forest.aim",
 		"forest.defend",
 		"forest.reject",
+		"forest.fit",
 		"forest.lesson",
 		"forest.guide",
 		"forest.marked",
@@ -324,6 +327,9 @@ fn resources(g: &mut Game<'_>, m: &motor::Motion) {
 	set(g, "inventory.near", near);
 }
 
+// Separate a protected clue from open air and a paintable trail marker.
+pub const CLUE: i32 = 7;
+
 pub fn target(g: &mut Game<'_>) -> i32 {
 	let offset = if g.get("forest.tick") % 2 == 0 {
 		0.
@@ -352,8 +358,12 @@ pub fn target(g: &mut Game<'_>) -> i32 {
 	// Invisible glyphs retain their sensors. Only a mark already on screen
 	// and still held open by Textura can receive a cosmetic paint stroke.
 	let mark = (mask & g.get("forest.reveal") & 7).trailing_zeros() as usize;
-	if mark < 3 && g.held("defend") && facing_post(g, mark) {
+	if mark < 3 && hands::defending(g) && facing_post(g, mark) {
 		0
+	} else if mask & 63 != 0 {
+		// The first tick of a reveal and the final tree belong to the
+		// puzzle. Never pay for a stream or hit a horse behind a clue.
+		CLUE
 	} else if mask & 64 != 0
 		&& g.get("horse.dead") == 0
 		&& g.get("forest.solved") == 0
@@ -545,6 +555,7 @@ fn horse(g: &mut Game<'_>, m: &motor::Motion) {
 		let block = g.get("forest.defend") == 1 && g.get("player.mana") >= 15;
 		if block {
 			g.set("ward.absorbed", 12);
+			encounter_ai::deflect(g, &encounter_ai::HORSE);
 			g.set("player.mana", g.get("player.mana") - 15);
 			g.set("player.regen", -60);
 		}
@@ -560,7 +571,7 @@ fn puzzle(g: &mut Game<'_>, m: &motor::Motion) -> bool {
 	let solved = g.get("forest.solved") == 1;
 	let ready = !m.sprinting && !hands::reading(g);
 	let known = g.get("textura_unlocked") == 1;
-	let shield = known && ready && g.held("defend") && !crate::chapel::holding(g);
+	let shield = known && ready && hands::defending(g) && !crate::chapel::holding(g);
 	// Keep each local prompt available while the player is in reach.
 	let tree = known && !solved && near(TREE) <= 8.;
 	// Keep guidance local. Looking at a fork is enough, painting is optional.
@@ -604,19 +615,7 @@ fn puzzle(g: &mut Game<'_>, m: &motor::Motion) -> bool {
 	if g.get("forest.marked") > 0 {
 		g.set("forest.marked", g.get("forest.marked") - 1);
 	}
-	if shield != (g.get("forest.defend") == 1) {
-		g.tint(
-			"chroma-marker",
-			if shield {
-				[0.26, 1., 0.54, 1.]
-			} else if g.get("terra_unlocked") == 1 && g.get("mountain.attack") == 1 {
-				[1., 0.5, 0.11, 1.]
-			} else {
-				[1.; 4]
-			},
-		);
-		g.set("forest.defend", shield as i32);
-	}
+	set(g, "forest.defend", shield as i32);
 	let book = known && g.get("fps.pose") == 8 && g.get("fps.page") == 0;
 	if book != (g.get("forest.book") == 1) {
 		// The native journal draws the full carving above the page mesh.
@@ -667,6 +666,12 @@ fn puzzle(g: &mut Game<'_>, m: &motor::Motion) -> bool {
 		}
 	}
 	let rejected = g.get("forest.reject");
+	// The low five bits count down a brief trace on the last occupied socket.
+	// Keep this independent of whether the placement matches the journal.
+	let fit = g.get("forest.fit");
+	if fit > 0 {
+		g.set("forest.fit", if fit & 31 > 1 { fit - 1 } else { 0 });
+	}
 	if rejected > 0 {
 		g.set("forest.reject", rejected - 1);
 		if rejected == 1 {
@@ -709,6 +714,14 @@ fn puzzle(g: &mut Game<'_>, m: &motor::Motion) -> bool {
 			discovery = true;
 		} else if let Some(a) = action {
 			a.apply(&mut slots, &mut held);
+			if let BranchAction::Socket(i) = a {
+				let trace = if slots[i] != 0 && slots.contains(&0) {
+					(i as i32) << 5 | 24
+				} else {
+					0
+				};
+				set(g, "forest.fit", trace);
+			}
 			set(g, "forest.held", held);
 			for (key, id) in SOCKETS.into_iter().zip(slots) {
 				set(g, key, id);

@@ -1,6 +1,58 @@
 #[path = "../gameplay/areas/eternal-city/city_rules.rs"]
 mod rules;
 use rules::*;
+
+#[test]
+fn jump_buffer_needs_a_fresh_press_in_the_final_six_ticks() {
+    for (ticks, queue) in [(7, false), (6, true), (1, true)] {
+        let mut m = Motion::default();
+        let p = [0., 17.];
+        m.step(p, [0, 0], false, true, 0, 1. / 60.);
+        assert_eq!(m.jump, 46);
+        for i in (0..46).rev() {
+            m.step(p, [0, 0], false, i == ticks, 0, 1. / 60.);
+            if i == ticks {
+                assert_eq!(m.buffered, queue);
+                assert_eq!(m.jump, ticks);
+            }
+        }
+        assert_eq!(m.jump, if queue { 46 } else { 0 });
+        assert!(!m.buffered);
+        for _ in 0..46 {
+            m.step(p, [0, 0], false, false, 0, 1. / 60.);
+        }
+        assert_eq!(m.jump, 0);
+    }
+}
+
+#[test]
+fn releasing_velora_carries_the_jump_but_landing_returns_control() {
+    let mut p = [-18.9, 1.4];
+    let mut m = Motion::default();
+    for i in 0..46 {
+        let axis = if i < 10 { [0, -1] } else { [0, 0] };
+        p = m.step(p, axis, i == 0, i == 0, 0, 1. / 60.);
+        assert_eq!(m.velocity, [0., -7.8]);
+    }
+    assert!((p[1] - (1.4 - 46. * 0.13)).abs() < 0.001);
+    assert_eq!(m.step(p, [0, 0], false, false, 0, 1. / 60.), p);
+    assert_eq!(m.velocity, [0.; 2]);
+}
+
+#[test]
+fn steering_cannot_reverse_a_jump_instantly_or_push_through_solid_cover() {
+    let mut m = Motion::default();
+    let p = m.step([0., 17.], [1, 1], true, true, 0, 1. / 60.);
+    assert!((dist([0., 17.], p) - 0.13).abs() < 0.001);
+    let q = m.step(p, [-1, -1], true, false, 0, 1. / 60.);
+    assert!(q[0] > p[0] && q[1] > p[1]);
+    for (start, mask) in [([-3.55, 0.], 0), ([24.45, -1.08], 2)] {
+        let mut m = Motion::default();
+        assert_eq!(m.step(start, [1, 0], true, true, mask, 1. / 60.), start);
+        assert_eq!(m.velocity, [0.; 2]);
+    }
+}
+
 #[test]
 fn failed_order_preserves_fires_then_rebuilds() {
     let mut pair = [0, 0];
@@ -39,4 +91,41 @@ fn blocked_shot_waits_and_fountain_rejoins() {
     for b in [[3.83, 0.], [-3.83, 0.], [0., 3.83], [0., -3.83]] {
         assert!(clear(b, PATROL[rejoin(b).unwrap()], 0.55));
     }
+}
+
+#[test]
+fn only_textura_leaves_the_attack_slot_open() {
+    for (specula, lumina, defense) in [
+        (false, false, Defense::Textura),
+        (true, false, Defense::Specula),
+        (false, true, Defense::Lumina),
+    ] {
+        let active = Defense::held(0, true, true, specula, lumina);
+        assert_eq!(active, defense);
+        assert_eq!(active.allows_attack(), defense == Defense::Textura);
+        let running = Defense::held(active as i32, false, true, specula, lumina);
+        assert_eq!(running, Defense::Release);
+        assert_eq!(Defense::held(running as i32, true, true, specula, lumina), running);
+        let released = Defense::held(running as i32, true, false, specula, lumina);
+        assert_eq!(released, Defense::Off);
+        assert!(released.allows_attack());
+        assert_eq!(Defense::held(released as i32, true, true, specula, lumina), defense);
+    }
+}
+
+#[test]
+fn revealed_clocks_count_down_to_the_actual_danger_edges() {
+    for i in 0..GRATES.len() {
+        for t in 0..408 {
+            let (phase, ticks) = jet_clock(t, i);
+            let danger = phase == 2;
+            assert!((1..=168).contains(&ticks));
+            assert_eq!(danger, jet(t, i) == 2);
+            assert_eq!(danger, jet(t + ticks - 1, i) == 2);
+            assert_ne!(danger, jet(t + ticks, i) == 2);
+        }
+    }
+    assert_eq!(jet_clock(0, 0), (1, 48));
+    assert_eq!(jet_clock(48, 0), (2, 36));
+    assert_eq!(jet_clock(84, 0), (0, 168));
 }

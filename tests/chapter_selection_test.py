@@ -10,6 +10,19 @@ sys.path.insert(0, str(ROOT / "tools"))
 from chapter_selection import BuildPlan, CHAPTERS, encode
 from export_forestwalk import isolate
 from sync_gameplay import sync
+from atmosphere import MASKS
+
+
+class CampaignArt(unittest.TestCase):
+    def test_particle_masks_in_every_chapter(self):
+        for name, (region, _) in CHAPTERS.items():
+            with self.subTest(chapter=name):
+                scene = json.loads((ROOT / "assets/scenes" / (region + ".json")).read_bytes())
+                active = {c["data"]["settings"].get("sprite_asset_id")
+                          for e in scene["entities"] for c in e.get("components", [])
+                          if c.get("data", {}).get("kind") == "particle_emitter"}
+                self.assertTrue(set(MASKS.values()) <= active,
+                                "Refresh the scene templates using tools/atmosphere.py")
 
 
 class Chapters(unittest.TestCase):

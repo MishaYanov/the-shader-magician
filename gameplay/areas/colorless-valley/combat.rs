@@ -65,6 +65,8 @@ pub fn prepare(g: &mut Game<'_>) -> bool {
 			"deer.contact",
 			"fps.page",
 			"motor.vy",
+			"motor.jump",
+			"motor.glide",
 			"motor.stance",
 			"audio.distance",
 			"motor.x",

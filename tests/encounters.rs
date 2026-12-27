@@ -128,8 +128,19 @@ fn casting_behind_patrol_draws_attention_only_in_clear_view() {
 	for (sight, expected) in [(false, Mode::Patrol), (true, Mode::Investigate)] {
 		let mut g = Game::default();
 		g.set("stream.active", 1);
-		let m = Motion { eye: [5.81, 1.64, -6.0], ..Default::default() };
-		let step = update(&mut g, &DEER, [5.81, 0., -3.42], &m, sight, false, |_, _| true);
+		let m = Motion {
+			eye: [5.81, 1.64, -6.0],
+			..Default::default()
+		};
+		let step = update(
+			&mut g,
+			&DEER,
+			[5.81, 0., -3.42],
+			&m,
+			sight,
+			false,
+			|_, _| true,
+		);
 		assert_eq!(step.mode, expected);
 		assert_eq!(g.get("deer.ai.aggro"), 0);
 	}
@@ -269,7 +280,10 @@ fn direct_hit_brakes_before_camera_then_opens_space() {
 	] {
 		let mut g = Game::default();
 		let mut actor = [x, 0., z];
-		let player = Motion { eye: [x, 1.64, z + 2.], ..Default::default() };
+		let player = Motion {
+			eye: [x, 1.64, z + 2.],
+			..Default::default()
+		};
 		let mut hit = false;
 		for _ in 0..115 {
 			let s = update(&mut g, profile, actor, &player, true, true, |_, _| true);
@@ -283,4 +297,325 @@ fn direct_hit_brakes_before_camera_then_opens_space() {
 		}
 		assert!(hit && player.eye[2] - actor[2] >= clear);
 	}
+}
+
+#[test]
+fn ward_deflects_once_then_leaves_a_full_counter_window() {
+	for (profile, name, x, z, absorbed) in [
+		(&HORSE, "horse", -23.5, -4.9, 12),
+		(&GOAT, "goat", -37.25, -0.7, 15),
+	] {
+		let mut g = Game::default();
+		let mut actor = [x, 0., z];
+		let player = Motion {
+			eye: [x, 1.64, z + 2.],
+			..Default::default()
+		};
+		let mut blocked = false;
+		for _ in 0..110 {
+			let step = update(&mut g, profile, actor, &player, true, true, |_, _| true);
+			actor = [step.pos[0], 0., step.pos[1]];
+			if step.attack_active && step.mode == Mode::Recover {
+				g.set("ward.absorbed", absorbed);
+				encounter_ai::deflect(&mut g, profile);
+				g.set("player.invuln", 48);
+				blocked = true;
+				break;
+			}
+		}
+		assert!(blocked);
+		assert_eq!(g.get(&format!("{name}.ai.mode")), Mode::Stagger as i32);
+		for tick in 1..=138 {
+			g.set("player.invuln", (48_i32 - tick).max(0));
+			let step = update(&mut g, profile, actor, &player, true, true, |_, _| false);
+			assert!(!step.attack_active && !step.attack_started);
+			assert_eq!(step.pos, [actor[0], actor[2]]);
+			assert_eq!(
+				step.mode,
+				match tick {
+					1..=17 => Mode::Stagger,
+					18..=137 => Mode::Recover,
+					_ => Mode::Chase,
+				}
+			);
+			if tick == 6 {
+				encounter_ai::deflect(&mut g, profile);
+			}
+		}
+		assert_eq!(
+			update(&mut g, profile, actor, &player, true, true, |_, _| true).mode,
+			Mode::Warn
+		);
+	}
+}
+
+#[test]
+fn ward_immediately_opens_space_and_keeps_the_attacker_facing_the_player() {
+	for (profile, name, x, z, absorbed, clearance) in [
+		(&HORSE, "horse", -23.5, -4.9, 12, 2.18),
+		(&GOAT, "goat", -37.25, -0.7, 15, 1.82),
+	] {
+		for wall in [false, true] {
+			let mut g = Game::default();
+			let mut actor = [x, 0., z];
+			let player = Motion {
+				eye: [x, 1.64, z + 1.25],
+				..Default::default()
+			};
+			encounter_ai::reset(&mut g, profile, true);
+			g.set(&format!("{name}.ai.mode"), Mode::Recover as i32);
+			g.set(&format!("{name}.ai.timer"), 120);
+			g.set("ward.absorbed", absorbed);
+			encounter_ai::deflect(&mut g, profile);
+			let mut last_speed = 0.12;
+			for tick in 1..=18 {
+				g.set("player.invuln", 48 - tick);
+				let step = update(&mut g, profile, actor, &player, true, false, |_, nz| {
+					!wall || nz >= z - 0.30
+				});
+				let retreat = actor[2] - step.pos[1];
+				assert!(retreat >= 0. && retreat <= last_speed + 0.0001);
+				if tick == 1 {
+					assert!(retreat > 0.05, "no initial recoil for {name}");
+				}
+				last_speed = retreat;
+				assert!(!step.attack_active && !step.attack_started);
+				assert_eq!(g.get(&format!("{name}.ai.yaw")), 0);
+				assert!(!wall || step.pos[1] >= z - 0.30);
+				actor = [step.pos[0], 0., step.pos[1]];
+			}
+			if wall {
+				assert!(actor[2] < z - 0.15);
+			} else {
+				assert!((player.eye[2] - actor[2] - clearance).abs() < 0.002);
+				assert!(last_speed < 0.01);
+			}
+			assert_eq!(g.get(&format!("{name}.ai.timer")), 120);
+		}
+	}
+}
+
+#[test]
+fn terra_keeps_its_own_timing_after_an_earlier_block() {
+	let mut g = Game::default();
+	encounter_ai::reset(&mut g, &GOAT, true);
+	g.set("ward.absorbed", 15);
+	encounter_ai::stagger(&mut g, &GOAT, 60);
+	let actor = [-37.25, 0., -0.7];
+	let player = Motion {
+		eye: [-37.25, 1.64, 0.55],
+		..Default::default()
+	};
+	for tick in 1..=120 {
+		g.set("player.invuln", (48_i32 - tick).max(0));
+		let step = update(&mut g, &GOAT, actor, &player, true, true, |_, _| true);
+		if tick <= 60 {
+			assert_eq!(step.pos, [actor[0], actor[2]]);
+		}
+		assert_eq!(
+			step.mode,
+			match tick {
+				1..=59 => Mode::Stagger,
+				60..=119 => Mode::Recover,
+				_ => Mode::Chase,
+			}
+		);
+	}
+}
+
+#[test]
+fn visible_stream_breaks_concealment_only_if_sustained_nearby() {
+	for (profile, name, x, z) in [
+		(&DEER, "deer", 5.81, -3.42),
+		(&HORSE, "horse", -23.5, -4.9),
+		(&GOAT, "goat", -37.25, -0.7),
+	] {
+		for (duration, sight, height, distance, expected) in [
+			(5, true, 1.02, 4.1, false),
+			(24, false, 1.02, 4.1, false),
+			(24, true, 4.5, 4.1, false),
+			(24, true, 1.02, 6.3, false),
+			(24, true, 1.02, 4.1, true),
+		] {
+			let mut g = Game {
+				button: "crouch",
+				..Default::default()
+			};
+			let mut actor = [x, 0., z];
+			let player = Motion {
+				eye: [x, height, z - distance],
+				..Default::default()
+			};
+			for tick in 0..24 {
+				g.set("stream.active", i32::from(tick < duration));
+				let step = update(&mut g, profile, actor, &player, sight, false, |_, _| true);
+				actor = [step.pos[0], 0., step.pos[1]];
+				assert!(!step.attack_started && !step.attack_active);
+			}
+			assert_eq!(
+				g.get(&format!("{name}.ai.aggro")) == 1,
+				expected,
+				"{name} {duration} ticks at {distance} m"
+			);
+		}
+	}
+}
+
+#[test]
+fn late_crossing_cannot_redirect_a_charge_behind_the_animals_back() {
+	let mut g = Game::default();
+	let actor = [5.81, 0., -3.42];
+	let mut player = Motion {
+		eye: [5.81, 1.64, -1.42],
+		..Default::default()
+	};
+	let tick = |g: &mut Game<'_>, m: &Motion| update(g, &DEER, actor, m, true, true, |_, _| true);
+	for _ in 0..30 {
+		assert_eq!(tick(&mut g, &player).mode, Mode::Warn);
+	}
+	player.eye[2] = -5.42;
+	tick(&mut g, &player);
+	let locked_yaw = g.get("deer.ai.yaw") as f32 / 1000.;
+	for _ in 0..30 {
+		tick(&mut g, &player);
+	}
+	assert_eq!(g.get("deer.ai.yaw"), (locked_yaw * 1000.).round() as i32);
+	let launch = tick(&mut g, &player);
+	assert!(launch.attack_active && launch.pos[1] > actor[2]);
+	let heading = (launch.pos[0] - actor[0]).atan2(launch.pos[1] - actor[2]);
+	assert!((heading - locked_yaw).abs() < 0.002);
+}
+
+#[test]
+fn a_dodged_charge_plants_then_turns_without_running_straight_back() {
+	let mut g = Game::default();
+	let mut actor = [5.81, 0., -3.42];
+	let mut player = Motion {
+		eye: [5.81, 1.64, -1.42],
+		..Default::default()
+	};
+	let mut missed = false;
+	for tick in 0..100 {
+		if tick == 31 {
+			player.eye[0] += 1.6;
+		}
+		let step = update(&mut g, &DEER, actor, &player, true, tick == 0, |_, _| true);
+		actor = [step.pos[0], 0., step.pos[1]];
+		if step.mode == Mode::Recover {
+			missed = true;
+			break;
+		}
+	}
+	assert!(missed && actor[2] > 0.5);
+	// Graze the flank during the skid, then move to sampling distance.
+	player.eye[2] = actor[2];
+	for tick in 0..90 {
+		if tick == 12 {
+			player.eye[2] -= 4.;
+		}
+		let step = update(&mut g, &DEER, actor, &player, true, false, |_, _| true);
+		assert_eq!(step.mode, Mode::Recover);
+		assert!(!step.attack_active);
+		assert_eq!(step.pos, [actor[0], actor[2]]);
+	}
+	assert!(g.get("deer.ai.yaw").abs() > 2000);
+	// Slip behind cover just as the animal finishes recovering.
+	for tick in 0..30 {
+		let step = update(&mut g, &DEER, actor, &player, tick < 28, false, |_, _| true);
+		actor = [step.pos[0], 0., step.pos[1]];
+		assert!(!step.attack_active);
+	}
+	assert_eq!(g.get("deer.ai.mode"), Mode::Search as i32);
+	assert_eq!(g.get("deer.ai.aggro"), 0);
+}
+
+#[test]
+fn backing_off_after_contact_never_switches_to_the_baked_half_turn() {
+	let mut g = Game::default();
+	g.position(garden::DEER, [5.81, 0.035, -3.42]);
+	g.set("deer.hp", 30);
+	g.set("player.hp", 100);
+	g.set("chroma_unlocked", 1);
+	g.set("deer.struck", 1);
+	g.set("deer.ai.mode", Mode::Recover as i32);
+	g.set("deer.ai.timer", 118);
+	g.set("deer.ai.enabled", 1);
+	let player = Motion { eye: [5.81, 1.64, -2.32], ..Default::default() };
+	garden::step(&mut g, &player);
+	assert!(g.local_position(garden::DEER).unwrap()[2] < -3.42);
+	assert_eq!(g.get("garden.pose"), 1);
+}
+
+#[test]
+fn stream_breaks_the_cloud_but_cannot_pin_the_deer() {
+	let mut g = Game::default();
+	g.position(garden::DEER, [5.81, 0.035, -3.42]);
+	g.set("deer.hp", 30);
+	g.set("player.hp", 100);
+	g.set("chroma_unlocked", 1);
+	g.set("stream.active", 1);
+	g.set("stream.hit", 1);
+	let player = Motion {
+		eye: [5.81, 1.64, -1.42],
+		..Default::default()
+	};
+	for tick in 1..=180 {
+		garden::step(&mut g, &player);
+		if tick == 60 || tick == 120 {
+			assert_eq!(g.get("deer.hp"), 30 - tick / 6);
+			assert!(g.get("deer.stun") > 0);
+		}
+	}
+	assert_eq!(g.get("player.hp"), 85);
+	assert_eq!(g.get("deer.dead"), 1);
+	assert_eq!(g.get("deer.ai.enabled"), -1);
+	assert_eq!(g.get("garden.pose"), 6);
+}
+
+#[test]
+fn worn_down_animal_holds_back_then_can_still_retaliate() {
+	for (profile, name, x, z, low_hp) in [
+		(&DEER, "deer", 5.81, -3.42, 10),
+		(&HORSE, "horse", -23.5, -4.9, 13),
+		(&GOAT, "goat", -37.25, -0.7, 16),
+	] {
+		let mut g = Game::default();
+		g.set(&format!("{name}.hp"), low_hp);
+		let mut actor = [x, 0., z];
+		let mut player = Motion {
+			eye: [x, 1.64, z + 2.],
+			..Default::default()
+		};
+		let mut openings = 0;
+		let mut attacks = 0;
+		for _ in 0..400 {
+			let step = update(&mut g, profile, actor, &player, true, true, |_, _| true);
+			if step.attack_started {
+				attacks += 1;
+			}
+			if step.mode == Mode::Recover {
+				if openings == 0 {
+					player.eye[2] = step.pos[1] + 4.;
+				} else if attacks == 1 {
+					assert_eq!(step.pos, [actor[0], actor[2]]);
+				}
+				openings += 1;
+			}
+			actor = [step.pos[0], 0., step.pos[1]];
+		}
+		assert_eq!(attacks, 2, "{name}");
+		assert!(openings >= 120);
+	}
+}
+
+#[test]
+fn retry_clears_pending_jump_and_vertical_speed() {
+	let mut g = Game::default();
+	g.set("garden.ready", 1);
+	g.set("player.hp", -1);
+	g.set("motor.jump", 4);
+	g.set("motor.vy", 400);
+	assert!(!combat::prepare(&mut g));
+	assert_eq!(g.get("motor.jump"), 0);
+	assert_eq!(g.get("motor.vy"), 0);
 }

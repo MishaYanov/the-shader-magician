@@ -40,7 +40,7 @@ pub(super) fn staff(
         let axis = (p - h).normalize_or_zero();
         let a = axis.cross(view).normalize_or_zero();
         let b = axis.cross(a);
-        let ward = matches!(pose, 17..=20);
+        let ward = matches!(pose, 17..=20) || f.get("forest.defend") == 1;
         let count = if f.low { 8 } else { 18 };
         for k in 0..count {
             let u = k as f32 / count as f32;

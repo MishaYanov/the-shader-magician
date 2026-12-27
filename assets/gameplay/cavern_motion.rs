@@ -27,6 +27,9 @@ pub struct Motion {
     pub grace: f32,
     pub buffer: f32,
     pub grounded: bool,
+    // Signed contact index. The sign remembers the entrance face even if
+    // the player brakes or turns inside a permeable wall.
+    pub gate: i32,
     pub velora: bool,
     pub hovering: bool,
     pub ducking: bool,
@@ -49,6 +52,7 @@ impl Default for Motion {
             grace: 0.,
             buffer: 0.,
             grounded: true,
+            gate: 0,
             velora: false,
             hovering: false,
             ducking: false,
@@ -98,6 +102,25 @@ impl Motion {
         }
         false
     }
+    // The grounded test uses the result of the move, including any shift
+    // or jump on this tick. Passing under a span never activates its face.
+    pub fn touched_down(&self, previous: &Self) -> bool {
+        if self.solved || !self.grounded {
+            return false;
+        }
+        if !previous.grounded {
+            return true;
+        }
+        if self.y < -0.08 {
+            return false;
+        }
+        let entered = |a: f32, b: f32| {
+            self.x > a && self.x < b && (previous.x <= a || previous.x >= b)
+        };
+        SPANS.iter().any(|&(a, b, purple)| self.hovering == purple && entered(a, b))
+            || (!self.hovering && entered(DROP, DROP + 8.))
+    }
+
     fn floor(&self, feet: f32) -> Option<f32> {
         if self.x > DROP {
             if self.solved {
@@ -118,6 +141,38 @@ impl Motion {
         }
         Some(0.)
     }
+    fn crystal_walls(&mut self, old: f32, h: f32) {
+        let previous = self.gate;
+        self.gate = 0;
+        for (i, (wall, purple)) in WALLS.into_iter().enumerate() {
+            // Baked teeth extend 1.196 m (stripes) or 1.113 m (diamonds).
+            // Include the body radius on both sides, on the same millimetre
+            // grid as the script state so a resting touch stays a touch.
+            let lo = ((wall - 0.34) * 1000.).round() / 1000.;
+            let hi = ((wall + if purple { 1.42 } else { 1.50 }) * 1000.).round() / 1000.;
+            if (old <= lo && self.x < lo) || (old >= hi && self.x > hi) {
+                continue;
+            }
+            let id = i as i32 + 1;
+            let from_left = if old > lo && old < hi && previous.abs() == id {
+                previous > 0
+            } else {
+                old < (lo + hi) * 0.5
+            };
+            if self.hovering == purple {
+                // Catch a swept entry even during a fast leap. Switching back
+                // inside closes this wall and eases the mage out the same way.
+                let face = if from_left { lo } else { hi };
+                self.x = approach(old.clamp(lo, hi), face, 6. * h);
+                self.vx = 0.;
+            }
+            if (lo..=hi).contains(&self.x) {
+                self.gate = if from_left { id } else { -id };
+            }
+            return;
+        }
+    }
+
     fn move_step(&mut self, h: f32, axis: f32, shift: bool, duck: bool) {
         let mut feet = self.y - self.hover * LIFT;
         self.ducking = duck && self.grounded;
@@ -138,25 +193,19 @@ impl Motion {
         } else {
             32.
         };
-        self.vx = approach(self.vx, axis * speed, acceleration * h);
+        // Shift changes crystal support immediately. Only a brake or turn should
+        // cut a leap short, even when Shift is released on the takeoff tick.
+        let launching = self.buffer > 0. && (self.grounded || self.grace > 0.) && !self.ducking;
+        let target = axis * speed;
+        let coasting = (!self.grounded || launching)
+            && target * self.vx >= 0.
+            && target.abs() < self.vx.abs();
+        if !coasting {
+            self.vx = approach(self.vx, target, acceleration * h);
+        }
         let old = self.x;
         self.x = (old + self.vx * h).clamp(0., if self.velora { DROP + 26. } else { 5.6 });
-        for (wall, purple) in WALLS {
-            if self.hovering == purple {
-                // A change inside the crystal lets the player finish exiting
-                // either side, but cannot enter the solid face from outside.
-                let lo = wall - 0.34;
-                let hi = wall + 0.78;
-                if old <= lo && self.x > lo {
-                    self.x = lo;
-                    self.vx = 0.;
-                }
-                if old >= hi && self.x < hi {
-                    self.x = hi;
-                    self.vx = 0.;
-                }
-            }
-        }
+        self.crystal_walls(old, h);
         if feet < -0.08 {
             for (a, b, _) in SPANS {
                 if old > a && old < b {
@@ -175,14 +224,19 @@ impl Motion {
         // Contact stops the magician at the lip, leaving jump available.
         // Entering above a ridge never catches a heel on the way down.
         if feet < 0.49 {
-            for x in HURDLES {
+            for (i, x) in HURDLES.into_iter().enumerate() {
                 let lo = x - 0.42;
                 let hi = x + 0.42;
-                if old <= lo && self.x > lo {
+                let id = (WALLS.len() + i + 1) as i32;
+                if old <= lo && self.x >= lo {
                     self.x = lo;
+                    self.vx = 0.;
+                    self.gate = id;
                 }
-                if old >= hi && self.x < hi {
+                if old >= hi && self.x <= hi {
                     self.x = hi;
+                    self.vx = 0.;
+                    self.gate = -id;
                 }
             }
         }
@@ -192,7 +246,7 @@ impl Motion {
         if self.grounded {
             self.grace = 0.1;
         }
-        if self.buffer > 0. && self.grace > 0. && !self.ducking {
+        if launching {
             // A missed crossing has one lower recovery shelf. Its launch
             // clears the underside, then the selected support must catch us.
             self.vy = if (feet - SHELF).abs() < 0.06 && self.x < DROP {

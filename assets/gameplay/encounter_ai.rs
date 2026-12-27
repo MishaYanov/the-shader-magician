@@ -119,6 +119,11 @@ const LOST_LIMIT: i32 = 60;
 const SEARCH_TICKS: i32 = 150;
 const LOCK_TICKS: i32 = 30; // A half-second at the 60 Hz gameplay clock.
 const TURN_SPEED: f32 = 9.0;
+const WARD_TICKS: i32 = 18;
+
+fn clearance(p: &Profile) -> f32 {
+	if p.name == "horse" { 2.18 } else { 1.82 }
+}
 
 fn key(profile: &Profile, field: &str) -> String {
 	format!("{}.ai.{field}", profile.name)
@@ -179,6 +184,15 @@ pub fn stagger(g: &mut Game<'_>, p: &Profile, ticks: i32) {
 	set(g, p, "timer", ticks.max(1));
 	set(g, p, "aggro", 1);
 	set(g, p, "lost", 0);
+}
+
+// A paid ward turns the impact into a short recoil before normal recovery.
+// Only the contact tick can trigger it. Holding the ward cannot renew the stun.
+pub fn deflect(g: &mut Game<'_>, p: &Profile) {
+	if get(g, p, "mode") == Mode::Recover as i32 && get(g, p, "timer") == p.recovery_ticks {
+		stagger(g, p, WARD_TICKS);
+		travel(g, p, 0.);
+	}
 }
 
 // The sensor events are committed by the engine before this script step.
@@ -250,11 +264,12 @@ fn move_to(
 }
 
 fn lock_target(g: &mut Game<'_>, p: &Profile, pos: [f32; 2], player: [f32; 2]) {
-	let d = distance(pos, player);
-	let t = p.attack_range / d.max(0.001);
+	// Commit only the line the player can see. A last-instant crossing
+	// must not swivel the animal after the second stamp.
+	let heading = turn_toward(g, p, pos, player);
 	let target = [
-		pos[0] + (player[0] - pos[0]) * t,
-		pos[1] + (player[1] - pos[1]) * t,
+		pos[0] + heading.sin() * p.attack_range,
+		pos[1] + heading.cos() * p.attack_range,
 	];
 	store_point(g, p, "target_x", "target_z", target);
 }
@@ -342,18 +357,22 @@ pub fn travel(g: &mut Game<'_>, p: &Profile, meters: f32) {
 	}
 }
 
-pub fn face(g: &mut Game<'_>, p: &Profile, pos: [f32; 2], goal: [f32; 2]) {
+fn turn_toward(g: &Game<'_>, p: &Profile, pos: [f32; 2], goal: [f32; 2]) -> f32 {
+	let current = get(g, p, "yaw") as f32 / 1000.;
 	if distance(goal, pos) < 0.001 {
-		return;
+		return current;
 	}
 	let desired = (goal[0] - pos[0]).atan2(goal[1] - pos[1]);
-	let current = get(g, p, "yaw") as f32 / 1000.;
 	let delta = (desired - current + std::f32::consts::PI).rem_euclid(std::f32::consts::TAU)
 		- std::f32::consts::PI;
 	let limit = TURN_SPEED * g.step_seconds();
-	let yaw = (current + delta.clamp(-limit, limit) + std::f32::consts::PI)
+	(current + delta.clamp(-limit, limit) + std::f32::consts::PI)
 		.rem_euclid(std::f32::consts::TAU)
-		- std::f32::consts::PI;
+		- std::f32::consts::PI
+}
+
+pub fn face(g: &mut Game<'_>, p: &Profile, pos: [f32; 2], goal: [f32; 2]) {
+	let yaw = turn_toward(g, p, pos, goal);
 	set(g, p, "yaw", (yaw * 1000.).round() as i32);
 }
 
@@ -411,9 +430,12 @@ pub fn update(
 	let mut lost = get(g, p, "lost").max(0);
 	// A noisy sprint draws attention faster. Brief occlusion should not
 	// restart the whole detection delay when crossing broken cover.
-	let alert = if visible {
-		// The garden approach shares the courtyard. Allow time to crouch after arriving.
-		let rate = if m.sprinting && p.name != "deer" {
+	let alert = if visible || casting {
+		// A flash invites investigation, but a sustained nearby beam gives
+		// away even a crouched caster. Free pigment sampling has no stream.
+		let rate = if casting {
+			2
+		} else if m.sprinting && p.name != "deer" {
 			3
 		} else {
 			1
@@ -564,27 +586,35 @@ pub fn update(
 		Mode::Recover => {
 			// Let a miss carry weight, then turn and close the gap. The
 			// full recovery is still safe for crossing or counter-casting.
-			let (health, third) = match p.name {
-				"horse" => (g.get("horse.hp"), 13),
-				"goat" => (g.get("goat.hp"), 16),
-				_ => (g.get("deer.hp"), 10),
+			let (health, third, struck) = match p.name {
+				"horse" => (g.get("horse.hp"), 13, g.get("horse.hit")),
+				"goat" => (g.get("goat.hp"), 16, g.get("goat.hit")),
+				_ => (g.get("deer.hp"), 10, g.get("deer.struck")),
 			};
-			let mut clearance = if p.name == "horse" { 2.18 } else { 1.82 };
-			if (1..=third).contains(&health) {
-				clearance += 0.65;
-			}
-			if range < clearance && range > 0.001 && sight && same_level {
+			let weak = (1..=third).contains(&health);
+			// Plant the feet after a miss. On contact back off immediately
+			// to leave space around the camera. Wounded animals stay back
+			// until the next pursuit instead of stuttering under the stream.
+			let planted = struck == 0 && timer > p.recovery_ticks - 12;
+			let clearance = clearance(p) + if weak { 0.65 } else { 0. };
+			if !planted && range < clearance && range > 0.001 && sight && same_level {
 				let away = [2. * pos[0] - player[0], 2. * pos[1] - player[1]];
 				next = move_to(pos, away, 2.8, dt, &allowed, false);
 				facing = Some(player);
 			} else if aggro && sight && same_level && chase && timer < p.recovery_ticks - 18 {
 				facing = Some(player);
-				if range > p.windup_range && timer < p.recovery_ticks / 2 {
+				let close_ticks = p.recovery_ticks / if struck == 0 { 4 } else { 2 };
+				if !weak && range > p.windup_range && timer <= close_ticks {
 					next = move_to(pos, player, p.patrol_speed * 1.5, dt, &allowed, true);
 				}
 			}
 			timer -= 1;
 			if timer <= 0 {
+				if aggro && !provoked && !(sight && chase && same_level) {
+					aggro = false;
+					set(g, p, "aggro", 0);
+					set(g, p, "alert", 0);
+				}
 				mode = if aggro { Mode::Chase } else { Mode::Search };
 				timer = if aggro { 0 } else { SEARCH_TICKS };
 				set(g, p, "blocked", 0);
@@ -608,10 +638,31 @@ pub fn update(
 			}
 		}
 		Mode::Stagger => {
+			// The paid ward's 48-tick guard outlasts its recoil. A subsequent
+			// 60-tick Terra shove always outlasts any residual guard instead.
+			let guarded = (1..=WARD_TICKS).contains(&timer)
+				&& g.get("ward.absorbed") > 0 && g.get("player.invuln") > timer;
+			if guarded && sight && same_level {
+				facing = Some(player);
+				let gap = clearance(p) - range;
+				if gap > 0. {
+					// Leave a quadratically shrinking gap, capping each retreat
+					// at the normal rush speed if the player advances.
+					let t = timer as f32;
+					let recoil = gap * (2. * t - 1.) / (t * t);
+					let back = if range > 0.001 {
+						[(pos[0] - player[0]) / range, (pos[1] - player[1]) / range]
+					} else {
+						[-yaw.sin(), -yaw.cos()]
+					};
+					let goal = [pos[0] + recoil * back[0], pos[1] + recoil * back[1]];
+					next = move_to(pos, goal, p.attack_speed, dt, &allowed, true);
+				}
+			}
 			timer -= 1;
 			if timer <= 0 {
 				mode = Mode::Recover;
-				timer = p.recovery_ticks / 2;
+				timer = if guarded { p.recovery_ticks } else { p.recovery_ticks / 2 };
 			}
 		}
 	}
@@ -620,7 +671,9 @@ pub fn update(
 		set(g, p, "via2", 0);
 		set(g, p, "blocked", 0);
 	}
-	let look = if mode != Mode::Recover && distance(next, pos) > 0.001 {
+	let look = if !matches!(mode, Mode::Warn | Mode::Recover | Mode::Stagger)
+		&& distance(next, pos) > 0.001
+	{
 		Some(next)
 	} else {
 		facing

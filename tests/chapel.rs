@@ -73,6 +73,7 @@ mod motor {
 }
 mod hands {
 	pub const HANDS: &str = "";
+	pub fn defending(g: &crate::Game) -> bool { g.held("defend") }
 	pub fn reading(g: &crate::Game) -> bool {
 		g.get("book") == 1
 	}

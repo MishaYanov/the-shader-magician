@@ -19,8 +19,41 @@ def pointer(dx, dz):
     return ["Enter"] + [key for i, key in enumerate(POINTER) if code & (1 << i)]
 
 
+def paired(attack, defense, *, case="pair"):
+    """Cast across the eastern arcade with a free hand or a held defense."""
+    actions = route("pickup")
+    actions += hold(42, "ShiftLeft", "KeyD") + hold(99, "ShiftLeft", "KeyW")
+    actions += hold(75, "ShiftLeft", "KeyD")
+    # Wheel selection uses keys on a separate tick from the pointer sample.
+    actions += hold(2, {"ignis": "KeyI", "terra": "KeyX", "chroma": "KeyZ"}[attack],
+                    {"textura": "KeyB", "lumina": "KeyV", "specula": "KeyN"}[defense])
+    keys = pointer(10, -5.2) if attack == "terra" else pointer(10, -.45)
+    actions += hold(4, *keys)
+    buttons = [*keys, "MouseRight", "MouseLeft"]
+    if case in ("sprint", "held", "fresh"):
+        actions += hold(3, *buttons, "ShiftLeft")
+        if case == "sprint":
+            return actions
+        actions += hold(4, *buttons)
+        if case == "held":
+            return actions
+        actions += hold(2, *keys)
+    actions += hold(56 if case == "mastery" else 4, *keys, "MouseRight")
+    if case == "release":
+        # Releasing a concentrating defense must not fire a skipped press.
+        return actions + hold(3, *buttons) + hold(13, *keys, "MouseLeft")
+    actions += hold(13, *buttons)
+    if case == "mastery":
+        actions += hold(92, *keys, "MouseRight")
+    return actions
+
+
 def route(case="solve"):
+    if case == "mastery":
+        return paired("ignis", "textura", case=case)
     actions = hold(12) + hold(3, "KeyF") + hold(8)
+    if case == "textura":
+        actions[-2:] = hold(2, "KeyB") + hold(6)
     x, z = 0., 17.
 
     def run(u, v):
@@ -39,6 +72,8 @@ def route(case="solve"):
         nonlocal last_cast
         u, v = TARGETS[name]
         keys = pointer(u-x, v-z)
+        if case == "textura":
+            keys.append("MouseRight")
         # Count travel toward the Ignis cooldown. Drop Shift before firing.
         elapsed = sum(a.get("count", 0) for a in actions)
         settle = max(4, last_cast + 62 - elapsed)

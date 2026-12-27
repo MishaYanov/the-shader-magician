@@ -10,7 +10,7 @@ import tempfile
 from sanctuary import hold
 
 
-def route(case):
+def route(case, *, stop_at_bridge=False):
     actions = hold(6) + hold(2, "KeyE") + hold(15)
     x, z, yaw, pitch = 0., 56.2, 0., -.085
 
@@ -47,8 +47,13 @@ def route(case):
         actions = actions[:-4] + hold(48 if case=="overrun" else 105,"KeyW","ShiftLeft")
         actions += hold(40) + hold(2,"MouseLeft") + hold(30)
         return actions
-    if case in ("jump_down","rescue"):
+    if case in ("jump_down","rescue","bank_face","bank_book"):
         actions = actions[:-4]+hold(12,"KeyW","ShiftLeft")+hold(40,"KeyW","ShiftLeft","Space")+hold(30)
+        if case in ("bank_face","bank_book"):
+            aim(-math.pi/2, -.36)
+            actions += hold(65,"KeyW")+hold(20)
+            if case == "bank_book":
+                actions += hold(2,"KeyQ")+hold(55)
         if case=="rescue":
             actions += hold(2,"KeyF")+hold(12)+hold(2,"MouseLeft")+hold(24)
         return actions
@@ -126,7 +131,19 @@ def route(case):
     else:
         walk((-18.2,6.2),(-15.7,3.3),(-11.8,1.4),(-6.6,.3),(-2.4,-1.2),(-.2,-3.4),
              (.1,-5.8),(-1.5,-7.9),(-5.,-9.4),(-14.8,-10.4),(-19.1,-10.8))
+    if case == "overlook":
+        # Frame the crest between the south landing's reset stone and
+        # the right-hand lamp on the stair overlooking the last crossing.
+        walk((-17.4,-14.34))
+        aim(.29, -.57)
+        return actions + hold(20)
     walk((-22.79,-15.16),(-24.07,-18.74),(-22.87,-21.65),(-20.78,-23.2))
+    if case == "column_face":
+        # Jump down to the first recessed stone, then walk into the
+        # second stone's high west face looking down past the next trios.
+        aim(math.pi/2, -.36)
+        return (actions + hold(20,"KeyW","ShiftLeft")
+                + hold(45,"KeyW","ShiftLeft","Space") + hold(74,"KeyW") + hold(20))
     casts = [(-10.85,True),(-5.35,False),(5.65,True),(11.15,False)]
     if case.startswith("order"):
         casts = list(itertools.permutations(casts))[int(case[5:])]
@@ -141,10 +158,39 @@ def route(case):
     else:
         for a,up in casts:
             cast(a,-23.2,up)
-    if case=="bridge" or case.startswith("order"):
+    if stop_at_bridge or case=="bridge" or case.startswith("order"):
         return actions
     walk((21.1,-23.2),(25.49,-24.37),(26.96,-25.63),(28.4,-29.55),(28.4,-33.2))
     return actions
+
+
+def check_remains(state, values, restored):
+    assert values["goat.dead"] == 1 and values["goat.hp"] == 0
+    assert not values.get("goat.ai.mode") and values["goat.ai.enabled"] == -1
+    assert bool(values.get("mountain.solved")) == restored
+    entities = {e["key"]: e for e in json.loads(state.read_bytes())["entities"]}
+
+    def mesh(key, visible):
+        entity = entities[key]
+        renderer = next(c for c in entity["components"] if c["id"] == "mesh")
+        assert renderer.get("enabled", True) == visible, key
+        return entity["transform"]["position"]
+
+    # The hidden animal retains its last position. The save and both
+    # remains use millimetres, even after the wounded goat backs away.
+    x, _, z = mesh("mountain-goat", False)
+    fx, fy, fz = mesh("mountain-fallen", True)
+    bx, by, bz = mesh("mountain-blood", restored)
+    site = values["goat.x"], values["goat.z"]
+    sx, sz = (n / 1000 for n in site)
+    assert abs(x - sx) <= .00101 and abs(z - sz) <= .00101, (x, z, site)
+    assert math.dist((fx, fz), (sx, sz)) < .001
+    assert math.dist((bx, bz), (sx, sz)) < .001
+    assert abs(fy - by - .36) < .002
+    # On this approach the animal dies on the fixed ramp, south of the
+    # quarry rocks. Check the hoof clearance corridor from goat_clear.
+    assert .56 < z <= 2.2 and abs(x + 38 - .65*z) <= 1.4, (x, z)
+    return site
 
 
 def play(engine, pkg, tmp, case):
@@ -155,19 +201,37 @@ def play(engine, pkg, tmp, case):
     local = Path(tmp)/"project.json"
     local.write_text(json.dumps(data))
     replay = Path(tmp)/"route.json"
-    actions = [dict(type="command",command=dict(type="start_play"))]+route(case)
-    replay.write_text(json.dumps(dict(schema_version=5,actions=actions)))
-    proc = subprocess.run([engine,"--project",local,"--asset-root",assets,"--replay",replay,"--budget-ms","180000"],
-                          capture_output=True,timeout=210,env=dict(os.environ,TEMP=tmp,TMP=tmp))
-    if proc.returncode:
-        raise RuntimeError((proc.stderr[-950:],proc.stdout[:280]))
-    report = json.loads(proc.stdout)
+    state = Path(tmp)/"scene.json"
+
+    def run(actions, capture=False):
+        actions = [dict(type="command",command=dict(type="start_play"))] + actions
+        replay.write_text(json.dumps(dict(schema_version=5, actions=actions)))
+        command = [engine, "--project", local, "--asset-root", assets,
+                   "--replay", replay, "--budget-ms", "180000"]
+        if capture:
+            command.extend(["--state-output", state])
+        proc = subprocess.run(command, capture_output=True, timeout=210,
+                              env=dict(os.environ, TEMP=tmp, TMP=tmp))
+        if proc.returncode:
+            raise RuntimeError((proc.stderr[-950:], proc.stdout[:280]))
+        return json.loads(proc.stdout)
+
+    if case == "corpse":
+        # Once the Chapel loads the mountain actors cannot be inspected.
+        bridge = run(route(case, stop_at_bridge=True), capture=True)
+        assert bridge["play_scene_id"] == config["mountains"]
+        site = check_remains(state, bridge["gameplay_values"], restored=True)
+    report = run(route(case), capture=case == "lethal")
     values = report["gameplay_values"]
     x,y,z = report["camera_runtime"]["pose"]["position"]
     print(case,(x,y,z),{k:v for k,v in values.items() if v and k.startswith(
           ("mountain","terra","hud","player","goat"))},flush=True)
     crossing = "chapel" in config and case in ("solve","buttons","cliff","corpse")
     assert report["play_scene_id"] == config["chapel" if crossing else "mountains"]
+    if case == "lethal":
+        check_remains(state, values, restored=False)
+    if case == "corpse":
+        assert (values["goat.x"], values["goat.z"]) == site
     if crossing:
         assert values["chapel.visited"] == 1 and values["mountain.solved"] == 1
         assert not values.get("mountain.active")
@@ -184,6 +248,22 @@ def play(engine, pkg, tmp, case):
         assert values["mountain.near"]==1 and values["mountain.heights"]==0b010101
     if case=="jump_down":
         assert y < 5 and values.get("hud.interact")==5
+    if case in ("bank_face","bank_book"):
+        # Press all the way back into the high west landing from a
+        # recessed column. Keep camera sway clear of the face at -13.85.
+        assert -13.56 < x < -13.36 and abs(y-4.84) < .06
+        assert abs(z-23.8) < .25 and not values.get("mountain.solved")
+        if case == "bank_book":
+            assert values["fps.pose"] == 8
+        else:
+            assert values["hud.interact"] == 5
+    if case == "column_face":
+        assert -14.06 < x < -13.87 and abs(y-12.31) < .06
+        assert abs(z+23.2) < .25 and not values.get("mountain.solved")
+        assert values.get("hud.interact") == 5
+    if case == "overlook":
+        assert abs(x+17.4) < .25 and abs(z+14.34) < .25 and abs(y-12.77) < .06
+        assert not values.get("mountain.solved")
     if case in ("overrun","overshoot","sprint_release","quarry","rescue"):
         assert values.get("mountain.heights")==21 and not values.get("mountain.standing")
         assert values["player.mana"]==100 and values["player.hp"]==100
@@ -215,12 +295,8 @@ def play(engine, pkg, tmp, case):
         assert -2851 <= values["goat.z"] <= 151
     if case=="repeat":
         assert values["player.hp"]==50
-    if case in ("lethal","corpse"):
-        assert values["goat.dead"]==1 and values["goat.hp"]==0
-        assert not values.get("goat.ai.mode") and values["goat.ai.enabled"]==-1
-        assert values["goat.z"] > 1500  # Kill site near the approach, away from the home rock.
-        if case=="corpse":
-            assert values["mountain.solved"]==1 and values["mountain.exit"]==1
+    if case=="corpse":
+        assert values["mountain.solved"]==1 and values["mountain.exit"]==1
     if case=="warning":
         assert values["goat.ai.mode"]==4 and values["player.hp"]==100
         assert values["goat.ai.contacts"]==3
@@ -245,8 +321,8 @@ def play(engine, pkg, tmp, case):
 
 if __name__=="__main__":
     names = sys.argv[4:] or [
-        "overrun", "overshoot", "jump_down", "rescue", "sprint_hold", "sprint_release",
-        "quick_select", "keyboard", "book", "invalid", "reset", "fall", "buttons", "solve", "cliff",
+        "overrun", "overshoot", "jump_down", "rescue", "bank_face", "bank_book", "sprint_hold", "sprint_release",
+        "quick_select", "keyboard", "book", "invalid", "reset", "fall", "column_face", "buttons", "solve", "cliff",
     ]
     if names == ["orders"]:
         names = [f"order{i}" for i in range(24)]

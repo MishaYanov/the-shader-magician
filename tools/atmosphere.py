@@ -14,7 +14,8 @@ MASKS = {
     'radiance': 'eda269a4-36fe-48bb-94db-444b86a5bf71',
     'vapour': 'ab567cce-fb74-4475-b5fa-c3cd0415e3e3',
 }
-REGIONS = ('chapel-of-light', 'colorless-valley', 'forgotten-forest', 'hollow-mountains')
+REGIONS = ('chapel-of-light', 'colorless-valley', 'forgotten-forest', 'hollow-mountains',
+           'crystal-caverns', 'mirror-lake', 'eternal-city', 'heart-of-creation')
 
 
 def png(name):
@@ -60,19 +61,28 @@ def main():
                             revision=old.get('revision',0)+int(old.get('fingerprint')!=digest),
                             fingerprint=digest,bytes=len(image))
     save(catalog,dict(data,assets=list(records.values())))
+    bind_regions()
+
+
+def bind_regions():
+    # Disabled templates declare the textures that the game host also samples
+    # directly. Chapter-only exports cannot inherit them from the first map.
     for region in REGIONS:
         file = ROOT/'scenes'/(region+'.json')
         scene = json.loads(file.read_bytes())
         entities = {e['key']:e for e in scene['entities']}
         for name, uid in MASKS.items():
             key = 'air-'+name
+            if key in entities:
+                continue
             settings = dict(rate_per_second=1.,lifetime_seconds=1.,speed=0.,spread_degrees=0.,
                             gravity=0.,size=1.,color=[1.,1.,1.],seed=1,sprite_asset_id=uid,sprite_blend='alpha')
             entities[key] = dict(key=key,name='Atmosphere '+name,
                 transform=dict(position=[0,0,0],rotation=[0,0,0],scale=[1,1,1]),
                 components=[dict(id='air',schema_version=1,enabled=False,data=dict(kind='particle_emitter',settings=settings))])
             scene['organization']['root_membership'][key]='world'
-        save(file,dict(scene,entities=list(entities.values())))
+        if len(entities) != len(scene["entities"]):
+            save(file,dict(scene,entities=list(entities.values())))
 
 
 if __name__ == '__main__':

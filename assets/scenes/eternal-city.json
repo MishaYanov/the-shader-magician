@@ -94,14 +94,14 @@
             "kind": "sky",
             "settings": {
               "zenith": [
+                0.026,
                 0.008,
-                0.017,
-                0.062
+                0.05
               ],
               "horizon": [
-                0.046,
-                0.084,
-                0.133
+                0.18,
+                0.059,
+                0.117
               ],
               "yaw_degrees": 0.0
             }
@@ -11780,6 +11780,1082 @@
           1
         ]
       },
+      "components": []
+    },
+    {
+      "key": "audio-local-22",
+      "name": "Spells / Shimmer",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "5b855037-8ae5-5c9c-898e-c94348b87d1b"
+              },
+              "gain": 0.26,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-local-23",
+      "name": "Spells / Staff swish",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "bbecf23b-787b-5c73-afef-8d3af04059d0"
+              },
+              "gain": 0.29,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-local-36",
+      "name": "Spells / Passage",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "eaacfa56-eb41-5cfb-a58f-0f3d805c59c4"
+              },
+              "gain": 0.26,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-local-42",
+      "name": "Spells / Ward contact",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "06f37d3c-34e1-528b-ba44-ae3492fa6815"
+              },
+              "gain": 0.32,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-local-52",
+      "name": "Player / Settle",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "feabac42-70c3-5a25-ada2-1113d2ca0891"
+              },
+              "gain": 0.29,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-local-53",
+      "name": "Player / Hard landing",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "7d7e0565-155a-5b76-a1a4-0106e16e549b"
+              },
+              "gain": 0.29,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-local-57",
+      "name": "Player / Selection",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "1df28453-910e-567f-b1eb-7ae72d476239"
+              },
+              "gain": 0.21,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-local-58",
+      "name": "Player / Wood contact",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "d05dec16-87f7-58da-84aa-7425edf0c104"
+              },
+              "gain": 0.31,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-ah-14513833",
+      "name": "Caverns / Rock fracture",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "f5d10160-08b1-5773-b50c-ed0393b68db4"
+              },
+              "gain": 0.42,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-ah-14490258",
+      "name": "Spells / Specula catch",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "f3f2de9d-3fda-51ee-b73d-7a27c4777398"
+              },
+              "gain": 0.33,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-ah-14490258-release",
+      "name": "Spells / Specula release",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "92b48882-98c1-5fd7-98f4-71500ae5dd11"
+              },
+              "gain": 0.32,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-ah-14490258-pickup",
+      "name": "Player / Glass pickup",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "151f2b2d-7cac-5f0a-ae41-0f34f7c5b3b8"
+              },
+              "gain": 0.24,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-ah-14683816",
+      "name": "City / Bull breath",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "b9bff3a1-9572-5b91-a738-6433c82d1d95"
+              },
+              "gain": 0.45,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-ah-14662633",
+      "name": "City / Iron diversion",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "b16aba46-9e67-5936-80f4-f5a77f94052a"
+              },
+              "gain": 0.39,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-ah-14507004",
+      "name": "City / Pressure",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "b476f3e8-53a7-501b-8bd6-f2d3fe231b60"
+              },
+              "gain": 0.34,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-ah-14520844",
+      "name": "City / Flame jet",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "86d813ee-5cac-5361-92f1-d00a841534cc"
+              },
+              "gain": 0.37,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-ah-14582001",
+      "name": "Spells / Ignis launch",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "dfd54266-fe91-5a2c-94f8-1666f9a16c7e"
+              },
+              "gain": 0.4,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-ah-14543328",
+      "name": "Restored / Embers",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "aa360986-fa71-5732-81ba-5f16a1425c8a"
+              },
+              "gain": 0.16,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-ah-30014971",
+      "name": "Player / Damage",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "fa55c5c1-6158-59b7-8f9d-03109a55cefc"
+              },
+              "gain": 0.4,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-ah-14620520",
+      "name": "Spells / Unfold barrier",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "b16d339a-9cc4-597f-aa6c-4b3bd7995fa2"
+              },
+              "gain": 0.35,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-ah-30002843",
+      "name": "Player / Robe",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "1ce58b06-61c7-5ea8-bc4a-f7eede7958e1"
+              },
+              "gain": 0.24,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-ah-14619571",
+      "name": "Player / Next page",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "3ebbbdfc-be8b-5118-bee9-8ccb3f4d1478"
+              },
+              "gain": 0.27,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-ah-14619571-back",
+      "name": "Player / Previous page",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "ae014bfb-7919-5983-add8-990824ec1355"
+              },
+              "gain": 0.27,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-ah-14648400",
+      "name": "Player / Uncork",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "55b52e4d-ced7-53b0-823f-6ecfe005d01d"
+              },
+              "gain": 0.31,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "air-radiance",
+      "name": "Atmosphere radiance",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "air",
+          "schema_version": 1,
+          "enabled": false,
+          "data": {
+            "kind": "particle_emitter",
+            "settings": {
+              "rate_per_second": 1.0,
+              "lifetime_seconds": 1.0,
+              "speed": 0.0,
+              "spread_degrees": 0.0,
+              "gravity": 0.0,
+              "size": 1.0,
+              "color": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "seed": 1,
+              "sprite_asset_id": "eda269a4-36fe-48bb-94db-444b86a5bf71",
+              "sprite_blend": "alpha"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "air-vapour",
+      "name": "Atmosphere vapour",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "air",
+          "schema_version": 1,
+          "enabled": false,
+          "data": {
+            "kind": "particle_emitter",
+            "settings": {
+              "rate_per_second": 1.0,
+              "lifetime_seconds": 1.0,
+              "speed": 0.0,
+              "spread_degrees": 0.0,
+              "gravity": 0.0,
+              "size": 1.0,
+              "color": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "seed": 1,
+              "sprite_asset_id": "ab567cce-fb74-4475-b5fa-c3cd0415e3e3",
+              "sprite_blend": "alpha"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "bank-eternal-city-0",
+      "name": "Eternal City 0 • Ground cover",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
       "components": [
         {
           "id": "mesh",
@@ -11787,10 +12863,2671 @@
           "schema_version": 1,
           "data": {
             "kind": "mesh_renderer",
-            "model_path": "models/city/restored.glb",
-            "asset_id": "9fc5ed1f-e29c-5d9d-905a-b73f8b9c0cd9",
+            "model_path": "models/landscape/eternal-city-0.glb",
+            "asset_id": "bfb88415-f241-57ec-b8f8-6c2b3df46639",
             "mesh_index": 0,
-            "mesh_id": "a165b132-d97d-50b5-b532-7d56a6e8d42b"
+            "mesh_id": "43e45e9c-e40c-5590-8c4c-3144d7b545e3"
+          }
+        }
+      ]
+    },
+    {
+      "key": "landscape-light-0",
+      "name": "Light pool 1",
+      "transform": {
+        "position": [
+          -2.48,
+          1.95,
+          14.13
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "light",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "light",
+            "settings": {
+              "kind": "point",
+              "color": [
+                1.0,
+                0.396,
+                0.082
+              ],
+              "intensity": 5.8,
+              "range": 5.1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "landscape-light-1",
+      "name": "Light pool 2",
+      "transform": {
+        "position": [
+          2.48,
+          1.95,
+          14.13
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "light",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "light",
+            "settings": {
+              "kind": "point",
+              "color": [
+                1.0,
+                0.396,
+                0.082
+              ],
+              "intensity": 5.8,
+              "range": 5.1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "landscape-light-2",
+      "name": "Light pool 3",
+      "transform": {
+        "position": [
+          -8.15,
+          1.95,
+          5.42
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "light",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "light",
+            "settings": {
+              "kind": "point",
+              "color": [
+                1.0,
+                0.396,
+                0.082
+              ],
+              "intensity": 5.8,
+              "range": 5.1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "landscape-light-3",
+      "name": "Light pool 4",
+      "transform": {
+        "position": [
+          8.15,
+          1.95,
+          5.42
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "light",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "light",
+            "settings": {
+              "kind": "point",
+              "color": [
+                1.0,
+                0.396,
+                0.082
+              ],
+              "intensity": 5.8,
+              "range": 5.1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "landscape-light-4",
+      "name": "Light pool 5",
+      "transform": {
+        "position": [
+          -14.92,
+          1.95,
+          -5.3
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "light",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "light",
+            "settings": {
+              "kind": "point",
+              "color": [
+                1.0,
+                0.396,
+                0.082
+              ],
+              "intensity": 5.8,
+              "range": 5.1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "landscape-light-5",
+      "name": "Light pool 6",
+      "transform": {
+        "position": [
+          14.92,
+          1.95,
+          -5.3
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "light",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "light",
+            "settings": {
+              "kind": "point",
+              "color": [
+                1.0,
+                0.396,
+                0.082
+              ],
+              "intensity": 5.8,
+              "range": 5.1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "city-market-coal-east-stack",
+      "name": "Coal East Stack",
+      "transform": {
+        "position": [
+          2.23,
+          3.75,
+          10.56
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0
+        ],
+        "scale": [
+          0.84,
+          0.99,
+          0.84
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/city/SM_Chimney.glb",
+            "asset_id": "d09d7008-aa6a-5bd1-abc5-86dda77294c3",
+            "mesh_index": 0,
+            "mesh_id": "ae5ab622-6030-59bf-a9b0-8512728f0304"
+          }
+        }
+      ]
+    },
+    {
+      "key": "city-market-coal-west-stack",
+      "name": "Coal West Stack",
+      "transform": {
+        "position": [
+          -2.13,
+          3.75,
+          11.05
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0
+        ],
+        "scale": [
+          0.68,
+          0.82,
+          0.68
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/city/SM_Chimney.glb",
+            "asset_id": "d09d7008-aa6a-5bd1-abc5-86dda77294c3",
+            "mesh_index": 0,
+            "mesh_id": "ae5ab622-6030-59bf-a9b0-8512728f0304"
+          }
+        }
+      ]
+    },
+    {
+      "key": "city-market-west-yard-stack",
+      "name": "West Yard Stack",
+      "transform": {
+        "position": [
+          -10.21,
+          3.35,
+          7.96
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0
+        ],
+        "scale": [
+          0.66,
+          0.84,
+          0.66
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/city/SM_Chimney.glb",
+            "asset_id": "d09d7008-aa6a-5bd1-abc5-86dda77294c3",
+            "mesh_index": 0,
+            "mesh_id": "ae5ab622-6030-59bf-a9b0-8512728f0304"
+          }
+        }
+      ]
+    },
+    {
+      "key": "city-market-east-yard-stack",
+      "name": "East Yard Stack",
+      "transform": {
+        "position": [
+          10.31,
+          3.23,
+          7.95
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0
+        ],
+        "scale": [
+          0.65,
+          0.82,
+          0.65
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/city/SM_Chimney.glb",
+            "asset_id": "d09d7008-aa6a-5bd1-abc5-86dda77294c3",
+            "mesh_index": 0,
+            "mesh_id": "ae5ab622-6030-59bf-a9b0-8512728f0304"
+          }
+        }
+      ]
+    },
+    {
+      "key": "city-market-clock-court-stack",
+      "name": "Clock Court Stack",
+      "transform": {
+        "position": [
+          -10.34,
+          3.42,
+          -9.36
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0
+        ],
+        "scale": [
+          0.69,
+          0.91,
+          0.69
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/city/SM_Chimney.glb",
+            "asset_id": "d09d7008-aa6a-5bd1-abc5-86dda77294c3",
+            "mesh_index": 0,
+            "mesh_id": "ae5ab622-6030-59bf-a9b0-8512728f0304"
+          }
+        }
+      ]
+    },
+    {
+      "key": "city-market-lamp-court-stack",
+      "name": "Lamp Court Stack",
+      "transform": {
+        "position": [
+          10.27,
+          3.59,
+          -9.13
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0
+        ],
+        "scale": [
+          0.64,
+          0.88,
+          0.64
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/city/SM_Chimney.glb",
+            "asset_id": "d09d7008-aa6a-5bd1-abc5-86dda77294c3",
+            "mesh_index": 0,
+            "mesh_id": "ae5ab622-6030-59bf-a9b0-8512728f0304"
+          }
+        }
+      ]
+    },
+    {
+      "key": "city-market-baker-rye",
+      "name": "Baker Rye",
+      "transform": {
+        "position": [
+          -6.64,
+          0.8087,
+          11.135
+        ],
+        "rotation": [
+          0,
+          0.08,
+          0
+        ],
+        "scale": [
+          1.45,
+          1.45,
+          1.45
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/city/SM_Stylized_Food_Bread.glb",
+            "asset_id": "ad863a2c-5903-5d2d-8f10-f78aca2a2840",
+            "mesh_index": 0,
+            "mesh_id": "6cd459c0-e7f3-58ff-9eca-688be5742d44"
+          }
+        }
+      ]
+    },
+    {
+      "key": "city-market-baker-round",
+      "name": "Baker Round",
+      "transform": {
+        "position": [
+          -7.18,
+          0.80318,
+          11.122
+        ],
+        "rotation": [
+          0,
+          -0.13,
+          0
+        ],
+        "scale": [
+          1.33,
+          1.33,
+          1.33
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/city/SM_Stylized_Food_Bread.glb",
+            "asset_id": "ad863a2c-5903-5d2d-8f10-f78aca2a2840",
+            "mesh_index": 0,
+            "mesh_id": "6cd459c0-e7f3-58ff-9eca-688be5742d44"
+          }
+        }
+      ]
+    },
+    {
+      "key": "city-market-baker-long",
+      "name": "Baker Long",
+      "transform": {
+        "position": [
+          -7.83,
+          0.8215,
+          11.343
+        ],
+        "rotation": [
+          0,
+          1.51,
+          0
+        ],
+        "scale": [
+          1.75,
+          1.75,
+          1.75
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/city/SM_Stylized_Food_Bread.glb",
+            "asset_id": "ad863a2c-5903-5d2d-8f10-f78aca2a2840",
+            "mesh_index": 0,
+            "mesh_id": "6cd459c0-e7f3-58ff-9eca-688be5742d44"
+          }
+        }
+      ]
+    },
+    {
+      "key": "city-market-florist-vase",
+      "name": "Florist Vase",
+      "transform": {
+        "position": [
+          7.87,
+          0.741,
+          11.28
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0
+        ],
+        "scale": [
+          2.87,
+          2.87,
+          2.87
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/city/SM_Pot3.glb",
+            "asset_id": "92507cfa-e453-522e-bb87-eb26638b7b8f",
+            "mesh_index": 0,
+            "mesh_id": "63465a4f-260a-531b-9a4b-550465fd4539"
+          }
+        }
+      ]
+    },
+    {
+      "key": "city-market-florist-pinks",
+      "name": "Florist Pinks",
+      "transform": {
+        "position": [
+          7.87,
+          1.22,
+          11.28
+        ],
+        "rotation": [
+          0,
+          -0.45,
+          0
+        ],
+        "scale": [
+          1.13,
+          1.13,
+          1.13
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/valley/SM_Flowers_Pink_01.glb",
+            "asset_id": "c2bc6440-1a60-4ba3-87ca-74096d809e4c",
+            "mesh_index": 0,
+            "mesh_id": "7e8f0821-464c-4229-8d27-4c557b3cbd49"
+          }
+        }
+      ]
+    },
+    {
+      "key": "city-market-florist-blue-pot",
+      "name": "Florist Blue Pot",
+      "transform": {
+        "position": [
+          6.48,
+          0.741,
+          11.183
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0
+        ],
+        "scale": [
+          2.04,
+          2.04,
+          2.04
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/city/SM_Pot3.glb",
+            "asset_id": "92507cfa-e453-522e-bb87-eb26638b7b8f",
+            "mesh_index": 0,
+            "mesh_id": "63465a4f-260a-531b-9a4b-550465fd4539"
+          }
+        }
+      ]
+    },
+    {
+      "key": "city-market-florist-blues",
+      "name": "Florist Blues",
+      "transform": {
+        "position": [
+          6.48,
+          1.076,
+          11.183
+        ],
+        "rotation": [
+          0,
+          0.52,
+          0
+        ],
+        "scale": [
+          0.91,
+          0.91,
+          0.91
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/valley/SM_Flowers_Blue_01.glb",
+            "asset_id": "1564085e-8ae1-4274-a39d-ee393f334dc0",
+            "mesh_index": 0,
+            "mesh_id": "586ee4e1-ed7a-4774-9950-25f2cbf0e088"
+          }
+        }
+      ]
+    },
+    {
+      "key": "city-market-florist-small-pot",
+      "name": "Florist Small Pot",
+      "transform": {
+        "position": [
+          7.284,
+          0.741,
+          11.13
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0
+        ],
+        "scale": [
+          1.55,
+          1.55,
+          1.55
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/city/SM_Pot3.glb",
+            "asset_id": "92507cfa-e453-522e-bb87-eb26638b7b8f",
+            "mesh_index": 0,
+            "mesh_id": "63465a4f-260a-531b-9a4b-550465fd4539"
+          }
+        }
+      ]
+    },
+    {
+      "key": "city-market-harvest-counter",
+      "name": "Harvest Counter",
+      "transform": {
+        "position": [
+          -11.12,
+          0.0535,
+          5.77
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0
+        ],
+        "scale": [
+          0.81,
+          0.81,
+          0.81
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/city/SM_Stylized_Table_A.glb",
+            "asset_id": "2ed74088-39d0-5b8b-9a0c-8cde5e97e568",
+            "mesh_index": 0,
+            "mesh_id": "1433f2eb-3c77-57de-8b27-24c3ba953f9d"
+          }
+        }
+      ]
+    },
+    {
+      "key": "city-market-harvest-hamper",
+      "name": "Harvest Hamper",
+      "transform": {
+        "position": [
+          -11.64,
+          1.1053600000000001,
+          5.798
+        ],
+        "rotation": [
+          0,
+          0.04,
+          0
+        ],
+        "scale": [
+          1.23,
+          1.23,
+          1.23
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/stillwind/Basket11.glb",
+            "asset_id": "1817eef5-7151-4006-a720-a8efce7a8d31",
+            "mesh_index": 0,
+            "mesh_id": "2f661abf-1a07-42bb-8b0d-810b8d1142c5"
+          }
+        }
+      ]
+    },
+    {
+      "key": "city-market-harvest-largest",
+      "name": "Harvest Largest",
+      "transform": {
+        "position": [
+          -10.97,
+          1.01932,
+          5.79
+        ],
+        "rotation": [
+          0,
+          0.27,
+          0
+        ],
+        "scale": [
+          2.19,
+          2.19,
+          2.19
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/stillwind/Pumpkin12.glb",
+            "asset_id": "deb29d95-5108-4c94-ba32-c58b72f21399",
+            "mesh_index": 0,
+            "mesh_id": "1c061009-b2ae-4835-8b20-b3b15fae7c7d"
+          }
+        }
+      ]
+    },
+    {
+      "key": "city-market-harvest-russet",
+      "name": "Harvest Russet",
+      "transform": {
+        "position": [
+          -10.44,
+          0.9895200000000001,
+          5.63
+        ],
+        "rotation": [
+          0,
+          -0.42,
+          0
+        ],
+        "scale": [
+          1.72,
+          1.72,
+          1.72
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/stillwind/Pumpkin13.glb",
+            "asset_id": "b55dc01a-c650-4566-a7c6-ed75a87ff6c2",
+            "mesh_index": 0,
+            "mesh_id": "116669ca-0d19-4e5a-904f-2228388a8074"
+          }
+        }
+      ]
+    },
+    {
+      "key": "city-market-harvest-late",
+      "name": "Harvest Late",
+      "transform": {
+        "position": [
+          -10.48,
+          0.9654400000000001,
+          6.029
+        ],
+        "rotation": [
+          0,
+          0.26,
+          0
+        ],
+        "scale": [
+          1.29,
+          1.29,
+          1.29
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/stillwind/Pumpkin15.glb",
+            "asset_id": "d85cd4e3-0477-4640-a35e-c8a85b15aece",
+            "mesh_index": 0,
+            "mesh_id": "ec27fb1e-ef1c-43f2-b20c-e83a440ef401"
+          }
+        }
+      ]
+    },
+    {
+      "key": "city-market-wheelwright-counter",
+      "name": "Wheelwright Counter",
+      "transform": {
+        "position": [
+          9.82,
+          0.0535,
+          5.728
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0
+        ],
+        "scale": [
+          0.707,
+          0.707,
+          0.707
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/city/SM_Stylized_Table_A.glb",
+            "asset_id": "2ed74088-39d0-5b8b-9a0c-8cde5e97e568",
+            "mesh_index": 0,
+            "mesh_id": "1433f2eb-3c77-57de-8b27-24c3ba953f9d"
+          }
+        }
+      ]
+    },
+    {
+      "key": "city-market-wheelwright-rim",
+      "name": "Wheelwright Rim",
+      "transform": {
+        "position": [
+          9.43,
+          0.705354,
+          5.75
+        ],
+        "rotation": [
+          0,
+          0.15,
+          0
+        ],
+        "scale": [
+          0.94,
+          0.94,
+          0.94
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/city/SM_Slylized_Wheel.glb",
+            "asset_id": "b0cda9cc-518a-57ec-b779-25cf29db37e7",
+            "mesh_index": 0,
+            "mesh_id": "736d74ec-1e60-56dd-a6ba-081f5c5b7ff3"
+          }
+        }
+      ]
+    },
+    {
+      "key": "city-market-wheelwright-mallet",
+      "name": "Wheelwright Mallet",
+      "transform": {
+        "position": [
+          10.28,
+          0.791354,
+          5.72
+        ],
+        "rotation": [
+          0,
+          0.23,
+          0
+        ],
+        "scale": [
+          0.91,
+          0.91,
+          0.91
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/city/SM_Stylized_Hammer.glb",
+            "asset_id": "ee76cc66-0081-5fa1-a8d9-4bc9d5dcfcdd",
+            "mesh_index": 0,
+            "mesh_id": "5f83eb06-7b61-5a1b-a3bd-f30ed394bf7b"
+          }
+        }
+      ]
+    },
+    {
+      "key": "city-market-wheelwright-spare",
+      "name": "Wheelwright Spare",
+      "transform": {
+        "position": [
+          11.31,
+          0.0535,
+          5.31
+        ],
+        "rotation": [
+          0,
+          -0.18,
+          0
+        ],
+        "scale": [
+          0.52,
+          0.52,
+          0.52
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/city/SM_Slylized_Wheel.glb",
+            "asset_id": "b0cda9cc-518a-57ec-b779-25cf29db37e7",
+            "mesh_index": 0,
+            "mesh_id": "736d74ec-1e60-56dd-a6ba-081f5c5b7ff3"
+          }
+        }
+      ]
+    },
+    {
+      "key": "city-market-coal-cask",
+      "name": "Coal Cask",
+      "transform": {
+        "position": [
+          2.759,
+          -0.0393,
+          13.104
+        ],
+        "rotation": [
+          0,
+          0.32,
+          0
+        ],
+        "scale": [
+          0.95,
+          0.95,
+          0.95
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/valley/Stylized_Barrel.glb",
+            "asset_id": "6652470a-9878-4800-a3d4-ed124ceb3905",
+            "mesh_index": 0,
+            "mesh_id": "26ad2957-373e-4350-9b5d-c46ae1c355ee"
+          }
+        }
+      ]
+    },
+    {
+      "key": "city-market-coal-kindling-case",
+      "name": "Coal Kindling Case",
+      "transform": {
+        "position": [
+          1.94,
+          -0.045,
+          13.131
+        ],
+        "rotation": [
+          0,
+          -0.044,
+          0
+        ],
+        "scale": [
+          0.74,
+          0.56,
+          0.692
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "world-01103255b2e5c5874e121ff5dda6ba214d89395e6780f9f87f933d0c1e941736.glb",
+            "asset_id": "c5cbb97c-8e3c-44d1-898a-ced54ed83115",
+            "mesh_index": 0,
+            "mesh_id": "b2f0fbb1-14c0-477b-a2a9-f962466694fb"
+          }
+        }
+      ]
+    },
+    {
+      "key": "city-market-coal-kindling",
+      "name": "Coal Kindling",
+      "transform": {
+        "position": [
+          1.94,
+          -0.000200000000000089,
+          13.131
+        ],
+        "rotation": [
+          0,
+          0.64,
+          0
+        ],
+        "scale": [
+          0.46,
+          0.46,
+          0.46
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/city/logs-1.glb",
+            "asset_id": "de84ae6e-c345-5fa3-8272-41f5c4039e96",
+            "mesh_index": 0,
+            "mesh_id": "1a45aa71-f247-5cc6-8a7b-b71f14a619bc"
+          }
+        }
+      ]
+    },
+    {
+      "key": "city-market-coal-reserve",
+      "name": "Coal Reserve",
+      "transform": {
+        "position": [
+          1.161,
+          -0.045,
+          13.11
+        ],
+        "rotation": [
+          0,
+          0.116,
+          0
+        ],
+        "scale": [
+          0.61,
+          0.578,
+          0.598
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "world-01103255b2e5c5874e121ff5dda6ba214d89395e6780f9f87f933d0c1e941736.glb",
+            "asset_id": "c5cbb97c-8e3c-44d1-898a-ced54ed83115",
+            "mesh_index": 0,
+            "mesh_id": "b2f0fbb1-14c0-477b-a2a9-f962466694fb"
+          }
+        }
+      ]
+    },
+    {
+      "key": "city-market-coal-work-basket",
+      "name": "Coal Work Basket",
+      "transform": {
+        "position": [
+          1.161,
+          0.7413199999999999,
+          13.11
+        ],
+        "rotation": [
+          0,
+          -0.35,
+          0
+        ],
+        "scale": [
+          0.84,
+          0.84,
+          0.84
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/stillwind/Basket11.glb",
+            "asset_id": "1817eef5-7151-4006-a720-a8efce7a8d31",
+            "mesh_index": 0,
+            "mesh_id": "2f661abf-1a07-42bb-8b0d-810b8d1142c5"
+          }
+        }
+      ]
+    },
+    {
+      "key": "city-market-oven-block",
+      "name": "Oven Block",
+      "transform": {
+        "position": [
+          -3.29,
+          -0.045,
+          8.644
+        ],
+        "rotation": [
+          0,
+          0.4,
+          0
+        ],
+        "scale": [
+          0.86,
+          0.86,
+          0.86
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/forgotten-forest/Stump.glb",
+            "asset_id": "99d85e65-7375-5378-b739-008a4d29860b",
+            "mesh_index": 0,
+            "mesh_id": "c9597335-3e05-51fc-8a74-2571309018f1"
+          }
+        }
+      ]
+    },
+    {
+      "key": "city-market-oven-timber",
+      "name": "Oven Timber",
+      "transform": {
+        "position": [
+          -2.224,
+          -0.6699600000000001,
+          8.392
+        ],
+        "rotation": [
+          0,
+          0.79,
+          0
+        ],
+        "scale": [
+          0.558,
+          0.558,
+          0.558
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/city/logs-4.glb",
+            "asset_id": "cd6c369f-3187-52df-a7e4-0651417e23b7",
+            "mesh_index": 0,
+            "mesh_id": "186cf8c5-481d-58f6-b6ff-dde3de283e55"
+          }
+        }
+      ]
+    },
+    {
+      "key": "city-market-foundry-shipping-case",
+      "name": "Foundry Shipping Case",
+      "transform": {
+        "position": [
+          -21.76,
+          -0.045,
+          8.362
+        ],
+        "rotation": [
+          0,
+          0.04,
+          0
+        ],
+        "scale": [
+          0.73,
+          0.77,
+          0.71
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "world-01103255b2e5c5874e121ff5dda6ba214d89395e6780f9f87f933d0c1e941736.glb",
+            "asset_id": "c5cbb97c-8e3c-44d1-898a-ced54ed83115",
+            "mesh_index": 0,
+            "mesh_id": "b2f0fbb1-14c0-477b-a2a9-f962466694fb"
+          }
+        }
+      ]
+    },
+    {
+      "key": "city-market-foundry-spare-mallet",
+      "name": "Foundry Spare Mallet",
+      "transform": {
+        "position": [
+          -21.76,
+          0.825,
+          8.362
+        ],
+        "rotation": [
+          0,
+          -0.56,
+          0
+        ],
+        "scale": [
+          1.06,
+          1.06,
+          1.06
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/city/SM_Stylized_Hammer.glb",
+            "asset_id": "ee76cc66-0081-5fa1-a8d9-4bc9d5dcfcdd",
+            "mesh_index": 0,
+            "mesh_id": "5f83eb06-7b61-5a1b-a3bd-f30ed394bf7b"
+          }
+        }
+      ]
+    },
+    {
+      "key": "city-market-foundry-cooling-tub",
+      "name": "Foundry Cooling Tub",
+      "transform": {
+        "position": [
+          -21.76,
+          -0.03966,
+          9.216
+        ],
+        "rotation": [
+          0,
+          0.32,
+          0
+        ],
+        "scale": [
+          0.89,
+          0.89,
+          0.89
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/valley/Stylized_Barrel.glb",
+            "asset_id": "6652470a-9878-4800-a3d4-ed124ceb3905",
+            "mesh_index": 0,
+            "mesh_id": "26ad2957-373e-4350-9b5d-c46ae1c355ee"
+          }
+        }
+      ]
+    },
+    {
+      "key": "city-market-foundry-wheel",
+      "name": "Foundry Wheel",
+      "transform": {
+        "position": [
+          -21.773,
+          -0.045,
+          10.017
+        ],
+        "rotation": [
+          0,
+          0.15,
+          0
+        ],
+        "scale": [
+          1.04,
+          1.04,
+          1.04
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/city/SM_Slylized_Wheel.glb",
+            "asset_id": "b0cda9cc-518a-57ec-b779-25cf29db37e7",
+            "mesh_index": 0,
+            "mesh_id": "736d74ec-1e60-56dd-a6ba-081f5c5b7ff3"
+          }
+        }
+      ]
+    },
+    {
+      "key": "city-market-kiln-delivery-case",
+      "name": "Kiln Delivery Case",
+      "transform": {
+        "position": [
+          22.176,
+          -0.045,
+          8.219
+        ],
+        "rotation": [
+          0,
+          0.044,
+          0
+        ],
+        "scale": [
+          0.58,
+          0.72,
+          0.85
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "world-01103255b2e5c5874e121ff5dda6ba214d89395e6780f9f87f933d0c1e941736.glb",
+            "asset_id": "c5cbb97c-8e3c-44d1-898a-ced54ed83115",
+            "mesh_index": 0,
+            "mesh_id": "b2f0fbb1-14c0-477b-a2a9-f962466694fb"
+          }
+        }
+      ]
+    },
+    {
+      "key": "city-market-kiln-glaze-urn",
+      "name": "Kiln Glaze Urn",
+      "transform": {
+        "position": [
+          22.176,
+          0.6749999999999999,
+          8.219
+        ],
+        "rotation": [
+          0,
+          0.7,
+          0
+        ],
+        "scale": [
+          2.69,
+          2.69,
+          2.69
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/city/SM_Pot3.glb",
+            "asset_id": "92507cfa-e453-522e-bb87-eb26638b7b8f",
+            "mesh_index": 0,
+            "mesh_id": "63465a4f-260a-531b-9a4b-550465fd4539"
+          }
+        }
+      ]
+    },
+    {
+      "key": "city-market-kiln-greenware-case",
+      "name": "Kiln Greenware Case",
+      "transform": {
+        "position": [
+          21.68,
+          -0.045,
+          10.087
+        ],
+        "rotation": [
+          0,
+          -0.103,
+          0
+        ],
+        "scale": [
+          0.841,
+          0.572,
+          0.634
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "world-01103255b2e5c5874e121ff5dda6ba214d89395e6780f9f87f933d0c1e941736.glb",
+            "asset_id": "c5cbb97c-8e3c-44d1-898a-ced54ed83115",
+            "mesh_index": 0,
+            "mesh_id": "b2f0fbb1-14c0-477b-a2a9-f962466694fb"
+          }
+        }
+      ]
+    },
+    {
+      "key": "city-market-kiln-large-jug",
+      "name": "Kiln Large Jug",
+      "transform": {
+        "position": [
+          21.515,
+          0.5269999999999999,
+          10.113
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0
+        ],
+        "scale": [
+          2.41,
+          2.41,
+          2.41
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/city/SM_Pot3.glb",
+            "asset_id": "92507cfa-e453-522e-bb87-eb26638b7b8f",
+            "mesh_index": 0,
+            "mesh_id": "63465a4f-260a-531b-9a4b-550465fd4539"
+          }
+        }
+      ]
+    },
+    {
+      "key": "city-market-kiln-small-jug",
+      "name": "Kiln Small Jug",
+      "transform": {
+        "position": [
+          21.89,
+          0.5269999999999999,
+          10.013
+        ],
+        "rotation": [
+          0,
+          0.6,
+          0
+        ],
+        "scale": [
+          1.81,
+          1.81,
+          1.81
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/city/SM_Pot3.glb",
+            "asset_id": "92507cfa-e453-522e-bb87-eb26638b7b8f",
+            "mesh_index": 0,
+            "mesh_id": "63465a4f-260a-531b-9a4b-550465fd4539"
+          }
+        }
+      ]
+    },
+    {
+      "key": "city-market-kiln-floor-jar",
+      "name": "Kiln Floor Jar",
+      "transform": {
+        "position": [
+          21.91,
+          -0.045,
+          9.18
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0
+        ],
+        "scale": [
+          2.94,
+          2.94,
+          2.94
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/city/SM_Pot3.glb",
+            "asset_id": "92507cfa-e453-522e-bb87-eb26638b7b8f",
+            "mesh_index": 0,
+            "mesh_id": "63465a4f-260a-531b-9a4b-550465fd4539"
+          }
+        }
+      ]
+    },
+    {
+      "key": "city-market-clock-bench",
+      "name": "Clock Bench",
+      "transform": {
+        "position": [
+          -20.734,
+          -0.045,
+          -11.014
+        ],
+        "rotation": [
+          0,
+          -0.07,
+          0
+        ],
+        "scale": [
+          0.804,
+          0.804,
+          0.804
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/city/SM_Stylized_Table_A.glb",
+            "asset_id": "2ed74088-39d0-5b8b-9a0c-8cde5e97e568",
+            "mesh_index": 0,
+            "mesh_id": "1433f2eb-3c77-57de-8b27-24c3ba953f9d"
+          }
+        }
+      ]
+    },
+    {
+      "key": "city-market-clock-pattern",
+      "name": "Clock Pattern",
+      "transform": {
+        "position": [
+          -21.151,
+          0.696288,
+          -11.039
+        ],
+        "rotation": [
+          0,
+          0.08,
+          0
+        ],
+        "scale": [
+          1.032,
+          1.032,
+          1.032
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/city/SM_Slylized_Wheel.glb",
+            "asset_id": "b0cda9cc-518a-57ec-b779-25cf29db37e7",
+            "mesh_index": 0,
+            "mesh_id": "736d74ec-1e60-56dd-a6ba-081f5c5b7ff3"
+          }
+        }
+      ]
+    },
+    {
+      "key": "city-market-clock-plan-0",
+      "name": "Clock Plan 0",
+      "transform": {
+        "position": [
+          -20.214,
+          0.771288,
+          -11.123
+        ],
+        "rotation": [
+          0,
+          0.16,
+          0
+        ],
+        "scale": [
+          2.46,
+          2.46,
+          2.46
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/stillwind/Parchment5.glb",
+            "asset_id": "bebc9ab0-a511-4393-ace8-5ba6b9adda84",
+            "mesh_index": 0,
+            "mesh_id": "b6bb4bad-bc25-4a3f-a2b2-c7354fde4e08"
+          }
+        }
+      ]
+    },
+    {
+      "key": "city-market-clock-plan-1",
+      "name": "Clock Plan 1",
+      "transform": {
+        "position": [
+          -20.18,
+          0.771288,
+          -10.902
+        ],
+        "rotation": [
+          0,
+          -0.24,
+          0
+        ],
+        "scale": [
+          2.46,
+          2.46,
+          2.46
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/stillwind/Parchment5.glb",
+            "asset_id": "bebc9ab0-a511-4393-ace8-5ba6b9adda84",
+            "mesh_index": 0,
+            "mesh_id": "b6bb4bad-bc25-4a3f-a2b2-c7354fde4e08"
+          }
+        }
+      ]
+    },
+    {
+      "key": "city-market-clock-oak",
+      "name": "Clock Oak",
+      "transform": {
+        "position": [
+          -19.145,
+          -0.03882,
+          -11.423
+        ],
+        "rotation": [
+          0,
+          0.32,
+          0
+        ],
+        "scale": [
+          1.03,
+          1.03,
+          1.03
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/valley/Stylized_Barrel.glb",
+            "asset_id": "6652470a-9878-4800-a3d4-ed124ceb3905",
+            "mesh_index": 0,
+            "mesh_id": "26ad2957-373e-4350-9b5d-c46ae1c355ee"
+          }
+        }
+      ]
+    },
+    {
+      "key": "city-market-clock-parts",
+      "name": "Clock Parts",
+      "transform": {
+        "position": [
+          -18.168,
+          -0.045,
+          -11.379
+        ],
+        "rotation": [
+          0,
+          -0.093,
+          0
+        ],
+        "scale": [
+          0.842,
+          0.662,
+          0.794
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "world-01103255b2e5c5874e121ff5dda6ba214d89395e6780f9f87f933d0c1e941736.glb",
+            "asset_id": "c5cbb97c-8e3c-44d1-898a-ced54ed83115",
+            "mesh_index": 0,
+            "mesh_id": "b2f0fbb1-14c0-477b-a2a9-f962466694fb"
+          }
+        }
+      ]
+    },
+    {
+      "key": "city-market-clock-rim",
+      "name": "Clock Rim",
+      "transform": {
+        "position": [
+          -18.168,
+          0.617,
+          -11.379
+        ],
+        "rotation": [
+          0,
+          0.2,
+          0
+        ],
+        "scale": [
+          0.917,
+          0.917,
+          0.917
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/city/SM_Slylized_Wheel.glb",
+            "asset_id": "b0cda9cc-518a-57ec-b779-25cf29db37e7",
+            "mesh_index": 0,
+            "mesh_id": "736d74ec-1e60-56dd-a6ba-081f5c5b7ff3"
+          }
+        }
+      ]
+    },
+    {
+      "key": "city-lantern-clock-west",
+      "name": "Lamplighter • Clock West",
+      "transform": {
+        "position": [
+          -5.19231,
+          2.5437557468373946,
+          -10.617194683546744
+        ],
+        "rotation": [
+          -0.8960553845713439,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.14,
+          0.78,
+          3.6
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/city/SM_Window_03.glb",
+            "asset_id": "de1f4677-0cfa-523e-a210-52504151bd0f",
+            "mesh_index": 0,
+            "mesh_id": "c7dfc76a-7472-5119-a08c-fb5a4319ce73"
+          }
+        }
+      ]
+    },
+    {
+      "key": "city-lantern-clock-east",
+      "name": "Lamplighter • Clock East",
+      "transform": {
+        "position": [
+          4.527690000000001,
+          2.5437557468373946,
+          -10.617194683546744
+        ],
+        "rotation": [
+          -0.8960553845713439,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.14,
+          0.78,
+          3.6
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/city/SM_Window_03.glb",
+            "asset_id": "de1f4677-0cfa-523e-a210-52504151bd0f",
+            "mesh_index": 0,
+            "mesh_id": "c7dfc76a-7472-5119-a08c-fb5a4319ce73"
+          }
+        }
+      ]
+    },
+    {
+      "key": "city-lantern-clockmaker",
+      "name": "Lamplighter • Clockmaker",
+      "transform": {
+        "position": [
+          -16.44231,
+          3.794708216392665,
+          -6.971488879332238
+        ],
+        "rotation": [
+          -1.0230563130789943,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.14,
+          0.78,
+          3.6
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/city/SM_Window_03.glb",
+            "asset_id": "de1f4677-0cfa-523e-a210-52504151bd0f",
+            "mesh_index": 0,
+            "mesh_id": "c7dfc76a-7472-5119-a08c-fb5a4319ce73"
+          }
+        }
+      ]
+    },
+    {
+      "key": "city-lantern-lamps",
+      "name": "Lamplighter • Lamps",
+      "transform": {
+        "position": [
+          19.09769,
+          3.2925654491283707,
+          -6.861285111655388
+        ],
+        "rotation": [
+          -1.1562894522101106,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.14,
+          0.78,
+          3.6
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/city/SM_Window_03.glb",
+            "asset_id": "de1f4677-0cfa-523e-a210-52504151bd0f",
+            "mesh_index": 0,
+            "mesh_id": "c7dfc76a-7472-5119-a08c-fb5a4319ce73"
+          }
+        }
+      ]
+    },
+    {
+      "key": "city-lantern-foundry",
+      "name": "Lamplighter • Foundry",
+      "transform": {
+        "position": [
+          -20.14231,
+          3.7951013317616265,
+          9.728382493170075
+        ],
+        "rotation": [
+          -0.7904232467282607,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.14,
+          0.78,
+          3.6
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/city/SM_Window_03.glb",
+            "asset_id": "de1f4677-0cfa-523e-a210-52504151bd0f",
+            "mesh_index": 0,
+            "mesh_id": "c7dfc76a-7472-5119-a08c-fb5a4319ce73"
+          }
+        }
+      ]
+    },
+    {
+      "key": "city-lantern-kiln",
+      "name": "Lamplighter • Kiln",
+      "transform": {
+        "position": [
+          18.05769,
+          3.6272591778191066,
+          9.629764383800813
+        ],
+        "rotation": [
+          -0.7378150601204648,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.14,
+          0.78,
+          3.6
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/city/SM_Window_03.glb",
+            "asset_id": "de1f4677-0cfa-523e-a210-52504151bd0f",
+            "mesh_index": 0,
+            "mesh_id": "c7dfc76a-7472-5119-a08c-fb5a4319ce73"
+          }
+        }
+      ]
+    },
+    {
+      "key": "city-lantern-oven-west",
+      "name": "Lamplighter • Oven West",
+      "transform": {
+        "position": [
+          -1.89231,
+          3.116147172473676,
+          12.428981534974543
+        ],
+        "rotation": [
+          -0.8216517021888794,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.14,
+          0.78,
+          3.6
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/city/SM_Window_03.glb",
+            "asset_id": "de1f4677-0cfa-523e-a210-52504151bd0f",
+            "mesh_index": 0,
+            "mesh_id": "c7dfc76a-7472-5119-a08c-fb5a4319ce73"
+          }
+        }
+      ]
+    },
+    {
+      "key": "city-lantern-oven-east",
+      "name": "Lamplighter • Oven East",
+      "transform": {
+        "position": [
+          1.34769,
+          2.9242365664017185,
+          12.34719514212583
+        ],
+        "rotation": [
+          -0.8163161429604909,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.14,
+          0.78,
+          3.6
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/city/SM_Window_03.glb",
+            "asset_id": "de1f4677-0cfa-523e-a210-52504151bd0f",
+            "mesh_index": 0,
+            "mesh_id": "c7dfc76a-7472-5119-a08c-fb5a4319ce73"
+          }
+        }
+      ]
+    },
+    {
+      "key": "city-lantern-north-west-attic",
+      "name": "Lamplighter • North West Attic",
+      "transform": {
+        "position": [
+          -11.310128560132831,
+          3.1968740110698253,
+          -8.83231
+        ],
+        "rotation": [
+          -1.5707963267948966,
+          -0.7752974968121263,
+          -1.5707963267948966
+        ],
+        "scale": [
+          1.14,
+          0.78,
+          4.9
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/city/SM_Window_03.glb",
+            "asset_id": "de1f4677-0cfa-523e-a210-52504151bd0f",
+            "mesh_index": 0,
+            "mesh_id": "c7dfc76a-7472-5119-a08c-fb5a4319ce73"
+          }
+        }
+      ]
+    },
+    {
+      "key": "city-lantern-north-east-attic",
+      "name": "Lamplighter • North East Attic",
+      "transform": {
+        "position": [
+          11.308382493170075,
+          3.2251013317616266,
+          -8.16769
+        ],
+        "rotation": [
+          -1.5707963267948966,
+          0.7803730800666359,
+          1.5707963267948966
+        ],
+        "scale": [
+          1.14,
+          0.78,
+          4.9
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/city/SM_Window_03.glb",
+            "asset_id": "de1f4677-0cfa-523e-a210-52504151bd0f",
+            "mesh_index": 0,
+            "mesh_id": "c7dfc76a-7472-5119-a08c-fb5a4319ce73"
+          }
+        }
+      ]
+    },
+    {
+      "key": "city-lantern-south-west-attic",
+      "name": "Lamplighter • South West Attic",
+      "transform": {
+        "position": [
+          -11.408935673046152,
+          2.8671812860846164,
+          7.877690000000001
+        ],
+        "rotation": [
+          -1.5707963267948966,
+          -0.7188299996216245,
+          -1.5707963267948966
+        ],
+        "scale": [
+          1.14,
+          0.78,
+          4.9
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/city/SM_Window_03.glb",
+            "asset_id": "de1f4677-0cfa-523e-a210-52504151bd0f",
+            "mesh_index": 0,
+            "mesh_id": "c7dfc76a-7472-5119-a08c-fb5a4319ce73"
+          }
+        }
+      ]
+    },
+    {
+      "key": "city-lantern-south-east-attic",
+      "name": "Lamplighter • South East Attic",
+      "transform": {
+        "position": [
+          11.408935673046152,
+          2.8371812860846166,
+          8.54231
+        ],
+        "rotation": [
+          -1.5707963267948966,
+          0.7188299996216245,
+          1.5707963267948966
+        ],
+        "scale": [
+          1.14,
+          0.78,
+          4.9
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/city/SM_Window_03.glb",
+            "asset_id": "de1f4677-0cfa-523e-a210-52504151bd0f",
+            "mesh_index": 0,
+            "mesh_id": "c7dfc76a-7472-5119-a08c-fb5a4319ce73"
+          }
+        }
+      ]
+    },
+    {
+      "key": "city-lantern-north-west",
+      "name": "Lamplighter • North West",
+      "transform": {
+        "position": [
+          -7.9254999999999995,
+          -0.04499999999999993,
+          -12.517999999999999
+        ],
+        "rotation": [
+          0.0,
+          -3.141592653589793,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/city/SM_Stylized_Lamp_A.glb",
+            "asset_id": "052657e9-a3ca-5d45-94e8-5f787482a022",
+            "mesh_index": 0,
+            "mesh_id": "1d792cab-5fc5-5964-80d7-25361aa9a67e"
+          }
+        }
+      ]
+    },
+    {
+      "key": "city-lantern-north-east",
+      "name": "Lamplighter • North East",
+      "transform": {
+        "position": [
+          7.9145,
+          -0.04499999999999993,
+          -12.517999999999999
+        ],
+        "rotation": [
+          0.0,
+          3.141592653589793,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/city/SM_Stylized_Lamp_A.glb",
+            "asset_id": "052657e9-a3ca-5d45-94e8-5f787482a022",
+            "mesh_index": 0,
+            "mesh_id": "1d792cab-5fc5-5964-80d7-25361aa9a67e"
+          }
+        }
+      ]
+    },
+    {
+      "key": "city-lantern-lodge-west",
+      "name": "Lamplighter • Lodge West",
+      "transform": {
+        "position": [
+          -12.937999999999999,
+          0.052999999999999936,
+          -10.634500000000001
+        ],
+        "rotation": [
+          0.0,
+          -1.5707963267948966,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/city/SM_Stylized_Lamp_A.glb",
+            "asset_id": "052657e9-a3ca-5d45-94e8-5f787482a022",
+            "mesh_index": 0,
+            "mesh_id": "1d792cab-5fc5-5964-80d7-25361aa9a67e"
+          }
+        }
+      ]
+    },
+    {
+      "key": "city-lantern-lodge-east",
+      "name": "Lamplighter • Lodge East",
+      "transform": {
+        "position": [
+          12.937999999999999,
+          0.052999999999999936,
+          -10.6455
+        ],
+        "rotation": [
+          0.0,
+          1.5707963267948966,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/city/SM_Stylized_Lamp_A.glb",
+            "asset_id": "052657e9-a3ca-5d45-94e8-5f787482a022",
+            "mesh_index": 0,
+            "mesh_id": "1d792cab-5fc5-5964-80d7-25361aa9a67e"
+          }
+        }
+      ]
+    },
+    {
+      "key": "city-lantern-market-west",
+      "name": "Lamplighter • Market West",
+      "transform": {
+        "position": [
+          -12.937999999999999,
+          0.052999999999999936,
+          10.2355
+        ],
+        "rotation": [
+          0.0,
+          -1.5707963267948966,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/city/SM_Stylized_Lamp_A.glb",
+            "asset_id": "052657e9-a3ca-5d45-94e8-5f787482a022",
+            "mesh_index": 0,
+            "mesh_id": "1d792cab-5fc5-5964-80d7-25361aa9a67e"
+          }
+        }
+      ]
+    },
+    {
+      "key": "city-lantern-market-east",
+      "name": "Lamplighter • Market East",
+      "transform": {
+        "position": [
+          12.937999999999999,
+          0.052999999999999936,
+          10.2245
+        ],
+        "rotation": [
+          0.0,
+          1.5707963267948966,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/city/SM_Stylized_Lamp_A.glb",
+            "asset_id": "052657e9-a3ca-5d45-94e8-5f787482a022",
+            "mesh_index": 0,
+            "mesh_id": "1d792cab-5fc5-5964-80d7-25361aa9a67e"
+          }
+        }
+      ]
+    },
+    {
+      "key": "city-lantern-tent-west",
+      "name": "Lamplighter • Tent West",
+      "transform": {
+        "position": [
+          -6.774500000000001,
+          -0.04499999999999993,
+          15.718
+        ],
+        "rotation": [
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/city/SM_Stylized_Lamp_A.glb",
+            "asset_id": "052657e9-a3ca-5d45-94e8-5f787482a022",
+            "mesh_index": 0,
+            "mesh_id": "1d792cab-5fc5-5964-80d7-25361aa9a67e"
+          }
+        }
+      ]
+    },
+    {
+      "key": "city-lantern-tent-east",
+      "name": "Lamplighter • Tent East",
+      "transform": {
+        "position": [
+          6.7855,
+          -0.04499999999999993,
+          15.718
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/city/SM_Stylized_Lamp_A.glb",
+            "asset_id": "052657e9-a3ca-5d45-94e8-5f787482a022",
+            "mesh_index": 0,
+            "mesh_id": "1d792cab-5fc5-5964-80d7-25361aa9a67e"
+          }
+        }
+      ]
+    },
+    {
+      "key": "city-lantern-gate-west",
+      "name": "Lamplighter • Gate West",
+      "transform": {
+        "position": [
+          -3.9055,
+          -0.04499999999999993,
+          17.662
+        ],
+        "rotation": [
+          0.0,
+          -3.141592653589793,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/city/SM_Stylized_Lamp_A.glb",
+            "asset_id": "052657e9-a3ca-5d45-94e8-5f787482a022",
+            "mesh_index": 0,
+            "mesh_id": "1d792cab-5fc5-5964-80d7-25361aa9a67e"
+          }
+        }
+      ]
+    },
+    {
+      "key": "city-lantern-gate-east",
+      "name": "Lamplighter • Gate East",
+      "transform": {
+        "position": [
+          3.8945,
+          -0.04499999999999993,
+          17.662
+        ],
+        "rotation": [
+          0.0,
+          3.141592653589793,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/city/SM_Stylized_Lamp_A.glb",
+            "asset_id": "052657e9-a3ca-5d45-94e8-5f787482a022",
+            "mesh_index": 0,
+            "mesh_id": "1d792cab-5fc5-5964-80d7-25361aa9a67e"
           }
         }
       ]
@@ -11808,34 +15545,34 @@
         0
       ],
       "direction": [
-        -0.49,
-        -0.84,
-        -0.28
+        -0.632915,
+        -0.66591,
+        0.394947
       ],
       "color": [
-        0.79,
-        0.85,
-        1
+        0.44,
+        0.56,
+        1.0
       ],
-      "intensity": 0.85,
+      "intensity": 0.84,
       "range": 10.0
     }
   ],
   "environment": {
     "active_sky": "8104724e-6cd8-5087-a7f4-b2d7a330781d",
     "ambient_linear": [
-      0.28,
-      0.34,
-      0.51
+      0.109,
+      0.153,
+      0.323
     ],
     "fog": {
       "color_linear": [
-        0.053,
-        0.085,
-        0.143
+        0.045,
+        0.065,
+        0.17
       ],
       "base_height": 6.0,
-      "density": 0.24,
+      "density": 0.224,
       "height_falloff": 0.006,
       "start_distance": 32.0
     }
@@ -12173,7 +15910,109 @@
       "city-shot": "world",
       "city-bolt": "world",
       "city-cursor": "world",
-      "city-restored": "world"
+      "city-restored": "world",
+      "audio-local-22": "audio",
+      "audio-local-23": "audio",
+      "audio-local-36": "audio",
+      "audio-local-42": "audio",
+      "audio-local-52": "audio",
+      "audio-local-53": "audio",
+      "audio-local-57": "audio",
+      "audio-local-58": "audio",
+      "audio-ah-14513833": "audio",
+      "audio-ah-14490258": "audio",
+      "audio-ah-14490258-release": "audio",
+      "audio-ah-14490258-pickup": "audio",
+      "audio-ah-14683816": "audio",
+      "audio-ah-14662633": "audio",
+      "audio-ah-14507004": "audio",
+      "audio-ah-14520844": "audio",
+      "audio-ah-14582001": "audio",
+      "audio-ah-14543328": "audio",
+      "audio-ah-30014971": "audio",
+      "audio-ah-14620520": "audio",
+      "audio-ah-30002843": "audio",
+      "audio-ah-14619571": "audio",
+      "audio-ah-14619571-back": "audio",
+      "audio-ah-14648400": "audio",
+      "air-radiance": "world",
+      "air-vapour": "world",
+      "bank-eternal-city-0": "world",
+      "landscape-light-0": "world",
+      "landscape-light-1": "world",
+      "landscape-light-2": "world",
+      "landscape-light-3": "world",
+      "landscape-light-4": "world",
+      "landscape-light-5": "world",
+      "city-market-coal-east-stack": "buildings",
+      "city-market-coal-west-stack": "buildings",
+      "city-market-west-yard-stack": "buildings",
+      "city-market-east-yard-stack": "buildings",
+      "city-market-clock-court-stack": "buildings",
+      "city-market-lamp-court-stack": "buildings",
+      "city-market-baker-rye": "world",
+      "city-market-baker-round": "world",
+      "city-market-baker-long": "world",
+      "city-market-florist-vase": "world",
+      "city-market-florist-pinks": "world",
+      "city-market-florist-blue-pot": "world",
+      "city-market-florist-blues": "world",
+      "city-market-florist-small-pot": "world",
+      "city-market-harvest-counter": "world",
+      "city-market-harvest-hamper": "world",
+      "city-market-harvest-largest": "world",
+      "city-market-harvest-russet": "world",
+      "city-market-harvest-late": "world",
+      "city-market-wheelwright-counter": "world",
+      "city-market-wheelwright-rim": "world",
+      "city-market-wheelwright-mallet": "world",
+      "city-market-wheelwright-spare": "world",
+      "city-market-coal-cask": "world",
+      "city-market-coal-kindling-case": "world",
+      "city-market-coal-kindling": "world",
+      "city-market-coal-reserve": "world",
+      "city-market-coal-work-basket": "world",
+      "city-market-oven-block": "world",
+      "city-market-oven-timber": "world",
+      "city-market-foundry-shipping-case": "world",
+      "city-market-foundry-spare-mallet": "world",
+      "city-market-foundry-cooling-tub": "world",
+      "city-market-foundry-wheel": "world",
+      "city-market-kiln-delivery-case": "world",
+      "city-market-kiln-glaze-urn": "world",
+      "city-market-kiln-greenware-case": "world",
+      "city-market-kiln-large-jug": "world",
+      "city-market-kiln-small-jug": "world",
+      "city-market-kiln-floor-jar": "world",
+      "city-market-clock-bench": "world",
+      "city-market-clock-pattern": "world",
+      "city-market-clock-plan-0": "world",
+      "city-market-clock-plan-1": "world",
+      "city-market-clock-oak": "world",
+      "city-market-clock-parts": "world",
+      "city-market-clock-rim": "world",
+      "city-lantern-clock-west": "world",
+      "city-lantern-clock-east": "world",
+      "city-lantern-clockmaker": "world",
+      "city-lantern-lamps": "world",
+      "city-lantern-foundry": "world",
+      "city-lantern-kiln": "world",
+      "city-lantern-oven-west": "world",
+      "city-lantern-oven-east": "world",
+      "city-lantern-north-west-attic": "world",
+      "city-lantern-north-east-attic": "world",
+      "city-lantern-south-west-attic": "world",
+      "city-lantern-south-east-attic": "world",
+      "city-lantern-north-west": "world",
+      "city-lantern-north-east": "world",
+      "city-lantern-lodge-west": "world",
+      "city-lantern-lodge-east": "world",
+      "city-lantern-market-west": "world",
+      "city-lantern-market-east": "world",
+      "city-lantern-tent-west": "world",
+      "city-lantern-tent-east": "world",
+      "city-lantern-gate-west": "world",
+      "city-lantern-gate-east": "world"
     },
     "folders": [
       {

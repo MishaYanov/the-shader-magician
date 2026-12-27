@@ -57,14 +57,16 @@ fn stairs(g: &mut Game<'_>, phase: i32) {
             if c != b'E' {
                 continue;
             }
-            let z = at as f32 * 0.064 / 24.;
-            let p = if phase == 1
-                && (0..=2000).contains(&(at - g.get("heart.ms")))
-                && run::alive(g, row, i)
-            {
+            let remaining = at - g.get("heart.ms");
+            let p = if phase == 1 && (0..=2000).contains(&remaining) && run::alive(g, row, i) {
+                // Fan out from the glass, then dive along the marked lane.
+                let age = 1. - remaining as f32 / 2000.;
+                let split = (age * 3.).min(1.);
+                let distance = at as f32 * 0.064 / 24.;
+                let z = distance + (69. - distance) * (1. - age).powi(3);
                 [
-                    (i as f32 - 1.) * 3.25,
-                    z * 0.25 + 1.08 + 0.16 * (t * 5. + i as f32).sin(),
+                    (i as f32 - 1.) * 3.25 * split * (2. - split),
+                    z * 0.25 + 1.06 + 3.69 * (1. - age).powi(2) + 0.16 * (age * 10.).sin(),
                     -z,
                 ]
             } else {
@@ -78,7 +80,7 @@ fn stairs(g: &mut Game<'_>, phase: i32) {
         1 => {
             let z = t * 64. / 24.;
             [
-                (run::lane(g) - 1.) * 3.25,
+                (run::lane(g) - 1.) * 3.25 * (24. - t).clamp(0., 1.),
                 1.68 + run::lift(g) + z * 0.25 + 0.025 * (t * 12.).sin(),
                 -z,
             ]
@@ -88,34 +90,80 @@ fn stairs(g: &mut Game<'_>, phase: i32) {
     };
     if phase == 1 && g.get("heart.shot") > 0 {
         let d = 1. + (300 - g.get("heart.shot")) as f32 * 0.018;
-        put(g, "heart-fire", [p[0], p[1] + d * 0.25 - 0.24, p[2] - d]);
+        put(
+            g,
+            "heart-fire",
+            [
+                (g.get("heart.lane") as f32 - 1.) * 3.25,
+                p[1] + d * 0.25 - 0.24,
+                p[2] - d,
+            ],
+        );
     } else {
         put(g, "heart-fire", OFF)
     }
     if phase == 1 {
         p[1] -= g.get("heart.stumble") as f32 * 0.0004;
     }
+    // Reflect the avatar across z=-69. The copy remains behind the glass.
+    // Its only departure from symmetry is the extra step in the reveal.
+    // Backing away by one metre should bring the silhouette a half-step
+    // closer. Give that step back as the two hands meet at the glass.
+    let extra = g.get("heart.extra") as f32 / 20.
+        * (1. - g.get("heart.approach") as f32 / 120.).clamp(0., 1.);
+    let reflected = if phase == 2 || (phase == 1 && t >= 20.) {
+        [p[0], 16. + run::lift(g), -138. - p[2] + extra]
+    } else {
+        OFF
+    };
+    put(g, "heart-null", reflected);
+    put(g, "heart-reflection", OFF);
     put(g, "heart-camera", p);
     put(g, "walker", p);
 }
-fn wheels(g: &mut Game<'_>) {
+fn duet(g: &mut Game<'_>) {
     let ms = g.get("heart.ms");
-    let t = ms as f32 / 1000.;
-    let merge = ((t - 103.) / 16.).clamp(0., 1.);
-    let spread = 6.8 - 6.24 * merge * merge * (3. - 2. * merge);
+    let travel = g.get("heart.travel") as f32 * 0.001;
+    let u = ((ms - 55000) as f32 / 4000.).clamp(0., 1.);
+    let meet = u * u * (3. - 2. * u);
+    let drift = (travel * 0.86).sin() * (1. - meet);
+    // Keep the fixed camera and causeways usable in script-only previews.
+    let depth = 11.45 - 6.65 * meet;
+    let aim = 3.37 - 2.03 * meet;
+    put(
+        g,
+        "heart-camera",
+        [200., aim + 0.298_f32.tan() * depth, depth],
+    );
+    put(g, "heart-spindle", [200. - (travel * 1.16) % 36., 0., 0.]);
     for i in 0..2 {
         let upper = i == 1;
-        let z = if upper { -spread } else { spread };
+        // Match the native host's runner() and use the same origin for collisions.
+        let (x, floor, z) = if upper {
+            (
+                201. + 0.61 * drift - 0.44 * meet,
+                3.47 - 3.3 * meet,
+                -1.5 + 0.94 * meet,
+            )
+        } else {
+            (197. - 0.39 * drift + 2.44 * meet, 0.17, 1.5 - 0.94 * meet)
+        };
         let (h, slide) = run::pose(g, upper);
-        put(
-            g,
-            if upper {
-                "heart-original"
+        let (runner, track) = if upper {
+            ("heart-original", "heart-wheel-original")
+        } else {
+            ("heart-null", "heart-wheel-null")
+        };
+        put(g, runner, [x, floor + h, z]);
+        put(g, track, [200. - (travel * 5.6) % 6., floor, z]);
+        if upper {
+            let glow = if (29000..32000).contains(&ms) || ms >= 55000 {
+                [200., 2.75 - 1.4 * meet, 0.]
             } else {
-                "heart-null"
-            },
-            [200., 0.17 + h, z],
-        );
+                [x + 0.98, floor + h + 1.65, z]
+            };
+            put(g, "heart-glow", glow);
+        }
         let k = if upper { "heart.upper" } else { "heart.lower" };
         let pose = if slide { -1 } else { (h * 1000.) as i32 };
         if g.get(k) != pose {
@@ -124,86 +172,39 @@ fn wheels(g: &mut Game<'_>) {
         let mut gap = OFF;
         let mut arch = OFF;
         for (j, &(at, leap)) in run::PAIRS.iter().enumerate() {
-            let dt = (at - ms) as f32 / 1000.;
-            if (-1.3..=2.6).contains(&dt) {
-                // The rim is 2.4 times larger. Obstacles and tread travel at the same speed.
-                let a = dt * 0.30;
-                let p = [200. + 13.032 * a.sin(), 13.202 - 13.032 * a.cos(), z];
+            let remaining = at - ms;
+            if (-800..=2150).contains(&remaining) {
+                let p = [x + remaining as f32 * 0.0056, floor, z];
                 if leap ^ (upper && j >= 2) {
-                    gap = p
+                    gap = p;
                 } else {
-                    arch = p
+                    arch = p;
                 }
+                break;
             }
         }
         put(g, &format!("heart-gap-{i}"), gap);
         put(g, &format!("heart-arch-{i}"), arch);
     }
+
+    // A successful click launches a 350ms cast. Only its impact removes the target.
     let done = g.get("heart.done");
-    let bridge = g.get("heart.bridge") as f32 / 2400.;
-    let beam = if (38. ..59.).contains(&t) {
-        [200., 1.3 - 4. * (bridge * 3.14159).sin(), 0.]
-    } else if t >= 102. {
-        [200., 0., 0.]
-    } else {
-        OFF
-    };
-    put(g, "heart-bridge", beam);
-    put(
-        g,
-        "heart-prism",
-        if (38. ..51.).contains(&t) || (76. ..87.).contains(&t) {
-            [201., 2.3 + 0.2 * (t * 2.).sin(), -2.]
-        } else {
-            OFF
-        },
-    );
-    put(
-        g,
-        "heart-fire",
-        if (90. ..99.).contains(&t) {
-            [
-                200.,
-                1.6,
-                if done < 2 {
-                    -4.
-                } else {
-                    -4. + (t - 94.).max(0.) * 3.
-                },
-            ]
-        } else {
-            OFF
-        },
-    );
-    put(
-        g,
-        "heart-clamp",
-        if (76. ..86.).contains(&t) && done == 0 {
-            [200., 2.3, 0.]
-        } else {
-            OFF
-        },
-    );
-    put(
-        g,
-        "heart-barrier",
-        if (89. ..96.).contains(&t) && done == 1 {
-            [200., 1.7, 0.]
-        } else {
-            OFF
-        },
-    );
-    put(
-        g,
-        "heart-glow",
-        if t > 109. {
-            [200., 1.3, 0.]
-        } else if g.get("heart.cast") > 0 {
-            [200.7, 1., spread - 1.]
-        } else {
-            [200.75, 1.25 + 0.15 * (t * 4.).sin(), -spread]
-        },
-    );
+    let landed = done - (g.get("heart.success") > 750) as i32;
+    let binding = ms >= 8000 && landed == 0;
+    let jammed = ms >= 17000 && landed == 1;
+    let bridge = done >= 2 && ms < 27000 || ms >= 53000;
+    let fire = (38000..43000).contains(&ms) || (48000..53000).contains(&ms);
+    let barrier = ms >= 48000 && landed == 4;
+    let prism = (15000..27000).contains(&ms);
+    for (key, active, p) in [
+        ("heart-clamp", binding || jammed, [200., 2.75, 0.]),
+        ("heart-prism", prism, [202.6, 2.22, -0.35]),
+        ("heart-bridge", bridge, [200., 1.48 - 1.67 * meet, 0.]),
+        ("heart-fire", fire, [201., 4.4, -1.5]),
+        ("heart-barrier", barrier, [200., 2.75, 0.]),
+    ] {
+        put(g, key, if active { p } else { OFF });
+    }
 }
 fn reunite(g: &mut Game<'_>) {
     let mask = g.get("deer.dead") | (g.get("horse.dead") << 1) | (g.get("goat.dead") << 2);
@@ -231,16 +232,25 @@ pub fn step(g: &mut Game<'_>) -> Result<(), String> {
             g.set("heart.cut", tick);
             if phase == 2 {
                 let back = g.held("city_down");
-                let u = (g.get("heart.approach") + g.held("city_up") as i32 - back as i32)
-                    .clamp(-36, 120);
+                let previous = g.get("heart.approach");
+                let u = (previous + g.held("city_up") as i32 - back as i32).clamp(-36, 120);
                 g.set("heart.approach", u);
+                let pace = (g.get("heart.pace") + if u == previous { -1 } else { 1 }).clamp(0, 8);
+                if pace != g.get("heart.pace") {
+                    g.set("heart.pace", pace);
+                }
+                // The figure answers either hand without firing or spending mana.
+                let raise = if g.pressed("cast") || g.pressed("defend") {
+                    36
+                } else {
+                    let hold = g.held("cast") || g.held("defend");
+                    (g.get("heart.raise") - 1).max(if hold { 18 } else { 0 })
+                };
+                if raise != g.get("heart.raise") {
+                    g.set("heart.raise", raise);
+                }
                 let extra = (g.get("heart.extra") + back as i32).min(30);
                 g.set("heart.extra", extra);
-                put(
-                    g,
-                    "heart-reflection",
-                    [0., 16., -69.21 + extra as f32 / 50.],
-                );
                 if u == 120 {
                     run::mirror(g);
                 }
@@ -266,14 +276,16 @@ pub fn step(g: &mut Game<'_>) -> Result<(), String> {
             if phase != 2 && p == 2 {
                 g.set("heart.approach", 0);
                 g.set("heart.extra", 0);
+                g.set("heart.pace", 0);
+                g.set("heart.raise", 0);
                 g.set("heart.cut", 0);
             }
             stairs(g, p)
         }
-        3 => wheels(g),
+        3 => duet(g),
         4 => {
             put(g, "heart-camera", [0., 17.6, -65.5]);
-            put(g, "heart-reflection", [0., 16., -69.21]);
+            put(g, "heart-original", [0., 16., -71.]);
         }
         5 => {
             let t = g.get("heart.cut") as f32 / 60.;

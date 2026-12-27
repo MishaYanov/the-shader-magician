@@ -12,7 +12,10 @@ const GOLD: Color = [0.98, 0.69, 0.27];
 const WHITE: Color = [1., 0.93, 0.77];
 const MUTED: Color = [0.46, 0.56, 0.67];
 const NAVY: Color = [0.008, 0.017, 0.038];
-const W: f32 = 1024.;
+const SIDE: usize = 2048;
+const W: f32 = SIDE as f32;
+const BODY: f32 = 90.;
+const DISPLAY: f32 = 240.;
 pub(super) const SLIDER_X: f32 = 688.;
 pub(super) const SLIDER_W: f32 = 200.;
 pub(super) struct Graphics {
@@ -32,7 +35,7 @@ struct Glyph {
 }
 
 fn atlas() -> (Vec<u8>, Vec<Glyph>) {
-    let mut pixels = vec![0u8; 1024 * 1024 * 4];
+    let mut pixels = vec![0u8; SIDE * SIDE * 4];
     for x in 0..256 {
         pixels[x * 4..x * 4 + 4].copy_from_slice(&[255, 255, 255, x as u8]);
     }
@@ -54,26 +57,33 @@ fn atlas() -> (Vec<u8>, Vec<Glyph>) {
             .iter()
             .find_map(|p| FontArc::try_from_vec(std::fs::read(p).ok()?).ok());
         let bitmap = bitmap_font_pixels();
-        for c in 32u8..=126 {
+        // Keep the large serif capitals separate. Their source resolution
+        // covers an 80-unit title at a 2160-pixel viewport without enlargement.
+        let capitals = (b'A'..=b'Z').filter(|_| i == 1);
+        for c in (32u8..=126).chain(capitals) {
             let idx = glyphs.len();
-            let x = idx % 16 * 64 + 2;
-            let y = idx / 16 * 80 + 3;
+            let (x, y, size, limit) = if idx < 190 {
+                (idx % 20 * 102 + 5, idx / 20 * 102 + 7, BODY, 92)
+            } else {
+                let j = idx - 190;
+                (j % 8 * 256 + 6, 1030 + j / 8 * 256, DISPLAY, 244)
+            };
             let mut g = Glyph::default();
             if let Some(font) = &font {
-                let scaled = font.as_scaled(PxScale::from(60.));
+                let scaled = font.as_scaled(PxScale::from(size));
                 let id = scaled.glyph_id(c as char);
                 g.advance = scaled.h_advance(id);
                 if let Some(shape) =
-                    font.outline_glyph(id.with_scale_and_position(60., point(0., 0.)))
+                    font.outline_glyph(id.with_scale_and_position(size, point(0., 0.)))
                 {
                     let b = shape.px_bounds();
                     g.dx = b.min.x;
                     g.dy = b.min.y;
-                    g.w = b.width().min(60.);
-                    g.h = b.height().min(76.);
+                    g.w = b.width().min(limit as f32);
+                    g.h = b.height().min(limit as f32);
                     shape.draw(|u, v, a| {
-                        if u < 60 && v < 76 {
-                            let p = ((v as usize + y) * 1024 + x + u as usize) * 4;
+                        if u < limit && v < limit {
+                            let p = ((v as usize + y) * SIDE + x + u as usize) * 4;
                             pixels[p..p + 4].copy_from_slice(&[255, 255, 255, (a * 255.) as u8]);
                         }
                     });
@@ -87,7 +97,7 @@ fn atlas() -> (Vec<u8>, Vec<Glyph>) {
                     for u in 0..30 {
                         let off =
                             ((c as usize / 16 * 8 + v / 6) * 128 + c as usize % 16 * 8 + u / 6) * 4;
-                        let p = ((v + y) * 1024 + x + u) * 4;
+                        let p = ((v + y) * SIDE + x + u) * 4;
                         pixels[p..p + 4].copy_from_slice(&bitmap[off..off + 4]);
                     }
                 }
@@ -98,12 +108,63 @@ fn atlas() -> (Vec<u8>, Vec<Glyph>) {
                 (x as f32 + g.w) / W,
                 (y as f32 + g.h) / W,
             ];
+            // Metrics are always in body units, including the bitmap fallback.
+            let ratio = BODY / if font.is_some() { size } else { 60. };
+            g.advance *= ratio;
+            g.dx *= ratio;
+            g.dy *= ratio;
+            g.w *= ratio;
+            g.h *= ratio;
             glyphs.push(g);
         }
-        debug_assert_eq!(glyphs.len(), 95 * (i + 1));
+        debug_assert_eq!(glyphs.len(), if i == 0 { 95 } else { 216 });
     }
     (pixels, glyphs)
 }
+// Average coverage in linear alpha. The atlas is a white stencil, including
+// the padding, so small text keeps its weight and has no black fringe.
+fn coverage_levels(mut pixels: Vec<u8>) -> Vec<Vec<u8>> {
+    for px in pixels.chunks_exact_mut(4) {
+        px[..3].fill(255);
+    }
+    let mut levels = vec![pixels];
+    let mut side = SIDE;
+    while side > 1 {
+        let prev = levels.last().unwrap();
+        let mut next = vec![255u8; side * side];
+        for (i, px) in next.chunks_exact_mut(4).enumerate() {
+            let row = i / (side / 2);
+            let j = (row * 2 * side + i % (side / 2) * 2) * 4 + 3;
+            let sum = prev[j] as u16 + prev[j + 4] as u16
+                + prev[j + side * 4] as u16 + prev[j + side * 4 + 4] as u16;
+            px[3] = ((sum + 2) / 4) as u8;
+        }
+        levels.push(next);
+        side /= 2;
+    }
+    levels
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn title_capitals_fit_the_atlas_and_mips_preserve_coverage() {
+        let (pixels, glyphs) = atlas();
+        assert_eq!(glyphs.len(), 216);
+        for g in &glyphs {
+            assert!(g.uv.iter().all(|n| (0.0..=1.0).contains(n)));
+        }
+        let m = &glyphs[190 + (b'M' - b'A') as usize];
+        assert!(m.w > 0. && m.h > 0. && m.uv[1] > 0.5);
+        let levels = coverage_levels(pixels);
+        assert_eq!(levels.last().unwrap().len(), 4);
+        assert_eq!(levels[0][255 * 4 + 3], 255);
+        assert_eq!(levels[1][127 * 4 + 3], 127);
+    }
+}
+
 struct Painter<'a> {
     canvas: &'a mut Canvas,
     glyphs: &'a [Glyph],
@@ -131,6 +192,9 @@ impl Painter<'_> {
     ) {
         let [mut x, y] = pos;
         let index = |b: u8| {
+            if heading && size > 36. && b.is_ascii_uppercase() {
+                return 190 + (b - b'A') as usize;
+            }
             (if (32..=126).contains(&b) { b } else { b'?' } - 32) as usize
                 + usize::from(heading) * 95
         };
@@ -138,7 +202,7 @@ impl Painter<'_> {
             .bytes()
             .map(|c| self.glyphs[index(c)].advance)
             .sum::<f32>();
-        let scale = (size / 60.).min(width / len.max(1.));
+        let scale = (size / BODY).min(width / len.max(1.));
         for c in s.bytes() {
             let g = &self.glyphs[index(c)];
             if g.w > 0. {
@@ -165,8 +229,15 @@ impl JourneyUi {
         let menu = f.title() || f.paused() || f.loading().is_some();
         if self.graphics.is_none() {
             let (pixels, glyphs) = atlas();
+            let levels = coverage_levels(pixels);
+            let slices: Vec<_> = levels.iter().map(Vec::as_slice).collect();
             let texture = renderer
-                .upload_rgba8(1024, 1024, &pixels)
+                .upload_rgba8_mips(renderer::Rgba8MipUpload {
+                    width: SIDE as u32,
+                    height: SIDE as u32,
+                    levels: &slices,
+                    color_space: renderer::TextureColorSpace::Srgb,
+                })
                 .map_err(|e| e.to_string())?;
             let bitmap = renderer
                 .upload_rgba8(128, 64, &bitmap_font_pixels())
@@ -184,6 +255,18 @@ impl JourneyUi {
                 glyphs: &self.graphics.as_ref().unwrap().glyphs,
             };
             self.buttons = self.paint(&mut paint, f);
+            // Keep fullscreen dimmers edge-to-edge while panels, ornaments
+            // and letters share a uniform scale on ultrawide displays.
+            let [sx, sy] = self.panel_scale();
+            for quad in canvas.vertices_mut().chunks_exact_mut(4) {
+                if quad[0].position[..2] == [-1., -1.] && quad[2].position[..2] == [1., 1.] {
+                    continue;
+                }
+                for v in quad {
+                    v.position[0] *= sx;
+                    v.position[1] *= sy;
+                }
+            }
         }
         if canvas.indices().is_empty() {
             return Ok(Vec::new());

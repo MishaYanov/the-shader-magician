@@ -92,13 +92,24 @@ pub fn equip(g: &mut Game<'_>) {
 	}
 }
 
+// A press consumed by sprint or the book cannot turn into a cast later.
+// Mountain input runs before the hands, so a fresh edge also clears the latch
+// for that earlier query. LMB channels already require a fresh edge.
+pub fn defending(g: &Game<'_>) -> bool {
+	g.held("defend") && (g.get("ward.rearm") == 0 || g.pressed("defend"))
+}
+
 pub fn update(g: &mut Game<'_>, m: &Motion) {
 	let mountain = g.scene() == crate::MOUNTAINS;
+	let rearm = g.held("defend") && (m.sprinting || reading(g) || !defending(g));
+	if g.get("ward.rearm") != rearm as i32 {
+		g.set("ward.rearm", rearm as i32);
+	}
 	if !mountain && g.scene() != crate::LAKE && g.scene() != crate::CHAPEL {
 		equip(g);
 	}
 	let terra = g.get("terra_unlocked") == 1 && g.get("mountain.attack") == 1;
-	if !mountain && g.get("terra_unlocked") == 1 && g.get("forest.defend") == 0
+	if !mountain && g.get("terra_unlocked") == 1
 		&& (g.get("fps.terra") != terra as i32 || g.get("fps.region") != g.get("forest.active"))
 	{
 		g.tint("chroma-marker", if terra { [1., 0.5, 0.11, 1.] } else { [1.; 4] });
@@ -165,10 +176,6 @@ pub fn update(g: &mut Game<'_>, m: &Motion) {
 		// The bridge accepts the input after this update. Follow the actual
 		// accepted movement, including a lower while RMB remains held.
 		(if g.get("mountain.delta") < 0 { 16 } else { 15 }, 0)
-	} else if g.get("textura_unlocked") == 1 && g.held("defend") && !m.sprinting
-		&& (!mountain || g.get("mountain.lower_held") == 0)
-	{
-		(19, 0)
 	} else if !terra && g.scene() == crate::FOREST && hit == 0 && !m.sprinting && g.pressed("cast") {
 		crate::forgotten::paint(g);
 		(11, 42)
@@ -186,8 +193,17 @@ pub fn update(g: &mut Game<'_>, m: &Motion) {
 		(15, 22)
 	} else if old == 15 && left > 1 && !m.sprinting && (!m.moving || left > 8) {
 		(15, left - 1)
-	} else if !terra && !m.sprinting && crate::stream::channel(g, hit) {
+	} else if !terra && !m.sprinting
+		&& !(g.scene() == crate::FOREST && (hit == 0 || hit == crate::forgotten::CLUE))
+		&& crate::stream::channel(g, hit)
+	{
 		(14, 0)
+	// Textura is independent of the right hand. Fall back to its pose only
+	// while the attack hand is idle. Ward coverage and cost run separately.
+	} else if g.get("textura_unlocked") == 1 && defending(g) && !m.sprinting
+		&& (!mountain || g.get("mountain.lower_held") == 0)
+	{
+		(19, 0)
 	} else if !m.grounded {
 		(
 			if g.get("motor.vy") < -1500 {
@@ -234,7 +250,7 @@ pub fn update(g: &mut Game<'_>, m: &Motion) {
 fn ward_feedback(g: &mut Game<'_>, m: &Motion) {
 	let held = !crate::lake::holding(g) && !crate::chapel::holding(g) && g.held("defend") && (g.scene() != crate::MOUNTAINS || g.get("forest.defend") == 1);
 	let known = g.get("textura_unlocked") == 1;
-	let active = held && known && !m.sprinting && !reading(g);
+	let active = held && known && defending(g) && !m.sprinting && !reading(g);
 	if g.scene() != crate::FOREST && g.scene() != crate::MOUNTAINS
 		&& active != (g.get("forest.defend") == 1)
 	{
@@ -245,7 +261,7 @@ fn ward_feedback(g: &mut Game<'_>, m: &Motion) {
 	if next != age {
 		g.set("ward.age", next);
 	}
-	let hint = if !held || reading(g) || active { 0 } else if !known { 1 } else { 2 };
+	let hint = if !held || reading(g) || active { 0 } else if !known { 1 } else if m.sprinting { 2 } else { 3 };
 	if hint != g.get("ward.hint") {
 		g.set("ward.hint", hint);
 	}

@@ -111,11 +111,16 @@ impl GameApp {
         if self.flow.spells.is_some() && self.available_spells().is_none() {
             self.flow.spells = None;
         }
+        let active = self.flow.hud() && self.flow.spells.is_none()
+            && !self.journey_ui.settings.reduce_motion
+            && !self.editor.simulation_paused()
+            && self.scene_transition.is_none();
+        let dt = self.impact_time.scale(delta_seconds, active);
         let elapsed = if self.flow.spells.is_some() {
             delta_seconds * 0.25
         } else {
             self.update_keyboard_camera(delta_seconds);
-            delta_seconds
+            dt
         };
         let result = self.tick_play(elapsed);
         if result.is_ok() {
@@ -284,30 +289,18 @@ impl GameApp {
             && let Some(document) = self.editor.play_document()
         {
             let owner = runtime::scene_audio::SceneAudioOwner::from_play(&status);
-            let contact = progress
-                .values()
-                .get("audio.contact")
-                .copied()
-                .unwrap_or_default();
-            let value = |key: &str| progress.values().get(key).copied().unwrap_or(0);
-            let lake = (value("lake.active") == 1).then(|| crate::movement_audio::LakeAudio {
-                page: value("specula_unlocked") == 1,
-                bells: value("lake.bells"),
-                chime: value("lake.chime") == 1,
-                bolt: value("lake.bolt"),
-            });
+            self.impact_time.observe(
+                &owner,
+                |key| progress.values().get(key).copied().unwrap_or_default(),
+                outcome.requested_scene.is_some(),
+            );
             let onsets = self.movement_audio.consume(
                 &owner,
                 &document,
-                contact,
-                progress
-                    .values()
-                    .get("chapel.active")
-                    .filter(|&&active| active == 1)
-                    .map(|_| progress.values().get("chapel.rays").copied().unwrap_or(0)),
-                lake,
-                crate::movement_audio::CityAudio::read(value),
-                crate::movement_audio::Hooves::read(value),
+                |key| progress.values().get(key).copied().unwrap_or_default(),
+                status.scene_id.as_str(),
+                self.flow.spells.map(|wheel| wheel.choice()),
+                outcome.requested_scene.is_some(),
                 outcome.tick,
             );
             self.scene_audio.queue_onsets(owner, onsets);

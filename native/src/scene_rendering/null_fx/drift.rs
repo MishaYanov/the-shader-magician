@@ -65,17 +65,7 @@ pub(super) fn rise<'a>(
                 * (0.068 + 0.024 * (seed * 2.).cos())
                 * size
                 * fade;
-            let constants = ModelPushConstants {
-                model: Mat4::from_scale_rotation_translation(scale, spin, p).to_cols_array(),
-                ..ModelPushConstants::identity()
-            };
-            for part in model.parts() {
-                d.objects.push(
-                    RenderObject::new(part.mesh(), part.material(), constants)
-                        .unlit()
-                        .with_pass_visibility(true, false),
-                );
-            }
+            piece(d, model, scale, spin, p);
         } else {
             fog.glow(
                 p,
@@ -86,6 +76,84 @@ pub(super) fn rise<'a>(
         }
     }
 }
+fn piece<'a>(d: &mut Draw<'a, '_>, model: &'a Model, scale: Vec3, spin: Quat, p: Vec3) {
+    let constants = ModelPushConstants {
+        model: Mat4::from_scale_rotation_translation(scale, spin, p).to_cols_array(),
+        ..ModelPushConstants::identity()
+    };
+    for part in model.parts() {
+        d.objects.push(
+            RenderObject::new(part.mesh(), part.material(), constants)
+                .unlit()
+                .with_pass_visibility(true, false),
+        );
+    }
+}
+
+// Detach the broken layer at the point of contact. Later hits and lunges
+// move the animal but never pull fragments back towards its coat.
+#[derive(Default)]
+pub(super) struct Fracture {
+    start: Option<f32>,
+    point: Vec3,
+    normal: Vec3,
+}
+
+impl Fracture {
+    pub fn at(time: f32, center: Vec3, offset: Vec3) -> Self {
+        Self {
+            start: Some(time),
+            point: center + offset,
+            normal: offset.normalize_or_zero(),
+        }
+    }
+
+    pub fn append<'a>(
+        &self,
+        d: &mut Draw<'a, '_>,
+        f: &Frame<'_>,
+        fog: &mut ambience::Frame<'_>,
+        shard: Option<&'a Model>,
+        size: f32,
+        proximity: f32,
+    ) {
+        let remaining = super::fade(self.start, f.time, 0.38);
+        if remaining <= 0. || proximity <= 0.01 {
+            return;
+        }
+        let u = 1. - remaining;
+        fog.glow(
+            self.point,
+            size * 0.76,
+            [0.75, 0.32, 1.],
+            remaining * proximity * 0.82,
+        );
+        let Some(model) = shard else { return };
+        if fog.reduced {
+            return;
+        }
+        let side = self.normal.cross(Vec3::Y).normalize_or_zero();
+        let count = if f.low || self.point.distance_squared(f.eye) > 18. * 18. {
+            3
+        } else {
+            7
+        };
+        for i in 0..count {
+            let a = i as f32 * 2.4;
+            let speed = 1.1 + 0.26 * (a * 3.).cos();
+            let fly = side * a.cos() + Vec3::Y * (0.94 + 0.72 * a.sin()) + self.normal * 0.25;
+            let p = self.point + size * u * (speed * fly - Vec3::Y * (0.82 * u));
+            let near = ((f.eye.distance(p) - 0.55) / 0.65).clamp(0., 1.);
+            let radius = 0.112 * size * remaining * proximity * near;
+            if radius < 0.003 {
+                continue;
+            }
+            let spin = Quat::from_euler(glam::EulerRot::XYZ, a + u * 5., a + u * 3., a - u * 6.);
+            piece(d, model, Vec3::new(0.72, 1.34, 1.) * radius, spin, p);
+        }
+    }
+}
+
 #[test]
 fn every_damage_tick_weakens_the_veil() {
     for max in [30, 40, 50] {
