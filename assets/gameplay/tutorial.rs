@@ -49,7 +49,9 @@ fn tutorial_cue(g: &mut Game<'_>, m: &motor::Motion) {
 	}
 	let remaining = g.get("tutorial.book");
 	let show_book = remaining > 0 && g.get("chroma.lift") == 0;
-	let dismissed = crate::hands::reading(g) || g.get("valley_solved") != 0;
+	// Leave the lesson available at the bench, then give way to aiming.
+	let dismissed = crate::hands::reading(g) || g.get("valley_solved") != 0
+		|| g.get("chroma.sample") != 0 || (x + 0.236).hypot(z - 3.53) > 4.5;
 	if remaining > 0 && dismissed {
 		g.set("tutorial.book", 0);
 	}

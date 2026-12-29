@@ -1,12 +1,25 @@
 //! Side-on, Y-up traversal. Crystal support switches on input, independently
 //! of the visible hover pose. No inventory or persistent progress lives here.
 
-use crate::cavern_course::{DROP, HURDLES, SPANS, WALLS};
-// Triggers fall on stable ground. The climber reaches ahead, the tunneler tracks briefly before locking.
-// standing still or reversing is dangerous, walking through is always possible.
-const MARKS: [(f32, u8); 8] = [
+use crate::cavern_course::{DROP, HURDLES, SPANS, WAKE, WALLS};
+// Each ambush starts on basalt. Keep walking viable even at the last warning.
+pub const STRIKE_HOLD: f32 = 0.14;
+pub const BREACH_HEIGHT: f32 = 0.64;
+// At the last shared landing the jaws release before the claw takes over.
+// A walk from rest clears the fixed hook before the blue wall at x=229.
+pub const HOOK_WARNING: f32 = 0.58;
+pub const HOOK_X: f32 = 226.34;
+pub fn paired(kind:u8, target:f32) -> bool {
+    kind==3 && (225.9..227.2).contains(&target)
+}
+// The climber learns to cut across the runner instead of always
+// striking in his wake. The fixed claw lands entirely on basalt.
+const INTERCEPT_CUE: f32 = 148.;
+const INTERCEPT: f32 = 150.3;
+const MARKS: [(f32, u8); 9] = [
     (99., 2),
     (133., 2),
+    (INTERCEPT_CUE, 2),
     (165., 2),
     (191., 3),
     (211., 2),
@@ -59,7 +72,7 @@ impl Default for Motion {
             solved: false,
             phase: 0,
             threat: 0,
-            giant: 18.,
+            giant: WAKE - 8.,
             climber: 99.,
             tunneler: 191.,
             strike: 0.,
@@ -70,6 +83,9 @@ fn approach(v: f32, goal: f32, amount: f32) -> f32 {
     v + (goal - v).clamp(-amount, amount)
 }
 impl Motion {
+    pub fn return_hook(&self) -> bool {
+        self.threat == 2 && (self.climber - HOOK_X).abs() < 0.001
+    }
     pub fn restored() -> Self {
         Self {
             x: DROP + 18.,
@@ -246,6 +262,20 @@ impl Motion {
         if self.grounded {
             self.grace = 0.1;
         }
+        // A bridge closing around the runner should lift him into view.
+        // Release Shift under blue or hold it under violet. The same short
+        // arc works midway down and on the basalt shelf. Never rescue a
+        // fall past that shelf or reverse the intended final descent.
+        let rebound = (SHELF - 0.06..-0.08).contains(&feet)
+            && self.vy <= 0.
+            && SPANS.iter().any(|&(a, b, purple)| {
+                self.x > a && self.x < b && purple == self.hovering
+            });
+        if rebound && !launching {
+            self.vy = (2. * 19.75 * (0.32 - feet)).sqrt();
+            self.grounded = false;
+            self.grace = 0.;
+        }
         if launching {
             // A missed crossing has one lower recovery shelf. Its launch
             // clears the underside, then the selected support must catch us.
@@ -296,7 +326,7 @@ impl Motion {
             return false;
         }
         if self.phase == 0 {
-            if self.x < 26. {
+            if self.x < WAKE {
                 return false;
             }
             self.phase = 1;
@@ -307,7 +337,7 @@ impl Motion {
                 self.phase = self.phase.max(kind);
                 self.threat = kind;
                 if kind == 2 {
-                    self.climber = x + 1.15;
+                    self.climber = if x == INTERCEPT_CUE { INTERCEPT } else { x };
                 } else {
                     self.tunneler = x;
                 }
@@ -323,18 +353,55 @@ impl Motion {
         if self.threat != 0 {
             let was = self.strike;
             self.strike -= h;
-            if self.threat == 3 && self.strike > 0.5 {
-                self.tunneler += (self.x - self.tunneler).clamp(-2. * h, 2. * h);
-            }
-            let target = if self.threat == 2 {
+            // The climber takes a quick sighting and commits to that footprint.
+            // The slower underground hunter follows vibrations for longer.
+            let overhead = self.threat == 2;
+            let target = if overhead {
+                let lock = if self.phase == 2 { 1.10 } else { 0.83 };
+                if self.strike > lock && (self.climber - INTERCEPT).abs() > 0.001 {
+                    let limit = match self.climber {
+                        x if (132. ..134.).contains(&x) => 133.22,
+                        x if (164. ..166.).contains(&x) => 164.14,
+                        x if (210. ..212.).contains(&x) => 211.23,
+                        x if (241. ..243.).contains(&x) => 242.0,
+                        _ => f32::INFINITY,
+                    };
+                    self.climber = approach(self.climber, self.x, 5.2 * h).min(limit);
+                }
                 self.climber
             } else {
+                if self.strike > 0.5 {
+                    self.tunneler = approach(self.tunneler, self.x, 2. * h);
+                    // Reversing during the listening window cannot cancel
+                    // the paired warning or drag either edge onto the span.
+                    if (225. ..227.2).contains(&self.tunneler) {
+                        self.tunneler = self.tunneler.clamp(HOOK_X,226.94);
+                    }
+                    if (257. ..260.).contains(&self.tunneler) {
+                        self.tunneler = self.tunneler.min(258.0);
+                    }
+                }
                 self.tunneler
             };
-            if was > 0. && self.strike <= 0. && (self.x - target).abs() < 1.3 {
+            // The mouth stays open briefly, including on a reversal. A real
+            // jump clears the lower teeth. Hovering barely lifts the boots.
+            if was > -STRIKE_HOLD && self.strike <= 0.
+                && before.min(self.x) < target + 1.3 && before.max(self.x) > target - 1.3
+                && (overhead || self.y < BREACH_HEIGHT)
+            {
                 return true;
             }
-            if self.strike < -0.65 {
+            if paired(self.threat, self.tunneler) && self.strike < -STRIKE_HOLD {
+                // Carry sub-step overshoot across the handoff. One active
+                // threat owns collision, the world mark and the sound cue.
+                self.threat = 2;
+                self.climber = HOOK_X;
+                self.strike += STRIKE_HOLD + HOOK_WARNING;
+            }
+            // Clear the return stroke before even a full-speed runner
+            // reaches the next ambush at 242 m.
+            let recovery = if self.return_hook() { 0.44 } else { 0.65 };
+            if self.strike < -recovery {
                 self.threat = 0;
                 self.strike = 0.;
             }
@@ -350,7 +417,10 @@ impl Motion {
             2 => 6.6,
             _ => 6.3,
         };
-        self.giant = (self.giant + speed * h).max(self.x - gap).min(DROP - 3.);
+        // Chase a lead with bounded strides. A clean sprint really banks
+        // time for the next gate, and the eight metre wake gap is genuine.
+        let close = ((self.x - self.giant - gap) * 1.85).clamp(0., 4.8);
+        self.giant = (self.giant + (speed + close) * h).min(DROP - 3.);
         self.x - self.giant < 1.6
     }
 }

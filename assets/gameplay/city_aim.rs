@@ -22,5 +22,11 @@ pub fn aim(g: &Game<'_>) -> [i32; 2] {
             code |= 1 << bit;
         }
     }
-    [((code & 31) - 15) * 1000, ((code >> 5) - 15) * 800]
+    // The final column and row encode bearings beyond the paving grid.
+    // Keep even the nearest legal workshop outside the 1.9 m snap radius.
+    match (code & 31, code >> 5) {
+        (31, z) => [17000, (z - 15) * 800],
+        (z, 31) => [-17000, (z - 15) * 800],
+        (x, z) => [(x - 15) * 1000, (z - 15) * 800],
+    }
 }

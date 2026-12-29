@@ -316,7 +316,7 @@ mod winmm {
                 let music = asset.music();
                 if self.music.play(music.pcm_bytes(), next.gain, true) {
                     self.music_gain = Some(next.gain);
-                    engine_logger::debug!("Project soundtrack loop started");
+                    engine_logger::info!("Project soundtrack loop started");
                 }
             } else if !prior.active_window {
                 self.music.with_output(WaveOutput::resume);
@@ -426,6 +426,26 @@ mod winmm {
     #[cfg(test)]
     mod tests {
         use super::*;
+
+        #[test]
+        #[ignore = "needs MAGICIAN_EXPORT and a Windows output device"]
+        fn exported_score_starts_and_resumes_only_during_active_play() {
+            let root = std::path::PathBuf::from(std::env::var_os("MAGICIAN_EXPORT").unwrap());
+            let track = bridge::project_audio::load(&root.join("assets")).unwrap().unwrap();
+            let mut session = SoundSession::new();
+            session.update(&track, true, false, 35, false);
+            assert!(session.music.device.is_none());
+            session.update(&track, true, true, 35, false);
+            assert_eq!(session.music_gain, Some(35));
+            assert!(session.music.device.is_some() && !session.music.unavailable);
+            session.update(&track, true, false, 35, false);
+            session.update(&track, true, true, 35, false);
+            assert!(!session.music.unavailable);
+            session.update(&track, false, true, 35, false);
+            assert_eq!(session.music_gain, None);
+            session.update(&track, true, true, 0, false);
+            assert_eq!(session.music_gain, None);
+        }
 
         #[test]
         fn scales_signed_pcm_and_preserves_full_gain() {

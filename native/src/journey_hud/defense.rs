@@ -33,32 +33,41 @@ pub(super) fn draw(c: &mut ScreenCanvas, large: bool, get: impl Fn(&str) -> i32)
     } else {
         GOLD
     };
-    let width = (label.len() as f32 * 12. + 68.) * s;
+    // A settled cast leaves just the two diamonds. Keep low-mana warnings
+    // and blocked damage legible even after a long uninterrupted hold.
+    let settled = armed && absorbed == 0 && get("ward.age") >= 32;
+    let width = if settled {
+        48.
+    } else {
+        label.len() as f32 * 12. + 68.
+    } * s;
     let x = (1280. - width) * 0.5;
     let y = 47.;
-    c.rect([x, y - 21. * s, width, 42. * s], INK);
-    text(c, Vec2::new(640. + 19. * s, y), label, color, s);
+    if !settled {
+        c.rect([x, y - 21. * s, width, 42. * s], INK);
+        text(c, Vec2::new(640. + 19. * s, y), label, color, s);
+    }
     if armed || absorbed > 0 {
-        // Interlocking emerald diamonds. The ward expands on cast and on impact.
-        let age = get("ward.age").clamp(0, 32) as f32;
-        let pulse = if absorbed > 0 {
-            (timer as f32 / 48.).powi(3)
-        } else {
-            (1. - age / 32.).powi(2)
-        };
+        let pulse = (timer as f32 / 48.).powi(3);
         let p = Vec2::new(x + 24. * s, y);
         for side in [-1., 1.] {
             let center = p + Vec2::X * side * 5. * s;
             let mut prev = center + Vec2::Y * 12. * s;
             for d in [Vec2::X, -Vec2::Y, -Vec2::X, Vec2::Y] {
                 let next = center + d * 12. * s;
+                if settled {
+                    line(c, prev, next, 5. * s, INK);
+                }
                 line(c, prev, next, 2.5 * s, color);
                 prev = next;
             }
-            // A faceted canopy frames the view without covering the aiming ray.
-            let flare = if absorbed > 0 { pulse } else { 0. };
+            // Reserve the full canopy for a paid block.
+            if absorbed == 0 {
+                continue;
+            }
+            let flare = pulse;
             let at = |x: f32, y: f32| Vec2::new(640. + side * (x - 76. * flare), 360. + y);
-            let rim = if absorbed > 0 { [0.76, 1., 0.89] } else { JADE };
+            let rim = [0.76, 1., 0.89];
             for flip in [-1., 1.] {
                 let seg = |x: f32, y: f32| at(x, y * flip);
                 let path = [

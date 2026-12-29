@@ -69,7 +69,7 @@ def rebuild(g):
         model=stones[label]
         g['obj']('memory-stone-'+str(j),model,[x,0,z],1,yaw,'rocks')
     update('forest-detail',glb('Bark',forest_props.roots(True)))
-    stands=[(-5.68,-40.24),(-11.75,-38.55),(-9.52,-38.84)]
+    stands=[(-4.83,-40.24),(-11.75,-38.55),(-9.52,-38.84)]
     E['forest-roots']['transform']['position'][2]=-35.1
     for j,(x,z) in enumerate(stands):
         n=str(j+1)

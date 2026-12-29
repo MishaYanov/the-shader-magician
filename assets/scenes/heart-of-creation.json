@@ -1556,7 +1556,7 @@
     },
     {
       "key": "heart-echo-0",
-      "name": "Heart Echo 0",
+      "name": "Fragment 1",
       "transform": {
         "position": [
           0,
@@ -1569,29 +1569,50 @@
           0
         ],
         "scale": [
-          1,
-          1,
-          1
+          1.0,
+          1.0,
+          1.0
         ]
       },
       "components": [
         {
           "id": "mesh",
-          "enabled": true,
           "schema_version": 1,
+          "enabled": true,
           "data": {
             "kind": "mesh_renderer",
-            "model_path": "models/heart/echo.glb",
-            "asset_id": "a98a9203-5586-582f-8535-33156897a0a9",
-            "mesh_index": 0,
-            "mesh_id": "463ab970-ba32-5c1e-9535-cf36977cbbb5"
+            "asset_id": "87ce7dca-225f-4455-ab2a-44029043109a",
+            "model_path": "models/magician/MagicianNull.glb",
+            "mesh_id": "9224b674-f4c5-4203-9543-b2dcb945864d",
+            "mesh_index": 0
+          }
+        },
+        {
+          "id": "animator",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "animator",
+            "settings": {
+              "asset_id": "9c649f64-5f5e-45e7-a6a0-10923b18fb52",
+              "binding": {
+                "kind": "imported",
+                "source": {
+                  "asset_id": "87ce7dca-225f-4455-ab2a-44029043109a",
+                  "expected_sha256": "02ac2d399a9cddf884f8457de7b64536e637aee531862f847fef7d754a67d54f",
+                  "scene_index": 0,
+                  "mesh_node": 53,
+                  "skin_index": 0
+                }
+              }
+            }
           }
         }
       ]
     },
     {
       "key": "heart-echo-1",
-      "name": "Heart Echo 1",
+      "name": "Fragment 2",
       "transform": {
         "position": [
           0,
@@ -1604,29 +1625,50 @@
           0
         ],
         "scale": [
-          1,
-          1,
-          1
+          1.0,
+          1.0,
+          1.0
         ]
       },
       "components": [
         {
           "id": "mesh",
-          "enabled": true,
           "schema_version": 1,
+          "enabled": true,
           "data": {
             "kind": "mesh_renderer",
-            "model_path": "models/heart/echo.glb",
-            "asset_id": "a98a9203-5586-582f-8535-33156897a0a9",
-            "mesh_index": 0,
-            "mesh_id": "463ab970-ba32-5c1e-9535-cf36977cbbb5"
+            "asset_id": "87ce7dca-225f-4455-ab2a-44029043109a",
+            "model_path": "models/magician/MagicianNull.glb",
+            "mesh_id": "9224b674-f4c5-4203-9543-b2dcb945864d",
+            "mesh_index": 0
+          }
+        },
+        {
+          "id": "animator",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "animator",
+            "settings": {
+              "asset_id": "9c649f64-5f5e-45e7-a6a0-10923b18fb52",
+              "binding": {
+                "kind": "imported",
+                "source": {
+                  "asset_id": "87ce7dca-225f-4455-ab2a-44029043109a",
+                  "expected_sha256": "02ac2d399a9cddf884f8457de7b64536e637aee531862f847fef7d754a67d54f",
+                  "scene_index": 0,
+                  "mesh_node": 53,
+                  "skin_index": 0
+                }
+              }
+            }
           }
         }
       ]
     },
     {
       "key": "heart-echo-2",
-      "name": "Heart Echo 2",
+      "name": "Fragment 3",
       "transform": {
         "position": [
           0,
@@ -1639,29 +1681,50 @@
           0
         ],
         "scale": [
-          1,
-          1,
-          1
+          1.0,
+          1.0,
+          1.0
         ]
       },
       "components": [
         {
           "id": "mesh",
-          "enabled": true,
           "schema_version": 1,
+          "enabled": true,
           "data": {
             "kind": "mesh_renderer",
-            "model_path": "models/heart/echo.glb",
-            "asset_id": "a98a9203-5586-582f-8535-33156897a0a9",
-            "mesh_index": 0,
-            "mesh_id": "463ab970-ba32-5c1e-9535-cf36977cbbb5"
+            "asset_id": "87ce7dca-225f-4455-ab2a-44029043109a",
+            "model_path": "models/magician/MagicianNull.glb",
+            "mesh_id": "9224b674-f4c5-4203-9543-b2dcb945864d",
+            "mesh_index": 0
+          }
+        },
+        {
+          "id": "animator",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "animator",
+            "settings": {
+              "asset_id": "9c649f64-5f5e-45e7-a6a0-10923b18fb52",
+              "binding": {
+                "kind": "imported",
+                "source": {
+                  "asset_id": "87ce7dca-225f-4455-ab2a-44029043109a",
+                  "expected_sha256": "02ac2d399a9cddf884f8457de7b64536e637aee531862f847fef7d754a67d54f",
+                  "scene_index": 0,
+                  "mesh_node": 53,
+                  "skin_index": 0
+                }
+              }
+            }
           }
         }
       ]
     },
     {
       "key": "heart-echo-3",
-      "name": "Heart Echo 3",
+      "name": "Fragment 4",
       "transform": {
         "position": [
           0,
@@ -1674,29 +1737,50 @@
           0
         ],
         "scale": [
-          1,
-          1,
-          1
+          1.0,
+          1.0,
+          1.0
         ]
       },
       "components": [
         {
           "id": "mesh",
-          "enabled": true,
           "schema_version": 1,
+          "enabled": true,
           "data": {
             "kind": "mesh_renderer",
-            "model_path": "models/heart/echo.glb",
-            "asset_id": "a98a9203-5586-582f-8535-33156897a0a9",
-            "mesh_index": 0,
-            "mesh_id": "463ab970-ba32-5c1e-9535-cf36977cbbb5"
+            "asset_id": "87ce7dca-225f-4455-ab2a-44029043109a",
+            "model_path": "models/magician/MagicianNull.glb",
+            "mesh_id": "9224b674-f4c5-4203-9543-b2dcb945864d",
+            "mesh_index": 0
+          }
+        },
+        {
+          "id": "animator",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "animator",
+            "settings": {
+              "asset_id": "9c649f64-5f5e-45e7-a6a0-10923b18fb52",
+              "binding": {
+                "kind": "imported",
+                "source": {
+                  "asset_id": "87ce7dca-225f-4455-ab2a-44029043109a",
+                  "expected_sha256": "02ac2d399a9cddf884f8457de7b64536e637aee531862f847fef7d754a67d54f",
+                  "scene_index": 0,
+                  "mesh_node": 53,
+                  "skin_index": 0
+                }
+              }
+            }
           }
         }
       ]
     },
     {
       "key": "heart-echo-4",
-      "name": "Heart Echo 4",
+      "name": "Fragment 5",
       "transform": {
         "position": [
           0,
@@ -1709,29 +1793,50 @@
           0
         ],
         "scale": [
-          1,
-          1,
-          1
+          1.0,
+          1.0,
+          1.0
         ]
       },
       "components": [
         {
           "id": "mesh",
-          "enabled": true,
           "schema_version": 1,
+          "enabled": true,
           "data": {
             "kind": "mesh_renderer",
-            "model_path": "models/heart/echo.glb",
-            "asset_id": "a98a9203-5586-582f-8535-33156897a0a9",
-            "mesh_index": 0,
-            "mesh_id": "463ab970-ba32-5c1e-9535-cf36977cbbb5"
+            "asset_id": "87ce7dca-225f-4455-ab2a-44029043109a",
+            "model_path": "models/magician/MagicianNull.glb",
+            "mesh_id": "9224b674-f4c5-4203-9543-b2dcb945864d",
+            "mesh_index": 0
+          }
+        },
+        {
+          "id": "animator",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "animator",
+            "settings": {
+              "asset_id": "9c649f64-5f5e-45e7-a6a0-10923b18fb52",
+              "binding": {
+                "kind": "imported",
+                "source": {
+                  "asset_id": "87ce7dca-225f-4455-ab2a-44029043109a",
+                  "expected_sha256": "02ac2d399a9cddf884f8457de7b64536e637aee531862f847fef7d754a67d54f",
+                  "scene_index": 0,
+                  "mesh_node": 53,
+                  "skin_index": 0
+                }
+              }
+            }
           }
         }
       ]
     },
     {
       "key": "heart-echo-5",
-      "name": "Heart Echo 5",
+      "name": "Fragment 6",
       "transform": {
         "position": [
           0,
@@ -1744,29 +1849,50 @@
           0
         ],
         "scale": [
-          1,
-          1,
-          1
+          1.0,
+          1.0,
+          1.0
         ]
       },
       "components": [
         {
           "id": "mesh",
-          "enabled": true,
           "schema_version": 1,
+          "enabled": true,
           "data": {
             "kind": "mesh_renderer",
-            "model_path": "models/heart/echo.glb",
-            "asset_id": "a98a9203-5586-582f-8535-33156897a0a9",
-            "mesh_index": 0,
-            "mesh_id": "463ab970-ba32-5c1e-9535-cf36977cbbb5"
+            "asset_id": "87ce7dca-225f-4455-ab2a-44029043109a",
+            "model_path": "models/magician/MagicianNull.glb",
+            "mesh_id": "9224b674-f4c5-4203-9543-b2dcb945864d",
+            "mesh_index": 0
+          }
+        },
+        {
+          "id": "animator",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "animator",
+            "settings": {
+              "asset_id": "9c649f64-5f5e-45e7-a6a0-10923b18fb52",
+              "binding": {
+                "kind": "imported",
+                "source": {
+                  "asset_id": "87ce7dca-225f-4455-ab2a-44029043109a",
+                  "expected_sha256": "02ac2d399a9cddf884f8457de7b64536e637aee531862f847fef7d754a67d54f",
+                  "scene_index": 0,
+                  "mesh_node": 53,
+                  "skin_index": 0
+                }
+              }
+            }
           }
         }
       ]
     },
     {
       "key": "heart-echo-6",
-      "name": "Heart Echo 6",
+      "name": "Fragment 7",
       "transform": {
         "position": [
           0,
@@ -1779,29 +1905,50 @@
           0
         ],
         "scale": [
-          1,
-          1,
-          1
+          1.0,
+          1.0,
+          1.0
         ]
       },
       "components": [
         {
           "id": "mesh",
-          "enabled": true,
           "schema_version": 1,
+          "enabled": true,
           "data": {
             "kind": "mesh_renderer",
-            "model_path": "models/heart/echo.glb",
-            "asset_id": "a98a9203-5586-582f-8535-33156897a0a9",
-            "mesh_index": 0,
-            "mesh_id": "463ab970-ba32-5c1e-9535-cf36977cbbb5"
+            "asset_id": "87ce7dca-225f-4455-ab2a-44029043109a",
+            "model_path": "models/magician/MagicianNull.glb",
+            "mesh_id": "9224b674-f4c5-4203-9543-b2dcb945864d",
+            "mesh_index": 0
+          }
+        },
+        {
+          "id": "animator",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "animator",
+            "settings": {
+              "asset_id": "9c649f64-5f5e-45e7-a6a0-10923b18fb52",
+              "binding": {
+                "kind": "imported",
+                "source": {
+                  "asset_id": "87ce7dca-225f-4455-ab2a-44029043109a",
+                  "expected_sha256": "02ac2d399a9cddf884f8457de7b64536e637aee531862f847fef7d754a67d54f",
+                  "scene_index": 0,
+                  "mesh_node": 53,
+                  "skin_index": 0
+                }
+              }
+            }
           }
         }
       ]
     },
     {
       "key": "heart-echo-7",
-      "name": "Heart Echo 7",
+      "name": "Fragment 8",
       "transform": {
         "position": [
           0,
@@ -1814,29 +1961,50 @@
           0
         ],
         "scale": [
-          1,
-          1,
-          1
+          1.0,
+          1.0,
+          1.0
         ]
       },
       "components": [
         {
           "id": "mesh",
-          "enabled": true,
           "schema_version": 1,
+          "enabled": true,
           "data": {
             "kind": "mesh_renderer",
-            "model_path": "models/heart/echo.glb",
-            "asset_id": "a98a9203-5586-582f-8535-33156897a0a9",
-            "mesh_index": 0,
-            "mesh_id": "463ab970-ba32-5c1e-9535-cf36977cbbb5"
+            "asset_id": "87ce7dca-225f-4455-ab2a-44029043109a",
+            "model_path": "models/magician/MagicianNull.glb",
+            "mesh_id": "9224b674-f4c5-4203-9543-b2dcb945864d",
+            "mesh_index": 0
+          }
+        },
+        {
+          "id": "animator",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "animator",
+            "settings": {
+              "asset_id": "9c649f64-5f5e-45e7-a6a0-10923b18fb52",
+              "binding": {
+                "kind": "imported",
+                "source": {
+                  "asset_id": "87ce7dca-225f-4455-ab2a-44029043109a",
+                  "expected_sha256": "02ac2d399a9cddf884f8457de7b64536e637aee531862f847fef7d754a67d54f",
+                  "scene_index": 0,
+                  "mesh_node": 53,
+                  "skin_index": 0
+                }
+              }
+            }
           }
         }
       ]
     },
     {
       "key": "heart-echo-8",
-      "name": "Heart Echo 8",
+      "name": "Fragment 9",
       "transform": {
         "position": [
           0,
@@ -1849,29 +2017,50 @@
           0
         ],
         "scale": [
-          1,
-          1,
-          1
+          1.0,
+          1.0,
+          1.0
         ]
       },
       "components": [
         {
           "id": "mesh",
-          "enabled": true,
           "schema_version": 1,
+          "enabled": true,
           "data": {
             "kind": "mesh_renderer",
-            "model_path": "models/heart/echo.glb",
-            "asset_id": "a98a9203-5586-582f-8535-33156897a0a9",
-            "mesh_index": 0,
-            "mesh_id": "463ab970-ba32-5c1e-9535-cf36977cbbb5"
+            "asset_id": "87ce7dca-225f-4455-ab2a-44029043109a",
+            "model_path": "models/magician/MagicianNull.glb",
+            "mesh_id": "9224b674-f4c5-4203-9543-b2dcb945864d",
+            "mesh_index": 0
+          }
+        },
+        {
+          "id": "animator",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "animator",
+            "settings": {
+              "asset_id": "9c649f64-5f5e-45e7-a6a0-10923b18fb52",
+              "binding": {
+                "kind": "imported",
+                "source": {
+                  "asset_id": "87ce7dca-225f-4455-ab2a-44029043109a",
+                  "expected_sha256": "02ac2d399a9cddf884f8457de7b64536e637aee531862f847fef7d754a67d54f",
+                  "scene_index": 0,
+                  "mesh_node": 53,
+                  "skin_index": 0
+                }
+              }
+            }
           }
         }
       ]
     },
     {
       "key": "heart-echo-9",
-      "name": "Heart Echo 9",
+      "name": "Fragment 10",
       "transform": {
         "position": [
           0,
@@ -1884,29 +2073,50 @@
           0
         ],
         "scale": [
-          1,
-          1,
-          1
+          1.0,
+          1.0,
+          1.0
         ]
       },
       "components": [
         {
           "id": "mesh",
-          "enabled": true,
           "schema_version": 1,
+          "enabled": true,
           "data": {
             "kind": "mesh_renderer",
-            "model_path": "models/heart/echo.glb",
-            "asset_id": "a98a9203-5586-582f-8535-33156897a0a9",
-            "mesh_index": 0,
-            "mesh_id": "463ab970-ba32-5c1e-9535-cf36977cbbb5"
+            "asset_id": "87ce7dca-225f-4455-ab2a-44029043109a",
+            "model_path": "models/magician/MagicianNull.glb",
+            "mesh_id": "9224b674-f4c5-4203-9543-b2dcb945864d",
+            "mesh_index": 0
+          }
+        },
+        {
+          "id": "animator",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "animator",
+            "settings": {
+              "asset_id": "9c649f64-5f5e-45e7-a6a0-10923b18fb52",
+              "binding": {
+                "kind": "imported",
+                "source": {
+                  "asset_id": "87ce7dca-225f-4455-ab2a-44029043109a",
+                  "expected_sha256": "02ac2d399a9cddf884f8457de7b64536e637aee531862f847fef7d754a67d54f",
+                  "scene_index": 0,
+                  "mesh_node": 53,
+                  "skin_index": 0
+                }
+              }
+            }
           }
         }
       ]
     },
     {
       "key": "heart-echo-10",
-      "name": "Heart Echo 10",
+      "name": "Fragment 11",
       "transform": {
         "position": [
           0,
@@ -1919,22 +2129,43 @@
           0
         ],
         "scale": [
-          1,
-          1,
-          1
+          1.0,
+          1.0,
+          1.0
         ]
       },
       "components": [
         {
           "id": "mesh",
-          "enabled": true,
           "schema_version": 1,
+          "enabled": true,
           "data": {
             "kind": "mesh_renderer",
-            "model_path": "models/heart/echo.glb",
-            "asset_id": "a98a9203-5586-582f-8535-33156897a0a9",
-            "mesh_index": 0,
-            "mesh_id": "463ab970-ba32-5c1e-9535-cf36977cbbb5"
+            "asset_id": "87ce7dca-225f-4455-ab2a-44029043109a",
+            "model_path": "models/magician/MagicianNull.glb",
+            "mesh_id": "9224b674-f4c5-4203-9543-b2dcb945864d",
+            "mesh_index": 0
+          }
+        },
+        {
+          "id": "animator",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "animator",
+            "settings": {
+              "asset_id": "9c649f64-5f5e-45e7-a6a0-10923b18fb52",
+              "binding": {
+                "kind": "imported",
+                "source": {
+                  "asset_id": "87ce7dca-225f-4455-ab2a-44029043109a",
+                  "expected_sha256": "02ac2d399a9cddf884f8457de7b64536e637aee531862f847fef7d754a67d54f",
+                  "scene_index": 0,
+                  "mesh_node": 53,
+                  "skin_index": 0
+                }
+              }
+            }
           }
         }
       ]
@@ -5845,7 +6076,7 @@
           "schema_version": 1,
           "data": {
             "kind": "mesh_renderer",
-            "model_path": "models/landscape/heart-of-creation-0.glb",
+            "model_path": "models/gardens/heart-of-creation-0.glb",
             "asset_id": "71803e94-62b1-58bb-9adf-d3ea312d9635",
             "mesh_index": 0,
             "mesh_id": "6313efce-b44d-53e2-ab32-1abeef9f05dc"
@@ -5880,7 +6111,7 @@
           "schema_version": 1,
           "data": {
             "kind": "mesh_renderer",
-            "model_path": "models/landscape/heart-of-creation-1.glb",
+            "model_path": "models/gardens/heart-of-creation-1.glb",
             "asset_id": "e2fa31e4-eb3d-565d-bf0f-9119f3f4b4cf",
             "mesh_index": 0,
             "mesh_id": "5ebe3399-d30a-5356-9ea1-9ea276d52a5d"
@@ -5915,7 +6146,7 @@
           "schema_version": 1,
           "data": {
             "kind": "mesh_renderer",
-            "model_path": "models/landscape/reunion-0.glb",
+            "model_path": "models/gardens/reunion-0.glb",
             "asset_id": "1c68cd95-c9fd-50f1-93ad-c4bbd89d3f67",
             "mesh_index": 0,
             "mesh_id": "0ba18207-74de-5e62-9291-1c13856397dd"
@@ -7675,6 +7906,406 @@
           }
         }
       ]
+    },
+    {
+      "key": "audio-resonance-arc",
+      "name": "Cast / Pressure",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "761b6bfe-917f-54a8-8959-4bb240b34e0c"
+              },
+              "gain": 0.73,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-resonance-glass",
+      "name": "Reflection / Gather",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "4ed073c5-b8eb-559c-86e5-b4b6da7a56c6"
+              },
+              "gain": 0.64,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-resonance-rush",
+      "name": "Encounter / Rush",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "bd45a3dc-2801-5e36-9ec2-8236806865a3"
+              },
+              "gain": 0.87,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-return-0",
+      "name": "First light / Deer",
+      "transform": {
+        "position": [
+          400.0,
+          -100.0,
+          4.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "mesh_renderer",
+            "asset_id": "23028587-ffe7-4709-9288-eec8c8960821",
+            "model_path": "models/creatures/GardenDeer.glb",
+            "mesh_id": "a6350d38-6119-4ee1-b9ba-75e41aa11091",
+            "mesh_index": 0
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-return-1",
+      "name": "First light / Horse",
+      "transform": {
+        "position": [
+          400.0,
+          -100.0,
+          4.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/encounters/Bay.glb",
+            "asset_id": "b3f9c7e8-2c13-54be-8fa1-7b76f088b063",
+            "mesh_index": 0,
+            "mesh_id": "22e385b6-9c7b-5e44-9274-1a4987430b0f"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-return-2",
+      "name": "First light / Goat",
+      "transform": {
+        "position": [
+          400.0,
+          -100.0,
+          4.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/encounters/Goat.glb",
+            "asset_id": "0703eb19-3067-5b69-9b35-c26d8e5d327b",
+            "mesh_index": 0,
+            "mesh_id": "b8feca28-7600-58d5-bb5c-03592cf8b9c7"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-silver-glass",
+      "name": "Last stroke / silver-glass",
+      "transform": {
+        "position": [
+          0,
+          -100,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/heart/silver-glass.glb",
+            "asset_id": "4b0ac1ea-642b-5c96-bd5c-f7f5b00535f9",
+            "mesh_index": 0,
+            "mesh_id": "f487d6cb-4b0e-53b8-8113-eb7398eb3c53"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-iris",
+      "name": "Last stroke / iris",
+      "transform": {
+        "position": [
+          0,
+          -100,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/heart/iris.glb",
+            "asset_id": "20310d3a-4764-5cbf-9521-7e1524ed78df",
+            "mesh_index": 0,
+            "mesh_id": "cfc7e62a-6d35-5c18-af34-cff1a6e36da7"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-manacle",
+      "name": "Last stroke / manacle",
+      "transform": {
+        "position": [
+          0,
+          -100,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/heart/manacle.glb",
+            "asset_id": "51d159c1-0e11-55a7-aba9-ffa971a3596d",
+            "mesh_index": 0,
+            "mesh_id": "193659d8-1a19-51a3-ac1e-76356a0dab6a"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-veil",
+      "name": "Last stroke / veil",
+      "transform": {
+        "position": [
+          0,
+          -100,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/heart/veil.glb",
+            "asset_id": "41d70e29-0732-5715-bbde-58aebfd66923",
+            "mesh_index": 0,
+            "mesh_id": "cb6df361-507e-5a0c-8a1f-0ed9691e519f"
+          }
+        }
+      ]
+    },
+    {
+      "key": "heart-reach-hand",
+      "name": "Last stroke / reach-hand",
+      "transform": {
+        "position": [
+          0,
+          -100,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "mesh",
+          "enabled": true,
+          "schema_version": 1,
+          "data": {
+            "kind": "mesh_renderer",
+            "model_path": "models/heart/reach-hand.glb",
+            "asset_id": "dee702c8-f2d4-5b1f-9741-75cdf593749a",
+            "mesh_index": 0,
+            "mesh_id": "acb5b4d5-b82b-5e01-9609-ddc5fd31427a"
+          }
+        }
+      ]
     }
   ],
   "default_game_camera": "heart-camera",
@@ -7925,7 +8556,18 @@
       "heart-procession-lake-bell": "world",
       "heart-procession-city-pier": "world",
       "heart-procession-city-cap": "world",
-      "heart-procession-city-clock": "world"
+      "heart-procession-city-clock": "world",
+      "audio-resonance-arc": "audio",
+      "audio-resonance-glass": "audio",
+      "audio-resonance-rush": "audio",
+      "heart-return-0": "world",
+      "heart-return-1": "world",
+      "heart-return-2": "world",
+      "heart-silver-glass": "world",
+      "heart-iris": "world",
+      "heart-manacle": "world",
+      "heart-veil": "world",
+      "heart-reach-hand": "world"
     },
     "folders": [
       {

@@ -1,22 +1,30 @@
 //! Lake-specific submissions to the stock horizontal reflection pass.
 //! Lights live above y=0. The gameplay targets are their virtual images below it.
+mod causeway;
+mod specula;
+pub(super) mod double;
+mod gift;
+mod moonlight;
 mod motion;
+pub(crate) use gift::page_visible;
+#[allow(dead_code)]
+#[path = "../../../assets/gameplay/lake_route.rs"]
+pub(crate) mod route;
 use glam::{Mat4, Quat, Vec3};
 pub(super) use motion::Motion;
 use renderer::vulkan::{ModelPushConstants, RenderObject};
 use runtime::{EntityKey, scene::Scene};
-use std::collections::BTreeMap;
 
 pub(super) const ID: &str = "319ced26-f74a-4b3e-8f35-4aac7102797e";
 pub(super) const BELLS: [Vec3; 3] = [
-    Vec3::new(10., 1.51, 1.2),
-    Vec3::new(25., 1.51, -13.),
-    Vec3::new(1., 1.51, 1.6),
+    Vec3::from_array(route::BELLS[0]),
+    Vec3::from_array(route::BELLS[1]),
+    Vec3::from_array(route::BELLS[2]),
 ];
 pub(super) const ECHOES: [Vec3; 3] = [
-    Vec3::new(8., 2.4, -5.55),
-    Vec3::new(24., 2.4, -8.),
-    Vec3::new(25., 2.4, -0.15),
+    Vec3::from_array(route::ECHOES[0]),
+    Vec3::from_array(route::ECHOES[1]),
+    Vec3::from_array(route::ECHOES[2]),
 ];
 const SILVER: [f32; 4] = [0.34, 0.91, 1., 1.];
 const GOLD: [f32; 4] = [1., 0.69, 0.21, 1.];
@@ -57,8 +65,7 @@ fn face(eye: Vec3, target: Vec3) -> Quat {
 }
 
 fn water_contact(eye: Vec3, bell: Vec3) -> Vec3 {
-    let image = bell * Vec3::new(1., -1., 1.);
-    eye.lerp(image, eye.y / (eye.y - image.y))
+    Vec3::from_array(route::water_contact(eye.to_array(), bell.to_array()))
 }
 
 pub(super) struct Draw<'a, 'b> {
@@ -69,6 +76,17 @@ impl Draw<'_, '_> {
     pub(super) fn model(
         &mut self,
         key: &str,
+        pose: Mat4,
+        color: [f32; 4],
+        direct: bool,
+        mirror: bool,
+    ) {
+        self.parts(key, 0..usize::MAX, pose, color, direct, mirror);
+    }
+    pub(super) fn parts(
+        &mut self,
+        key: &str,
+        indices: std::ops::Range<usize>,
         pose: Mat4,
         color: [f32; 4],
         direct: bool,
@@ -85,7 +103,13 @@ impl Draw<'_, '_> {
             model: pose.to_cols_array(),
             ..ModelPushConstants::identity()
         };
-        for part in item.model().parts() {
+        for part in item
+            .model()
+            .parts()
+            .iter()
+            .skip(indices.start)
+            .take(indices.len())
+        {
             self.objects.push(
                 RenderObject::new(part.mesh(), part.material(), transform)
                     .with_tint(color)
@@ -106,13 +130,15 @@ impl Draw<'_, '_> {
     }
     fn stroke(&mut self, a: Vec3, b: Vec3, r: f32, tint: [f32; 4]) {
         let d = b - a;
-        if d.length() < 0.0001 {
+        if r <= 0.00001 || d.length() < 0.0001 {
             return;
         }
         self.model(
             "lake-spark",
             Mat4::from_scale_rotation_translation(
-                Vec3::new(r, r, d.length() * 0.54),
+                // The spark runs from -Z to +Z. Overlap small ring segments
+                // by at most one radius, even on a 29 metre reflected beam.
+                Vec3::new(r, r, d.length() * 0.5 + (0.04 * d.length()).min(r)),
                 Quat::from_rotation_arc(Vec3::Z, d.normalize()),
                 (a + b) * 0.5,
             ),
@@ -237,13 +263,11 @@ impl Draw<'_, '_> {
 pub(super) fn append<'a>(
     scene: &'a Scene,
     objects: &mut Vec<RenderObject<'a>>,
-    state: &BTreeMap<String, i32>,
-    eye: Vec3,
-    vp: Mat4,
-    clock: f32,
-    low: bool,
-    reduced: bool,
-) {
+    actors: &'a mut Vec<double::Actor>,
+    fog: &mut super::ambience::Frame<'_>,
+) -> Result<(), String> {
+    let (eye, vp, state, low, reduced) = (fog.eye, fog.vp, fog.state, fog.low, fog.reduced);
+    let clock = if reduced {0.} else {fog.t};
     let get = |k: &str| state.get(k).copied().unwrap_or_default();
     let mut draw = Draw { scene, objects };
     let bells = get("lake.bells").clamp(0, 3) as usize;
@@ -255,12 +279,26 @@ pub(super) fn append<'a>(
         reduced,
     };
     motion.glints(&mut draw);
+    let origin = motion.doubles(&mut draw, actors, fog)?;
+    if bells > 0 {
+        motion.causeway(&mut draw, bells, get("lake.flash"));
+    }
+    if get("lake.intro") > 0 {
+        return Ok(());
+    }
+    motion.hands(&mut draw, bells, get("lake.flash"));
+    motion.relay(&mut draw);
+    motion.threat(&mut draw, vp);
     if get("specula_unlocked") == 0 || (bells == 0 && get("lake.flash") > 0) {
         motion.offering(&mut draw, vp);
     }
     if get("specula_unlocked") != 0
+        && (bells != 2 || get("lake.chime") == 1)
         && let Some(&p) = BELLS.get(bells)
     {
+        if route::aim(bells as i32, eye.to_array()) == 1 {
+            motion.reflection(&mut draw, p);
+        }
         draw.model(
             "lake-bell",
             Mat4::from_rotation_translation(face(eye, p), p),
@@ -288,20 +326,25 @@ pub(super) fn append<'a>(
     }
     let bolt = get("lake.bolt");
     if bolt > 0 {
-        motion.bolt(&mut draw, bolt);
+        motion.bolt(&mut draw, bolt, origin, fog);
     }
     if bells > 0 && get("lake.flash") > 0 {
-        draw.chime(eye, BELLS[bells - 1], get("lake.flash"), low, reduced);
+        let bell = BELLS[bells - 1];
+        draw.chime(eye, bell, get("lake.flash"), low, reduced);
+        motion.chime_spray(fog, bell);
     }
     if get("lake.mirror") == 0 {
-        return;
+        return Ok(());
     }
     let inverse = vp.inverse();
     let forward = (inverse.project_point3(Vec3::new(0., 0., 0.5)) - eye).normalize();
     let right = forward.cross(Vec3::Y).normalize_or_zero();
     let up = right.cross(forward);
-    let center = eye + forward * 0.82 - right * 0.226 - up * 0.152;
+    let hand = eye + forward * 0.82 - right * 0.226 - up * 0.152;
+    let (center, engagement) = motion.shield(hand, forward, bolt);
     let color = match get("lake.aim") {
+        _ if engagement > 0. && bolt == 2 => GOLD,
+        _ if engagement > 0. && bolt == 3 => [1., 0.69, 0.44, 1.],
         1 => GOLD,
         2 => [1., 0.3, 0.09, 1.],
         _ => SILVER,
@@ -322,7 +365,8 @@ pub(super) fn append<'a>(
     };
     let rx = right * (0.124 * width);
     let ry = up * (0.141 * width);
-    draw.ring(center, rx, ry, 0.0038 + 0.0018 * lock, color);
+    draw.ring(center, rx, ry, 0.0038 + 0.0018 * lock + 0.0012 * engagement, color);
+    motion.glass_rim(&mut draw, center, rx, ry, engagement, bolt);
     for i in 0..8 {
         let phase = if reduced {
             0.
@@ -343,39 +387,22 @@ pub(super) fn append<'a>(
         }
     }
     // Keep the opening clear when an Echo is lined up for the return.
-    if get("lake.mask") >> 3 & get("lake.echo") != 0 || bells == 3 {
-        return;
+    // Keep moonlight off the enemy during the catch and the ensuing shatter.
+    let breaking = get("lake.broken");
+    let shattering = (1..=3).contains(&breaking)
+        && get("lake.shards") > 0
+        && get("lake.mask") & (8 << (breaking - 1)) != 0;
+    let in_combat = get("lake.mask") >> 3 & get("lake.echo") != 0
+        || engagement > 0. || shattering;
+    if (get("lake.aim") == 0 && in_combat) || bells == 3 {
+        return Ok(());
     }
-    let moon = Vec3::new(107., 26., 31.5);
-    let incoming = (moon - center).normalize();
-    let length = if incoming.dot(forward) > 0. { 3. } else { 0.45 };
-    draw.stroke(center, center + incoming * length, 0.0045, SILVER);
-    let range = if forward.y < -0.001 {
-        (-eye.y / forward.y).min(29.)
-    } else {
-        29.
-    };
-    let end = eye + forward * range;
-    draw.stroke(center, end, 0.009 + 0.008 * lock, color);
-    for j in 0..9 {
-        let u = (clock * 0.66 + j as f32 / 9.).fract();
-        draw.spark(center.lerp(end, u), 0.009 + u * 0.02, [1.; 4]);
+    // An already ringing bell has released the light. Holding the mirror
+    // shouldn't draw another beam through its fading image.
+    if bells == 0 || get("lake.flash") == 0 || get("lake.aim") != 0 {
+        motion.moonlight(&mut draw, center, forward, BELLS[bells], lock, fog);
     }
-    if range < 29. {
-        let r = 0.11 + 0.016 * (clock * 6.).sin();
-        draw.ring(
-            end + Vec3::Y * 0.018,
-            right * r,
-            forward
-                .cross(right)
-                .cross(right)
-                .with_y(0.)
-                .normalize_or_zero()
-                * r,
-            0.017,
-            color,
-        );
-    }
+    Ok(())
 }
 
 #[test]

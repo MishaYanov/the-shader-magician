@@ -10,7 +10,7 @@ pub(super) fn draw(c: &mut ScreenCanvas, cue: i32, s: f32) {
         5 => (&["Q"], "OPEN GRIMOIRE"),
         6 => (&["F"], "TAKE TEXTURA"),
         7 => (&["RMB", "F"], "PLACE BRANCH"),
-        8 => (&["F"], "TAKE WHISTLE"),
+        8 => (&["F"], "INSPECT WHISTLE"),
         9 => (&["E"], "SKIP"),
         10 => (&["F"], "TAKE TERRA"),
         11 => (&["F"], "RESET CROSSING"),
@@ -32,14 +32,17 @@ pub(super) fn draw(c: &mut ScreenCanvas, cue: i32, s: f32) {
         28 => (&["F"], "TAKE SPECULA"),
         29 => (&["F"], "TAKE FISHING FLOAT"),
         30 => (&["E"], "EQUIP SPECULA"),
+        32 => (&["RMB", "F"], "ECHO THE CALL"),
         31 => (&["RMB"], "HOLD TO REFLECT MOONLIGHT"),
         _ => return,
     };
     let width = |key: &str| 18. + 12. * key.len() as f32;
     let label = action.len() as f32 * 12.;
     let total = keys.iter().map(|key| width(key) + 4.).sum::<f32>() + label + 24.;
-    let y = 600.;
-    let mut x = 640. - total * s * 0.5;
+    let socket = matches!(cue, 7 | 17..=22);
+    let y = if socket { 612. } else { 600. };
+    let anchor = if socket { 302. } else { 640. };
+    let mut x = (anchor - total * s * 0.5).max(24.);
     c.rect([x, y - 20. * s, total * s, 40. * s], INK);
     x += 5. * s;
     for key in keys {

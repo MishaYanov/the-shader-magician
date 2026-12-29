@@ -17,8 +17,9 @@ fn shift(x: f32) -> bool {
         (17.6, 25.0),
         (29.0, 34.0),
         (46.0, 59.0),
-        (76.0, 101.0),
-        (120.0, 133.0),
+        // Hold hover over the climber's first ridge and second diamond
+        // bridge. Then walk through both violet walls and over the next ridge.
+        (76.0, 119.3),
         (151.0, 164.0),
         (184.0, 211.0),
         (228.0, 242.0),
@@ -35,7 +36,7 @@ fn full_escape_at_varied_frame_rates() {
         let mut seen = 0;
         let mut threats = 0;
         let mut fell = false;
-        let mut jumps = [61., 103.5, 134.5, 193.8, 243., 259.]
+        let mut jumps = [61., 102.2, 134.5, 193.8, 243., 259.]
             .into_iter()
             .peekable();
         let mut start = 0;
@@ -70,12 +71,98 @@ fn full_escape_at_varied_frame_rates() {
         }
         println!("Hz {hz} chase {elapsed}s");
         assert!((58.0..=63.0).contains(&elapsed));
-        assert_eq!(strikes, 8);
+        assert_eq!(strikes, 9);
         assert_eq!(seen, 15, "{m:?}");
         assert_eq!(threats, 13);
         assert!(m.solved && fell);
     }
 }
+#[test]
+fn last_grain_is_on_neutral_ground_well_before_the_wake_line() {
+    for hover in [true, false] {
+        let mut m = powered(cavern_course::HOURGLASS);
+        for _ in 0..180 {
+            assert!(!m.step(1. / 60., 0., hover, false, false));
+            assert!(m.grounded && m.phase == 0 && m.gate == 0);
+        }
+        assert!(cavern_course::WAKE - m.x > 10.);
+    }
+}
+
+#[test]
+fn pursuit_has_a_finite_closing_speed_and_rewards_a_clean_sprint() {
+    let mut m = powered(26.);
+    m.step(1. / 60., 1., true, false, false);
+    assert!((m.x - m.giant - 8.).abs() < 0.12);
+    let mut slow = m;
+    for _ in 0..36 {
+        let prior = m.giant;
+        assert!(!m.step(1. / 60., 1., true, false, false));
+        assert!(!slow.step(1. / 60., 1., false, false, false));
+        assert!((m.giant - prior) < 8. / 60.);
+    }
+    assert!(m.x - m.giant > slow.x - slow.giant + 1.);
+}
+
+#[test]
+fn sighting_commits_to_a_footprint_while_the_tunneler_keeps_listening() {
+    for (start, kind) in [(99., 2), (191., 3)] {
+        let mut m = powered(start);
+        m.step(0.24, 1., false, false, false);
+        assert_eq!(m.threat, kind);
+        let early = if kind == 2 { m.climber } else { m.tunneler };
+        assert!(early > start && early <= m.x);
+        m.step(0.24, 1., false, false, false);
+        if kind == 2 {
+            assert_eq!(early, m.climber);
+        } else {
+            assert!(m.tunneler > early + 0.3);
+        }
+        let locked = (m.climber, m.tunneler);
+        m.step(0.24, -1., false, false, false);
+        assert_eq!(locked, (m.climber, m.tunneler));
+    }
+}
+
+#[test]
+fn only_a_real_jump_clears_a_ground_strike_and_reentry_can_still_hurt() {
+    for (threat, hop, caught) in [(2, true, true), (3, true, false), (3, false, true)] {
+        let mut m = Motion {
+            phase: 3, giant: 187., threat, climber: 194., tunneler: 194., strike: 0.24,
+            ..powered(194.)
+        };
+        assert!(!m.step(0.2, 0., true, hop, false));
+        assert_eq!(m.step(0.2, 0., true, false, false), caught);
+    }
+    for (strike, caught) in [(-0.03, true), (-0.16, false)] {
+        let mut m = Motion {
+            phase: 3, giant: 187., threat: 3, tunneler: 192.65, strike, vx: -3.2,
+            ..powered(194.)
+        };
+        assert_eq!(m.step(0.05, -1., false, false, false), caught);
+    }
+}
+
+#[test]
+fn climber_intercepts_the_next_landing_but_a_walk_reaches_the_blue_gate() {
+    for hz in [15, 30, 60, 144] {
+        let dt = 1. / hz as f32;
+        let mut m = Motion { phase: 2, giant: 141., ..powered(147.999) };
+        assert!(!m.step(dt, 1., false, false, false));
+        assert_eq!(m.threat, 2);
+        assert!(m.climber - 1.3 >= 149. && m.climber + 1.3 < 151.66);
+        let mut stall = m;
+        for _ in 0..hz * 2 {
+            assert!(!m.step(dt, 1., false, false, false));
+        }
+        assert!(m.gate != 0 && m.threat == 0);
+        while stall.x < 150. {
+            assert!(!stall.step(dt, 1., false, false, false));
+        }
+        assert!((0..hz).any(|_| stall.step(dt, 0., false, false, false)));
+    }
+}
+
 #[test]
 fn walk_escape_and_capture_restart() {
     for x in [99., 191.] {
@@ -124,6 +211,26 @@ fn hover_drops_immediately() {
     }
     assert!(m.grounded && (m.y + 3.92).abs() < 0.001);
 }
+#[test]
+fn restoring_the_bridge_brings_the_runner_back_into_view_without_a_blind_jump() {
+    for hz in [30, 60, 120] {
+        for (x, hover) in [(10.1, false), (20.5, true)] {
+            for delay in [0.26, 0.58, 1.1] {
+                let dt = 1. / hz as f32;
+                let mut m = powered(x);
+                for _ in 0..(delay * hz as f32) as i32 {
+                    assert!(!m.step(dt, 1., !hover, false, false));
+                }
+                assert!(m.y < -0.1);
+                for _ in 0..hz {
+                    assert!(!m.step(dt, 1., hover, false, false));
+                }
+                assert!(m.grounded && m.y >= 0., "failed at {hz} Hz {delay} s {m:?}");
+            }
+        }
+    }
+}
+
 #[test]
 fn recovered_mistake_and_peaceful_return() {
     let mut m = powered(12.);
@@ -327,5 +434,56 @@ fn walking_and_sprinting_against_solid_faces_stay_blocked_after_script_rounding(
             m.step(1. / 60., 1., !purple, false, false);
         }
         assert!(m.x > wall + 1.5);
+    }
+}
+
+#[test]
+fn only_the_broad_landing_pairs_the_hunters_and_a_walk_clears_both(){
+    for mark in [191.,226.,258.]{
+        let mut m=powered(mark);
+        m.phase=2;
+        m.giant=mark-7.;
+        assert!(!m.step(0.1,1.,false,false,false));
+        assert_eq!(cavern_motion::paired(m.threat,m.tunneler),mark==226.);
+        if mark!=226.{continue}
+        let mut turn=m;
+        assert!(!turn.step(0.25,-1.,false,false,false));
+        assert!(cavern_motion::paired(turn.threat,turn.tunneler));
+        assert!(turn.tunneler-1.3>225.);
+        for _ in 0..96 {
+            assert!(!m.step(1./60.,1.,false,false,false), "{m:?}");
+        }
+        assert!(m.x > 228.5);
+        for _ in 0..32 {
+            assert!(!m.step(1./60.,1.,true,false,false), "{m:?}");
+        }
+        assert_eq!(m.threat, 0);
+    }
+}
+
+#[test]
+fn the_breach_releases_before_a_separate_committed_hook() {
+    for hz in [15, 30, 60, 144] {
+        let mut m = Motion { phase: 2, giant: 219., ..powered(226.) };
+        let dt = 1. / hz as f32;
+        // Start at rest, walk out of the mouth, then stop at the blue gate.
+        assert!(!m.step(dt, 1., false, false, false));
+        assert_eq!(m.threat, 3);
+        while m.threat == 3 {
+            assert!(!m.step(dt, 1., false, false, false));
+        }
+        assert_eq!(m.threat, 2, "a fresh cue must reach audio and the renderer");
+        assert!(m.strike > 0.49 && m.strike <= 0.60, "{m:?}");
+        assert_eq!(m.climber, cavern_motion::HOOK_X);
+        let mut retreat = m;
+        retreat.x = 226.35;
+        retreat.vx = 0.;
+        let mut escaped = retreat;
+        for _ in 0..hz {
+            assert!(!escaped.step(dt, 1., false, false, false), "{escaped:?}");
+        }
+        assert!(!retreat.step(0.25, 0., false, false, false));
+        assert!(!retreat.step(0.20, 0., false, false, false));
+        assert!(retreat.step(0.17, 0., false, false, false));
     }
 }

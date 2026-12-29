@@ -42,6 +42,12 @@ def check(engine, package, scratch):
     cases = [
         ("new_game", valley(True), 2268, {"valley.reject": 20, "valley_solved": 0}),
         ("new_game", valley(), 2281, {"valley_solved": 1, "deer.dead": 0}),
+        # The camera returns over the hidden middle seal. Its collider must
+        # neither display a brush nor consume the next free cast.
+        ("new_game", valley() + hold(12, "MouseLeft"), 2542, {
+            "valley_solved": 1, "valley.gate": 1, "chroma.aim": 0, "hud.aim": 0,
+            "stream.active": 1, "stream.hit": 0, "fps.pose": 14, "player.mana": 98,
+        }),
         ("forest", forest(), 2961, {"forest.middle": 1, "forest.fit": 44}),
         ("forest", forest(), 3077, {"forest.reject": 84, "forest.solved": 0}),
         ("forest", forest(), 3255, {"forest.solved": 1, "forest.reject": 0, "forest.root": 35}),

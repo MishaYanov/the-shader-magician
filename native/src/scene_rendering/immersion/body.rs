@@ -97,14 +97,16 @@ impl Body {
             glam::Vec4::W,
         ) * base
     }
+    #[allow(clippy::too_many_arguments)]
     pub(super) fn hands<'a>(
         &'a mut self,
         scene: &'a Scene,
-        objects: &mut [RenderObject<'a>],
+        objects: &mut Vec<RenderObject<'a>>,
         v: &Values,
         steady: bool,
         eye: Vec3,
         depth: f32,
+        bank_view: Mat4,
     ) -> (Option<Vec3>, Option<Vec3>, Option<Vec3>) {
         self.grip = None;
         self.crystal = None;
@@ -124,7 +126,25 @@ impl Body {
         let Ok(root) = scene.world_matrix(h) else {
             return (self.crystal, self.grip, self.book);
         };
-        let world = root * item.animation_mesh_matrix();
+        let world = bank_view * root * item.animation_mesh_matrix();
+        if bank_view != Mat4::IDENTITY {
+            // The higher frustum can cull the original hands completely. Submit
+            // the same skinned mesh once at the new eye, including in steady
+            // mode. The book HUD and the spell sockets use this same pose.
+            use renderer::vulkan::ModelPushConstants;
+            objects.retain(|obj| !obj.skin_palette().is_some_and(|p| std::ptr::eq(p, palette)));
+            let transform = ModelPushConstants {
+                model: world.to_cols_array(),
+                ..ModelPushConstants::identity()
+            };
+            for part in item.model().parts() {
+                objects.push(
+                    RenderObject::new(part.mesh(), part.material(), transform)
+                        .with_skin_palette(palette)
+                        .with_pass_visibility(true, false),
+                );
+            }
+        }
         let pose = value(v, "fps.pose");
         let reading = matches!(pose, 7..=10 | 13);
         if reading && depth == 1. {

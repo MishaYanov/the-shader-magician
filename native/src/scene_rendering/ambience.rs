@@ -97,6 +97,7 @@ pub(super) struct Region<'a> {
     id: &'a str,
     state: &'a BTreeMap<String, i32>,
     wave: f32,
+    deer: Option<Vec3>,
     low: bool,
     reduced: bool,
 }
@@ -130,10 +131,20 @@ impl<'a> Region<'a> {
         } else {
             0.
         };
+        let deer = if id == VALLEY && state.get("valley_solved") == Some(&1) {
+            static STAG: LazyLock<EntityKey> =
+                LazyLock::new(|| EntityKey::new("1157fcff-355f-5dc2-98d9-b43c23e7b758").unwrap());
+            scene.entity_by_key(&STAG)
+                .and_then(|id| scene.world_matrix(id).ok())
+                .map(|m| m.w_axis.truncate())
+        } else {
+            None
+        };
         Some(Self {
             id,
             state,
             wave,
+            deer,
             low,
             reduced,
         })
@@ -149,6 +160,16 @@ impl<'a> Region<'a> {
         let get = |k: &str| self.state.get(k).copied().unwrap_or(0);
         if let Some(fog) = env.fog.as_mut() {
             match self.id {
+                RIDGE if get("mountain.solved") == 1 => {
+                    // Clear the sightline across the last span as the eyelids lift.
+                    // The blue haze still covers the distant alpine silhouettes.
+                    let u = if self.reduced { 1. } else {
+                        ease(1. - get("mountain.wake").clamp(0, 72) as f32 / 72.)
+                    };
+                    fog.start_distance += 15. * u;
+                    fog.density *= 1. - 0.67 * u;
+                    fog.color_linear = mix(fog.color_linear, [0.24, 0.365, 0.57], u);
+                }
                 HILL => {
                     let s = if get("chapel.solved") == 0 {
                         0.
@@ -174,7 +195,7 @@ impl<'a> Region<'a> {
                     sky.horizon = mix(sky.horizon, [0.83, 0.8, 0.71], s);
                     fog.color_linear = mix([0.39, 0.45, 0.54], [0.38, 0.55, 0.67], s);
                 }
-                HEART if get("heart.phase") == 5 => {
+                HEART if get("heart.phase") >= 5 => {
                     sky.zenith = [0.05, 0.32, 0.41];
                     sky.horizon = [1., 0.62, 0.315];
                     env.ambient_linear = [0.363, 0.396, 0.315];
@@ -238,7 +259,7 @@ impl<'a> Region<'a> {
         }
         match self.id {
             HILL => super::dawn::append(&mut f),
-            VALLEY => super::grove::valley(&mut f),
+            VALLEY => super::grove::valley(&mut f, self.deer),
             FOREST => super::grove::forest(&mut f),
             RIDGE => super::highlands::append(&mut f),
             GEODE => super::geode::append(&mut f),
@@ -322,6 +343,7 @@ mod tests {
                         id,
                         state: &state,
                         wave: 0.,
+                        deer: None,
                         low,
                         reduced,
                     };

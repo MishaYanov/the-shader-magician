@@ -9,6 +9,7 @@ import tempfile
 
 from null_animals import package as null_animals
 from chapter_selection import BuildPlan, CHAPTERS
+import cover_export
 
 
 def isolate(package, base_id):
@@ -62,12 +63,23 @@ def main():
             subprocess.run([args.compiler.resolve(strict=True), "--stage", manifest, stage], check=True)
             staged = stage / package.name
             plan.verify(staged)
+            cover_export.check(staged)
             null_animals.stage(plan, staged)
             shutil.copyfile(source / "assets/journey.json", staged / "assets/journey.json")
             shutil.copyfile(host, staged / "game.exe")
             if not args.release:
                 isolate(staged, "shader_magician")
-            staged.rename(package)
+            # Virus scanning can briefly hold the freshly copied player open.
+            # Never replace another build or retry other staging failures.
+            for attempt in range(7):
+                try:
+                    staged.rename(package)
+                    break
+                except PermissionError:
+                    if package.exists() or attempt == 6:
+                        raise
+                    import time
+                    time.sleep(0.1 * (attempt + 1))
         print("Published", package)
     except (OSError, KeyError, ValueError, subprocess.CalledProcessError) as exc:
         parser.error(str(exc))

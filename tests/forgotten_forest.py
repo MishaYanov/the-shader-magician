@@ -6,7 +6,7 @@ from chroma import solution
 
 # Measured from the tree clearing after approaching on foot. The replay uses
 # aim deltas and interact edges, never injects state or moves the player.
-STANDS = {1: (-5.68, 1.20, -40.24), 2: (-11.75, 1.20, -38.55), 3: (-9.52, 1.20, -38.84)}
+STANDS = {1: (-4.83, 1.20, -40.24), 2: (-11.75, 1.20, -38.55), 3: (-9.52, 1.20, -38.84)}
 SOCKETS = {1: (-7.80, 1.02, -39.43), 2: (-7.80, 1.52, -39.43), 3: (-7.80, 2.02, -39.43)}
 
 
@@ -70,7 +70,7 @@ def route(mode):
         actions+=hold(435) if mode=='book' else hold(5)+hold(2,'KeyE')+hold(12)
         if mode not in ('cabin','unlearned'):
             actions+=hold(2,'KeyF')+hold(10)
-        if mode in ('unlearned','wrong_fork','fork','hidden','reveal','paint','release','expired'):
+        if mode in ('unlearned','wrong_fork','fork','hidden','reveal','paint','release','expired','averted'):
             # Stop at the first fork, facing the actual sensor without holding Textura.
             x,z,yaw=-4.5,39.35,0.
             for a,b in [(-3.25,38),(-3.25,34),(-2.5,31.7),(.8,27.3),(1.52,24.6),(1.1,21.3)]:
@@ -81,6 +81,8 @@ def route(mode):
                 x+=math.sin(yaw)*ticks*3.2/60
                 z-=math.cos(yaw)*ticks*3.2/60
             actions+=hold(20)+turn(-.54-yaw)+hold(12)
+            if mode=='averted':
+                actions+=turn(math.pi)+hold(10)+hold(32,'MouseRight')
             if mode=='expired':
                 actions+=hold(380)
             if mode in ('unlearned','hidden'):
@@ -96,7 +98,7 @@ def route(mode):
             if mode=='release':
                 actions+=hold(2,'MouseLeft')
         if mode=='book':actions+=hold(2,'KeyQ')+hold(50)
-        if mode in ('center','carrying','bypass','pass','pass_left','campaign','behind_tree','fast_retry','concealed_tree','route','mismatch','solve','return','roundtrip','journey'):
+        if mode in ('continuous','recast','recover','imprint','missed','center','carrying','bypass','pass','pass_left','campaign','behind_tree','fast_retry','concealed_tree','route','mismatch','solve','return','roundtrip','journey'):
             x,z,yaw=-4.5,39.35,0.
             for a,b in [
                 (-3.25,38),(-3.25,34),(-2.5,31.7),(.8,27.3),(1.52,24.6),(1.1,21.3),(-.2,19.4),
@@ -104,27 +106,49 @@ def route(mode):
                 (-23.8,5),(-23.8,1),(-22.3,-3.7),(-20.3,-5.6),(-19.5,-7.9),(-16,-9.1),
                 (-5,-8.3),(-1,-8.8),(2,-10.7),(9.5,-20),(13.5,-22),(18.9,-22.9),
                 (19,-24.7),(20,-26.7),(19,-29.6),(16,-32.5),(9,-36.5),(4,-42),(.1,-43.3),
-                (-3.8,-42.5),(-4.5,-39.4),(-6.7,-38.15),(-7.8,-37.6)]:
+                # Stay east of the first stand until clear of its stump, then
+                # turn across the apron toward the centre of the carving.
+                (-3.8,-42.5),(-3.9,-39.4),(-5.5,-38.25),(-7.8,-37.6)]:
                 heading=math.atan2(a-x,z-b)
                 ticks=round(math.hypot(a-x,b-z)*60/3.2)
-                # Skip only the first tracing in the bypass case so that
-                # horse protection and the remaining two forks are unchanged.
-                keys = ("KeyW",) if mode == "bypass" and x > -15 and z > 10 else ("KeyW", "MouseRight")
-                actions+=turn(math.remainder(heading-yaw,math.tau))+hold(ticks,*keys)
+                # Read on the move, releasing between posts. Keep the ward up
+                # through the horse's lane without needing a break in defense.
+                first = a in (1.52, 1.1, -.2, -2) and mode not in ("bypass", "missed")
+                horse = a in (-23.8, -22.3, -20.3, -19.5, -16) and b <= 5
+                last = a in (13.5, 18.9, 19, 20)
+                ward = first or horse or last or mode in ("continuous", "recast")
+                keys = ("KeyW", "MouseRight") if ward else ("KeyW",)
+                # Follow the recast cue on entering the horse crossing.
+                if mode == "recover" and a == -22.3:
+                    advance = hold(3, "KeyW") + hold(ticks - 3, *keys)
+                elif mode == "recover" and z > 1.1:
+                    advance = hold(ticks, "KeyW", "MouseRight")
+                else:
+                    advance = hold(ticks, *keys)
+                actions+=turn(math.remainder(heading-yaw,math.tau))+advance
                 yaw=heading
                 x+=math.sin(yaw)*ticks*3.2/60
                 z-=math.cos(yaw)*ticks*3.2/60
+                if mode == 'recast' and a == -23.8 and b == 1:
+                    return actions + hold(8, 'MouseRight')
+                if mode in ('imprint','missed') and a == -6:
+                    return actions + hold(8)
             actions+=hold(20)+turn(-yaw)+hold(12,"MouseRight")
+            # Step into the open apron, then angle past the stands. The
+            # old straight line squeezed between a stump and the trunk.
+            def behind_oak(left=False):
+                out,back=('KeyA','KeyD') if left else ('KeyD','KeyA')
+                return hold(31,out)+hold(63,out,'KeyW')+hold(88,'KeyW')+hold(75,back)
+
             if mode=='behind_tree':
-                actions+=hold(55,'KeyD')+hold(139,'KeyW')+hold(55,'KeyA')+hold(18)
+                actions+=behind_oak()+hold(18)
                 actions+=[dict(type="camera_input",yaw_delta=math.pi,pitch_delta=.085,log_distance_delta=0.)]+hold(10,'MouseRight')+hold(2,'MouseRight','KeyF')
             elif mode=='concealed_tree':
                 actions+=hold(5)+hold(2,'KeyF')
-            elif mode != 'route':
+            elif mode not in ('route','continuous','recover'):
                 actions += reconstruct(mode)
             if mode in ('pass','pass_left','campaign'):
-                out,back=('KeyD','KeyA') if mode=='pass' else ('KeyA','KeyD')
-                actions+=hold(55,out)+hold(139,'KeyW')+hold(55,back)+hold(98,'KeyW')+hold(20)
+                actions+=behind_oak(mode=='pass_left')+hold(98,'KeyW')+hold(20)
             atlas=hold(2,"KeyQ")+hold(50)+hold(2,"KeyA")+hold(55)+hold(2,"Enter")+hold(90)
             if mode in ('return','roundtrip','journey'):actions+=atlas
             if mode in ('roundtrip','journey'):actions+=atlas
@@ -186,10 +210,30 @@ def play(engine,pkg,tmp,mode):
     if mode=='pickup':
         assert values['forest.lesson']>0 and values['forest.original']==1
         return
+    if mode=='averted':
+        assert values['forest.defend']==1 and values['forest.reveal']==1
+        assert not (values.get('forest.aim', 0) & 1)
+        assert not values.get('forest.read'), "A mark behind the player must stay unread"
+        return
+    if mode=='recast':
+        assert values['forest.guide']==6 and values['forest.reveal']==2
+        assert values['forest.tracings']==1 and values['forest.read']==1
+        return
+    if mode=='continuous':
+        assert values['forest.guide']==2 and values['forest.tracings']==1
+        assert values['forest.read']==1 and not values.get('forest.solved')
+        return
+    if mode=='missed':
+        assert values['forest.guide']==-1 and not values.get('forest.tracings')
+        return
+    if mode=='imprint':
+        assert values['forest.tracings']==1 and values['forest.imprint']>0
+        assert not values.get('forest.defend')
+        return
     if mode in ('fork','hidden','reveal','paint','release','expired'):
         assert not values.get('forest.lesson')
         assert values['forest.aim']&1
-        assert values['forest.guide']==1
+        assert values['forest.guide']==(5 if mode in ('reveal','paint','release') else 1)
         assert bool(values.get('forest.marked'))==(mode=='paint')
         assert bool(values.get('forest.reveal'))==(mode in ('reveal','paint'))
         assert bool(values.get('forest.defend'))==(mode in ('reveal','paint'))
@@ -204,7 +248,7 @@ def play(engine,pkg,tmp,mode):
         assert not values.get('forest.tracings')
         return
     if mode=='bypass':
-        assert values['forest.guide']==2 and not values.get('forest.tracings')
+        assert values['forest.guide']==2 and values.get('forest.tracings')==6, 'Keep the later tracings'
         assert not (values.get('forest.read', 0) & 1)
         assert not any(values.get('forest.'+k) for k in ('held','bottom','middle','top','solved'))
         return
@@ -227,13 +271,14 @@ def play(engine,pkg,tmp,mode):
         return
     if mode=='behind_tree':
         assert z < -43.7 and values['forest.aim']==16 and values['forest.defend']==1
+        assert values['forest.guide']==4 and not values.get('forest.reveal')
         assert not values.get('forest.solved') and not values.get('hud.interact')
         return
     if mode=='concealed_tree':
         assert values['forest.guide']==2 and not values.get('forest.reveal')
         assert not values.get('forest.solved') and not values.get('hud.interact')
         return
-    if mode=='route':
+    if mode in ('route','recover'):
         assert values['forest.guide']==2
         assert values['forest.aim'] & 16 and not values.get('forest.solved')
         return
@@ -251,6 +296,6 @@ def play(engine,pkg,tmp,mode):
     return r
 
 if __name__=='__main__':
-    for mode in sys.argv[4:] or ('locked','gate','cabin','pickup','book','unlearned','wrong_fork','fork','hidden','reveal','paint','release','expired','route','center','carrying','bypass','mismatch','solve','return','journey','concealed_tree','pass','pass_left','campaign','behind_tree','fast_retry'):
+    for mode in sys.argv[4:] or ('locked','gate','cabin','pickup','book','unlearned','wrong_fork','fork','hidden','reveal','paint','release','expired','averted','missed','imprint','recast','continuous','recover','route','center','carrying','bypass','mismatch','solve','return','journey','concealed_tree','pass','pass_left','campaign','behind_tree','fast_retry'):
         with tempfile.TemporaryDirectory(dir=sys.argv[3]) as tmp:
             play(sys.argv[1],Path(sys.argv[2]),tmp,mode)

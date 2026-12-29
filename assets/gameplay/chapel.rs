@@ -27,6 +27,8 @@ const LINKS: [(usize, usize); 20] = [
 ];
 const PARK: [f32; 3] = [0., -100., 0.];
 const REACH: f32 = 9.;
+const AISLE_TICKS: i32 = 90;
+const ALTAR: [f32; 3] = [0., 17.36, -67.05];
 fn set(g: &mut Game<'_>, key: &str, value: i32) {
 	if g.get(key) != value {
 		g.set(key, value);
@@ -60,8 +62,13 @@ fn display(g: &mut Game<'_>, rod: usize, rays: i32) {
 	for i in 0..6 {
 		g.position(&format!("chapel-ray-{i}"), if i < rays { p } else { PARK });
 	}
+	// The moving glints follow exactly the same links as the ground inlays.
+	let mut choices = 0;
 	for (a, b) in LINKS {
 		let on = rod != 15 && rays > 0 && (a == rod || b == rod);
+		if on {
+			choices |= 1 << if a == rod { b } else { a };
+		}
 		if on || a == old || b == old {
 			g.position(
 				&format!("chapel-link-{a}-{b}"),
@@ -69,10 +76,13 @@ fn display(g: &mut Game<'_>, rod: usize, rays: i32) {
 			);
 		}
 	}
+	set(g, "chapel.links", choices);
 	set(g, "chapel.rod", rod as i32);
 	set(g, "chapel.rays", rays);
 }
 fn sunlight(g: &mut Game<'_>, t: f32) {
+	// The last ray reaches the sun dial before the doors disengage.
+	let t = ((t - 0.34) / 0.66).clamp(0., 1.);
 	let s = t * t * (3. - 2. * t);
 	let [x, y, z] = RODS[15];
 	// The leading edge illuminates the actual stone and grass beneath the beam.
@@ -93,12 +103,33 @@ fn sunlight(g: &mut Game<'_>, t: f32) {
 		[0.59 + 0.41 * s, 0.68 + 0.20 * s, 1. - 0.32 * s],
 	);
 }
+// After the downhill wave, the surviving ray carries the lamp through the
+// doorway to the existing altar. A revisit starts with the light in place.
+fn aisle(g: &mut Game<'_>, left: i32) {
+	let t = 1. - left as f32 / AISLE_TICKS as f32;
+	let s = t * t * (3. - 2. * t);
+	let [_, y, z] = RODS[15];
+	let p = [0., y + (ALTAR[1] - y) * s, z + (ALTAR[2] - z) * s];
+	g.position("chapel-light", p);
+	g.position("chapel-ray-0", p);
+	g.position("chroma-light", [0., p[1] - 0.47, p[2] + 0.38]);
+	g.light("chroma-light", true, 4.8, [1., 0.69, 0.28]);
+	if left == 0 {
+		g.position("chapel-seal", [0., ALTAR[1], ALTAR[2] - 0.39]);
+	}
+}
 fn checkpoint(g: &mut Game<'_>) {
 	inventory::commit(g);
 	g.save();
 }
 fn transfer(g: &mut Game<'_>, target: usize) {
 	let remaining = g.get("chapel.rays") - 1;
+	// Six 4-bit destinations, starting at A. Keep the order, including
+	// repeated links, until the first successful cast of the next attempt.
+	let path = if remaining == 5 { 0 } else { g.get("chapel.path") };
+	set(g, "chapel.path", (path << 4) | target as i32);
+	set(g, "chapel.retry", 0);
+	set(g, "chapel.trace", 0);
 	if remaining <= 0 {
 		let last = g.get("chapel.rod");
 		set(g, "chapel.from", target as i32);
@@ -106,6 +137,8 @@ fn transfer(g: &mut Game<'_>, target: usize) {
 		set(g, "chapel.pulse", if g.held("reduce_motion") { 0 } else { 30 });
 		display(g, 0, 6);
 		g.set("chapel.fade", 105);
+		g.set("chapel.trace", 120);
+		g.set("chapel.retry", 1);
 	} else {
 		if !g.held("reduce_motion") {
 			let from = g.get("chapel.rod");
@@ -116,22 +149,43 @@ fn transfer(g: &mut Game<'_>, target: usize) {
 		if target == 15 {
 			g.position("chapel-seal", PARK);
 			g.set("chapel.solved", 1);
-			g.set("chapel.dawn", if g.held("reduce_motion") { 1 } else { 120 });
+			let reduced = g.held("reduce_motion");
+			g.set("chapel.dawn", if reduced { 1 } else { 120 });
+			set(g, "chapel.aisle", if reduced { 0 } else { AISLE_TICKS });
 			checkpoint(g);
 		}
 	}
 }
-fn offering(g: &mut Game<'_>, m: &motor::Motion) {
+fn offering(g: &mut Game<'_>, m: &mut motor::Motion) {
 	let offer = if !m.grounded || m.sprinting || hands::reading(g) {
 		0
 	} else if g.get("lumina_unlocked") == 0 && distance(m.eye, PRIEST) < 2.55 {
 		1
 	} else if g.get("chapel.chisel") == 0 && distance(m.eye, CHISEL) < 2.55 {
 		2
+	} else if g.get("chapel.retry") == 1 && g.get("lumina.equipped") == 1
+		&& m.eye[2] < RODS[0][2] - REACH && !g.held("defend") && !g.held("cast")
+		&& !g.pressed("journal")
+	{
+		3
 	} else {
 		0
 	};
 	if offer != 0 && g.pressed("interact") {
+		if offer == 3 {
+			// An explicit return, never an automatic teleport or a checkpoint.
+			// Keep camera direction, stance and the stride controller's origin.
+			let [x, y, z] = m.eye;
+			m.eye = [0., ground(0., 2.) + y - ground(x, z), 2.];
+			g.position("walker", m.eye);
+			for key in ["chapel.retry", "chapel.offer", "chapel.mask", "chapel.aim",
+				"chapel.grace", "chapel.focus", "chapel.press",
+				"chapel.reject", "audio.distance", "motor.jump", "motor.vy", "motor.glide"]
+			{
+				set(g, key, 0);
+			}
+			return;
+		}
 		if offer == 1 {
 			g.set("lumina_unlocked", 1);
 			g.set("lumina.equipped", 1);
@@ -165,27 +219,55 @@ fn aim(g: &mut Game<'_>, m: &motor::Motion) {
 		}
 	}
 	set(g, "chapel.mask", mask);
+	// Sensors and button edges can arrive a few fixed steps apart. Keep
+	// the lit target through a brief dropout, but never through a different
+	// contact, sprint, journal or spell change. Recheck reach every tick.
+	let casting = g.get("lumina.equipped") == 1 && !m.sprinting
+		&& !hands::reading(g) && !g.pressed("journal");
+	if !casting || g.get("chapel.solved") != 0 {
+		set(g, "chapel.grace", 0);
+		set(g, "chapel.aim", 0);
+		let held = casting && g.held("defend") && g.get("chapel.press") < 0;
+		set(g, "chapel.press", if held { -1 } else { 0 });
+		return;
+	}
 	let current = g.get("chapel.rod") as usize;
-	let target = (0..16)
+	let mut target = (0..16)
 		.filter(|i| mask & (1 << i) != 0)
 		.min_by_key(|&i| (distance(m.eye, RODS[i]) * 100.) as i32);
+	let grace = g.get("chapel.grace");
+	if let Some(i) = target {
+		set(g, "chapel.focus", i as i32);
+		set(g, "chapel.grace", 5);
+	} else if grace > 0 {
+		target = Some(g.get("chapel.focus").clamp(0, 15) as usize);
+		set(g, "chapel.grace", grace - 1);
+	}
 	let reason = match target {
-		Some(_) if g.get("lumina.equipped") == 0 || g.get("chapel.solved") != 0 => 0,
 		Some(i) if !linked(current, i) => 2,
 		Some(i) if distance(m.eye, RODS[i]) > REACH => 3,
 		Some(_) => 1,
 		None => 0,
 	};
-	set(g, "chapel.aim", reason);
-	if reason != 0 && g.pressed("defend") && !m.sprinting && !hands::reading(g) {
+	// A single press can power one link OR a heal. Once a rod claims
+	// it, walking away with RMB down cannot turn that cast into healing.
+	let press = if g.pressed("defend") { 4 } else { g.get("chapel.press") };
+	if press > 0 && reason != 0 {
+		set(g, "chapel.press", -1);
 		if reason == 1 {
 			set(g, "chapel.reject", 0);
 			set(g, "chapel.fade", 0);
+			set(g, "chapel.grace", 0);
+			set(g, "chapel.aim", 0);
 			transfer(g, target.unwrap());
-		} else {
-			g.set("chapel.reject", 32);
+			return;
 		}
+		g.set("chapel.reject", 32);
+	} else {
+		let next = if press < 0 && g.held("defend") { -1 } else { (press - 1).max(0) };
+		set(g, "chapel.press", next);
 	}
+	set(g, "chapel.aim", reason);
 }
 pub fn enter(g: &mut Game<'_>) -> Result<(), String> {
 	g.position("chapel-aim", [0., 0., -10.99]);
@@ -245,7 +327,16 @@ fn arrive(g: &mut Game<'_>) {
 		"atlas.target",
 		"chapel.mask",
 		"chapel.aim",
+		"chapel.grace",
+		"chapel.focus",
+		"chapel.press",
 		"chapel.dawn",
+		"chapel.atlas_hint",
+		"chapel.aisle",
+		"chapel.path",
+		"chapel.retry",
+		"chapel.trace",
+		"chapel.return",
 		"chapel.pulse",
 		"chapel.from",
 		"chapel.reject",
@@ -285,8 +376,8 @@ fn arrive(g: &mut Game<'_>) {
 		g.position("chapel-offering", PARK);
 		if solved {
 			display(g, 15, 1);
-			g.position("chapel-seal", PARK);
 			sunlight(g, 1.);
+			aisle(g, 0);
 		} else {
 			display(g, 0, 6);
 		}
@@ -324,18 +415,30 @@ pub fn step(g: &mut Game<'_>) -> Result<(), String> {
 		);
 		return Ok(());
 	}
+	tick(g, "chapel.atlas_hint");
 	let dawn = g.get("chapel.dawn");
 	if dawn > 0 {
 		sunlight(g, 1. - (dawn - 1) as f32 / 120.);
 		tick(g, "chapel.dawn");
+		if dawn == 1 {
+			// Reading time is independent of the length of the dawn animation.
+			set(g, "chapel.atlas_hint", 150);
+			if g.get("chapel.aisle") == 0 {
+				aisle(g, 0);
+			}
+		}
+	} else if g.get("chapel.aisle") > 0 {
+		tick(g, "chapel.aisle");
+		aisle(g, g.get("chapel.aisle"));
 	}
 	tick(g, "chapel.pulse");
 	tick(g, "chapel.reject");
 	tick(g, "chapel.fade");
-	let m = motor::update(g)?;
+	tick(g, "chapel.trace");
+	let mut m = motor::update(g)?;
 	hands::equip(g);
-	offering(g, &m);
 	aim(g, &m);
+	offering(g, &mut m);
 	hands::update(g, &m);
 	paint_fx::update(g);
 	inventory::use_potions(g);
@@ -441,7 +544,8 @@ pub fn channel(g: &mut Game<'_>, m: &motor::Motion) {
 	let previous = g.get("lumina.mode");
 	let eligible = body(g, m);
 	let mana = g.get("player.mana");
-	let aimed = g.scene() == crate::CHAPEL && g.get("chapel.aim") != 0;
+	let aimed = g.scene() == crate::CHAPEL
+		&& (g.get("chapel.aim") != 0 || g.get("chapel.press") != 0);
 	let mode = if !active {
 		0
 	} else if aimed {
@@ -495,9 +599,17 @@ pub fn reset_channel(g: &mut Game<'_>) {
 		"lumina.channel",
 		"lumina.bloom",
 		"chapel.aim",
+		"chapel.grace",
+		"chapel.focus",
+		"chapel.press",
 		"chapel.offer",
 		"chapel.reject",
 		"chapel.fade",
+		"chapel.path",
+		"chapel.trace",
+		"chapel.retry",
+		"chapel.aisle",
+		"chapel.atlas_hint",
 		"chapel.intro",
 		"chapel.active",
 	] {

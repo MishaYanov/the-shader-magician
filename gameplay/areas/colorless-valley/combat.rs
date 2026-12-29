@@ -117,15 +117,27 @@ pub fn prepare(g: &mut Game<'_>) -> bool {
 	true
 }
 
-// Use the same cover footprint as the village motor. The garden patrol
-// is the only combat target. Puzzle targeting remains on its own short probe.
+// The pails are close interactions. The seals use the same 15 m line
+// as the visible stream, so a shot beside the statue can paint the gate.
+fn visible_seal(g: &Game<'_>, [x, y, z]: [f32; 3], i: usize) -> bool {
+	let Some([a, h, b]) = g.local_position(crate::SEALS[i]) else { return false };
+	let (dx, dz) = (a - x, b - z);
+	let d2 = dx * dx + dz * dz;
+	let t = (-(x * dx + z * dz) / d2.max(0.001)).clamp(0., 1.);
+	// Test the tall statue, not low planters or the player's collision margin.
+	d2 + (h - y).powi(2) <= 15. * 15. && (x + t * dx).hypot(z + t * dz) > 1.12
+}
 pub fn target(g: &Game<'_>, m: &Motion, mask: i32) -> i32 {
-	let puzzles = mask & 63;
+	// A close pail can be in front of a distant seal in the same frame.
+	let puzzles = if mask & 7 != 0 { mask & 7 } else { mask & 56 };
 	let puzzle = if puzzles.count_ones() == 1 {
 		puzzles.trailing_zeros() as i32
 	} else {
 		-1
 	};
+	if (3..6).contains(&puzzle) && !visible_seal(g, m.eye, (puzzle - 3) as usize) {
+		return -1;
+	}
 	if mask & 64 == 0 || g.get("deer.dead") == 1 || g.get("valley_solved") == 1 {
 		return puzzle;
 	}
@@ -155,7 +167,7 @@ pub fn charge(g: &mut Game<'_>, m: &Motion, dx: f32, dz: f32) {
 	let [x, y, z] = m.eye;
 	if g.get("deer.struck") != 0
 		|| g.get("player.invuln") > 0
-		|| (x - dx).hypot(z - dz) > 1.08
+		|| (x - dx).hypot(z - dz) > crate::encounter_ai::reach(&crate::encounter_ai::DEER)
 		|| y > 3.1
 	{
 		return;

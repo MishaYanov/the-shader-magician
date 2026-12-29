@@ -35,7 +35,15 @@ Bursts of flame erupt from street grates. Try a flicker before each burst, a qui
 
 **Working layout.** Test a single grate in the western alley and two alternating grates in the eastern arcade. Leave a stone landing between the two bursts. Let the player clear a jet with Space or wait out a burst. The broken fountain blocks a charge. Keep a way around it open even when the grates fire. The bull survives all hazards.
 
-Give the older fire a sputter and falling embers. Keep the new one steady and inactive furnaces dark. Repeat the age order on the Grimoire. Place stationary Echoes away from the hardest charges. Stagger shots to preserve a safe path. Offer designated Terra cover, Ignis, reflection and a peaceful bypass. Allow Specula to deflect directional bursts. Place two potions in safe candidate spots.
+Give the older fire a sputter and falling embers. Keep the new one steady and inactive furnaces dark. Repeat the age order on the Grimoire. Leave a safe path between a charging bull and each returning spell. Offer designated Terra cover, Ignis, reflection and a peaceful bypass. Allow Specula to deflect directional bursts. Place two potions in safe candidate spots.
+
+## Afterimages
+
+The foundry holds heat just long enough to remember a movement. In each side arcade a dormant copy of the magician waits in the glow. Cross the street, turn a corner and cast where one can see you. Lighting Glass or the Foundry for the first time in the current pair can also wake a copy. Listen for the glass note, the second footfall and the tap of a staff behind you.
+
+- **Follow the coals.** The burning magician repeats 0.6 seconds of the route you took, including the turn. It must have a clear trail. Casting from a standstill or directly at a watcher keeps it at the arcade.
+- **Leave the mark.** The ring closes on the place where you cast. The copy plants its feet for 0.3 seconds and sweeps its staff. The shot travels through that spot. Step across the line, raise Specula toward the caster or let a charging bull cross it. The bull stumbles and survives.
+- **Turn it back.** Follow the heat to the copy's new position. A successful return finds that position. Ignis or three Chroma hits can disperse a copy. No kill is required to light the tower. When a charge would seal the last escape, hold the shot.
 
 ## Restoration
 

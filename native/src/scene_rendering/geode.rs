@@ -1,4 +1,7 @@
 //! Readable side-view warnings and a short velocity-dependent Velora wake.
+mod cleavage;
+mod pursuit;
+pub(super) use cleavage::articulate;
 use super::ambience::Frame;
 use glam::Vec3;
 use std::f32::consts::TAU;
@@ -22,37 +25,27 @@ pub(super) fn append(f: &mut Frame<'_>) {
             0.46,
         );
     }
+    if f.get("caverns.solved") == 0 && f.get("cav.phase") == 0 {
+        practice(f, x, danger);
+    }
     let threat = f.get("cav.threat");
-    if threat != 0 {
-        let cx = f.get(if threat == 2 {
-            "cav.climb"
-        } else {
-            "cav.breach"
-        }) as f32
-            * 0.001;
-        let delay = f.get("cav.strike") as f32 * 0.001;
-        let hot = 1. - (delay.abs() / 1.4).min(1.);
-        for i in 0..30 {
-            let a = TAU * i as f32 / 30.;
-            f.mote(
-                Vec3::new(cx + 1.3 * a.cos(), 0.13, 1.24 * a.sin()),
-                0.075,
-                danger,
-                0.95,
-            );
-        }
-        f.glow(Vec3::new(cx, 0.18, 1.4), 2.7, danger, 0.2 + 0.48 * hot);
-        if !f.reduced {
-            for i in 0..8 {
-                let q = (i as f32 / 8. + t * 1.1).fract();
-                let h = if threat == 2 { 3.4 * (1. - q) } else { q * 1.5 };
-                f.mote(
-                    Vec3::new(cx, h + 0.25, 1.),
-                    0.09,
-                    danger,
-                    (TAU * q * 0.5).sin(),
-                );
+    if f.get("cav.phase") > 0 {
+        pursuit::append(f, x);
+    }
+    // Heavy contacts are locked to the same planted foot as the hunter.
+    // Free a little grit on each impact and keep it behind every warning.
+    if !f.reduced && threat==0 && f.get("cav.phase")>0 && x<course::DROP {
+        let d=f.get("cav.giant") as f32*0.001;
+        let step=(d/1.89).floor();
+        let u=(d-step*1.89)/1.24;
+        if u<1. {
+            let sole=step*1.89+1.04+if step as i32%2==0{1.7}else{-1.1};
+            for j in 0..if f.low{3}else{8} {
+                let seed=j as f32*2.39;
+                let p=Vec3::new(sole+seed.cos()*(0.23+u),0.13+u*(1.-u)*(1.37+seed.sin()),0.52);
+                f.mote(p,0.063,[0.67,0.46,0.91],0.64*(1.-u));
             }
+            f.glow(Vec3::new(sole,0.16,0.48),1.7,IRIS,0.42*(1.-u));
         }
     }
     // Resolve puzzle feedback before the cosmetic wake and distant glints.
@@ -117,8 +110,40 @@ pub(super) fn append(f: &mut Frame<'_>) {
 #[path = "../../../gameplay/areas/crystal-caverns/cavern_course.rs"]
 mod course;
 
-// The baked chunks straddle multiple surfaces. Keep their silhouettes fixed
-// and suspend the light just in front of each individual crystal face.
+fn practice(f: &mut Frame<'_>, x: f32, danger: [f32; 3]) {
+    if f.get("caverns.hourglass") == 0 {
+        // The gold light stays on the glass, even while the hero moves past.
+        let p = Vec3::new(course::HOURGLASS, 1.18, -0.62);
+        f.glow(p, 1.56, [1., 0.62, 0.12], 0.55);
+        f.glow(p, 0.37, [1., 0.88, 0.43], 0.79);
+    }
+    if x < course::WAKE - 14. {
+        return;
+    }
+    // The threshold stays still. A narrow eye opens as the giant rises
+    // behind the player. The iris is visible even with motion reduced.
+    let line = Vec3::new(course::WAKE, 0.11, -0.12);
+    let near = ((x - (course::WAKE - 5.)) / 5.).clamp(0., 1.);
+    let eye = line + Vec3::Y * 2.73;
+    let aperture = if f.reduced { 0.36 } else { 0.09 + near * 0.32 };
+    f.glow(line, 1.9, danger, 0.58);
+    f.glow(eye, 1.98, danger, 0.34 + 0.45 * near);
+    for i in 0..=16 {
+        let u = i as f32 / 16.;
+        let p = line + Vec3::Y * (u * 2.12);
+        f.glow(p, 0.43, danger, 0.87);
+        f.mote(p, 0.064, [1., 0.38, 0.19], 0.98);
+        let dx = 2. * u - 1.;
+        for side in [-1., 1.] {
+            let edge = eye + Vec3::new(dx * 0.78, side * aperture * (1. - dx * dx), 0.);
+            f.mote(edge, 0.099, danger, 1.);
+        }
+    }
+    f.mote(eye, 0.12 + aperture * 0.47, [1., 0.78, 0.33], 1.);
+}
+
+// A detached shine would read like a solid floor. Only show the glint
+// on the supporting channel or on a wall whose halves are still together.
 fn prism_light(f: &mut Frame<'_>, x: f32, t: f32) {
     let hover = f.get("cav.hover") != 0;
     let mut facet = |p: Vec3, violet: bool, phase: f32| {
@@ -148,6 +173,7 @@ fn prism_light(f: &mut Frame<'_>, x: f32, t: f32) {
         if x < start - 24. || x > end + 24. {
             continue;
         }
+        if violet != hover { continue; }
         let count = ((end - start) / 1.45).round() as usize;
         for i in 0..count {
             let u = (i as f32 + 0.5) / count as f32;
@@ -156,7 +182,7 @@ fn prism_light(f: &mut Frame<'_>, x: f32, t: f32) {
         }
     }
     for (start, violet) in course::WALLS {
-        if (x - start).abs() < 24. {
+        if (x - start).abs() < 24. && (violet == hover || (x-start-0.6).abs()>4.7) {
             for i in 0..3 {
                 let h = 0.66 + i as f32 * 1.2;
                 facet(Vec3::new(start + 0.74, h, -1.), violet, start - h);

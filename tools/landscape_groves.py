@@ -12,113 +12,40 @@ class Bank:
         self.m = mesh
         self.rng = Random(seed)
         self.u = self.rng.uniform
-        self.heath = mesh.mat("Heath", (.085, .143, .049))
-        self.moss = mesh.mat("Soft moss", (.139, .209, .068))
-        self.loam = mesh.mat("Loam", (.204, .162, .084))
-        self.ochre = mesh.mat("Ochre", (.305, .214, .108))
-        self.dark = mesh.mat("Bracken", (.027, .095, .056))
-        self.fern = mesh.mat("Wood fern", (.058, .228, .104))
-        self.tip = mesh.mat("Sap", (.239, .393, .101))
-        self.stone = mesh.mat("Fieldstone", (.194, .2, .165))
-        self.flower = mesh.mat("Windflower", (.751, .691, .464))
-        self.pollen = mesh.mat("Saffron", (.72, .354, .063))
+        self.heath = self.moss = "turf"
+        self.loam = self.ochre = "soil"
 
     def mound(self, x, y, z, a, r, h, rock=False):
-        # The lip sinks below the turf. Break up the perimeter and incline
-        # the crown so adjacent lobes never make a stack of level discs.
-        def point(t, size, level):
-            u = r * cos(t) * size
-            v = r * sin(t) * size * .58
-            return x+u*cos(a)-v*sin(a), y+level, z+u*sin(a)+v*cos(a)
-        rim, shoulder = [], []
-        n = 7 if rock else 11
-        for j in range(n):
-            t = tau*j/n
-            s = self.u(.86, 1.19)
-            rim.append(point(t, s, min(-.033, -.42*h)))
-            shoulder.append(point(t, s*.68, h*(.58+.2*sin(t+.4))))
-        low, cap = (self.loam, self.stone) if rock else (self.heath, self.moss)
-        for i in range(n):
-            self.m.face(low, rim[i-1], shoulder[i-1], shoulder[i], rim[i])
-            self.m.face(cap, shoulder[i], shoulder[i-1], point(.23,.17,h))
+        if rock:
+            self.m.put("shale", x,y-.02,z, min(2.45, r*2.3), a)
+        elif r > .72:
+            self.m.put("clover", x,y-.012,z, min(1.6, r*1.23), a)
 
-    def tuft(self, x, y, z, h):
-        a = self.u(0,tau)
-        for i in range(7):
-            t = a + 2.4*i
-            c, s = cos(t), sin(t)
-            w, reach = h*self.u(.055,.101), h*self.u(.28,.81)
-            height = h*self.u(.54,1.08)
-            l = (x-w*s,y-.037,z+w*c)
-            r = (x+w*s,y-.037,z-w*c)
-            mid = (x+c*reach*.24,y+height*.59,z+s*reach*.24)
-            tip = (x+c*reach,y+height,z+s*reach)
-            self.m.face(self.dark, l, r, mid)
-            self.m.face(self.fern, l, mid, tip)
-            self.m.face(self.tip if i in (1,5) else self.fern, mid, r, tip)
+    def tuft(self, x,y,z,h):
+        self.m.put("grass", x,y-.018,z,min(1.65,h*4.1), self.u(0,tau))
 
-    def fronds(self, x, y, z, radius):
-        """Three arching stems with opposed, tapering pairs of leaflets."""
-        phase = self.u(0,tau)
-        for j in range(3):
-            a = phase + j*2.4
-            r = radius * self.u(.76,1.16)
-            c, s = cos(a), sin(a)
+    def fronds(self, x,y,z,radius):
+        self.m.put("fern", x,y-.019,z,min(1.27, radius*1.13), self.u(0,tau))
 
-            def p(t, side=0, lift=0):
-                h = 1.53*t - 1.14*t*t + lift
-                return x+r*(t*c-side*s), y+r*h, z+r*(t*s+side*c)
-            for i in range(7):
-                t = i/7
-                u = (i+1)/7
-                self.m.face(self.fern, p(t,-.014), p(t,.014), p(u,.012), p(u,-.012))
-                if i == 0:
-                    continue
-                width = .24*(1-t**2)
-                for side in (-1,1):
-                    heel = p(t)
-                    spine = p(t+.042, side*width*.51, .042)
-                    end = p(t+.118, side*width, .027)
-                    self.m.face(self.fern, heel, spine, end, p(t+.01,side*width*.61))
-                    self.m.face(self.tip if i>3 else self.fern, heel, p(t+.11), end, spine)
-
-    def blooms(self, x, y, z, h):
-        for j in range(3):
-            a = 2.4*j
-            k = h*self.u(.66,1.12)
-            px, py, pz = x+.33*h*cos(a), y+k, z+.33*h*sin(a)
-            self.m.tube(self.fern, (x,y-.02,z), (px,py,pz), .013*k,.01*k,3)
-            for i in range(5):
-                def petal(t,w,v):
-                    return px+k*w*cos(t), py+k*v, pz+k*w*sin(t)
-                t = i*tau/5 + a
-                self.m.face(self.flower, (px,py,pz), petal(t+.58,.104,.027),
-                            petal(t,.176,.078), petal(t-.58,.104,.022))
-            self.m.gem(self.pollen, (px,py+.027*k,pz), (.05*k,.04*k,.05*k), 5)
+    def blooms(self,x,y,z,h):
+        self.m.put(self.rng.choice(("white","blue","pink")), x,y-.014,z,
+                   min(.86, h*1.36), self.u(0,tau))
 
     def drift(self, x, y, z, a, r, flowers=False):
         self.mound(x,y,z,a,r,.125*r)
-        self.fronds(x,y+.04*r,z,.64*r)
+        self.fronds(x,y,z,.64*r)
         for i in range(5):
             d = self.u(-.81,.81)*r
             w = self.u(-.25,.25)*r
             u, v = x+d*cos(a)-w*sin(a), z+d*sin(a)+w*cos(a)
-            self.tuft(u,y+.025*r,v,r*self.u(.17,.41))
+            self.tuft(u,y,v,r*self.u(.17,.41))
             if i == 0:
                 self.mound(u,y+.012*r,v,a+.75,r*.282,.173*r,True)
             if flowers and i==1:
-                self.blooms(u,y+.032*r,v,.37*r)
+                self.blooms(u,y,v,.37*r)
 
     def leaf_fall(self,x,y,z,r):
-        for j in range(5):
-            t = self.u(0,tau)
-            u,v = x+self.u(-r,r), z+self.u(-r,r)
-            s = self.u(.053,.119)
-            h = y + self.u(.004,.01)
-            def p(a,b,k):
-                return (u+s*(a*cos(t)-b*sin(t)),h+s*k,v+s*(a*sin(t)+b*cos(t)))
-            self.m.face(self.ochre if j%2 else self.moss,p(-1,0,0),p(0,.39,.056),p(1,0,.109))
-            self.m.face(self.loam,p(-1,0,0),p(1,0,.109),p(0,-.39,.083))
+        self.m.put("clover",x,y-.021,z,r*1.22,self.u(0,tau))
 
 
 def verge(b, points, valley=False):

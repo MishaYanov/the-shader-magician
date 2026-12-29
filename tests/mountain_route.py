@@ -10,6 +10,15 @@ import tempfile
 from sanctuary import hold
 
 
+def sprint_step(x, z):
+    """Match motor.rs mountain_pace while following the original waypoints."""
+    quarry = min(-4-x, max(z-28, min(-21-x, z-22)))
+    mine = min(x-4, max(z-16, x-13), 28-z, z-7)
+    bypass = min(x+15, 4-z, z+14)
+    t = min(1., max(0., quarry, mine, bypass) / 4.)
+    return .08 * (1. + .34*t*t*(3.-2.*t))
+
+
 def route(case, *, stop_at_bridge=False):
     actions = hold(6) + hold(2, "KeyE") + hold(15)
     x, z, yaw, pitch = 0., 56.2, 0., -.085
@@ -24,17 +33,25 @@ def route(case, *, stop_at_bridge=False):
         nonlocal x, z
         for a, b in points:
             aim(math.atan2(a-x, z-b), -.085)
-            n = round(math.hypot(a-x, b-z)/.08)
+            remaining = math.hypot(a-x, b-z)
+            n = 0
+            while remaining >= .5 * (step := sprint_step(x, z)):
+                x += step * math.sin(yaw)
+                z -= step * math.cos(yaw)
+                remaining -= step
+                n += 1
             actions.extend(hold(n, "KeyW", "ShiftLeft") + hold(18, "ShiftLeft"))
-            x += n*.08*math.sin(yaw)
-            z -= n*.08*math.cos(yaw)
         actions.extend(hold(4))
 
     def cast(a, b, up, preview=False):
         aim(math.atan2(a-x, z-b), -math.atan2(1.64, math.hypot(a-x,b-z)))
         actions.extend(hold(8))
         if not preview:
-            actions.extend(hold(2, "MouseLeft" if up else "MouseRight") + hold(23))
+            actions.extend(hold(2, "MouseLeft" if up else "MouseRight"))
+            if case == "guardian" and a == 11.15:
+                # Follow the final stroke up to the summit while the stone seats.
+                aim(math.pi/2 + .045, .088)
+            actions.extend(hold(23))
 
     walk((-3.1,52.3),(-3.77,48.4),(-1.95,44.55),(-.81,42.92),(5.5,42.9))
     actions += hold(2, "KeyF") + hold(6)
@@ -62,6 +79,10 @@ def route(case, *, stop_at_bridge=False):
         if case=="sprint_release":
             actions += hold(2)+hold(2,"MouseLeft")+hold(23)
         return actions
+    if case in ("diagonal","diagonal_edge"):
+        # Straight down the trail, then a separate run into its north shoulder.
+        aim(-3*math.pi/4 if case=="diagonal" else -math.pi/2, 0.)
+        return actions+hold(134,"KeyW","KeyD")+hold(4)
     if case=="book":
         return actions+hold(2,"KeyQ")+hold(50)+hold(3,"KeyD","MouseLeft")+hold(60)+hold(3,"KeyA","MouseRight")+hold(60)
     if case=="surface":
@@ -83,10 +104,11 @@ def route(case, *, stop_at_bridge=False):
         return actions+hold(50)
     walk((10.,23.8),(14.8,22.84),(18.24,20.99),(20.26,18.55),(20.81,15.9),
          (19.85,13.38),(17.35,11.35),(13.26,10.16),(9.25,10.))
-    if case=="quick_select":
+    if case in ("quick_select", "buffered"):
+        delay = 3 if case == "buffered" else 18
         aim(0., .1)
         return (actions+hold(10)+hold(2,"KeyD")+hold(2,"MouseLeft")+hold(4)
-                +hold(2,"KeyA")+hold(18)+hold(2,"MouseRight")+hold(26))
+                +hold(2,"KeyA")+hold(delay)+hold(2,"MouseRight")+hold(30))
     if case in ("keyboard","buttons"):
         # From the east bank, raise the far three then lower the near three.
         aim(0., .1)
@@ -103,6 +125,12 @@ def route(case, *, stop_at_bridge=False):
         return actions
     walk((-19.2,10.))
     if case in ("cliff","dodge","goat","armor","death","push","lethal","escape","repeat","corpse","warning"):
+        # Wait on the safe side of the fork until the goat is patrolling
+        # the approach. Faster switchbacks reach this point 191 ticks sooner.
+        # Keep the same approach phase for the hit, dodge and cast comparisons.
+        elapsed = sum(a.get("count", 0) for a in actions)
+        if elapsed < 2581:
+            actions += hold(2581 - elapsed)
         walk((-24.63,9.3),(-31.48,6.51),(-35.22,3.7))
         if case in ("push","lethal","corpse"):
             walk((-36.1,2.7))
@@ -158,6 +186,8 @@ def route(case, *, stop_at_bridge=False):
     else:
         for a,up in casts:
             cast(a,-23.2,up)
+    if case == "guardian":
+        return actions + hold(80)
     if stop_at_bridge or case=="bridge" or case.startswith("order"):
         return actions
     walk((21.1,-23.2),(25.49,-24.37),(26.96,-25.63),(28.4,-29.55),(28.4,-33.2))
@@ -272,11 +302,16 @@ def play(engine, pkg, tmp, case):
         assert values["mountain.near"]==1
     if case=="book":
         assert values["fps.pose"]==8 and not values.get("fps.page")
-    if case in ("keyboard","quick_select"):
+    if case in ("keyboard","quick_select","buffered"):
+        assert not values.get("terra.queue")
         assert not values.get("forest.defend") and not values.get("ward.age")
         assert abs(x-9.25)<.2 and abs(z-10.)<.2
         assert values["mountain.near"]==2 and values["mountain.reverse"]==1
         assert values["mountain.heights"]==0b01010101 and values["player.mana"]==100
+    if case=="diagonal_edge":
+        assert x < -19. and z < 22.5 and not values.get("mountain.manual")
+    if case=="diagonal":
+        assert x < -21. and not values.get("mountain.near") and not values.get("mountain.manual")
     if case=="preview":
         assert values["mountain.preview"]==1
     if case=="invalid":
@@ -309,10 +344,16 @@ def play(engine, pkg, tmp, case):
         assert values["player.hp"]==90 and values["player.mana"]==85
     if case.startswith("order"):
         assert values.get("mountain.solved")==1 and values["player.mana"]==100
-    if case in ("solve","bridge","cliff","buttons"):
+    if case in ("bridge", "guardian"):
+        assert not values.get("mountain.moving")
+        if case == "bridge":
+            assert 60 <= values["mountain.wake"] <= 72
+        else:
+            assert not values.get("mountain.wake")
+    if case in ("solve","bridge","cliff","buttons","guardian"):
         assert values.get("mountain.solved")==1
         assert not values.get("goat.ai.mode") and not values.get("goat.dead")
-        if case!="bridge":
+        if case not in ("bridge", "guardian"):
             assert values.get("mountain.exit")==1
         assert values["goat.ai.enabled"]==-1 and values["goat.hp"]==50
         # Running cleanly through the cliff route beats the locked headbutt.
@@ -322,7 +363,7 @@ def play(engine, pkg, tmp, case):
 if __name__=="__main__":
     names = sys.argv[4:] or [
         "overrun", "overshoot", "jump_down", "rescue", "bank_face", "bank_book", "sprint_hold", "sprint_release",
-        "quick_select", "keyboard", "book", "invalid", "reset", "fall", "column_face", "buttons", "solve", "cliff",
+        "quick_select", "buffered", "diagonal", "diagonal_edge", "keyboard", "book", "invalid", "reset", "fall", "column_face", "buttons", "solve", "cliff", "bridge", "guardian",
     ]
     if names == ["orders"]:
         names = [f"order{i}" for i in range(24)]

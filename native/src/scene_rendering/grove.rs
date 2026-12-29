@@ -5,7 +5,9 @@ use glam::Vec3;
 use std::f32::consts::TAU;
 
 mod carving;
+mod memory;
 mod seals;
+pub(super) use seals::paint;
 #[cfg(test)]
 mod feedback_tests;
 
@@ -92,6 +94,24 @@ pub(super) fn pigment(f: &mut Frame<'_>) {
 // through the lilies, then pinpricks of light lift off the water.
 pub(super) fn spring(f: &mut Frame<'_>) {
     let t = f.get("heart.cut") as f32 / 60.;
+    if f.get("heart.phase") == 7 && !f.reduced {
+        let seconds = f.get("painting.tick") as f32 / 60.;
+        let rgb = f.get("flower.rgb");
+        let paint = [16,8,0].map(|shift| ((rgb >> shift) & 255) as f32 / 255.);
+        for i in 0..if f.low {32} else {88} {
+            let age = seconds - 0.44 * random(i + 27);
+            if age <= 0. {continue;}
+            let t = (age / (4. + 4.8*random(i + 31))).min(1.);
+            let alpha = (8.*t).min(1.) * ((1.-t)*3.).min(1.);
+            let theta = i as f32 * 2.39996 + t*3.;
+            let r = 0.28 + t.sqrt() * (3. + 4.*random(i));
+            let p = Vec3::new(400.+theta.sin()*r, 0.87 + t*t*6.4, 6.2-6.8*t+theta.cos()*r*0.54);
+            let col=if i%4==0 {HONEY} else {paint};
+            f.mote(p,0.026,col,alpha);
+            f.glow(p,0.16,col,alpha*0.51);
+        }
+        return;
+    }
     if f.reduced || f.get("heart.phase") != 5 || !(4.1..7.).contains(&t) {
         return;
     }
@@ -117,8 +137,11 @@ pub(super) fn spring(f: &mut Frame<'_>) {
     f.glow(center, 0.84 - 0.54 * pulse, HONEY, pulse * 0.61);
 }
 
-pub(super) fn valley(f: &mut Frame<'_>) {
+pub(super) fn valley(f: &mut Frame<'_>, deer: Option<Vec3>) {
     seals::draw(f);
+    if let Some(position) = deer {
+        seals::departure(f, position);
+    }
     pigment(f);
     let radius = f.wave;
     // The same front as the existing statue arcs. Gold, blue and red echo
@@ -224,6 +247,7 @@ fn shaft(f: &mut Frame<'_>, base: Vec3, phase: f32) {
 
 pub(super) fn forest(f: &mut Frame<'_>) {
     carving::draw(f);
+    memory::draw(f);
     if f.eye.distance(TREE) < 25. {
         let revealing = f.get("forest.defend") == 1 || f.get("forest.solved") == 1;
         for i in 0..if f.low { 26 } else { 52 } {

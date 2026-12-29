@@ -139,6 +139,9 @@ fn campaign_walk() {
     // Optional event trace for synchronising SFX with a deterministic capture.
     let cue_file = std::env::var_os("MAGICIAN_HEART_CUES");
     let mut last_audio = None;
+    let review_audio = std::env::var_os("MAGICIAN_REVIEW_CUES");
+    let mut audio_tracker = crate::movement_audio::MovementAudio::default();
+    let mut played = Vec::new();
     let mut cues = Vec::new();
     for mut a in actions {
         let ty = a.as_object_mut().unwrap().remove("type").unwrap();
@@ -192,6 +195,21 @@ fn campaign_walk() {
                         }
                         let number =
                             |key: &str| state.values().get(key).copied().unwrap_or_default();
+                        if review.is_some() && review_audio.is_some() {
+                            let owner = runtime::scene_audio::SceneAudioOwner {
+                                run_id: "replay".into(), scene_generation: 1,
+                            };
+                            let scene = &docs.iter().find(|d| d.0 == startup).unwrap().1;
+                            for event in audio_tracker.consume(&owner, scene, number,
+                                startup.as_str(), None, false, elapsed as u64) {
+                                // Spatial voices follow a moving entity. The source component
+                                // still identifies the recording for an offline mix.
+                                let source = scene.entities.iter().find(|e| {
+                                    e.audio_source.as_ref().is_some_and(|s| s.id == event.voice.component)
+                                }).expect("scene audio component");
+                                played.push((elapsed, source.key.as_str().to_owned(), event.voice.gain));
+                            }
+                        }
                         if check_heart && cfg.heart.as_ref() == engine.session().play_scene_id() {
                             if cue_file.is_some() {
                                 let audio = crate::campaign_audio::Campaign::read(&number);
@@ -299,6 +317,9 @@ fn campaign_walk() {
         .play_progress::<Progress>()
         .unwrap()
         .values();
+    if let Some(path) = review_audio {
+        std::fs::write(path, serde_json::to_vec(&played).unwrap()).unwrap();
+    }
     if let Some(path) = cue_file {
         std::fs::write(path, serde_json::to_vec(&cues).unwrap()).unwrap();
     }
@@ -443,8 +464,8 @@ fn campaign_walk() {
             )
             .unwrap();
         }
-        // Resume the pending canvas, change pigment, skip the departure and close the page.
-        for (key, expected) in [("KeyD", 6), ("MouseLeft", 7), ("KeyE", 8), ("KeyF", 9)] {
+        // A fresh brush samples the selected pigment before applying it.
+        for (key, expected) in [("KeyD", 6), ("MouseLeft", 6), ("MouseLeft", 7), ("KeyE", 8), ("KeyF", 9)] {
             for keys in [
                 std::collections::HashSet::from([key.to_owned()]),
                 Default::default(),
@@ -478,6 +499,10 @@ fn campaign_walk() {
                 .values();
             assert_eq!(now["heart.phase"], expected);
             assert_eq!(now["ending.mask"], loss);
+            if key == "MouseLeft" && expected == 6 {
+                assert_eq!(now["painting.loaded"], 1);
+                assert!(!now.contains_key("flower.rgb"));
+            }
             if expected > 6 {
                 assert_ne!(now["flower.rgb"], 0x19b256);
             }

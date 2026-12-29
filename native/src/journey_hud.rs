@@ -2,9 +2,11 @@
 mod atlas;
 mod chapel;
 mod city;
+mod lake;
 mod epilogue;
 mod heart;
 mod defense;
+mod forest;
 pub(crate) use atlas::travel_hit;
 mod crossing;
 mod inventory;
@@ -137,7 +139,8 @@ pub(super) fn draw(
         heart::draw(c,large,get,Mat4::from_cols_array(&camera.view_projection));
         return;
     }
-    if get("chapel.intro") > 0 && get("chapel.active") == 1
+    if get("lake.intro") > 0 && get("lake.active") == 1
+        || get("chapel.intro") > 0 && get("chapel.active") == 1
         || get("mountain.intro") > 0 && get("mountain.active") == 1
         || get("forest.intro") > 0 && get("forest.active") == 1
     {
@@ -151,8 +154,10 @@ pub(super) fn draw(
     if get("fps.pose") == 8 && get("fps.page") == 2 {
         bag.spread(c, large);
     }
-    if get("fps.pose") == 8 && get("forest.visited") == 1 {
+    if get("fps.pose") == 8 && (get("forest.visited") == 1 || get("journey.complete") == 1 || get("heart.active") == 1) {
         atlas::spread(c, large, get);
+    } else if get("fps.pose") == 8 {
+        marginalia::valley::spread(c, large, get);
     }
     if matches!(get("fps.pose"), 7..=10 | 13) {
         return;
@@ -174,7 +179,8 @@ pub(super) fn draw(
             _ if get("cav.x") < 8500 => "HOLD SHIFT THROUGH THE BLUE WALL",
             _ if get("cav.x") < 14000 => "RELEASE SHIFT   WALK ON BLUE",
             _ if get("cav.x") < 17500 => "WALK THROUGH THE PURPLE WALL",
-            _ if get("cav.x") < 26000 => "HOLD SHIFT ON PURPLE     Q   GRIMOIRE",
+            _ if get("cav.x") < 20500 => "HOLD SHIFT ON PURPLE     Q   GRIMOIRE",
+            _ if get("cav.x") < 26000 && get("cav.phase") == 0 && get("caverns.solved") == 0 => "CROSS THE RED LINE TO WAKE THE GIANT",
             _ if (56000..62500).contains(&get("cav.x")) => "SPACE   JUMP OVER GOLD",
             _ if get("cav.y") < -2200 && get("cav.x") < 278000 => "SPACE   JUMP",
             _ => return,
@@ -185,6 +191,11 @@ pub(super) fn draw(
         return;
     }
     let lake = get("lake.active") == 1;
+    let chime = if lake {
+        lake::draw(c, scale, get, Mat4::from_cols_array(&camera.view_projection))
+    } else {
+        ""
+    };
     let mirror = lake && get("specula.equipped") == 1;
     if get("lumina_unlocked") == 1 && get("lumina.equipped") == 1 {
         chapel::draw(c, scale, get);
@@ -197,20 +208,27 @@ pub(super) fn draw(
     }
     let forest = get("forest.active") == 1;
     let guide = if forest { get("forest.guide") } else { 0 };
+    if forest {
+        forest::imprint(c, scale, get);
+    }
     let label = if get("chapter.end") == 1 || get("mountain.exit") == 1 {
         "CHAPTER COMPLETE   ESC MENU"
-    } else if lake && get("lake.flash") > 0 {
+    } else if lake && get("lake.flash") > 0 && get("lake.bells") > 0 {
         match get("lake.bells") {
             1 => "FIRST BELL",
             2 => "SECOND BELL",
             _ => "REFLECTIONS RESTORED",
         }
-    } else if mirror && get("lake.mirror") == 1 {
+    } else if mirror && get("lake.mirror") == 1 && get("lake.aim") >= 2 {
         match get("lake.aim") {
             2 => "STONE BLOCKS THE LIGHT",
             3 => "CHANGE YOUR POSITION",
             _ => "",
         }
+    } else if !chime.is_empty() {
+        chime
+    } else if forest && get("forest.memory") > 0 {
+        if get("horse.dead") == 1 { "TWO NOTES. ONLY THE WOOD ANSWERS." } else { "TWO NOTES. FAR OFF, A HORSE ANSWERS." }
     } else if forest && get("forest.reject") > 0 {
         "THE BRANCHES DO NOT MATCH"
     } else if forest && get("forest.marked") > 0 {
@@ -221,19 +239,8 @@ pub(super) fn draw(
         } else {
             "FOLLOW THE LIGHTS AROUND THE TREE"
         }
-    } else if guide == 2 && get("forest.tracings") != 7 {
-        match get("forest.tracings") {
-            0 => "MISSING TRACING   FIRST FORK",
-            1 => "MISSING TRACING   SECOND FORK",
-            _ => "MISSING TRACING   THIRD FORK",
-        }
-    } else if guide == 2 {
-        match get("forest.held") {
-            1 => "CARRYING TRIANGLE",
-            2 => "CARRYING CIRCLE",
-            3 => "CARRYING DIAMOND",
-            _ => "RESTORE THE CARVING",
-        }
+    } else if forest && guide != 0 {
+        forest::guidance(guide, get)
     } else if forest && get("forest.lesson") > 0 {
         "Q   WOODCARVER'S ORIGINAL"
     } else if mountain && get("mountain.wheel_hint") > 0 && get("mountain.near") == 0 {
@@ -244,7 +251,7 @@ pub(super) fn draw(
     if !label.is_empty() {
         let y = if lake {
             647.
-        } else if guide >= 2 {
+        } else if matches!(guide, 2..=4) {
             672.
         } else if forest {
             512.
@@ -265,12 +272,15 @@ pub(super) fn draw(
             inventory::text(c, Vec2::new(640., top), "HOLLOW MOUNTAINS", WHITE, scale);
         }
         let w = (label.len() as f32 * 12. + 24.) * scale;
-        c.rect([640. - w * 0.5, y - 16. * scale, w, 32. * scale], INK);
-        inventory::text(c, Vec2::new(640., y), label, GOLD, scale);
+        // Keep the lower socket and the fork below the root in sight.
+        let carving = matches!(guide, 2 | 4) || (guide == 3 && get("forest.root") > 0);
+        let x = if carving { 302_f32.max(24. + w * 0.5) } else { 640. };
+        c.rect([x - w * 0.5, y - 16. * scale, w, 32. * scale], INK);
+        inventory::text(c, Vec2::new(x, y), label, GOLD, scale);
     }
     let prompt = if lake {
         match get("lake.offer") {
-            1 => 28,
+            1 if crate::scene_rendering::lake::page_visible(Mat4::from_cols_array(&camera.view_projection)) => 28,
             2 => 29,
             _ if get("lake.solved") == 1 || get("specula_unlocked") != 1 => 0,
             _ if !mirror => 30,
@@ -281,7 +291,7 @@ pub(super) fn draw(
         match get("chapel.offer") {
             1 => 23,
             2 => 24,
-            _ if get("chapel.solved") == 1 && get("chapel.dawn") > 0 => 27,
+            _ if get("chapel.solved") == 1 && get("chapel.atlas_hint") > 0 => 27,
             _ if get("lumina_unlocked") == 1 && get("lumina.equipped") == 0 => 26,
             _ if get("chapel.aim") == 1 => 25,
             _ => 0,
@@ -298,6 +308,8 @@ pub(super) fn draw(
             2 => 7,
             3 => 8,
             action @ 4..=7 => action + 15,
+            8 => 32,
+            _ if guide == 2 && get("forest.tracings") != 7 => 0,
             _ if guide == 2 && get("forest.defend") == 0 => 17,
             _ if guide == 2 && get("forest.compare") > 0 => 18,
             _ if guide == 1 && get("forest.defend") == 0 => 14,

@@ -1,5 +1,5 @@
 use super::{Color, GOLD, INK, ScreenCanvas, UV, Vec2, WHITE, inventory::text};
-use crate::scene_rendering::heart::{BEATS, PAIRS, runner, spell_phase};
+use crate::scene_rendering::heart::{BEATS, PAIRS, ascent_score, runner, score, spell_phase};
 use std::f32::consts::{PI, TAU};
 
 fn glint(c: &mut ScreenCanvas, p: Vec2, r: f32, col: [f32; 3]) {
@@ -76,14 +76,17 @@ pub(super) fn draw(c: &mut ScreenCanvas, large: bool, get: impl Fn(&str) -> i32,
             label(632., "F   ASCEND       Q   ATLAS", GOLD);
         }
         1 => {
-            if t < 6000 {
-                label(640., "A / D   CHANGE LANES      LMB   IGNIS", GOLD);
-            }
             if get("heart.stumble") > 0 {
                 label(112., "-15", [1., 0.23, 0.14]);
-            } else if t < 6000 {
-                label(94., "SHOOT THE ECHOES OR SLIP PAST THEM", WHITE)
+            } else if t < 5000 {
+                label(94., "SHOOT THE FRAGMENTS OR SLIP PAST THEM", WHITE)
             }
+            if t < 5000 {
+                label(640., "A / D   CHANGE LANES      TAP LMB   IGNIS", GOLD);
+            } else if let Some((msg, ink)) = link_cue(&get) {
+                label(642., msg, ink);
+            }
+            stair_gap(c, t, get("heart.lane"), s);
             ascent(c, &get, vp);
         }
         2 if get("heart.cut") > 150 => label(642., "W   APPROACH THE MIRROR", WHITE),
@@ -114,14 +117,140 @@ const SPELLS: [[Color; 2]; 8] = [
     [[0.68, 0.32, 1.], [0.07, 0.75, 1.]],  // Specula
     [[1., 0.105, 0.018], GOLD],            // Ignis
 ];
-const ACTIONS: [(&str, &str); 6] = [
-    ("BINDING", "BREAK BINDING"),
-    ("PRISM", "FREE PRISM"),
-    ("LIGHT", "SHARE LIGHT"),
-    ("BOLT", "REFLECT"),
-    ("BARRIER", "CLEAR THE WAY"),
-    ("HEART", "REACH"),
-];
+
+fn aim(
+    c: &mut ScreenCanvas,
+    index: usize,
+    offer: i32,
+    ready: bool,
+    repair: i32,
+    s: f32,
+) {
+    let pos = Vec2::new(640., 108.);
+    if repair > 0 {
+        if repair <= score::REPAIR {
+            outlined(c, pos, ["I ERASED HIS PRISM", "I PUT OUT HIS FLAME"][index], WHITE, s);
+        }
+        return;
+    }
+    let spell = ["LIFT THE PRISM", "SEND THE FLAME"][index];
+    if offer != 1 {
+        prompt(c, pos, s, spell, ["W","S"][index], true);
+        if offer < 0 {
+            outlined(c, Vec2::new(640., 145.), "TRY THE OTHER SPELL", GOLD, s);
+        }
+        return;
+    }
+    // The first lift passes the cue directly to the clamp in duet().
+    if index == 0 { return; }
+    outlined(c, pos, "FLAME SENT", GOLD, s);
+    let labels = ["FILM", "FLAME"];
+    for (col, label) in labels.into_iter().enumerate() {
+        let side = 2 * col as i32 - 1;
+        let ink = if side == score::BLOCK_SIDE[index] { LILAC } else { GOLD };
+        let at = choice(side, s);
+        for (pad, color) in [(0., ink), (2., INK)] {
+            let w = (79. - pad) * s;
+            let h = (22. - pad) * s;
+            for sign in [-1., 1.] {
+                let dx = Vec2::X * w;
+                let dy = Vec2::Y * h * sign;
+                let edge = dx + Vec2::X * 9. * s;
+                c.push_quad(
+                    [-edge, edge, dx + dy, -dx + dy].map(|v| (at + v).to_array()),
+                    [UV; 4], [color; 4],
+                );
+            }
+        }
+        if ready {
+            text(c, at - Vec2::X * 44. * s, ["LMB", "RMB"][col], WHITE, 1.24 * s);
+            super::line(c, at + Vec2::new(-11., -10.) * s, at + Vec2::new(-11., 10.) * s, 2., ink);
+        }
+        let offset = if ready { 31. } else { 0. };
+        text(c, at + Vec2::X * offset * s, label, WHITE, 1.15 * s);
+    }
+    if ready {
+        outlined(c, Vec2::new(640., 650.), "ERASE", WHITE, s * 1.2);
+    }
+}
+
+const LILAC: Color = [0.83, 0.59, 1.];
+
+fn choice(side: i32, s: f32) -> Vec2 {
+    Vec2::new(640. + side as f32 * 155. * s, 650.)
+}
+
+// Teach the first exchange with one action at a time. Let the player follow
+// the gold prism up, then mark just the fractured clamp above it. The mouse
+// key lights at the beginning of the real input buffer, even on a retry.
+fn clamp_cue(c: &mut ScreenCanvas, lock: Vec2, s: f32, ms: i32, queued: bool) {
+    let remaining = score::BEATS[0] - ms;
+    let ready = remaining <= score::ERASE_BUFFER;
+    let at = Vec2::new(lock.x, 633.);
+    let tip = lock + Vec2::Y * 54.;
+    let end = at - Vec2::Y * 58. * s;
+    let tint = if ready { GOLD } else { LILAC };
+    if end.y > tip.y {
+        for (w, ink) in [(5., INK), (2., tint)] {
+            super::line(c, tip, end, w, ink);
+            for sign in [-1., 1.] {
+                super::line(c, tip, tip + Vec2::new(10. * sign, 12.), w, ink);
+            }
+        }
+        let lead = score::BEATS[0] - score::AIM_FROM[0] - score::ERASE_BUFFER;
+        let progress = 1. - ((remaining - score::ERASE_BUFFER) as f32 / lead as f32).clamp(0., 1.);
+        star(c, end.lerp(tip, progress), 8., tint);
+    }
+    if queued {
+        outlined(c, at, "SPELL READY", GOLD, s);
+    } else if ready {
+        prompt(c, at, s, "ERASE THE CLAMP", "RMB", true);
+    } else {
+        // Preview the correct mouse button without offering a live
+        // keycap before its press can be buffered.
+        outlined(c, at, "RMB WHEN GOLD", LILAC, s);
+        let start = score::BEATS[0] - score::AIM_FROM[0] - score::ERASE_BUFFER;
+        let progress = 1. - ((remaining - score::ERASE_BUFFER) as f32 / start as f32).clamp(0., 1.);
+        let edge = Vec2::X * 90. * s;
+        let y = at + Vec2::Y * 20. * s;
+        super::line(c, y - edge, y + edge, 6., INK);
+        if progress > 0. {
+            super::line(c, y - edge, y - edge + 2. * progress * edge, 4., LILAC);
+        }
+    }
+    if ready && !queued {
+        let span = (1. + remaining as f32 / score::WINDOW as f32).clamp(0., 1.);
+        let width = 90. * s * span;
+        let y = at + Vec2::Y * 20. * s;
+        super::line(c, y - Vec2::X * width, y + Vec2::X * width, 4., GOLD);
+    }
+}
+
+// Both choices remain on the second exchange. The spell arrives from the right.
+fn flame_cues(c: &mut ScreenCanvas, spell: Vec2, lock: Vec2, s: f32, left: f32) {
+    for side in [-1, 1] {
+        let (target, color) = if side == score::BLOCK_SIDE[1] {
+            (lock + Vec2::new(side as f32 * 43., 42.), LILAC)
+        } else {
+            (spell + Vec2::Y * 24., GOLD)
+        };
+        let end = choice(side, s) - Vec2::Y * 21. * s;
+        if end.y > target.y {
+            let knee = Vec2::new(end.x, (target.y + end.y) * 0.5);
+            for (width, ink) in [(4., INK), (2., color)] {
+                super::line(c, target, knee, width, ink);
+                super::line(c, knee, end, width, ink);
+            }
+            star(c, target, 9., color);
+        }
+    }
+    // A single contracting line measures only the timed erase, never the hand.
+    let width = 48. * s * (left / 1.5).clamp(0., 1.);
+    if width > 0. {
+        let center = Vec2::new(640., 669.);
+        super::line(c, center - Vec2::X * width, center + Vec2::X * width, 4., GOLD);
+    }
+}
 
 fn duet(c: &mut ScreenCanvas, get: &impl Fn(&str) -> i32, s: f32, vp: glam::Mat4) {
     let t = get("heart.ms") as f32 * 0.001;
@@ -132,7 +261,7 @@ fn duet(c: &mut ScreenCanvas, get: &impl Fn(&str) -> i32, s: f32, vp: glam::Mat4
         let p = vp * glam::Vec4::new(x, y, z, 1.);
         Vec2::new((1. + p.x / p.w) * 640., (1. + p.y / p.w) * 360.)
     };
-    let u = ((t - 55.) / 4.).clamp(0., 1.);
+    let u = ((t - 42.) / 4.).clamp(0., 1.);
     let merge = u * u * (3. - 2. * u);
     let core = project(200., 2.75 - merge * 1.4, 0.);
     let mut palms = [Vec2::ZERO; 2];
@@ -141,6 +270,12 @@ fn duet(c: &mut ScreenCanvas, get: &impl Fn(&str) -> i32, s: f32, vp: glam::Mat4
         .enumerate()
     {
         let [x, y, z] = runner(t, travel, i == 1);
+        let x = x + crate::scene_rendering::heart::join_offset(
+            t,
+            get("heart.done"),
+            get("heart.success"),
+            i == 1,
+        );
         let height = stance.max(0) as f32 * 0.001;
         let scale = if i == 1 { 1.22 - 0.22 * merge } else { 1. };
         let col = if i == 1 { colors[0] } else { VIOLET };
@@ -174,6 +309,9 @@ fn duet(c: &mut ScreenCanvas, get: &impl Fn(&str) -> i32, s: f32, vp: glam::Mat4
             dodge(c, get, t, ground, s);
         }
     }
+    if t < 1.35 {
+        outlined(c, Vec2::new(640., 642.), "SPACE   JUMP     C   SLIDE", WHITE, s);
+    }
     let [lower, upper] = palms;
     let done = get("heart.done") as usize;
     let success = get("heart.success");
@@ -181,7 +319,13 @@ fn duet(c: &mut ScreenCanvas, get: &impl Fn(&str) -> i32, s: f32, vp: glam::Mat4
     let cast = get("heart.cast") as f32 / 350.;
     let until = BEATS.get(done).copied().unwrap_or(f32::INFINITY) - t;
     let ready = get("heart.beat") > 0;
-    if success > 0 {
+    let repair = get("heart.repair");
+    if done == 3 {
+        // Only contact lights the joined hands. There is no final projectile.
+        if success > 0 && success <= 750 {
+            bloom(c, core, 1. - success as f32 / 750., colors);
+        }
+    } else if success > 0 {
         // Meet at the shared target on the sound of the hit, then pass
         // the released energy to the recipient of this particular spell.
         let age = (1100 - success) as f32;
@@ -198,54 +342,101 @@ fn duet(c: &mut ScreenCanvas, get: &impl Fn(&str) -> i32, s: f32, vp: glam::Mat4
                 [VIOLET, colors[0]],
             );
         } else {
-            let receiver = if done == 2 || done == 4 { upper } else { lower };
-            stream(c, core, receiver, 0.35, 2. * burst, travel, colors);
+            // The dark binding breaks outward on impact. Pull the prism
+            // into its seat along the released stroke.
+            if done == 1 {
+                let [x, y, z] = score::prism(get("heart.ms"), 1., 0.);
+                stream(c, project(x, y, z), core, 0.15, 2. * burst, travel, colors);
+            }
+            release(c, core, burst * 1.8, 144., LILAC);
             bloom(c, core, burst, colors);
         }
-    } else if until < 1.75 && done < ACTIONS.len() {
-        let charge = (1. - until).clamp(0., 1.);
-        stream(c, upper, core, 0.26, charge, travel, colors);
-        for j in 0..16 {
-            let f = (travel * 1.6 + j as f32 * 0.618).fract();
-            let d = Vec2::from_angle(j as f32 * 2.4 + f * 1.9);
-            let p = lower + d * (1. - f) * (35. + 35. * charge);
-            star(c, p, 8. * f, VIOLET);
+    } else if done == 2 && until <= 1.75 {
+        // The invitation has no countdown. Leave the empty hands in view.
+        if get("heart.offer") != 1 {
+            prompt(c, Vec2::new(640., 100.), s, "OFFER YOUR HAND", "W", true);
+        } else if ready {
+            prompt(c, Vec2::new(640., 647.), s, "TAKE HIS HAND", "LMB", true);
         }
-        star(c, lower, 12. + charge * 14., VIOLET);
-        focus(c, core, travel, until + 1.5, ready, colors[0]);
-        let cue = core + Vec2::new(170., 145.) * s;
-        let (target, action) = ACTIONS[done];
-        prompt(c, cue, s, if ready { action } else { target }, "LMB", ready);
-    } else if get("heart.miss") > 0 && (1.75..=2.).contains(&until) {
-        release(c, core, (2. - until) / 0.25, 96., [1., 0.17, 0.08]);
+    } else if done < 2 && get("heart.ms") >= score::AIM_FROM[done] {
+        let offer = get("heart.offer");
+        let side = get("heart.aim");
+        let [x, y, z] = runner(t, travel, true);
+        let charged = score::charge(offer == 1 || cast > 0., get("heart.invoke"));
+        let [x, y, z] = if done == 0 {
+            score::prism(get("heart.ms"), charged, 0.)
+        } else {
+            score::flame(get("heart.ms"), charged, false, [x + 0.65, y + 1.44, z])
+        };
+        let spell = project(x, y, z);
+        let target = if side == -score::BLOCK_SIDE[done] { spell } else { core };
+        let charge = (1. - until).clamp(0., 1.);
+        if repair > score::REPAIR {
+            stream(c, lower, spell, -0.22, 1. - cast, travel, [VIOLET, INK]);
+        } else if repair > 0 {
+            // Ink strikes the wrong shape. The upper magician rewrites it
+            // with his own color while the two paths keep moving.
+            let age = (score::REPAIR - repair) as f32 * 0.001;
+            release(c, spell, age / 0.48, 94., VIOLET);
+            stream(c, upper, spell, 0.26, age * 2., travel, colors);
+            release(c, spell, (age - 0.52) / 0.48, 68., colors[0]);
+        } else {
+            if offer == 1 {
+                stream(c, upper, spell, 0.26, charged, travel, colors);
+                star(c, spell, 19. + 3. * (travel * 7.).cos(), GOLD);
+            }
+            star(c, lower, 12. + charge * 14., VIOLET);
+            if offer == 1 {
+                if done == 0 {
+                    clamp_cue(c, core, s, get("heart.ms"), get("heart.prepared") != 0);
+                } else if charged > 0.94 {
+                    flame_cues(c, spell, core, s, if ready { until + 1.5 } else { 0. });
+                }
+            }
+            if ready && offer == 1 {
+                focus(c, target, travel, until + 1.5, true, LILAC);
+            }
+        }
+        aim(c, done, offer, ready, repair, s);
     } else if shader != 0 {
-        let cycle = (phase - 0.27) * 3.1;
-        if get("heart.upper") >= 0 {
-            let end = if shader == 1 || shader == 4 || shader == 5 {
-                lower
-            } else {
-                core
-            };
-            stream(c, upper, end, 0.28, cycle, travel, colors);
+        let [x, _, z] = runner(t, travel, false);
+        let deck = project(x + 3.4, 0.2, z);
+        if (7.4..9.7).contains(&t) {
+            stream(
+                c,
+                upper,
+                deck,
+                0.15,
+                ((t - 7.4) / 1.2).min(1.),
+                travel,
+                colors,
+            );
+            release(c, deck, (t - 9.) / 0.7, 80., colors[0]);
+        } else if (14.3..15.25).contains(&t) {
+            stream(c, upper, core, 0.26, t - 14.3, travel, colors);
+        } else if (19. ..21.6).contains(&t) && get("heart.bridge") > 0 {
+            stream(
+                c,
+                core,
+                deck,
+                0.21,
+                ((t - 19.) / 1.2).min(1.),
+                travel,
+                colors,
+            );
+            release(c, deck, (t - 20.8) / 0.8, 96., colors[0]);
+        } else if (35.78..37.2).contains(&t) && done == 2 {
+            stream(c, core, lower, 0.16, (t - 35.78) / 1.42, travel, colors);
         }
         star(c, upper, 10. + 13. * (phase * PI).sin(), colors[0]);
     }
-    if cast > 0. && success == 0 {
+    if cast > 0. && success == 0 && repair == 0 {
         // An early click only shakes loose a few grains.
         for j in 0..9 {
             let d = Vec2::from_angle(j as f32 * 2.4);
             let p = lower + d * (1. - cast) * 44.;
             super::line(c, p, p + d * 8. * cast, 4. * cast, INK);
         }
-    }
-    if (54.65..57.2).contains(&t) {
-        outlined(
-            c,
-            Vec2::new(640., 98.),
-            "I THOUGHT HE WAS REACHING FOR MY BOOK.",
-            WHITE,
-            s,
-        );
     }
     staff_glyph(c, upper, shader, colors[0]);
 }
@@ -338,7 +529,16 @@ fn prompt(c: &mut ScreenCanvas, at: Vec2, s: f32, action: &str, key: &str, ready
             );
         }
     }
-    text(c, center, key, WHITE, s);
+    if key == "W" {
+        // At smaller scales the atlas W looked like a U.
+        let points = [(-11., -9.), (-6., 9.), (0., -3.), (6., 9.), (11., -9.)]
+            .map(|(x, y)| center + Vec2::new(x, y) * s);
+        for pair in points.windows(2) {
+            super::line(c, pair[0], pair[1], 3.8 * s, WHITE);
+        }
+    } else {
+        text(c, center, key, WHITE, 1.17 * s);
+    }
 }
 
 fn dodge(c: &mut ScreenCanvas, get: &impl Fn(&str) -> i32, t: f32, at: Vec2, s: f32) {
@@ -357,7 +557,7 @@ fn dodge(c: &mut ScreenCanvas, get: &impl Fn(&str) -> i32, t: f32, at: Vec2, s: 
     if get(timer) as f32 > remaining * 1000. {
         return;
     }
-    let ready = remaining <= 0.85 && get("heart.jump") == 0 && get("heart.slide") == 0;
+    let ready = remaining <= 0.81 && get("heart.jump") == 0 && get("heart.slide") == 0;
     let p = Vec2::new((at.x - 115. * s).max(110. * s), (at.y + 85. * s).min(681.));
     let obstacle = if jump { "SPIKES" } else { "LOW ARCH" };
     prompt(c, p, s, if ready { action } else { obstacle }, key, ready);
@@ -373,7 +573,7 @@ fn dodge(c: &mut ScreenCanvas, get: &impl Fn(&str) -> i32, t: f32, at: Vec2, s: 
 }
 
 fn focus(c: &mut ScreenCanvas, at: Vec2, travel: f32, time_left: f32, ready: bool, tint: Color) {
-    let radius = 36. + 42. * (time_left / 1.5).clamp(0., 1.);
+    let radius = 30. + 21. * (time_left / 1.5).clamp(0., 1.);
     for j in 0..24 {
         let ray = Vec2::from_angle(TAU * j as f32 / 24. + travel * 0.9);
         let p = at + ray * radius;
@@ -494,8 +694,78 @@ fn bloom(c: &mut ScreenCanvas, center: Vec2, age: f32, colors: [Color; 2]) {
     star(c, center, life * life * 82., GOLD);
 }
 
-// Project the portal wake from world coordinates. Near-plane clipping keeps
-// particles from reflecting across the screen as a missed Echo passes the eye.
+// The camera loses the hole below its bottom edge before contact. Keep a
+// three-lane echo of the steps until the trailing lip passes the runner.
+// The gap spans two half-second treads on either side of the contact point.
+fn gap_at(ms: i32) -> Option<(usize, i32)> {
+    ascent_score::ROWS.iter().find_map(|&(at, lanes)| {
+        let left = at - ms;
+        if !(-850..=2000).contains(&left) {
+            return None;
+        }
+        lanes.find('X').map(|lane| (lane, left))
+    })
+}
+
+fn stair_gap(c: &mut ScreenCanvas, ms: i32, lane: i32, s: f32) {
+    let Some((hole, left)) = gap_at(ms) else { return };
+    let clear = left <= -500;
+    let danger = hole == lane as usize && left > 0;
+    let warning = [1., 0.26, 0.24];
+    let mint = [0.32, 1., 0.76];
+    let pos = Vec2::new(640., 641.);
+    let msg = if clear { "CLEAR" }
+        else if danger { "A / D   DODGE" }
+        else { ["LEFT GAP", "CENTER GAP", "RIGHT GAP"][hole] };
+    outlined(c, pos + Vec2::Y * 29. * s, msg,
+        if clear { mint } else if danger { warning } else { WHITE }, s);
+    for i in 0..3 {
+        let mid = pos + Vec2::X * (i as f32 - 1.) * 62. * s;
+        let missing = i == hole && !clear;
+        let dx = Vec2::X * 25. * s;
+        super::line(c, mid - dx, mid + dx, 15. * s, INK);
+        super::line(c, mid - dx, mid + dx, 6. * s,
+            if clear { mint } else if missing { warning } else { WHITE });
+        if missing {
+            for sign in [-1., 1.] {
+                let d = Vec2::new(9. * sign, 11.) * s;
+                super::line(c, mid - d, mid + d, 7. * s, INK);
+                super::line(c, mid - d, mid + d, 3. * s, warning);
+            }
+        }
+        if lane == i as i32 {
+            glint(c, mid - Vec2::Y * 19. * s, 12. * s, GOLD);
+        }
+    }
+}
+
+// Use the same row, aim and kill bits as the shot. Never advertise a
+// double hit after one side has fallen or when aiming down an empty lane.
+fn link_cue(get: &impl Fn(&str) -> i32) -> Option<(&'static str, Color)> {
+    if get("heart.link") != 0 {
+        return Some(("LINK BROKEN", GOLD));
+    }
+    let ms = get("heart.ms");
+    let (row, _, lanes, _) = crate::scene_rendering::ASCENT_ECHOES.into_iter()
+        .find(|(row, _, lanes, _)| lanes.count_ones() == 2
+            && (1..=2000).contains(&(ascent_score::ROWS[*row].0 - ms)))?;
+    let live = lanes & !(get("heart.kills") >> (3 * row));
+    if live == 0 { return None; }
+    let aimed = live & (1 << get("heart.lane")) != 0;
+    let remaining = ascent_score::ROWS[row].0 - ms;
+    if live.count_ones() == 2 && ascent_score::linked(remaining) {
+        if !aimed { return Some(("LINKED   LANE CLEAR", WHITE)); }
+        if get("heart.cool") == 0 { return Some(("TAP LMB   BREAK BOTH", GOLD)); }
+    }
+    if aimed && live.count_ones() == 1 && get("heart.cool") == 0 {
+        return Some(("TAP LMB   ONE LEFT", WHITE));
+    }
+    (row == 5 && live == lanes && remaining > 920)
+        .then_some(("TAP LMB WHEN THE SPELLS LINK", WHITE))
+}
+
+// Convey the pull at the glass only. Depth-tested spells and lane marks
+// belong to the stair renderer, leaving the caster silhouettes unobstructed.
 fn ascent(c: &mut ScreenCanvas, get: &impl Fn(&str) -> i32, vp: glam::Mat4) {
     let t = get("heart.ms") as f32 / 1000.;
     let project = |x, y, z| {
@@ -521,78 +791,17 @@ fn ascent(c: &mut ScreenCanvas, get: &impl Fn(&str) -> i32, vp: glam::Mat4) {
             glint(c, p, 3. + pulse * 9., if i % 2 == 0 { GOLD } else { frost });
         }
     }
-    // Row, arrival time and lane mask correspond to run::ROWS.
-    for (row, at, lanes, col) in crate::scene_rendering::ASCENT_ECHOES {
-        let age = (t - at + 2.) * 0.5;
-        if !(-0.45..=1.).contains(&age) {
+    for (_, at, _, color) in crate::scene_rendering::ASCENT_ECHOES {
+        let until = at - t - 2.;
+        if !(0.0..0.72).contains(&until) {
             continue;
         }
-        if age < 0.25 {
-            let f = (age + 0.45) / 0.7;
-            for j in 0..42 {
-                let a = j as f32 * TAU / 42. + t * 2.;
-                let d = Vec2::from_angle(a);
-                let k = if age < 0. {
-                    (-age / 0.45).powi(2)
-                } else {
-                    age * 3.8
-                };
-                let p = center + d * radius * (0.08 + k * 0.84);
-                super::line(
-                    c,
-                    p,
-                    p + (d.perp() * 0.09 - d * 0.18) * radius,
-                    1. + (1. - f) * 2.,
-                    if j % 3 == 0 { WHITE } else { col },
-                );
-            }
-        }
-        if age < 0. {
-            continue;
-        }
-        for lane in 0..3 {
-            if lanes & (1 << lane) == 0 || get("heart.kills") & (1 << (row * 3 + lane)) != 0 {
-                continue;
-            }
-            let point = |u: f32| {
-                let f = 1. - u;
-                let split = (u * 3.).min(1.);
-                let z = at * 8. / 3. + (69. - at * 8. / 3.) * f.powi(3);
-                project(
-                    (lane as f32 - 1.) * 3.25 * split * (2. - split),
-                    z * 0.25 + 1.06 + 3.69 * f * f + 0.16 * (10. * u).sin(),
-                    -z,
-                )
-            };
-            let Some(head) = point(age) else { continue };
-            if head.x < -100. || head.x > 1380. || head.y > 760. {
-                continue;
-            }
-            let r = (radius * 0.14 + age.powi(4) * 80.).min(96.);
-            for strand in 0..3 {
-                let strand_at = |u: f32| {
-                    let q = (age - u * 0.22).max(0.);
-                    let a = q * 13. + strand as f32 * TAU / 3.;
-                    point(q).map(|p| p + Vec2::from_angle(a) * r * 0.68 * (1. - u))
-                };
-                for k in 0..14 {
-                    let f = k as f32 / 14.;
-                    if let (Some(a), Some(b)) = (strand_at(f), strand_at(f + 1. / 14.)) {
-                        super::line(
-                            c,
-                            a,
-                            b,
-                            (1. - f) * (r * 0.077 + 1.3),
-                            if strand == 0 { WHITE } else { col },
-                        );
-                    }
-                }
-            }
-            for j in 0..16 {
-                let d = Vec2::from_angle(t * 3. + j as f32 * 2.4);
-                let p = head + d * r * (0.84 + 0.15 * (t * 7. + j as f32).sin());
-                super::line(c, p, p + d.perp() * r * 0.16, 2., col);
-            }
+        let u = until / 0.72;
+        let orbit = radius * (0.19 + 0.71 * u);
+        for j in 0..7 {
+            let axis = Vec2::from_angle(j as f32*TAU/7. - t*0.095);
+            let area = (PI*u).sin() * (0.031*radius).clamp(1.,7.);
+            glint(c, center + axis*orbit, area, color);
         }
     }
 }
@@ -638,6 +847,55 @@ mod tests {
     }
 
     #[test]
+    fn first_exchange_teaches_one_action_at_a_time_and_accepts_the_buffer() {
+        let vp = glam::Mat4::orthographic_rh(191., 209., 7., -3., -4., 4.);
+        let open = score::BEATS[0] - score::ERASE_BUFFER;
+        for (ms, offer, prepared, repair, lift, mouse) in [
+            (14000, 0, 0, 0, true, false),
+            (15700, -1, 0, 0, true, false),
+            (open - 1, 1, 0, 0, false, false),
+            (open, 1, 0, 0, false, true),
+            (open + 90, 1, -1, 0, false, false),
+            (17010, 0, 0, 0, true, false),
+            (14560, 0, 0, 940, false, false),
+            (16600, 0, 0, 0, true, false),
+        ] {
+            let mut c = ScreenCanvas::new([1280., 720.]);
+            draw(&mut c, false, |k| match k {
+                "heart.phase" | "heart.shader" => 3,
+                "heart.ms" | "heart.travel" => ms,
+                "heart.offer" => offer,
+                "heart.prepared" => prepared,
+                "heart.repair" => repair,
+                _ => 0,
+            }, vp);
+            assert_eq!(has_text(&c, "LIFT THE PRISM"), lift);
+            assert_eq!(has_text(&c, "RMB"), mouse);
+            assert_eq!(has_text(&c, "ERASE THE CLAMP"), mouse);
+            assert_eq!(has_text(&c, "I ERASED HIS PRISM"), repair > 0);
+            assert!(!has_text(&c, "LMB"));
+        }
+    }
+
+    #[test]
+    fn the_flame_still_offers_two_choices_and_explains_a_loss() {
+        let mut c = ScreenCanvas::new([1280., 720.]);
+        aim(&mut c, 1, 1, false, 0, 1.);
+        assert!(has_text(&c, "FLAME"));
+        assert!(has_text(&c, "FILM"));
+        assert!(!has_text(&c, "LMB"));
+        let mut c = ScreenCanvas::new([1280., 720.]);
+        aim(&mut c, 1, 1, true, 0, 1.);
+        assert!(has_text(&c, "ERASE"));
+        assert!(has_text(&c, "LMB"));
+        assert!(has_text(&c, "RMB"));
+        let mut c = ScreenCanvas::new([1280., 720.]);
+        aim(&mut c, 1, 1, false, 700, 1.);
+        assert!(has_text(&c, "I PUT OUT HIS FLAME"));
+        assert!(!has_text(&c, "LMB"));
+    }
+
+    #[test]
     fn every_handoff_follows_the_gameplay_window_and_consumes_the_click() {
         let vp = glam::Mat4::orthographic_rh(191., 209., 7., -3., -4., 4.);
         for (i, start) in BEATS.into_iter().enumerate() {
@@ -647,10 +905,6 @@ mod tests {
                 (290, false, 980),
                 (650, false, 620),
             ] {
-                // The last click immediately switches to the reunion shot.
-                if success > 0 && i == BEATS.len() - 1 {
-                    continue;
-                }
                 let ms = (start * 1000.) as i32 + offset;
                 let mut c = ScreenCanvas::new([1280., 720.]);
                 draw(
@@ -659,15 +913,23 @@ mod tests {
                     |k| match k {
                         "heart.phase" => 3,
                         "heart.ms" | "heart.travel" => ms,
-                        "heart.shader" => [2, 3, 4, 6, 7, 0][i],
+                        "heart.shader" => [3, 7, 0][i],
                         "heart.done" => i as i32 + i32::from(success > 0),
+                        "heart.offer" => 1,
                         "heart.beat" if ready => i as i32 + 1,
                         "heart.success" => success,
                         _ => 0,
                     },
                     vp,
                 );
-                assert_eq!(has_text(&c, "LMB"), ready, "handoff {i} at {ms}");
+                assert_eq!(has_text(&c, "LMB"), ready && i != 0, "handoff {i} at {ms}");
+                assert_eq!(has_text(&c, "RMB"), ready && i != 2, "handoff {i} at {ms}");
+                if i == 0 {
+                    assert_eq!(has_text(&c, "ERASE THE CLAMP"), ready);
+                }
+                if i == 2 {
+                    assert_eq!(has_text(&c, "TAKE HIS HAND"), ready);
+                }
                 assert!(
                     c.vertices()
                         .iter()

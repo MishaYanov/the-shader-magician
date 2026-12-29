@@ -38,12 +38,12 @@ def tracks():
         "release": aim + stream(60) + hold(20, "KeyC"),
         "resume": aim + stream(60) + hold(20, "KeyC") + stream(60),
         "stealth": apron + hold(300, "KeyC"),
-        "charge": garden + hold(290),
+        "charge": garden + hold(390),
         "death": garden + hold(3300),
-        # Sample red promptly during recovery. A long wait in the open
-        # now allows a second rush. Keep both routes under test.
+        # Sample red promptly and leave the locked line. Waiting in the open
+        # for the first rush leaves time for a second on the way out.
         "peace": garden + finish[:1] + finish[5:],
-        "linger": garden + finish,
+        "linger": garden + hold(290) + finish,
         "spare": aim + stream(60) + hold(20) + resume_route,
         "body": lethal + hold(20) + resume_route,
     }
@@ -83,7 +83,8 @@ def check(name, report, entities):
         assert v["deer.hp"] == 29 and v["deer.provoked"] == 1, v
         assert v["player.hp"] == 70 and v["motor.stance"] > 900, v
         return v
-    expected_hp = {"alert_hit": 100, "first": 100, "stealth": 100, "death": 100, "charge": 70, "linger": 70, "spare": 70}
+    expected_hp = {"alert_hit": 100, "first": 100, "stealth": 100, "death": 100, "peace": 100,
+                   "charge": 70, "linger": 70, "spare": 70}
     assert v["player.hp"] == expected_hp.get(name, 85), v
     if name in ("alert_hit", "retaliate"):
         assert v["deer.hp"] == 29 and v["motor.stance"] > 900, v

@@ -9,7 +9,7 @@
         "kind": "imported",
         "source": {
           "asset_id": "0703eb19-3067-5b69-9b35-c26d8e5d327b",
-          "expected_sha256": "34db103f9d3f54beb5c3221d6968a75f4f6703f977d6faa0e58fc74a844e30e4",
+          "expected_sha256": "05c88864a7b562e5a8b169e0fd8722e4db81dea79b20538106186fb0c0913abc",
           "scene_index": 0,
           "mesh_node": 0,
           "skin_index": 0

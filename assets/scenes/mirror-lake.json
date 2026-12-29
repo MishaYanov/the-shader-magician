@@ -1133,7 +1133,7 @@
     },
     {
       "key": "lake-echo",
-      "name": "Lake Echo",
+      "name": "Reflection | Magician",
       "transform": {
         "position": [
           0,
@@ -1154,14 +1154,35 @@
       "components": [
         {
           "id": "mesh",
-          "enabled": true,
           "schema_version": 1,
+          "enabled": true,
           "data": {
             "kind": "mesh_renderer",
-            "model_path": "models/lake/echo.glb",
-            "asset_id": "e88381e2-fd99-50b1-9efe-585d26e7efcf",
-            "mesh_index": 0,
-            "mesh_id": "73bdaf5a-281f-5dba-b9e7-ca0d2b3013b2"
+            "asset_id": "87ce7dca-225f-4455-ab2a-44029043109a",
+            "model_path": "models/magician/MagicianNull.glb",
+            "mesh_id": "9224b674-f4c5-4203-9543-b2dcb945864d",
+            "mesh_index": 0
+          }
+        },
+        {
+          "id": "animator",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "animator",
+            "settings": {
+              "asset_id": "9c649f64-5f5e-45e7-a6a0-10923b18fb52",
+              "binding": {
+                "kind": "imported",
+                "source": {
+                  "asset_id": "87ce7dca-225f-4455-ab2a-44029043109a",
+                  "expected_sha256": "02ac2d399a9cddf884f8457de7b64536e637aee531862f847fef7d754a67d54f",
+                  "scene_index": 0,
+                  "mesh_node": 53,
+                  "skin_index": 0
+                }
+              }
+            }
           }
         }
       ]
@@ -1533,9 +1554,9 @@
       "name": "SM_Pine_Medium_2_.141",
       "transform": {
         "position": [
-          10.6,
-          0.34,
-          -10.9
+          7.77,
+          0.14,
+          -10.16
         ],
         "rotation": [
           0,
@@ -1568,9 +1589,9 @@
       "name": "SM_Pine_Medium_2_.142",
       "transform": {
         "position": [
-          12.0,
-          0.24,
-          -11.7
+          9.09,
+          0.18,
+          -12.22
         ],
         "rotation": [
           0,
@@ -1603,9 +1624,9 @@
       "name": "SM_Pine_Medium_2_.143",
       "transform": {
         "position": [
-          13.4,
-          0.36,
-          -10.6
+          11.43,
+          0.18,
+          -13.56
         ],
         "rotation": [
           0,
@@ -17605,7 +17626,7 @@
       "transform": {
         "position": [
           -0.49,
-          1.58,
+          1.43,
           -1
         ],
         "rotation": [
@@ -17645,9 +17666,9 @@
       "name": "Votive",
       "transform": {
         "position": [
-          10.6,
+          11.96,
           1.46,
-          -6.3
+          -5.67
         ],
         "rotation": [
           0,
@@ -20004,10 +20025,210 @@
           "schema_version": 1,
           "data": {
             "kind": "mesh_renderer",
-            "model_path": "models/landscape/mirror-lake-0.glb",
+            "model_path": "models/gardens/mirror-lake-0.glb",
             "asset_id": "c0f6aee0-9828-518e-af19-614ffbf37632",
             "mesh_index": 0,
             "mesh_id": "aa1e2030-c4b2-598d-a17d-1b592b5b78d9"
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-resonance-arc",
+      "name": "Cast / Pressure",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "761b6bfe-917f-54a8-8959-4bb240b34e0c"
+              },
+              "gain": 0.73,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-resonance-glass",
+      "name": "Reflection / Gather",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "4ed073c5-b8eb-559c-86e5-b4b6da7a56c6"
+              },
+              "gain": 0.64,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-resonance-rush",
+      "name": "Encounter / Rush",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "bd45a3dc-2801-5e36-9ec2-8236806865a3"
+              },
+              "gain": 0.87,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-ah-14584458",
+      "name": "Awakening / River ripple",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "1d2a955e-234b-512d-be19-afd65a304149"
+              },
+              "gain": 0.27,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-ah-14642341",
+      "name": "Spells / Sample",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "8478b523-907b-5557-b156-1281e8014036"
+              },
+              "gain": 0.31,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
           }
         }
       ]
@@ -20598,7 +20819,12 @@
       "audio-ah-14619571-back": "audio",
       "audio-ah-14648400": "audio",
       "air-vapour": "world",
-      "bank-mirror-lake-0": "world"
+      "bank-mirror-lake-0": "world",
+      "audio-resonance-arc": "audio",
+      "audio-resonance-glass": "audio",
+      "audio-resonance-rush": "audio",
+      "audio-ah-14584458": "audio",
+      "audio-ah-14642341": "audio"
     },
     "folders": [
       {

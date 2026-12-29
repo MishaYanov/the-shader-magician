@@ -23,7 +23,9 @@ pub(super) fn draw(f: &mut Frame, transfer: Option<(i32, i32)>, lights: &mut Vec
     if !(0..56).contains(&age) {
         return;
     }
-    let Some(sources) = rules::sources(target) else { return };
+    let Some(sources) = rules::sources(target) else {
+        return;
+    };
     let u = age as f32 / 56.;
     let power = 1. - u * u;
     let color = if rejected { REFUSED } else { AMBER };
@@ -50,6 +52,20 @@ pub(super) fn draw(f: &mut Frame, transfer: Option<(i32, i32)>, lights: &mut Vec
         let start = hearth(source);
         let hue = if rejected { ASH } else { CREAM };
         f.glow(start, 2.92, hue, 0.71 * power);
+        if rejected {
+            // Keep the absent source visible after the return spark reaches
+            // it. Paired glints trace the two rattling leaves of its shutter.
+            let urge = if f.reduced {
+                1.
+            } else {
+                (u * TAU * 2.).sin().abs()
+            };
+            for side in [-1., 1.] {
+                let latch = start + Vec3::new(side * 0.65, 0.23 + urge * 0.19, 0.);
+                f.glow(latch, 1.1, ASH, 0.39 + 0.53 * urge);
+                f.mote(latch, 0.17, ASH, 1.);
+            }
+        }
         if f.reduced {
             continue;
         }
@@ -114,8 +130,12 @@ fn mark(f: &mut Frame, p: Vec3, rejected: bool, age: f32) {
 fn inlay(source: i32, target: i32) -> [Vec3; 8] {
     let start = hearth(source);
     let end = hearth(target);
-    let rail = |x, z| Vec3::new(x, 0.25, z);
-    let side = if start.x == 0. { end.x.signum() } else { start.x.signum() };
+    let rail = |x, z| Vec3::new(x, 0.088, z);
+    let side = if start.x == 0. {
+        end.x.signum()
+    } else {
+        start.x.signum()
+    };
     if source == 1 || target == 6 {
         let z = if source == 1 { 1. } else { -1. };
         let mut path = [
@@ -133,12 +153,27 @@ fn inlay(source: i32, target: i32) -> [Vec3; 8] {
         }
         path
     } else if start.x == end.x {
-        [start, rail(side * 16.01, 2.52), rail(side * 15.81, 2.52),
-            rail(side * 15.81, 1.26), rail(side * 15.81, -1.26),
-            rail(side * 15.81, -2.52), rail(side * 16.01, -2.52), end]
+        [
+            start,
+            rail(side * 16.01, 2.52),
+            rail(side * 15.81, 2.52),
+            rail(side * 15.81, 1.26),
+            rail(side * 15.81, -1.26),
+            rail(side * 15.81, -2.52),
+            rail(side * 16.01, -2.52),
+            end,
+        ]
     } else {
-        [start, rail(-15.81, 2.52), rail(-2.51, 2.52), rail(0., 3.52),
-            rail(2.51, 2.52), rail(15.81, 2.52), rail(15.81, -2.52), end]
+        [
+            start,
+            rail(-15.81, 2.52),
+            rail(-2.51, 2.52),
+            rail(0., 3.52),
+            rail(2.51, 2.52),
+            rail(15.81, 2.52),
+            rail(15.81, -2.52),
+            end,
+        ]
     }
 }
 
@@ -167,7 +202,11 @@ fn every_dependency_avoids_the_fountain_and_grates() {
             for tick in 0..=100 {
                 let p = sample(&path, tick as f32 / 100.);
                 assert!(p.x.hypot(p.z) > 3.1);
-                assert!(rules::GRATES.iter().all(|&[x, z]| (p.x - x).abs() > 2.2 || (p.z - z).abs() > 0.8));
+                assert!(
+                    rules::GRATES
+                        .iter()
+                        .all(|&[x, z]| (p.x - x).abs() > 2.2 || (p.z - z).abs() > 0.8)
+                );
             }
         }
     }

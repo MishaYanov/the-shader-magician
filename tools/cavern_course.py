@@ -1,17 +1,19 @@
 """Assemble the chase from the approved side-view study before chunking.
 Keep the entrance, practice ledge and final shelf at their authored scale.
 """
-import bpy
-from mathutils import Matrix, Vector
 from pathlib import Path
 
+HOURGLASS = 14.85
+WAKE = 26
 # Each pair is an open interval. Blue bears walking, violet bears hover.
 SPANS = [(10,14,False),(19,24,True),
          (36,44,False),(49,58,True),(66,75,False),(80,90,True),
-         (108,118,False),(123,132,True),(139,149,False),(154,163,True),(170,181,False),
+         # Keep hovering over the first climber ridge. The next ridge
+         # lies between two walking spans with matching violet gates.
+         (108,118,True),(123,132,False),(139,149,False),(154,163,True),(170,181,False),
          (200,210,True),(215,225,False),(231,241,True),(247,257,False),(263,272,True)]
 WALLS = [(7,False),(16,True),(32,False),(77,False),(95,False),
-         (121,False),(137,True),(152,False),(166,True),(186,False),
+         (121,True),(137,True),(152,False),(166,True),(186,False),
          (213,True),(229,False),(245.8,True),(262,False),(274,True)]
 HURDLES = [62,104.5,135.5,196,244,260]
 DROP = 278
@@ -22,12 +24,16 @@ def write_route():
         return ',\n'.join('    ('+', '.join(str(x).lower() if isinstance(x,bool) else str(float(x)) for x in row)+')' for row in rows)
     Path('gameplay/areas/crystal-caverns/cavern_course.rs').write_text(
         '// Generated from the same intervals as the Blender bake by tools/cavern_course.py.\n'
+        f'pub const HOURGLASS:f32={HOURGLASS};\n'
+        f'pub const WAKE:f32={WAKE}.;\n'
         f'pub const DROP:f32={DROP}.;\n'
         f'pub const SPANS:[(f32,f32,bool);{len(SPANS)}]=[\n{vals(SPANS)},\n];\n'
         f'pub const WALLS:[(f32,bool);{len(WALLS)}]=[\n{vals(WALLS)},\n];\n'
         f'pub const HURDLES:[f32;{len(HURDLES)}]=[{", ".join(str(float(x)) for x in HURDLES)}];\n')
 
 def extend(gather,center):
+    import bpy
+    from mathutils import Matrix, Vector
     write_route()
     # Re-use linked meshes, never stretch the approach or the side-view character.
     def shift(o,x):

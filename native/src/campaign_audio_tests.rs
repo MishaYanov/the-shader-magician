@@ -7,6 +7,48 @@ fn cues(before: Campaign, after: Campaign) -> Vec<Cue> {
 }
 
 #[test]
+fn calls_survive_skipped_ticks_and_cancel_without_an_answer() {
+    let quiet = Campaign::default();
+    let heard = Campaign { call: 300, ..quiet };
+    let answer = Campaign { call: 232, ..quiet };
+    let cooldown = Campaign { call: -360, ..quiet };
+    assert_eq!(cues(quiet, heard), [("audio-resonance-whistle", 0.55)]);
+    assert_eq!(cues(heard, answer), [("audio-ah-14558218", 0.47)]);
+    assert!(cues(answer, answer).is_empty());
+    assert!(cues(heard, cooldown).is_empty());
+    assert!(cues(cooldown, quiet).is_empty());
+    let marked = Campaign { imprint: 1, ..quiet };
+    assert_eq!(cues(quiet, marked), [("audio-resonance-glass", 0.52)]);
+    assert!(cues(marked, marked).is_empty());
+}
+
+#[test]
+fn the_copy_taps_once_per_step_and_fires_only_on_release() {
+    let start = Campaign { imprint: 1, steps_left: 36, ..Default::default() };
+    let foot = Campaign { steps_left: 22, ..start };
+    let staff = Campaign { steps_left: 6, ..start };
+    let released = Campaign { copy_shot: 1, ..Default::default() };
+    assert_eq!(cues(start, foot), [("audio-foot-pavement-1", 0.32)]);
+    assert_eq!(cues(foot, staff), [("audio-staff-rock-1", 0.28)]);
+    assert!(cues(foot, foot).is_empty());
+    assert!(cues(foot, Campaign::default()).is_empty());
+    assert_eq!(cues(staff, released), [("audio-resonance-rush", 0.44)]);
+    assert!(cues(released, released).is_empty());
+}
+
+#[test]
+fn oak_sockets_follow_attempts_and_play_once_on_solve() {
+    let first = Campaign { fit: 2 * 32 + 9, ..Default::default() };
+    let moved = Campaign { fit: 24, ..first };
+    let solved = Campaign { oak: 1, fit: 0, ..first };
+    assert_eq!(cues(first, moved), [("audio-local-58", 0.59)]);
+    assert!(cues(moved, Campaign { fit: 23, ..moved }).is_empty());
+    assert_eq!(cues(moved, Campaign { wrong: 96, ..moved }), [("audio-local-52", 0.65)]);
+    assert_eq!(cues(moved, solved).len(), 3);
+    assert!(cues(solved, solved).is_empty());
+}
+
+#[test]
 fn quiet_when_stationary_and_after_inputs_cancel() {
     let state = Campaign {
         pose: 19,
@@ -220,14 +262,12 @@ fn heal_requires_completed_channel_or_cooldown_not_passive_regen() {
 fn duet_hits_follow_the_cast_even_when_the_render_skips_the_contact_frame() {
     for (done, impact) in [
         (1, "audio-local-42"),
-        (2, "audio-local-52"),
-        (3, "audio-lumina"),
-        (4, "audio-local-21"),
-        (5, "audio-ah-14582001"),
+        (2, "audio-ah-14663489"),
     ] {
         let approach = Campaign {
             phase: 3,
             done: done - 1,
+            erased: done - 1,
             ..Default::default()
         };
         let open = Campaign {
@@ -252,6 +292,7 @@ fn duet_hits_follow_the_cast_even_when_the_render_skips_the_contact_frame() {
         let hit = Campaign {
             success: 720,
             cast_echo: 333,
+            erased: if done == 1 { 1 } else { 3 },
             ..cast
         };
         assert!(cues(cast, near).is_empty());
@@ -276,13 +317,13 @@ fn duet_hits_follow_the_cast_even_when_the_render_skips_the_contact_frame() {
 fn missed_handoff_rearms_and_the_reunion_stays_silent() {
     let open = Campaign {
         phase: 3,
-        beat: 6,
-        done: 5,
+        beat: 3,
+        done: 2,
         ..Default::default()
     };
     let retry = Campaign {
         beat: 0,
-        miss: 6,
+        miss: 3,
         ..open
     };
     assert_eq!(cues(open, retry).len(), 1);
@@ -291,7 +332,7 @@ fn missed_handoff_rearms_and_the_reunion_stays_silent() {
     let reach = Campaign {
         time: 1,
         phase: 4,
-        done: 6,
+        done: 3,
         success: 1100,
         cast_echo: 350,
         ..Default::default()
@@ -432,8 +473,222 @@ fn stair_warnings_follow_the_seven_releases_and_only_hits_shimmer() {
     };
     let miss = Campaign { shot: 300, ..foot };
     let hit = Campaign { kills: 2, ..miss };
-    assert_eq!(cues(foot, miss), [("audio-ah-14582001", 0.7)]);
+    assert_eq!(cues(foot, miss), [("audio-resonance-arc", 0.75), ("audio-ah-14582001", 0.7)]);
     assert_eq!(cues(miss, hit), [("audio-local-22", 0.48)]);
     assert!(cues(hit, hit).is_empty());
     assert!(cues(hit, foot).is_empty());
+}
+
+#[test]
+fn lake_double_takes_one_wet_step_and_never_finishes_a_skipped_cut() {
+    let at = |ticks| Campaign {
+        bells: 1,
+        shatter: 1,
+        lake_intro: super::lake::INTRO - ticks,
+        ..Default::default()
+    };
+    let mut played = Vec::new();
+    for tick in 1..=super::lake::INTRO {
+        for (key, _) in cues(at(tick - 1), at(tick)) {
+            played.push((tick, key));
+        }
+    }
+    assert_eq!(played.len(), 16);
+    assert_eq!(played.iter().filter(|(_, key)| key.starts_with("audio-staff-")).count(), 5);
+    assert_eq!(played[10..13], [
+        (216, "audio-foot-rock-1"),
+        (223, "audio-ah-14584458"),
+        (231, "audio-ah-14642341"),
+    ]);
+    assert_eq!(cues(at(221), at(226)), [("audio-ah-14584458", 0.94)]);
+    assert!(cues(at(226), at(226)).is_empty());
+    assert!(cues(at(119), at(super::lake::INTRO)).is_empty());
+    assert!(cues(at(119), Campaign::default()).is_empty());
+    assert!(cues(at(119), at(0)).is_empty());
+    let warning = Campaign {
+        tell: super::lake::WIND,
+        ..at(super::lake::INTRO)
+    };
+    for before in [at(119), at(super::lake::INTRO - 1)] {
+        assert_eq!(cues(before, warning), [("audio-resonance-glass", 0.49)]);
+    }
+    assert!(cues(warning, Campaign { tell: warning.tell - 1, ..warning }).is_empty());
+}
+
+#[test]
+fn lake_counterplay_follows_the_projectile_not_the_mirror_button() {
+    let watch = Campaign {
+        bells: 1,
+        shatter: 1,
+        tell: 1,
+        ..Default::default()
+    };
+    let in_air = Campaign { tell: 0, bolt: 1, ..watch };
+    assert_eq!(cues(watch, in_air), [
+        ("audio-local-23", 0.87), ("audio-resonance-rush", 0.44),
+    ]);
+    assert!(cues(in_air, in_air).is_empty());
+    let reflected = Campaign { bolt: 2, ..in_air };
+    let deflected = Campaign { bolt: 3, ..in_air };
+    assert_eq!(cues(in_air, reflected), [
+        ("audio-local-42", 0.61), ("audio-local-21", 0.62),
+    ]);
+    assert_eq!(cues(in_air, deflected), [("audio-local-42", 0.36)]);
+    let fallen = Campaign { bells: 1, shards: super::lake::SHARDS, broken: 1, ..Default::default() };
+    assert_eq!(cues(reflected, fallen), [("audio-ah-29984852", 0.92)]);
+    let ripple = Campaign { shards: 53, ..fallen };
+    let drop = Campaign { shards: 30, ..fallen };
+    let tail = Campaign { shards: 9, ..fallen };
+    assert_eq!(cues(fallen, ripple), [("audio-ah-14584458", 0.82)]);
+    assert_eq!(cues(ripple, drop), [("audio-ah-14642341", 0.44)]);
+    assert_eq!(cues(drop, tail), [("audio-ah-14562559", 0.18)]);
+    assert!(cues(fallen, Campaign::default()).is_empty());
+    assert!(cues(in_air, Campaign::default()).is_empty());
+    let twins = Campaign { bells: 2, shatter: 6, ..Default::default() };
+    assert!(cues(watch, twins).is_empty());
+    let handoff = Campaign { tell: 60, relay: 60, ..twins };
+    assert_eq!(cues(twins, handoff), [("audio-resonance-glass", 0.52)]);
+}
+
+#[test]
+fn lake_contacts_track_the_stones_without_replaying_the_page_or_the_bell() {
+    for (bells, steps) in [(0, 0), (1, 5), (2, 5), (3, 3)] {
+        let start = Campaign {
+            bells,
+            lake_flash: if bells == 0 { 42 } else { 45 },
+            ..Default::default()
+        };
+        let mut before = start;
+        let mut contacts = vec![];
+        for tick in 1..=45 {
+            let after = Campaign {
+                lake_flash: (start.lake_flash - tick).max(0),
+                ..start
+            };
+            for (cue, gain) in cues(before, after) {
+                assert!(cue.starts_with("audio-local-") && gain < 0.5);
+                contacts.push(tick);
+            }
+            before = after;
+        }
+        assert_eq!(contacts, [14, 21, 28, 35, 42][..steps]);
+        let forward = Campaign {
+            lake_flash: 15,
+            ..start
+        };
+        assert_eq!(cues(start, forward).len(), usize::from(bells != 0));
+        assert!(cues(forward, start).is_empty());
+        assert!(cues(start, Campaign::default()).is_empty());
+    }
+}
+
+#[test]
+fn city_shutter_and_failed_ignition_follow_the_strike() {
+    let open = Campaign::default();
+    let first = Campaign { change: 45, ..open };
+    let swap = Campaign {
+        evicted: 1,
+        ..first
+    };
+    assert!(cues(open, first).is_empty());
+    assert_eq!(cues(open, swap), [("audio-local-58", 0.57)]);
+    assert!(cues(swap, swap).is_empty());
+    assert!(
+        cues(
+            open,
+            Campaign {
+                city_solved: 1,
+                ..swap
+            }
+        )
+        .is_empty()
+    );
+    let cast = Campaign {
+        rejected: 120,
+        ..open
+    };
+    let strike = Campaign {
+        rejected: 107,
+        ..open
+    };
+    assert!(cues(open, cast).is_empty());
+    assert_eq!(cues(cast, strike), [("audio-local-42", 0.52)]);
+    assert!(cues(strike, open).is_empty());
+    assert!(cues(cast, open).is_empty());
+}
+
+#[test]
+fn jammed_prism_knocks_before_its_release_and_the_world_answers_once() {
+    let mut before = Campaign {
+        phase: 3,
+        ms: 15500,
+        ..Default::default()
+    };
+    for (ms, erased, span, cue) in [
+        (15725, 0, 0, "audio-local-52"),
+        (16725, 0, 0, "audio-local-52"),
+        (17700, 1, 0, "audio-local-42"),
+        (19002, 1, 1, "audio-local-53"),
+        (21016, 1, 2, "audio-local-36"),
+        (35020, 3, 2, "audio-ah-14663489"),
+        (36514, 3, 2, "audio-ah-14582001"),
+    ] {
+        let now = Campaign {
+            ms,
+            erased,
+            span,
+            travel: before.travel + 300,
+            ..before
+        };
+        let events = cues(before, now);
+        assert_eq!(events.len(), 1, "at {ms}: {events:?}");
+        assert_eq!(events[0].0, cue);
+        assert!(cues(now, now).is_empty());
+        before = now;
+    }
+    let retry = Campaign {
+        ms: 32500,
+        erased: 1,
+        ..before
+    };
+    assert!(cues(before, retry).is_empty());
+    assert!(cues(retry, Campaign { ms: 36515, ..retry }).is_empty());
+}
+
+#[test]
+fn reaching_is_quiet_through_reunion_even_with_more_clicks() {
+    let ready = Campaign {
+        phase: 3,
+        done: 2,
+        beat: 3,
+        ms: 46000,
+        ..Default::default()
+    };
+    let reach = Campaign {
+        done: 3,
+        beat: 0,
+        success: 1100,
+        cast_echo: 350,
+        ..ready
+    };
+    assert!(cues(ready, reach).is_empty());
+    let done = Campaign {
+        success: 0,
+        cast_echo: 0,
+        travel: 44400,
+        ms: 47700,
+        ..reach
+    };
+    assert!(cues(reach, done).is_empty());
+    assert!(
+        cues(
+            done,
+            Campaign {
+                travel: 44600,
+                cast_echo: 350,
+                ..done
+            }
+        )
+        .is_empty()
+    );
 }

@@ -36,6 +36,12 @@ pub(super) fn prepare(visibility: &mut RenderVisibility, id: &str) {
         ],
         FOREST => &["forest-cloud"],
         MOUNTAINS => &["mountain-cloud"],
+        lake::ID => &["lake-echo"],
+        CITY => &["city-echo-0","city-echo-1"],
+        super::ambience::HEART => &[
+            "heart-echo-0","heart-echo-1","heart-echo-2","heart-echo-3","heart-echo-4",
+            "heart-echo-5","heart-echo-6","heart-echo-7","heart-echo-8","heart-echo-9","heart-echo-10",
+        ],
         _ => return,
     };
     let hidden = Arc::make_mut(visibility.excluded_meshes.get_or_insert_with(Arc::default));
@@ -72,7 +78,6 @@ pub(crate) struct NullFx {
     hit_offset: Vec3,
     last_center: Vec3,
     last_strength: f32,
-    mask: i32,
     collapse: [Option<f32>; 3],
 }
 
@@ -175,9 +180,8 @@ impl NullFx {
                 0.83,
                 66.,
             ),
-            lake::ID => self.echoes(&mut draw, &frame, false),
             CITY => {
-                self.echoes(&mut draw, &frame, true);
+                self.snare(&mut draw, &frame);
                 bull(&mut draw, &frame, fog, library);
             }
             CAVES => caverns(&mut draw, &frame),
@@ -232,7 +236,10 @@ impl NullFx {
         if remaining <= 0. || center.distance_squared(f.eye) > 36. * 36. {
             return;
         }
-        let strength = self.last_strength;
+        // The call soothes the horse without purifying or healing it.
+        let answer = if name == "horse" { f.get("forest.call") } else { 0 };
+        let hush = if answer > 0 { (answer.min(300-answer) as f32 / 22.).clamp(0.,1.) } else { 0. };
+        let strength = self.last_strength * (1. - 0.77*hush);
 
         let mode = val("ai.mode");
         let warn = match mode {
@@ -248,7 +255,7 @@ impl NullFx {
         let facing = Quat::from_rotation_y(val("ai.yaw") as f32 * 0.001);
 
         let t = f.drift;
-        let radius = size * remaining;
+        let radius = size * remaining * (1. - 0.33 * hush);
         let low = f.low || center.distance_squared(f.eye) > 18. * 18.;
         if damaged {
             self.last_hit = Some(f.time);
@@ -280,6 +287,33 @@ impl NullFx {
             for side in [-1., 1.] {
                 let p = center + facing * Vec3::new(side * 0.38, 0.08, 0.62) * radius;
                 fog.glow(p, size * 0.49, color, intensity * proximity * remaining);
+            }
+        }
+        // The two scrapes at the hooves are synchronized with the windup.
+        // Once committed the loose material tears away behind the charge.
+        if !fog.reduced && (mode == 4 || mode == 5 || mode == 6) {
+            let timer = val("ai.timer") as f32;
+            let peak = match name { "horse"=>52., "goat"=>55., _=>47. };
+            let age = match mode {
+                4 if timer>30. => (peak-timer)/15.,
+                4 => (30.-timer)/18.,
+                6 => (120.-timer)/25.,
+                _ => -1.,
+            };
+            for side in [-1.,1.] {
+                let leg = center + facing*Vec3::new(side*0.25,-0.9,0.53)*size;
+                let n = if low { 5 } else { 11 };
+                for j in 0..n {
+                    let k = j as f32/n as f32;
+                    let a = if mode==5 { (k+f.drift*2.79).fract() } else { age-0.16*k };
+                    if !(0.0..1.0).contains(&a) { continue; }
+                    let dir = if mode==5 { -2.1 } else { 0.87 };
+                    let p = leg+facing*Vec3::new(side*a*(0.31+k*0.62),
+                        0.05+(1.0-a)*a*(1.2+k),dir*a*(0.55+k))*size;
+                    let hue = if locked { [1.,0.28,0.17] } else { [0.88,0.62,0.32] };
+                    fog.mote(p,0.043+(1.-k)*0.037,hue,(1.-a)*remaining*proximity);
+                    if j%3==0 {fog.mist(p,0.54,hue,0.26*(1.-a)*proximity);}
+                }
             }
         }
         self.fracture
@@ -377,128 +411,19 @@ impl NullFx {
         }
     }
 
-    fn echoes(&mut self, d: &mut Draw, f: &Frame, city: bool) {
-        const STREET: [Vec3; 2] = [Vec3::new(-24.6, 1.7, -6.2), Vec3::new(25.23, 1.7, 3.68)];
-        // City records defeated echoes. Lake records the living ones.
-        let (mask, centers, sender, wind, bolt) = if city {
-            (
-                if f.get("city.solved") == 1 {
-                    0
-                } else {
-                    !f.get("city.echo") & 3
-                },
-                STREET.as_slice(),
-                f.get("city.side"),
-                f.get("city.wind") as f32 / 66.,
-                f.get("city.bolt"),
-            )
-        } else {
-            (
-                f.get("lake.echo"),
-                lake::ECHOES.as_slice(),
-                f.get("lake.sender") - 1,
-                f.get("lake.wind") as f32 / 72.,
-                f.get("lake.bolt"),
-            )
-        };
-        for (i, &center) in centers.iter().enumerate() {
-            let bit = 1 << i;
-            let alive = mask & bit != 0;
-            if alive {
-                self.collapse[i] = None;
-            } else if self.mask & bit != 0 {
-                self.collapse[i] = Some(f.time);
-            }
-            let r = if alive {
-                1.
-            } else {
-                fade(self.collapse[i], f.time, 0.35)
-            };
-            if r <= 0. {
-                continue;
-            }
-            if !city {
-                lake::Motion {
-                    eye: f.eye,
-                    state: f.state,
-                    clock: f.drift,
-                    low: f.low,
-                    reduced: f.drift == 0.,
-                }.echo(d, i, alive, r);
-                continue;
-            }
-            let casting = alive && sender == i as i32 && wind > 0.;
-            let charge = if casting { 1. - wind } else { 0. };
-            let exposed = alive && sender == i as i32 && bolt != 0;
-            let lift = if city && casting { 0.5 } else { 0. };
-            let p = center + Vec3::Y * (lift + 0.055 * (f.drift * 1.8 + i as f32).sin());
-            let away = p - f.eye;
-            let face = if city {
-                Quat::from_rotation_x(-std::f32::consts::FRAC_PI_2)
-            } else {
-                Quat::from_rotation_y(away.x.atan2(away.z))
-            };
-            let key = if city { "city-bolt" } else { "lake-spark" };
-            let unit = if city { 3. } else { 1. };
-            let radius = if city { 1.3 } else { 0.54 };
-            let ring_center = if city {
-                p + Vec3::Y * 2.58 * r
-            } else {
-                p - away.normalize_or_zero() * 0.8 * r
-            };
-            if city && !alive {
-                // The authored City mesh vanishes on the defeat tick. Shrink
-                // a transient copy about its torso during the ring collapse.
-                d.model(
-                    if i == 0 { "city-echo-0" } else { "city-echo-1" },
-                    Mat4::from_scale_rotation_translation(
-                        Vec3::splat(r),
-                        Quat::IDENTITY,
-                        p - Vec3::Y * 1.7 * r,
-                    ),
-                    [1.; 4],
-                    true,
-                    false,
-                );
-            }
-            let tint = if exposed || !alive {
-                [0.32, 0.95, 1., 1.]
-            } else if casting {
-                FLASH
-            } else {
-                INK
-            };
-            let count = if f.low { 6 } else { 10 };
-            for j in 0..count {
-                let a = j as f32 * std::f32::consts::TAU / count as f32 + f.drift * 2.;
-                let (sin, cos) = a.sin_cos();
-                let offset = face * Vec3::new(cos, sin, 0.) * radius * r * (1. - charge * 0.74);
-                let scale =
-                    Vec3::new(0.05, if exposed { 0.24 } else { 0.101 }, 0.055) * unit * radius * r;
-                d.model(
-                    key,
-                    Mat4::from_scale_rotation_translation(
-                        scale,
-                        face * Quat::from_rotation_z(a),
-                        ring_center + offset,
-                    ),
-                    tint,
-                    true,
-                    !city,
-                );
-            }
-            if casting {
-                let size = radius * unit * (0.05 + 0.18 * charge);
-                d.model(
-                    key,
-                    Mat4::from_scale_rotation_translation(Vec3::splat(size), face, ring_center),
-                    FLASH,
-                    true,
-                    !city,
-                );
+    fn snare(&self, d:&mut Draw, f:&Frame) {
+        let snare=f.get("city.snare");
+        if snare>0 {
+            let t=1.-snare as f32/36.;
+            let p=Vec3::new(f.get("city.bx") as f32*0.001,1.16,f.get("city.bz") as f32*0.001);
+            for j in 0..16 {
+                let a=std::f32::consts::TAU*j as f32/16.;
+                let offset=Vec3::new(a.sin(),0.14,a.cos())*if f.drift==0. {1.36} else {0.65+2.14*t};
+                d.model("city-bolt",Mat4::from_scale_rotation_translation(
+                    Vec3::splat(0.27*(1.-t)),Quat::IDENTITY,p+offset),
+                    [0.23,1.,0.91,1.],true,false);
             }
         }
-        self.mask = mask;
     }
 }
 

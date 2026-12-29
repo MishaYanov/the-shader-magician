@@ -8,6 +8,8 @@ mod cavern_course;
 mod cavern_motion;
 mod caverns;
 const CAVERNS: &str = "8e27ffaf-80b2-4246-9b8e-a5e20d66adcf";
+mod duet_score;
+mod fragment_score;
 mod heart;
 mod run;
 mod painting;
@@ -304,6 +306,7 @@ impl Gameplay for Magician {
 		let [radius, phase, _] = g.local_position(WAVE).ok_or("Missing Valley wave")?;
 		if phase < 0. && g.get("valley_solved") == 1 {
 			if radius == 0. {
+				g.set("valley.stroke", 0);
 				passage::valley_arrival(g);
 				inventory::clear_feedback(g);
 				// An old checkpoint may have been made during a cast or a jump.
@@ -377,9 +380,19 @@ impl Gameplay for Magician {
 						g.set("deer.hp", 30);
 					}
 					g.save();
+					// A final stroke carries the pigment back to the Keeper.
+					// This is local to the solve and never restarts on load.
+					if !g.held("reduce_motion") {
+						g.set("valley.stroke", 30);
+					}
 					return Ok(());
 				}
 			}
+		}
+		let stroke = g.get("valley.stroke");
+		if stroke > 0 {
+			g.set("valley.stroke", stroke - 1);
+			return Ok(());
 		}
 		if old >= 22. && passage::north(g)? {
 			return Ok(());

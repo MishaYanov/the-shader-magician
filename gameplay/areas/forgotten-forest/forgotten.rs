@@ -95,15 +95,15 @@ fn set(g: &mut Game<'_>, key: &str, n: i32) {
 	}
 }
 
-fn on_path(path: &[[f32; 4]], x: f32, z: f32) -> bool {
+fn on_path(path: &[[f32; 4]], x: f32, z: f32, width: f32) -> bool {
 	path.iter().any(|&[a, b, c, d]| {
-		if x < a.min(c) - 1.55 || x > a.max(c) + 1.55 || z < b.min(d) - 1.55 || z > b.max(d) + 1.55
+		if x < a.min(c) - width || x > a.max(c) + width || z < b.min(d) - width || z > b.max(d) + width
 		{
 			return false;
 		}
 		let (dx, dz) = (c - a, d - b);
 		let t = (((x - a) * dx + (z - b) * dz) / (dx * dx + dz * dz).max(0.0001)).clamp(0., 1.);
-		(x - a - t * dx).hypot(z - b - t * dz) <= 1.55
+		(x - a - t * dx).hypot(z - b - t * dz) <= width
 	})
 }
 
@@ -114,8 +114,8 @@ pub fn contact_surface(x: f32, z: f32, solved: bool) -> crate::movement_audio::S
 		|| dist(TREE) <= 5.
 		|| dist(CABIN) <= 1.7
 		|| FORKS.iter().any(|&p| dist(p) < 3.)
-		|| on_path(PATH, x, z)
-		|| (solved && on_path(SHORTCUT, x, z))
+		|| on_path(PATH, x, z, 1.76)
+		|| (solved && on_path(SHORTCUT, x, z, 1.76))
 	{
 		Surface::Dirt
 	} else {
@@ -123,22 +123,40 @@ pub fn contact_surface(x: f32, z: f32, solved: bool) -> crate::movement_audio::S
 	}
 }
 
+// Solid props inside the widened grassy verge. The route has three
+// bends near the pool where trunks stand closer than the other rows.
+// Keep the old trail open through each curve and stop at the bark.
+const VERGE: &[[f32; 3]] = &[
+	[-33.04,-9.03,0.62], [-33.52,-12.05,0.75], [-27.34,-9.98,0.77],
+	[-27.21,-0.71,0.52], [-20.37,-12.48,0.62], [-2.47,-12.2,0.69],
+	[3.18,-8.02,0.72], [14.93,-18.5,0.53], [23.61,-17.78,0.57],
+	[30.12,-21.07,0.53], [20.02,-12.57,0.64], [9.70,14.37,0.66],
+	[5.99,27.29,0.66],
+];
+
 pub fn walkable(x: f32, z: f32, solved: bool) -> bool {
 	let dist = |[a, b]: [f32; 2]| (x - a).hypot(z - b);
 	if crate::forest_map2::LANDMARKS
 		.iter()
 		.any(|&p| dist(p) < 0.73)
-		|| dist(TREE) < 2.2
-		|| FORKS.iter().any(|&p| dist(p) < 0.65)
+		// The carved face projects 2.07 m toward the clearing. Leave a
+		// metre for the hands without narrowing the way behind the oak.
+		|| dist(TREE) < 2.38 + 0.69 * (z - TREE[1] - 1.).clamp(0., 1.)
+		|| FORKS.iter().any(|&p| dist(p) < 1.0)
+		|| VERGE.iter().any(|&[a,b,r]| (x-a).abs() < r && (x-a).hypot(z-b) < r)
+		|| dist([33.1,-28.1]) < 5.70
 	{
 		return false;
 	}
-	dist(TREE) <= 5.
+	dist(TREE) <= 5.42
 		|| dist(CABIN) <= 1.7
-		|| FORKS.iter().any(|&p| dist(p) < 3.)
+		|| FORKS.iter().any(|&p| dist(p) < 3.42)
+		// Step off the third loop onto the grassy bank. The water itself
+		// stays beyond the walking surface, even at the shallowest point.
+		|| dist([28.2, -23.72]) < 1.55
 		|| ((x - HORSE[0]).abs() <= 1.35 && (z - HORSE[1]).abs() < 3.0)
-		|| on_path(PATH, x, z)
-		|| (solved && on_path(SHORTCUT, x, z))
+		|| on_path(PATH, x, z, 2.38)
+		|| (solved && on_path(SHORTCUT, x, z, 2.38))
 		|| (solved
 			&& crate::chapters::MOUNTAINS
 			&& (x + 7.8).abs() <= 1.9
@@ -203,11 +221,16 @@ fn arrive(g: &mut Game<'_>) {
 		"forest.reject",
 		"forest.fit",
 		"forest.lesson",
+		"forest.memory",
+		"forest.call",
 		"forest.guide",
+		"forest.focus",
+		"forest.imprint",
 		"forest.marked",
 		"forest.compare",
 		"forest.reveal",
 		"forest.book",
+		"forest.consulted",
 		"forest.tick",
 		"forest.root",
 		"horse.hit",
@@ -221,15 +244,8 @@ fn arrive(g: &mut Game<'_>) {
 	for (key, piece) in SOCKETS.into_iter().zip(slots) {
 		set(g, key, piece);
 	}
-	// Early saves recorded arbitrary subsets of the three clues. Keep
-	// their longest valid prefix so an out-of-order mask cannot deadlock.
-	let traced = match g.get("forest.tracings") & 7 {
-		_ if solved => 7,
-		7 => 7,
-		3 => 3,
-		1 | 5 => 1,
-		_ => 0,
-	};
+	// Each fork has its own page slot. Keep non-contiguous discoveries on retry.
+	let traced = if solved { 7 } else { g.get("forest.tracings") & 7 };
 	set(g, "forest.tracings", traced);
 	set(g, "forest.read", traced);
 	display_branches(g, slots, 0);
@@ -260,7 +276,7 @@ fn arrive(g: &mut Game<'_>) {
 	for key in STAINS {
 		g.visible(key, false);
 	}
-	g.visible("forest-whistle", g.get("forest.whistle") == 0);
+	g.visible("forest-whistle", true);
 	g.visible("forest-relief", !solved);
 	g.visible("forest-roots", !solved);
 	g.visible("forest-detail", solved);
@@ -287,7 +303,9 @@ fn drop_position(g: &Game<'_>, i: usize) -> [f32; 3] {
 	let spots = [
 		[CABIN[0] + 1.25, 0.68, CABIN[1]],
 		[FORKS[0][0] + 1., 0.68, FORKS[0][1] + 1.3],
-		[17.1, 0.68, 17.5],
+		// The workbench on the outer bend. Keep the seeded slot and taken
+		// bit unchanged, including when loading an older checkpoint.
+		[10., 0.68, 20.],
 	];
 	spots[(pair % 3 + i * (1 + pair / 3)) % 3]
 }
@@ -421,10 +439,17 @@ pub(crate) fn show_horse(g: &mut Game<'_>) {
 // clear of the trunk even when it pursues a player heading around it.
 fn on_track(x: f32, z: f32) -> bool {
 	let [a, b] = FORKS[1];
-	(HORSE[1] - 3.0..=2.2).contains(&z)
-		&& (x - HORSE[0]).abs() <= 1.15
-		&& (x - a).hypot(z - b) >= 1.02
-		&& walkable(x, z, false)
+	// Include the turn around the fork. Let a pursuing horse cut across
+	// the player’s trail while retaining clearance at both ends of the lane.
+	let crossing = (x - a).hypot(z - b) <= 2.68;
+	let lane = (HORSE[1] - 3.0..=2.2).contains(&z) && (x - HORSE[0]).abs() <= 1.15;
+	// The fork clearing and the patrol strip already have continuous floor.
+	// Do not rescan the whole forest trail for every candidate edge.
+	let strip = (z - HORSE[1]).abs() < 3.;
+	(crossing || lane) && (x - a).hypot(z - b) >= 1.02
+		&& if crossing || strip {
+			crate::forest_map2::LANDMARKS.iter().all(|&[u,v]| (x-u).hypot(z-v) >= 0.73)
+		} else { walkable(x, z, false) }
 }
 
 // Occlusion at the post and the wooded edges of the winding approach.
@@ -439,6 +464,58 @@ fn sight([a, _, b]: [f32; 3], [x, _, z]: [f32; 3]) -> bool {
 		let t = i as f32 / samples as f32;
 		walkable(a + t * (x - a), b + t * (z - b), false)
 	})
+}
+
+// A held tracing remembers the whistle even if the player missed the sill.
+// Positive ticks mean the animal is listening. The negative tail prevents
+// another call for six seconds, then -1 remembers the answer at the last fork.
+const LISTEN: i32 = 300;
+const RESTLESS: i32 = -360;
+
+fn can_call(g: &Game<'_>) -> bool {
+	let mode = g.get("horse.ai.mode");
+	matches!(g.get("forest.call"), 0 | -1)
+		&& g.get("horse.dead") == 0
+		&& g.get("stream.hit") == 0
+		&& mode != Mode::Attack as i32
+		&& mode != Mode::Stagger as i32
+		&& !(mode == Mode::Warn as i32 && g.get("horse.ai.timer") <= 30)
+}
+
+// Clear remembered targets and charge contacts at either end of the truce,
+// but never restart a stride or snap the horse to its patrol heading.
+fn release_target(g: &mut Game<'_>) {
+	let yaw = g.get("horse.ai.yaw");
+	let stride = g.get("horse.ai.stride");
+	encounter_ai::reset(g, &encounter_ai::HORSE, true);
+	set(g, "horse.ai.yaw", yaw);
+	set(g, "horse.ai.stride", stride);
+	set(g, "horse.hit", 0);
+}
+
+fn listen(g: &mut Game<'_>, [a, b]: [f32; 2], player: [f32; 2], left: i32) {
+	// Turn toward the glade first. Step off the walking line, soften to a
+	// halt, then turn back toward the sound. The same terrain test applies.
+	let target = [-24.31, -5.45];
+	let distance = (target[0] - a).hypot(target[1] - b);
+	let age = LISTEN - left;
+	let stride = 0.062 * ((age - 18) as f32 / 21.).clamp(0., 1.)
+		* (distance / 0.92).clamp(0., 1.);
+	let t = stride / distance.max(0.005);
+	let x = a + (target[0] - a) * t;
+	let z = b + (target[1] - b) * t;
+	let face = if distance < 0.055 { player } else { target };
+	encounter_ai::face(g, &encounter_ai::HORSE, [a,b], face);
+	let [x,z] = if on_track(x,z) { [x,z] } else { [a,b] };
+	let moved = (x-a).hypot(z-b);
+	encounter_ai::travel(g, &encounter_ai::HORSE, moved);
+	let lift = 0.51 * moved * (age as f32 * 0.15).sin().abs();
+	g.position("forest-horse", [x, lift, z]);
+	g.position("forest-cloud", [0., 0.92 + lift, 0.]);
+	let quiet = (left.min(age) as f32 / 42.).min(1.);
+	let hp = g.get("horse.hp") as f32 / 40.;
+	g.tint("forest-cloud", [0.34, 0.07 + 0.29 * quiet, 0.57,
+		(0.1 + 0.9 * hp) * (1. - 0.56 * quiet)]);
 }
 
 fn horse(g: &mut Game<'_>, m: &motor::Motion) {
@@ -469,7 +546,7 @@ fn horse(g: &mut Game<'_>, m: &motor::Motion) {
 		if clear {
 			encounter_ai::face(g, &encounter_ai::HORSE,[a,b],[a+dx,b+dz]);
 			let bob = if dz.abs() > 0.01 {
-				0.035 * (phase * 2.).sin().abs()
+				0.016 * (phase * 2.).sin().abs()
 			} else {
 				0.
 			};
@@ -479,6 +556,16 @@ fn horse(g: &mut Game<'_>, m: &motor::Motion) {
 	}
 	let visible = sight(actor, m.eye);
 	let provoked = g.get("stream.hit") == 1 && visible;
+	let left = g.get("forest.call");
+	if left > 0 {
+		if provoked || left == 1 {
+			release_target(g);
+			g.set("forest.call", RESTLESS);
+		} else {
+			listen(g, [a,b], [x,z], left);
+			return;
+		}
+	}
 	let mut hp = g.get("horse.hp");
 	if provoked && g.get("stream.clock") % 6 == 0 {
 		hp -= 1;
@@ -509,10 +596,10 @@ fn horse(g: &mut Game<'_>, m: &motor::Motion) {
 	let moving = (a - hx).hypot(b - hz) > 0.0001;
 	let lift = if warning {
 		let progress = 1. - (g.get("horse.ai.timer") as f32 / 72.).clamp(0., 1.);
-		0.23 * (std::f32::consts::PI * progress).sin().powi(2)
+		0.024 * (std::f32::consts::PI * progress).sin().powi(2)
 	} else if moving {
 		let speed = if step.attack_active { 3.4 } else { 1.7 };
-		0.052 * (phase * speed).sin().abs()
+		0.019 * (phase * speed).sin().abs()
 	} else {
 		0.
 	};
@@ -545,8 +632,8 @@ fn horse(g: &mut Game<'_>, m: &motor::Motion) {
 	if step.attack_active
 		&& visible
 		&& {
-			let [cx,cz] = encounter_ai::contact([a,b],step.pos,m.eye);
-			(x-cx).hypot(z-cz) < 1.35
+			let [cx,cz] = encounter_ai::strike_contact(&encounter_ai::HORSE, [a,b],step.pos,m.eye);
+			(x-cx).hypot(z-cz) < encounter_ai::reach(&encounter_ai::HORSE)
 		}
 		&& feet.abs() < 0.8
 		&& g.get("horse.hit") == 0
@@ -564,6 +651,50 @@ fn horse(g: &mut Game<'_>, m: &motor::Motion) {
 		g.set("horse.hit", 1);
 	}
 }
+// The exit stones lie past the split. The two wrong turns at the horse
+// must stay available even after the player has read its sideways carving.
+const EXITS: [[f32; 2]; 3] = [[-5., 15.], [-18., -8.6], [20., -27.7]];
+
+fn read_trail(g: &mut Game<'_>, shown: i32, near: impl Fn([f32; 2]) -> f32) -> bool {
+	let imprint = g.get("forest.imprint");
+	if imprint > 0 {
+		// Upper bits select the journal drawing. Low seven bits are its lifetime.
+		g.set("forest.imprint", if imprint & 127 > 1 { imprint - 1 } else { 0 });
+	}
+	let read = g.get("forest.read");
+	let traced = g.get("forest.tracings");
+	// Use the same aiming volume and carved face as the brush. A short
+	// glance works while walking, but peripheral reveals and flicks do not.
+	let aim = shown & g.get("forest.aim") & !read & 7;
+	// A cast copies one mark. Keep the armor up as long as needed to
+	// cross safely. Releasing anywhere prepares the next rubbing.
+	let focus = g.get("forest.focus");
+	let next = if !g.held("defend") {
+		0
+	} else if focus < 0 {
+		-1
+	} else if aim != 0 && facing_post(g, aim.trailing_zeros() as usize) {
+		if focus >= 4 {
+			g.set("forest.read", read | aim);
+			-1
+		} else {
+			focus + 1
+		}
+	} else {
+		0
+	};
+	set(g, "forest.focus", next);
+	for (i, exit) in EXITS.into_iter().enumerate() {
+		let bit = 1 << i;
+		if traced & bit == 0 && read & bit != 0 && near(exit) < 2.2 {
+			g.set("forest.tracings", traced | bit);
+			g.set("forest.imprint", (i as i32) << 7 | 116);
+			return true;
+		}
+	}
+	false
+}
+
 fn puzzle(g: &mut Game<'_>, m: &motor::Motion) -> bool {
 	let mut discovery = false;
 	let [x, _, z] = m.eye;
@@ -572,19 +703,21 @@ fn puzzle(g: &mut Game<'_>, m: &motor::Motion) -> bool {
 	let ready = !m.sprinting && !hands::reading(g);
 	let known = g.get("textura_unlocked") == 1;
 	let shield = known && ready && hands::defending(g) && !crate::chapel::holding(g);
-	// Keep each local prompt available while the player is in reach.
-	let tree = known && !solved && near(TREE) <= 8.;
-	// Keep guidance local. Looking at a fork is enough, painting is optional.
-	let guide = if solved && crate::chapters::MOUNTAINS && near(TREE) <= 8. {
-		3
-	} else if tree {
-		2
-	} else if known && !solved && FORKS.iter().any(|&p| near(p) <= 8.) {
-		1
-	} else {
-		0
-	};
-	set(g, "forest.guide", guide);
+	// A buried socket still has a sensor on the far side of the oak.
+	let clearing = near(TREE) <= 8.;
+	let tree = known && !solved && clearing && z > SIGILS[1][2];
+	let memory = g.get("forest.memory");
+	if memory > 0 {
+		g.set("forest.memory", memory - 1);
+	}
+	let call = g.get("forest.call");
+	if solved || g.get("horse.dead") != 0 {
+		set(g, "forest.call", 0);
+	} else if call > 1 {
+		g.set("forest.call", call - 1);
+	} else if call < -1 {
+		g.set("forest.call", call + 1);
+	}
 	let lesson = g.get("forest.lesson");
 	if lesson > 0 {
 		g.set(
@@ -600,7 +733,7 @@ fn puzzle(g: &mut Game<'_>, m: &motor::Motion) -> bool {
 		set(g, "fps.page", 0);
 	}
 	let compare = g.get("forest.compare");
-	if tree && compare == 0 {
+	if tree && compare == 0 && g.get("forest.consulted") == 0 {
 		g.set("forest.compare", 300);
 	} else if compare > 0 {
 		g.set(
@@ -617,6 +750,9 @@ fn puzzle(g: &mut Game<'_>, m: &motor::Motion) -> bool {
 	}
 	set(g, "forest.defend", shield as i32);
 	let book = known && g.get("fps.pose") == 8 && g.get("fps.page") == 0;
+	if book {
+		set(g, "forest.consulted", 1);
+	}
 	if book != (g.get("forest.book") == 1) {
 		// The native journal draws the full carving above the page mesh.
 		g.set("forest.book", book as i32);
@@ -628,7 +764,7 @@ fn puzzle(g: &mut Game<'_>, m: &motor::Motion) -> bool {
 				shown |= 1 << i;
 			}
 		}
-		if near(TREE) <= 8. && z > SIGILS[1][2] {
+		if tree {
 			shown |= 56;
 		}
 	}
@@ -648,23 +784,42 @@ fn puzzle(g: &mut Game<'_>, m: &motor::Motion) -> bool {
 			}
 		}
 		g.set("forest.reveal", shown);
-		let read = g.get("forest.read") | (shown & 7);
-		set(g, "forest.read", read);
 	}
-	// Reading a mark alone is insufficient. Record each tracing only on
-	// the corresponding exit, after the trails have separated. Retracing
-	// an earlier leg never removes discoveries or locks a return loop.
-	const EXITS: [[f32; 2]; 3] = [[-5., 15.], [-18., -8.6], [20., -27.7]];
-	let traced = g.get("forest.tracings");
 	if known && !solved {
-		for (i, exit) in EXITS.into_iter().enumerate() {
-			let bit = 1 << i;
-			if traced == bit - 1 && g.get("forest.read") & bit != 0 && near(exit) < 2.2 {
-				g.set("forest.tracings", traced | bit);
-				discovery = true;
-			}
-		}
+		discovery = read_trail(g, shown, near);
 	}
+	let traced = g.get("forest.tracings");
+	let read = g.get("forest.read");
+	let guide = if solved && crate::chapters::MOUNTAINS && clearing {
+		3
+	} else if tree {
+		2
+	} else if known && !solved && clearing {
+		4 // approach the stands before offering to restore the carving
+	} else if known && !solved {
+		FORKS.into_iter().enumerate().find_map(|(i, p)| {
+			let bit = 1 << i;
+			if traced & bit != 0 {
+				None
+			} else if read & bit == 0 && near(EXITS[i]) < 4.6 && near(p) > 3.5 {
+				// Catch a missed reading at this fork, before a long walk to the oak.
+				Some(-(i as i32 + 1))
+			} else if near(p) <= 8. {
+				Some(if read & bit != 0 {
+					5
+				} else if g.get("forest.focus") < 0 {
+					6
+				} else {
+					1
+				})
+			} else {
+				None
+			}
+		}).unwrap_or(0)
+	} else {
+		0
+	};
+	set(g, "forest.guide", guide);
 	let rejected = g.get("forest.reject");
 	// The low five bits count down a brief trace on the last occupied socket.
 	// Keep this independent of whether the placement matches the journal.
@@ -687,13 +842,18 @@ fn puzzle(g: &mut Game<'_>, m: &motor::Motion) -> bool {
 	} else {
 		None
 	};
+	// The hitching rail on the outer loop carries the whistle through the
+	// trees. It uses the same truce and cooldown and cannot copy a mark.
+	let at_rail = near([-31.35, -2.]) < 2.35;
 	let prompt = if !ready {
 		0
 	} else if !known && near(CABIN) < 2.2 {
 		1
 	} else if let Some(a) = action {
 		a.prompt(slots, held)
-	} else if g.get("forest.whistle") == 0 && near([-5., 34.]) < 1.7 {
+	} else if (shown & 2 != 0 || at_rail) && shield && !solved && can_call(g) {
+		8
+	} else if near([-5., 34.]) < 2.14 {
 		3
 	} else {
 		0
@@ -709,9 +869,16 @@ fn puzzle(g: &mut Game<'_>, m: &motor::Motion) -> bool {
 			g.set("forest.original", 1);
 			discovery = true;
 		} else if prompt == 3 {
-			g.visible("forest-whistle", false);
-			g.set("forest.whistle", 1);
-			discovery = true;
+			// Keep the whistle on the sill, even on a return visit.
+			if memory == 0 {
+				g.set("forest.memory", 165);
+				discovery = g.get("forest.whistle") == 0;
+				set(g, "forest.whistle", 1);
+			}
+		} else if prompt == 8 {
+			release_target(g);
+			g.set("horse.ai.mode", Mode::Patrol as i32);
+			g.set("forest.call", LISTEN);
 		} else if let Some(a) = action {
 			a.apply(&mut slots, &mut held);
 			if let BranchAction::Socket(i) = a {
@@ -734,6 +901,7 @@ fn puzzle(g: &mut Game<'_>, m: &motor::Motion) -> bool {
 				}
 			}
 			if slots == ORIGINAL {
+				set(g, "forest.call", 0);
 				g.set("forest.solved", 1);
 				set(g, "forest.compare", -1);
 				g.visible("forest-detail", true);
@@ -754,7 +922,9 @@ fn puzzle(g: &mut Game<'_>, m: &motor::Motion) -> bool {
 	}
 	let left = g.get("forest.root");
 	if left > 0 {
-		let t = 1. - left as f32 / 100.;
+		// Let the sap reach the root diamond before the last roots sink.
+		// Keep the same 100-tick restoration and immediate control.
+		let t = (1. - left as f32 / 65.).max(0.);
 		g.position(
 			"forest-roots",
 			[TREE[0], -3. * t * t * (3. - 2. * t), TREE[1] + 6.4],

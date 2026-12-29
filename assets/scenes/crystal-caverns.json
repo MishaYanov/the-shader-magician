@@ -3968,7 +3968,7 @@
       "name": "Cavern Sand",
       "transform": {
         "position": [
-          25.3,
+          14.85,
           1,
           0
         ],
@@ -5574,7 +5574,7 @@
           "schema_version": 1,
           "data": {
             "kind": "mesh_renderer",
-            "model_path": "models/landscape/crystal-caverns-0.glb",
+            "model_path": "models/gardens/crystal-caverns-0.glb",
             "asset_id": "54004beb-9245-5824-9dbd-60d5c845a4e1",
             "mesh_index": 0,
             "mesh_id": "642c5945-41db-5849-95a2-a585821c4d06"
@@ -5609,7 +5609,7 @@
           "schema_version": 1,
           "data": {
             "kind": "mesh_renderer",
-            "model_path": "models/landscape/crystal-caverns-1.glb",
+            "model_path": "models/gardens/crystal-caverns-1.glb",
             "asset_id": "4a0b4ecf-f23e-5604-9b84-2d8abc3fafa4",
             "mesh_index": 0,
             "mesh_id": "0afde719-5996-598f-97a6-5bd1fbafd619"
@@ -5644,7 +5644,7 @@
           "schema_version": 1,
           "data": {
             "kind": "mesh_renderer",
-            "model_path": "models/landscape/crystal-caverns-2.glb",
+            "model_path": "models/gardens/crystal-caverns-2.glb",
             "asset_id": "05b64e1b-7d3a-5972-9128-abb102f7cb2c",
             "mesh_index": 0,
             "mesh_id": "d1703d16-c4ee-5f60-a21d-cc86c772900b"
@@ -5679,7 +5679,7 @@
           "schema_version": 1,
           "data": {
             "kind": "mesh_renderer",
-            "model_path": "models/landscape/crystal-caverns-3.glb",
+            "model_path": "models/gardens/crystal-caverns-3.glb",
             "asset_id": "623259c5-d0e3-52be-9ea4-c06f9a109b9b",
             "mesh_index": 0,
             "mesh_id": "248d6e85-6122-5227-bd1f-0e3219273b06"
@@ -5714,7 +5714,7 @@
           "schema_version": 1,
           "data": {
             "kind": "mesh_renderer",
-            "model_path": "models/landscape/crystal-caverns-4.glb",
+            "model_path": "models/gardens/crystal-caverns-4.glb",
             "asset_id": "c69b728c-7fe6-5bf5-82a1-31f1069bf1be",
             "mesh_index": 0,
             "mesh_id": "f6a792aa-a0ed-5545-bcbf-9e4e0e1a33ce"
@@ -5749,7 +5749,7 @@
           "schema_version": 1,
           "data": {
             "kind": "mesh_renderer",
-            "model_path": "models/landscape/crystal-caverns-5.glb",
+            "model_path": "models/gardens/crystal-caverns-5.glb",
             "asset_id": "9382de94-dba7-53b1-ba4f-0de5e29e136f",
             "mesh_index": 0,
             "mesh_id": "63b2c2a9-7ed8-5fec-96fe-081cbdde7428"
@@ -5916,6 +5916,86 @@
               ],
               "intensity": 2.79,
               "range": 3.36
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-resonance-arc",
+      "name": "Cast / Pressure",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "761b6bfe-917f-54a8-8959-4bb240b34e0c"
+              },
+              "gain": 0.73,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-resonance-rush",
+      "name": "Encounter / Rush",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "bd45a3dc-2801-5e36-9ec2-8236806865a3"
+              },
+              "gain": 0.87,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
             }
           }
         }
@@ -6130,7 +6210,9 @@
       "landscape-light-0": "world",
       "landscape-light-1": "world",
       "landscape-light-2": "world",
-      "landscape-light-3": "world"
+      "landscape-light-3": "world",
+      "audio-resonance-arc": "audio",
+      "audio-resonance-rush": "audio"
     },
     "folders": [
       {

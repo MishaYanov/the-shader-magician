@@ -82,6 +82,36 @@ def route(case="solve"):
 
     if case == "pickup":
         return actions
+    if case in ("sprint-cast", "held-cast", "fresh-cast", "far-cast"):
+        run(5.46, z)
+        run(x, 6.46)
+        if case == "far-cast":
+            return actions + hold(1, *pointer(15, -8), "MouseLeft")
+        keys = pointer(-x, 0)
+        actions += hold(3, *keys, "MouseLeft", "ShiftLeft")
+        if case == "sprint-cast":
+            return actions
+        actions += hold(4, *keys, "MouseLeft")
+        if case == "held-cast":
+            return actions
+        return actions + hold(2, *keys) + hold(13, *keys, "MouseLeft")
+    if case in ("bellows", "cross-bellows", "east-bellows"):
+        # Let the patrol clear the northern curb so the sign has a straight
+        # run-up. Stand well south of the horns while the plate folds.
+        actions += hold(256)
+        run(5.46, z)
+        run(x, 4.1)
+        run(9.1, z)
+        fire("sign")
+        actions += hold(151)
+        if case == "cross-bellows":
+            run(-9.1, z)
+        if case == "east-bellows":
+            # Cross the first valve and stop on the second at tick 740.
+            # Without the diversion its jet would be burning here.
+            run(19., z)
+            run(x, -2.11)
+        return actions
     retry = 0
     if case in ("catch", "tour"):
         # Stand on the western casting point, clear of the fountain.
@@ -90,9 +120,9 @@ def route(case="solve"):
         fire("coal")
         if case == "catch":
             return actions + hold(190)
-        # The charge catches us at tick 307. Give the new attempt 23 ticks
+        # The charge catches us at tick 317. Give the new attempt 23 ticks
         # at the entrance before running toward the west grate.
-        retry = 307
+        retry = 317
         actions += hold(retry + 23 - sum(a.get("count", 0) for a in actions))
         x, z = 0., 17.
     if case in ("damage", "jump", "tour"):
@@ -127,19 +157,41 @@ def route(case="solve"):
         fire("sign")
         return actions + hold(20)
     fire("foundry" if reverse else "glass")
+    if case in ("listen", "rush", "commit"):
+        # The first eastern cast draws the bull around the fountain.
+        # Keep the same footprint for both dodges until it locks the lane.
+        if case == "listen":
+            return actions
+        actions += hold(110)
+        if case == "rush":
+            return actions + hold(96, "KeyA", "ShiftLeft")
+        run(5.46, z)
+        run(x, 6.46)
+        return actions + hold(48, "KeyA", "ShiftLeft")
     run(-x, z)
     fire("glass" if reverse else "foundry")
     if not reverse:
         run(-x, z)
     fire("lamp")
-    run(-x, z)
+    if not reverse:
+        # The bull heard the east cast and is flanking the fountain. Cross
+        # by the coal hearth, then come up behind its committed charge.
+        run(5.46, z)
+        run(x, 6.46)
+        run(-x, z)
+        run(x, 4.1)
+        run(-9.1, z)
+    else:
+        run(-x, z)
     fire("clock")
     if case == "reject":
         return actions
     if case in ("recover", "tour"):
         # After a rejected fire, cross immediately while the bull recovers.
         if case == "tour":
-            actions += hold(180)
+            # Wait out the pursuit of the last crossing, then slip past
+            # the committed rush as it turns toward the new cast.
+            actions += hold(215)
         run(-x, z)
         fire("coal")
         fire("glass")
@@ -152,7 +204,8 @@ def route(case="solve"):
     run(-6.5, z)
     run(x, -3.5)
     fire("tower")
-    return actions + hold(80)
+    # Keep the campaign cut at the same tick after the 36-tick detour.
+    return actions + hold(150 if case == "tour" else (80 if reverse else 44))
 
 
 if __name__ == "__main__":

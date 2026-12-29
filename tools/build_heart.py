@@ -271,9 +271,9 @@ if '--ascent-only' in sys.argv:
 for name in ['threshold','steps','lanterns','clock','mirror','city']:
     bake(name,approach[name],folder='buildings' if name=='city' else 'world')
 bake('reflection',[bl['Original · Reunion']],(0,16,-69.21))
-echo=glb('echo',approach['echo'])
 for i in range(11):
-    obj('heart-echo-'+str(i),echo,off,folder='monsters')
+    obj(f'heart-echo-{i}',None,off,folder='monsters').update(
+        name=f'Fragment {i+1}',components=old['city-mage']['components'])
 
 # Keep serialized model IDs stable across existing saves and scene bindings.
 for name in ('vault','spindle'):

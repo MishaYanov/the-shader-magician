@@ -71,11 +71,11 @@ fn failed_order_preserves_fires_then_rebuilds() {
 #[test]
 fn jets_alternate_and_leave_a_landing() {
     for t in 0..204 {
-        assert!(!(jet(t, 1) == 2 && jet(t, 2) == 2));
+        assert!(!(jet(t, 1, 0) == 2 && jet(t, 2, 0) == 2));
     }
-    assert_eq!(jet(47, 0), 1);
-    assert_eq!(jet(48, 0), 2);
-    assert_eq!(jet(84, 0), 0);
+    assert_eq!(jet(47, 0, 0), 1);
+    assert_eq!(jet(48, 0, 0), 2);
+    assert_eq!(jet(84, 0, 0), 0);
 }
 #[test]
 fn fountain_blocks_bull_not_side_escape() {
@@ -84,10 +84,49 @@ fn fountain_blocks_bull_not_side_escape() {
 }
 
 #[test]
+fn stone_and_raised_cover_break_sight_and_deny_a_run_up() {
+    assert!(!bull_notice([-3.9, 0.], [3.9, 0.], 0));
+    assert!(!bull_room([-3.9, 0.], [8., 1.], 0));
+    let (b, p) = ([25.6, -2.75], [25.6, 0.5]);
+    assert!(bull_notice(b, p, 0));
+    assert!(bull_room(b, p, 0));
+    assert!(!bull_notice(b, p, 2));
+    assert!(!bull_room(b, p, 2));
+    assert!(bull_notice(b, p, 1));
+    assert!(!bull_notice([5.55, 8.], [5.55, 10.], 0));
+}
+
+#[test]
+fn investigation_selects_the_open_side_of_the_last_sound() {
+    for side in [-1., 1.] {
+        for bank in [-1., 1.] {
+            let b = [3.85 * bank, 0.];
+            let goal = [-8. * bank, 4. * side];
+            let corner = waypoint(investigate(b, goal, 0).unwrap());
+            assert!(corner[1] * side > 0.);
+            assert!(bull_lane(b, corner, 0.55, 0));
+            assert!(bull_lane(corner, goal, 0.65, 0));
+            assert!(bull_room(corner, goal, 0));
+        }
+    }
+}
+
+#[test]
+fn only_a_sign_diversion_that_reaches_the_bellows_buys_extra_time() {
+    let sign = WORKS[6];
+    assert_eq!(rest_after_rush(false, false, sign), RECOVERY);
+    assert_eq!(rest_after_rush(true, true, sign), RECOVERY);
+    assert_eq!(rest_after_rush(true, true, [-3.9, 0.]), RECOVERY);
+    assert_eq!(rest_after_rush(true, false, sign), 240);
+    assert!(BELLOWS > RECOVERY + AIM_LOCK);
+    assert!(BELLOWS as f32 * 7.8 / 60. > dist(WORKS[6], WORKS[3]));
+}
+
+#[test]
 fn blocked_shot_waits_and_fountain_rejoins() {
     let p = [5., 0.];
-    assert!(escape_lane(p, [9., 0.], None, 0, 0));
-    assert!(!escape_lane(p, [9., 0.], Some(([5., -4.], [5., 4.])), 0, 0));
+    assert!(escape_lane(p, [9., 0.], None, 0, 0, 0));
+    assert!(!escape_lane(p, [9., 0.], Some(([5., -4.], [5., 4.])), 0, 0, 0));
     for b in [[3.83, 0.], [-3.83, 0.], [0., 3.83], [0., -3.83]] {
         assert!(clear(b, PATROL[rejoin(b).unwrap()], 0.55));
     }
@@ -117,15 +156,53 @@ fn only_textura_leaves_the_attack_slot_open() {
 fn revealed_clocks_count_down_to_the_actual_danger_edges() {
     for i in 0..GRATES.len() {
         for t in 0..408 {
-            let (phase, ticks) = jet_clock(t, i);
+            let (phase, ticks) = jet_clock(t, i, 0);
             let danger = phase == 2;
             assert!((1..=168).contains(&ticks));
-            assert_eq!(danger, jet(t, i) == 2);
-            assert_eq!(danger, jet(t + ticks - 1, i) == 2);
-            assert_ne!(danger, jet(t + ticks, i) == 2);
+            assert_eq!(danger, jet(t, i, 0) == 2);
+            assert_eq!(danger, jet(t + ticks - 1, i, 0) == 2);
+            assert_ne!(danger, jet(t + ticks, i, 0) == 2);
         }
     }
-    assert_eq!(jet_clock(0, 0), (1, 48));
-    assert_eq!(jet_clock(48, 0), (2, 36));
-    assert_eq!(jet_clock(84, 0), (0, 168));
+    assert_eq!(jet_clock(0, 0, 0), (1, 48));
+    assert_eq!(jet_clock(48, 0, 0), (2, 36));
+    assert_eq!(jet_clock(84, 0, 0), (0, 168));
+}
+
+#[test]
+fn every_bellows_impact_gives_both_east_valves_a_full_warning_before_fire() {
+    for start in 0..204 {
+        for i in 1..=2 {
+            let (phase, first) = jet_clock(start, i, BELLOWS);
+            assert_eq!(phase, 0);
+            assert!(first >= BELLOWS);
+            for elapsed in 0..first {
+                let (phase, left) = jet_clock(start + elapsed, i, BELLOWS - elapsed);
+                assert_eq!(left, first - elapsed);
+                assert_eq!(phase, i32::from(left <= 48));
+            }
+            assert_eq!(jet(start + first, i, 0), 2);
+        }
+        assert_eq!(jet_clock(start, 0, BELLOWS), jet_clock(start, 0, 0));
+    }
+}
+
+#[test]
+fn raised_stone_blocks_the_echo_reading_a_cast_and_the_projectile_lane() {
+    let target = [25.34, -3.6];
+    assert!(echo_sight(1, target, 0));
+    assert!(echo_sight(1, target, 1));
+    assert!(!echo_sight(1, target, 2));
+    assert!(!echo_sight(1, [16., 3.68], 0));
+    let ray = echo_line(ECHO[1], target);
+    assert!((dist(ECHO[1], ray) - 12.).abs() < 0.0001);
+    assert!(IMPRINT_TICKS > AIM_LOCK);
+}
+
+#[test]
+fn overhead_cursor_follows_snap_and_rejects_stone_or_distance_before_a_click() {
+    assert_eq!(cast_target([13., 0.], [-3., 0.], true), (WORKS[6], 7, 0));
+    assert_eq!(cast_target([-5., 0.], [14., 0.], true), (WORKS[6], 0, OBSTRUCTED));
+    assert_eq!(cast_target([-7., 0.], [15., 0.], true), (WORKS[6], 0, OUT_OF_RANGE));
+    assert_eq!(cast_target([13., 0.], [-3., 0.], false), ([10., 0.], 0, 0));
 }

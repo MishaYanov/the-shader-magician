@@ -1,5 +1,7 @@
 pub(super) mod foliage;
 mod chapel_polish;
+mod choir;
+mod magician;
 mod forest_polish;
 pub(super) mod forest_surface;
 mod impact;
@@ -8,10 +10,10 @@ mod ambience;
 pub(crate) use ambience::ascent::ASCENT_ECHOES;
 mod heart_backdrop;
 mod dawn;
-mod highlands;
+pub(crate) mod highlands;
 mod grove;
 mod geode;
-mod lake;
+pub(crate) mod lake;
 pub(crate) mod null_fx;
 mod city;
 mod animal_motion;
@@ -228,6 +230,9 @@ impl GameApp {
             self.camera.pitch=0.25;
             self.camera.yaw=-0.42;
         }
+        let lake_reveal = self.editor.play_scene_id().is_some_and(|id| id.as_str() == lake::ID)
+            && self.editor.play_progress::<engine_gameplay_catalog::project_gameplay::Progress>()
+                .is_some_and(|p| lake::double::stage(&mut self.camera, p.values()));
         let mut view_projection = self.camera.view_projection(aspect)?;
         if let Some(p) = self.editor.play_progress::<engine_gameplay_catalog::project_gameplay::Progress>()
             && p.values().get("heart.active")==Some(&1) && !self.journey_ui.settings.reduce_motion {
@@ -236,7 +241,7 @@ impl GameApp {
         // Portable recordings bypass the title flow. Keep the gameplay
         // camera and Grimoire visible when reviewing recorded inputs.
         let journey_replay = replaying_playtest && self.editor.play_progress::<engine_gameplay_catalog::project_gameplay::Progress>().is_some();
-        if (self.flow.hud() || journey_replay)
+        if (self.flow.hud() || journey_replay) && !lake_reveal
             && !self.flow.modal()
             && !self.journey_ui.settings.reduce_motion
             && !self.editor.simulation_paused()
@@ -249,13 +254,30 @@ impl GameApp {
             view_projection = motion::projection(view_projection, aspect, progress.values());
             view_projection = self.immersion.lens(view_projection,aspect,progress.values().get("fps.pose").copied().unwrap_or(0));
         }
+        // The Terra overview changes only the submitted view. Keep the simulated
+        // body, footfalls and aiming ray at the bank.
+        let mut bank_view = glam::Mat4::IDENTITY;
+        if let Some(progress) = self.editor.play_progress::<engine_gameplay_catalog::project_gameplay::Progress>()
+            && progress.values().get("mountain.active") == Some(&1)
+        {
+            bank_view = highlands::focus(
+                self.camera.position.into(),
+                self.camera.forward().into(),
+                progress.values(),
+                self.journey_ui.settings.reduce_motion,
+            );
+            if bank_view != glam::Mat4::IDENTITY {
+                view_projection *= bank_view.inverse();
+            }
+        }
+        let view_eye = bank_view.transform_point3(self.camera.position.into());
         let camera_uniform = CameraUniform::from_view_projection(view_projection);
 
         if let Some(scene_id) = self.editor.play_scene_id()
             && let Some(progress) = self.editor.play_progress::<engine_gameplay_catalog::project_gameplay::Progress>()
         {
             city::pose(&mut self.scene, scene_id.as_str(), progress.values(), self.journey_ui.settings.reduce_motion);
-            animal_motion::apply(&mut self.scene, scene_id.as_str(), progress.values());
+            animal_motion::apply(&mut self.scene, scene_id.as_str(), progress.values(), self.journey_ui.settings.reduce_motion);
             self.cavern_blend.apply(&mut self.scene, scene_id.as_str(), progress.values())?;
         }
 
@@ -304,7 +326,7 @@ impl GameApp {
             visibility.excluded_meshes = Some(self.journey_ui.foliage.exclusions(
                 &self.scene,
                 exposure_key,
-                self.camera.position,
+                view_eye.to_array(),
                 ranges,
                 self.journey_ui.settings.low_graphics,
             ));
@@ -320,7 +342,7 @@ impl GameApp {
         self.particle_samples.clear();
         self.particle_samples.extend(self.editor.play_particles());
         if let Some(region) = region {
-            region.append(&mut self.particle_samples, self.camera.position.into(),
+            region.append(&mut self.particle_samples, view_eye,
                 view_projection, weather.elapsed_seconds);
         }
         if let Some(progress) = expedition {
@@ -338,6 +360,8 @@ impl GameApp {
             .flat_map(|project| &project.world_lods)
             .filter(|lod| world == Some(&lod.world));
         let resident = self.editor.resident_regions();
+        let mut reflections = Vec::new();
+        let mut manifestations = Vec::new();
         let (mut objects, mut stats) = if self.tools.culling
             && let Some(settings) = self
                 .project
@@ -371,7 +395,7 @@ impl GameApp {
                 &visibility,
                 &[],
                 lods,
-                self.camera.position,
+                view_eye.to_array(),
                 &resident,
                 (
                     detail,
@@ -389,7 +413,7 @@ impl GameApp {
                 &visibility,
                 &[],
                 lods,
-                self.camera.position,
+                view_eye.to_array(),
                 &resident,
             )?
         };
@@ -412,60 +436,59 @@ impl GameApp {
             );
             objects = self
                 .forest_surfaces
-                .apply(objects, state, self.camera.position);
+                .apply(objects, state, view_eye.to_array());
         } else {
             self.forest_surfaces.clear();
         }
-        if at_lake && let Some(progress) = self.editor.play_progress::<engine_gameplay_catalog::project_gameplay::Progress>() {
-            let start = objects.len();
+        if at_lake && self.editor.play_progress::<engine_gameplay_catalog::project_gameplay::Progress>().is_some() {
             lake::reflected_view(&self.scene, &mut objects, view_projection)?;
-            lake::append(&self.scene, &mut objects, progress.values(), self.camera.position.into(),
-                view_projection, if self.journey_ui.settings.reduce_motion {0.} else {weather.elapsed_seconds as f32},
-                self.journey_ui.settings.low_graphics, self.journey_ui.settings.reduce_motion);
-            for object in &objects[start..] {
-                stats.draw_calls += 1;
-                stats.triangles += object.index_range().len() / 3;
-            }
         }
         let mut contact=None;
         if let Some(stream) = stream {
-            let start = objects.len();
             contact=stream.append(&self.scene, &mut objects);
-            for object in &objects[start..] {
-                stats.draw_calls += 1;
-                stats.triangles += object.index_range().len() / 3;
-            }
         }
         if let Some(id) = self.editor.play_scene_id()
             && let Some(progress) = self.editor.play_progress::<engine_gameplay_catalog::project_gameplay::Progress>()
         {
-            let start = objects.len();
             let limit = (self.particle_samples.len() + 66).min(engine_core::particles::MAX_PARTICLES);
             let mut fog = ambience::Frame {
-                out: &mut self.particle_samples, eye: self.camera.position.into(), vp: view_projection,
+                out: &mut self.particle_samples, eye: view_eye, vp: view_projection,
                 t: weather.elapsed_seconds as f32, low: self.journey_ui.settings.low_graphics,
                 reduced: self.journey_ui.settings.reduce_motion, wave: 0., state: progress.values(), limit
             };
+            city::articulate(&self.scene, progress.values(), &mut objects, self.journey_ui.settings.reduce_motion);
+            geode::articulate(&self.scene, progress.values(), &mut objects, self.journey_ui.settings.reduce_motion);
+            highlands::articulate(&self.scene, progress.values(), &mut objects, self.journey_ui.settings.reduce_motion);
             self.null_skins.apply(&self.scene, progress.values(), &mut objects, if self.journey_ui.settings.reduce_motion {0.} else {weather.elapsed_seconds as f32});
             self.null_fx.append(&self.scene, &self.null_skins, &mut objects, &mut fog, id.as_str(), progress.values(),
-                self.camera.position.into(), weather.elapsed_seconds as f32,
+                view_eye, weather.elapsed_seconds as f32,
                 self.journey_ui.settings.reduce_motion, self.journey_ui.settings.low_graphics);
+            if at_lake {
+                lake::append(&self.scene, &mut objects, &mut reflections, &mut fog)?;
+            }
+            if id.as_str() == choir::CITY || id.as_str() == ambience::HEART {
+                choir::draw(&self.scene, &mut objects, &mut manifestations, &mut fog, id.as_str())?;
+            }
+            if id.as_str() == ambience::HEART {
+                heart::identity(&self.scene, &mut objects, &mut fog);
+            }
             let mut lights=self.scene.renderer_lights();
             let authored=lights.len();
-            self.immersion.draw(&self.scene,&mut objects,&mut fog,contact,&mut lights);
+            if !lake_reveal {
+                self.immersion.draw(&self.scene,&mut objects,&mut fog,contact,&mut lights,bank_view);
+            }
             let heart_lit = id.as_str()==ambience::HEART && ambience::hearth::light(&fog, &mut lights);
             if heart_lit && fog.get("heart.phase")==3 {
                 heart_backdrop::clear_sky(&self.scene, &mut objects);
+                heart::causeway(&self.scene, &mut objects, progress.values());
             }
             if environment_profile.is_none() && self.scene.environment().lighting.as_ref().is_none_or(|l|l.local_shadow_light.is_none())
                 && (heart_lit || lights.len()!=authored || authored==16) {
                 renderer.set_lights(&lights)?;
             }
-            for object in &objects[start..] {
-                stats.draw_calls += 1;
-                stats.triangles += object.index_range().len() / 3;
-            }
         }
+        // Reflections, animated creatures and the Heart sky can replace or
+        // remove draws. Count the final list once, including the particles.
         ParticleDraw::prepare(
             &mut self.particle_draw,
             renderer,
@@ -473,11 +496,9 @@ impl GameApp {
             &self.particle_samples,
             self.asset_manager.as_mut(),
         )?;
-        for object in self.particle_draw.iter().flat_map(ParticleDraw::objects) {
-            stats.draw_calls += 1;
-            stats.triangles += object.index_range().len() / 3;
-            objects.push(object);
-        }
+        objects.extend(self.particle_draw.iter().flat_map(ParticleDraw::objects));
+        stats.draw_calls = objects.len();
+        stats.triangles = objects.iter().map(|object| object.index_range().len() / 3).sum();
         if !self.standalone_runtime
             && self.authored.is_none()
             && let Some(object) = self

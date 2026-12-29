@@ -1,5 +1,6 @@
 //! Marginal sketches accompany the current spell, never the puzzle controls.
 use super::{GOLD, INK, ScreenCanvas, UV, Vec2, WHITE, inventory::text, line};
+pub(super) mod valley;
 struct Entry {
     area: &'static str,
     unlock: &'static str,

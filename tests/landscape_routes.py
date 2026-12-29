@@ -26,7 +26,7 @@ def sequences():
     yield 'mountains', mountain_route.route("surface"), 735
     yield 'chapel', chapel_route.route("solve"), 995
     yield 'caverns', cavern_route.route("solve"), 644
-    yield 'lake', lake_replay.route(), 610
+    yield 'lake', lake_replay.route(), 610 + lake_replay.INTRO
     yield 'city', city_replay.route(), 635
     yield 'heart', heart_replay.route(), 465
 

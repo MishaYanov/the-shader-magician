@@ -49,13 +49,13 @@ Use the [shared behavior](nullborn.md#proposed-behavior-and-locomotion). Check t
 
 ## Pure Null encounters
 
-**Proposed values.** Use the same [Echo](nullborn.md#pure-null-creatures) with 30 HP at the lake, in the city and on the stairs. Three Chroma hits, one accurate return of its own bolt or one Ignis hit will disperse it. Keep the player's health and mana visible on the book. Echoes have no animal outcome.
+**Working values.** The [doubles](nullborn.md#pure-null-creatures) have no animal outcome. In the City three Chroma hits, an accurate return or one direct Ignis hit disperses an Afterimage. Stair Fragments have one intercept per figure. The Original has no health bar.
 
 | Encounter | Warning and attack | Player response |
 | --- | --- | --- |
-| Mirror Lake | 1.2 s wind-up. Fire from about 8 m away at 6 m/s. A hit costs 15 HP. | A frontal Specula catch costs 10 mana. Within 15 degrees of the sender, guide the return through its ring. Elsewhere use the aimed reflection direction. An incoming miss costs nothing. |
-| City | Use stationary Echoes in side streets. Delay shots during a charge if no safe route remains. | Ignis, Specula, designated Terra cover or a quiet bypass. |
-| Heart stairs | Give at least 1.5 s to see a rushing Echo. Contact costs 15 HP once and the Echo passes. | A free scripted Ignis shot deals 30 damage to the first Echo in the chosen lane. Try a 0.4 s interval. A lateral jump takes 0.35 s. |
+| Mirror Lake | 1.2 s wind-up. Fire from about 8 m away at 6 m/s. A hit costs 15 HP. | A frontal Specula catch costs 10 mana. Within 15 degrees of the sender, guide the return into the double. An off-axis catch deflects the bolt. An incoming miss costs nothing. |
+| City | A moving copy takes 0.6 s to follow six footprints, then 0.3 s to lock and fire. The bolt deals 15 HP. Delay an unsafe shot. | Step off the casting spot, use Ignis, Specula or cover, or draw the bull across the line. |
+| Heart stairs | Release 2 s before contact. Each wave can deal 15 HP once. | A free Ignis shot intercepts one live Fragment in the landing lane. The interval is 0.4 s. A lateral leap takes 0.35 s. |
 
 At the lake, keep the sender still for at least 3 seconds after launch or until the returned bolt passes, whichever comes later. At the proposed distance a round trip takes about 2.67 seconds. Stagger the pair's launches by at least 3.5 seconds. Keep shots clear of the bell aiming areas and give each bolt a visible path past the player at walking speed. At zero mana the player can sidestep or take cover. The first reflection becomes affordable after about 2.22 seconds of uninterrupted regeneration at the lake.
 

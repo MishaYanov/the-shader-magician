@@ -188,17 +188,6 @@ fn lake(f: &mut Frame) {
             0.15,
         );
     }
-    let bells = f.get("lake.bells").clamp(0, 3) as usize;
-    if let Some(p) = super::super::lake::BELLS.get(bells) {
-        let u = (t * 0.65).fract();
-        ring(
-            f,
-            Vec3::new(p.x, 0., p.z),
-            0.45 + u * 1.3,
-            COLORS[5],
-            (1. - u) * 0.48,
-        );
-    }
 }
 pub(super) fn draw(
     scene: &Scene,

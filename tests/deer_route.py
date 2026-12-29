@@ -6,6 +6,7 @@ import sys
 import tempfile
 
 from combat import tracks
+from grove_replay import until, valley
 from sanctuary import hold, routes, valley_project
 
 DEER = "1157fcff-355f-5dc2-98d9-b43c23e7b758"
@@ -42,14 +43,25 @@ def run(engine, project, scratch):
         assert max(p[0] for p in positions) - min(p[0] for p in positions) > 2.1, positions
         assert max(p[2] for p in positions) - min(p[2] for p in positions) > 1.5, positions
 
+        # The last flower shot returns to a north-facing view at x=0.237.
+        # See the spared deer cross it while the aperture is actually open.
+        sightline = []
+        for ticks in (2430, 2480):
+            values, p = replay(list(until(valley(), ticks)))
+            assert values["valley.gate"] == 1 and not values.get("deer.dead"), values
+            assert -9.35 < p[2] < -7.0 and abs(p[0]) < 1.55, p
+            sightline.append(p[0])
+            print("doorway", ticks, p, flush=True)
+        assert sightline[0] > .237 > sightline[1], sightline
+
         peace = tracks()["peace"]
         for ticks in (0, 240, 800, 1000):
             values, p = replay(peace + hold(ticks+1))
             assert values["valley_solved"] == 1 and not values.get("deer.dead"), values
             assert values["deer.ai.enabled"] == -1 and not values.get("deer.ai.sense"), values
-            # This established nonlethal route takes one hit before clearance.
+            # The prompt red sample gets clear before the committed rush.
             # The restored deer must never deal additional damage.
-            assert values["player.hp"] == 85 and values["player.mana"] == 100, values
+            assert values["player.hp"] == 100 and values["player.mana"] == 100, values
             print("departure", ticks, p, values.get("garden.departure"), flush=True)
             if ticks == 0:
                 assert 1 <= values["garden.departure"] < 9

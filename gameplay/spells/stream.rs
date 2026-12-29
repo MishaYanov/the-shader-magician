@@ -124,18 +124,14 @@ pub fn draw(g: &mut Game<'_>) {
 			],
 		);
 	}
-	if g.get("stream.hit") == 1 {
-		let [dx, _, dz] = if g.scene() == crate::LAKE {
-			crate::lake_route::ECHOES[crate::lake::target(g).unwrap_or(0)]
-		} else { g
-			.local_position(if g.scene() == crate::MOUNTAINS {
-				"mountain-goat"
-			} else if g.scene() == crate::FOREST {
-				"forest-horse"
-			} else {
-				DEER
-			})
-			.unwrap() };
+	let impact = match (g.get("stream.hit"), g.scene()) {
+		(1, crate::LAKE) => crate::lake::target_center(g),
+		(1, crate::MOUNTAINS) => g.local_position("mountain-goat"),
+		(1, crate::FOREST) => g.local_position("forest-horse"),
+		(1, _) => g.local_position(DEER),
+		_ => None,
+	};
+	if let Some([dx, dy, dz]) = impact {
 		let [px, py, pz] = g.local_position("walker").unwrap();
 		let dist = (dx - px).hypot(dz - pz).max(0.01);
 		for (i, key) in SPARKS.into_iter().enumerate() {
@@ -147,7 +143,7 @@ pub fn draw(g: &mut Game<'_>) {
 				key,
 				[
 					dx + (px - dx) * drift + r * angle.cos(),
-					(if g.scene() == crate::LAKE { 2.4 } else { py.clamp(0.8, 1.55) }) + r * angle.sin() + u * (1. - 1.35 * u),
+					(if g.scene() == crate::LAKE { dy } else { py.clamp(0.8, 1.55) }) + r * angle.sin() + u * (1. - 1.35 * u),
 					dz + (pz - dz) * drift + r * angle.sin(),
 				],
 			);

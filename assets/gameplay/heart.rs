@@ -1,5 +1,5 @@
 //! One entrance and two permanent commits. Presentation never decides the ending.
-use crate::{painting, passage, run};
+use crate::{duet_score::{self, CLAMP, FILM, PAIRS}, painting, passage, run};
 use engine_script_sdk::Game;
 const OFF: [f32; 3] = [0., -100., 0.];
 pub fn enter(g: &mut Game<'_>) -> Result<(), String> {
@@ -14,6 +14,9 @@ fn put(g: &mut Game<'_>, key: &str, p: [f32; 3]) {
 fn arrive(g: &mut Game<'_>) {
     g.set("heart.active", 1);
     g.set("heart.visited", 1);
+    if g.get("journey.complete") == 1 {
+        g.set("fps.page", 3);
+    }
     if g.get("player.hp") <= 0 {
         g.set("player.hp", 100);
         g.set("player.mana", 100);
@@ -30,7 +33,9 @@ fn foot(g: &mut Game<'_>) {
     }
     if g.pressed("journal") {
         g.set("fps.pose", if g.get("fps.pose") == 8 { 0 } else { 8 });
-        g.set("fps.page", 3);
+        if g.get("journey.complete") == 0 {
+            g.set("fps.page", 3);
+        }
         return;
     }
     if g.get("fps.pose") == 8 {
@@ -52,23 +57,24 @@ fn foot(g: &mut Game<'_>) {
 fn stairs(g: &mut Game<'_>, phase: i32) {
     let t = g.get("heart.ms") as f32 / 1000.;
     let mut echo = 0;
+    let shot = g.get("heart.shot");
+    let fracture = g.get("heart.fracture");
     for (row, &(at, cells)) in run::ROWS.iter().enumerate() {
         for (i, c) in cells.bytes().enumerate() {
             if c != b'E' {
                 continue;
             }
             let remaining = at - g.get("heart.ms");
-            let p = if phase == 1 && (0..=2000).contains(&remaining) && run::alive(g, row, i) {
-                // Fan out from the glass, then dive along the marked lane.
+            let lead = g.get("heart.lead") == i as i32 + 1;
+            let slot = (3 * row + i + 1) as i32;
+            let p = if phase == 1 && ((shot >= crate::fragment_score::BURST && fracture == slot)
+                || (shot >= crate::fragment_score::RETURN && g.get("heart.link") == slot))
+            {
+                // Cancel the threat instantly but hold the silhouette for the bolt.
+                crate::fragment_score::shattered(row, i, lead, g.get("heart.ms") + shot - 300)
+            } else if phase == 1 && (0..=2000).contains(&remaining) && run::alive(g, row, i) {
                 let age = 1. - remaining as f32 / 2000.;
-                let split = (age * 3.).min(1.);
-                let distance = at as f32 * 0.064 / 24.;
-                let z = distance + (69. - distance) * (1. - age).powi(3);
-                [
-                    (i as f32 - 1.) * 3.25 * split * (2. - split),
-                    z * 0.25 + 1.06 + 3.69 * (1. - age).powi(2) + 0.16 * (age * 10.).sin(),
-                    -z,
-                ]
+                crate::fragment_score::anchor(row, i, lead, age)
             } else {
                 OFF
             };
@@ -88,17 +94,11 @@ fn stairs(g: &mut Game<'_>, phase: i32) {
         2 => [0., 17.68, -64. - g.get("heart.approach") as f32 / 36.],
         _ => [0., 1.68, 5.9],
     };
-    if phase == 1 && g.get("heart.shot") > 0 {
-        let d = 1. + (300 - g.get("heart.shot")) as f32 * 0.018;
-        put(
-            g,
-            "heart-fire",
-            [
-                (g.get("heart.lane") as f32 - 1.) * 3.25,
-                p[1] + d * 0.25 - 0.24,
-                p[2] - d,
-            ],
-        );
+    if phase == 1 && shot > 0 && (fracture == 0 || shot >= crate::fragment_score::BURST) {
+        let lane = g.get("heart.firelane") as usize;
+        let lead = g.get("heart.lead") == lane as i32 + 1;
+        let fire = crate::fragment_score::fire(p, g.get("heart.ms"), shot, lane, lead, fracture);
+        put(g, "heart-fire", fire);
     } else {
         put(g, "heart-fire", OFF)
     }
@@ -124,7 +124,7 @@ fn stairs(g: &mut Game<'_>, phase: i32) {
 fn duet(g: &mut Game<'_>) {
     let ms = g.get("heart.ms");
     let travel = g.get("heart.travel") as f32 * 0.001;
-    let u = ((ms - 55000) as f32 / 4000.).clamp(0., 1.);
+    let u = ((ms - 42000) as f32 / 4000.).clamp(0., 1.);
     let meet = u * u * (3. - 2. * u);
     let drift = (travel * 0.86).sin() * (1. - meet);
     // Keep the fixed camera and causeways usable in script-only previews.
@@ -146,7 +146,7 @@ fn duet(g: &mut Game<'_>) {
                 -1.5 + 0.94 * meet,
             )
         } else {
-            (197. - 0.39 * drift + 2.44 * meet, 0.17, 1.5 - 0.94 * meet)
+            (duet_score::lower_x(ms as f32 * 0.001, travel, meet), 0.17, 1.5 - 0.94 * meet)
         };
         let (h, slide) = run::pose(g, upper);
         let (runner, track) = if upper {
@@ -155,9 +155,17 @@ fn duet(g: &mut Game<'_>) {
             ("heart-null", "heart-wheel-null")
         };
         put(g, runner, [x, floor + h, z]);
-        put(g, track, [200. - (travel * 5.6) % 6., floor, z]);
+        let t = ms as f32 * 0.001;
+        let phase = (travel * 5.6) % 6.;
+        let phase = if upper { phase } else {
+            let brake = duet_score::brace(t);
+            let held = if t < 12. { 3.2 } else { 0.4 };
+            // Interpolate to the closest repeat of the six-metre track.
+            phase + brake * ((held - phase + 9.) % 6. - 3.)
+        };
+        put(g, track, [200. - phase, floor, z]);
         if upper {
-            let glow = if (29000..32000).contains(&ms) || ms >= 55000 {
+            let glow = if (29000..32000).contains(&ms) || ms >= 42000 {
                 [200., 2.75 - 1.4 * meet, 0.]
             } else {
                 [x + 0.98, floor + h + 1.65, z]
@@ -171,11 +179,11 @@ fn duet(g: &mut Game<'_>) {
         }
         let mut gap = OFF;
         let mut arch = OFF;
-        for (j, &(at, leap)) in run::PAIRS.iter().enumerate() {
+        for (at, leap) in PAIRS {
             let remaining = at - ms;
-            if (-800..=2150).contains(&remaining) {
+            if !upper && (-800..=2150).contains(&remaining) {
                 let p = [x + remaining as f32 * 0.0056, floor, z];
-                if leap ^ (upper && j >= 2) {
+                if leap {
                     gap = p;
                 } else {
                     arch = p;
@@ -187,20 +195,54 @@ fn duet(g: &mut Game<'_>) {
         put(g, &format!("heart-arch-{i}"), arch);
     }
 
-    // A successful click launches a 350ms cast. Only its impact removes the target.
-    let done = g.get("heart.done");
-    let landed = done - (g.get("heart.success") > 750) as i32;
-    let binding = ms >= 8000 && landed == 0;
-    let jammed = ms >= 17000 && landed == 1;
-    let bridge = done >= 2 && ms < 27000 || ms >= 53000;
-    let fire = (38000..43000).contains(&ms) || (48000..53000).contains(&ms);
-    let barrier = ms >= 48000 && landed == 4;
-    let prism = (15000..27000).contains(&ms);
+    // Use the committed cast and track states even in script-only previews.
+    // The demonstration span and the returned bridge carry the lower runner.
+    let erased = g.get("heart.erased");
+    let jammed = ms >= 14000 && erased & CLAMP == 0;
+    let barrier = ms >= 30000 && erased & FILM == 0;
+    let rise = if jammed {
+        0.
+    } else {
+        // Even the final valid click must seat the prism before the return
+        // beam starts. Shorten just the remaining lift for a late release.
+        let elapsed = 750 - g.get("heart.success");
+        let duration = (elapsed + 19000 - ms).clamp(1, 750);
+        let t = (elapsed as f32 / duration as f32).clamp(0., 1.);
+        t * t * (3. - 2. * t)
+    };
+    let span = if (8000..11200).contains(&ms) {
+        Some(10000)
+    } else if g.get("heart.bridge") != 0 && ms < 23500 {
+        Some(22000)
+    } else {
+        None
+    };
+    let bridge = if let Some(at) = span {
+        let t = ms as f32 * 0.001;
+        let x = duet_score::lower_x(t, travel, meet);
+        let gap = duet_score::sink(t, g.get("heart.bridge") != 0);
+        [x + ((at - ms) as f32 * 0.0056).min(3.4), -0.16 - 6. * gap, 1.5]
+    } else {
+        [200., 1.48 - 1.67 * meet, 0.]
+    };
+    // The fire travels from the upper hand to the film. After the cut
+    // it carries the light down to the missing half of the flower.
+    let hand = if barrier {
+        [201.65 + 0.61 * drift, 4.91, -1.5]
+    } else {
+        [197.65 - 0.39 * drift, 1.61, 1.5]
+    };
+    let charge = duet_score::charge(
+        g.get("heart.offer") == 1 || g.get("heart.cast") > 0,
+        g.get("heart.invoke"),
+    );
+    let fire = duet_score::flame(ms, charge, !barrier, hand);
+    let visible = !(600..=duet_score::REPAIR).contains(&g.get("heart.repair"));
     for (key, active, p) in [
-        ("heart-clamp", binding || jammed, [200., 2.75, 0.]),
-        ("heart-prism", prism, [202.6, 2.22, -0.35]),
-        ("heart-bridge", bridge, [200., 1.48 - 1.67 * meet, 0.]),
-        ("heart-fire", fire, [201., 4.4, -1.5]),
+        ("heart-clamp", jammed, [200., 2.75, 0.]),
+        ("heart-prism", visible && (14000..25000).contains(&ms), duet_score::prism(ms, if jammed { charge } else { 1. }, rise)),
+        ("heart-bridge", span.is_some() || ms >= 42000, bridge),
+        ("heart-fire", visible && (31000..38000).contains(&ms), fire),
         ("heart-barrier", barrier, [200., 2.75, 0.]),
     ] {
         put(g, key, if active { p } else { OFF });

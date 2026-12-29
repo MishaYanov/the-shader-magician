@@ -40,6 +40,30 @@ The local eight-region campaign and separate Heart start are in `build/Heart-of-
 
 See [M8](M8.md#work-log) for the distribution build, hash and test limits.
 
+### 2026-12-27 · First Light
+
+[Eight-map rework plan](../world-rework.md) · [Build, validation and limits](M4.md#2026-12-27--first-light). All eight standalone puzzle routes passed in the local game. The proposed encounter redesigns remain open.
+
+### 2026-12-27 · Reciprocity
+
+The local campaign in `build/Reciprocity` includes the [Lake offering and City bellows](M5.md#2026-12-27-reciprocity) and [48-second duet](M6.md#2026-12-27-reciprocity). The earlier First Light recording remains available for comparison.
+
+### 2026-12-27 · Brushwork
+
+Local review build `build/Brushwork/The Shader Magician/game.exe` starts a fresh profile. [Valley](M2.md#2026-12-27-brushwork), [Forest through Chapel](M4.md#2026-12-27-brushwork) and [Caverns](M5.md#2026-12-27-brushwork) now share one campaign with the existing three later chapters. The comparison and player cuts are under `build/Brushwork-Review`. The published version is unchanged.
+
+### 2026-12-27 · Wildwood
+
+Local eight-map build `build/Wildwood/The Shader Magician/game.exe`, fresh profile. Watch `build/Wildwood-Review/Two-Notes.mp4`. [Animal behavior and verification](M3.md#2026-12-27-wildwood) · [Forest encounter](M4.md#2026-12-27-wildwood) · [Echo counterplay](M5.md#2026-12-27-wildwood) · [Stair crash and ending checks](M6.md#2026-12-27-wildwood). For review. No changes to release or milestone acceptance.
+
+### 2026-12-28 · Mirrorfall
+
+[Mirror Lake recording and checks](M5.md#2026-12-28-mirrorfall) cover the extra step, the twin handoff and replay through the restored lake. The fresh campaign is local to this machine.
+
+### 2026-12-28 · Palimpsest
+
+The [City Afterimages](M5.md#2026-12-28-palimpsest) and the [Fragments and Original](M6.md#2026-12-28-palimpsest) now share the magician's animation rig. The local eight-chapter build is `build/Palimpsest/The Shader Magician/game.exe`. See `build/Palimpsest-Review/Three-Encounters.mp4` and `build/Palimpsest-Review/Heart-of-Creation.mp4`.
+
 ## Milestone board
 
 This table owns the current status and assignee for each game milestone. Open the ID for its handoff, or the title for the full acceptance checklist. Suggested teams in the briefs are available roles. A dash means unassigned.
@@ -48,13 +72,13 @@ This table owns the current status and assignee for each game milestone. Open th
 | --- | --- | --- | --- | --- | --- |
 | [M0](M0.md) | [Project architecture and engine readiness](../engine/m0-foundation.md) | Waiting | — | [A](../engine/a-gameplay-integration.md) | Build and reopen the standalone project with its chosen gameplay path. |
 | [M1](M1.md) | [Movement, camera, staff and book](../engine/m1-magician.md) | Waiting | — | [M0](M0.md), [B](../engine/b-input-and-clocks.md), [C](../engine/c-target-queries.md), [D](../engine/d-movement-and-camera.md) | Walk the sanctuary road and control both hands. [ForestWalk movement, low rock traversal, Grimoire, vegetation presets, Valley 1024, shared Null material and game-owned host, Chroma, animated hands, movement and LOD checks](M1.md#work-log). |
-| [M2](M2.md) | [Colorless Valley vertical slice](../engine/m2-valley.md) | Waiting | — | [M1](M1.md), [E](../engine/e-entrance-saves.md), [F](../engine/f-ui-and-accessibility.md), [G](../engine/g-restoration.md), [I](../engine/i-audio-lifecycle.md) | Restore the village, travel, return and reload. [Keeper and Chroma replay](M2.md#2026-12-26-the-keeper) and [earlier combat checks](M2.md#work-log). |
-| [M3](M3.md) | [Shared spells, combat and animal restoration](../engine/m3-spells-and-animals.md) | Active | Codex | [M2](M2.md) | Reuse the village systems across spells, animals and saves. [Shared Nullborn AI and sensor verification](M3.md#work-log). [Movement and combat](M3.md#2026-12-27-movement-and-combat) passed eight local standalone replays. [Spell mastery](M3.md#2026-12-27-spell-mastery) verified all nine pairings in the City and the first-person combinations locally. |
-| [M4](M4.md) | [Forest, mountains and chapel](../engine/m4-forest-to-chapel.md) | Active | Codex | [M3](M3.md) | Solve three new regions and return for a lost animal. [Four-region atmosphere, campaign replay and animal revival checks](M4.md#work-log). |
-| [M5](M5.md) | [Caverns, lake and city](../engine/m5-caverns-to-city.md) | Active | Codex | [M4](M4.md), [H](../engine/h-reflected-targets.md) | Finish three different camera and encounter sequences. [Foundry perimeter](M5.md#work-log) and [Lamplight city review](M5.md#2026-12-26-lamplight) completed locally. |
-| [M6](M6.md) | [The Heart and both endings](../engine/m6-heart-and-endings.md) | Review | Codex | [M5](M5.md) | [Review the last climb, eclipse colors and six handoffs](M6.md#2026-12-26-last-climb). |
+| [M2](M2.md) | [Colorless Valley vertical slice](../engine/m2-valley.md) | Waiting | — | [M1](M1.md), [E](../engine/e-entrance-saves.md), [F](../engine/f-ui-and-accessibility.md), [G](../engine/g-restoration.md), [I](../engine/i-audio-lifecycle.md) | Restore the village, travel, return and reload. [Keeper and Chroma replay](M2.md#2026-12-26-the-keeper) and [earlier combat checks](M2.md#work-log). [Chroma transfers and five-map verification](M2.md#2026-12-28-five-wards). [Wayfarer](M2.md#2026-12-29-wayfarer). |
+| [M3](M3.md) | [Shared spells, combat and animal restoration](../engine/m3-spells-and-animals.md) | Active | Codex | [M2](M2.md) | Reuse the village systems across spells, animals and saves. [Shared Nullborn AI and sensor verification](M3.md#work-log). [Movement and combat](M3.md#2026-12-27-movement-and-combat) passed eight local standalone replays. [Spell mastery](M3.md#2026-12-27-spell-mastery) verified all nine pairings in the City and the first-person combinations locally. [Animal behavior and playtest findings](M3.md#2026-12-28-instinct). [Wayfarer](M3.md#2026-12-29-wayfarer). |
+| [M4](M4.md) | [Forest, mountains and chapel](../engine/m4-forest-to-chapel.md) | Active | Codex | [M3](M3.md) | Solve three new regions and return for a lost animal. [Four-region atmosphere, campaign replay and animal revival checks](M4.md#work-log). [Forest detours and bridge view](M4.md#2026-12-28-clear-paths). [Lumina relay and dawn](M4.md#2026-12-28-five-wards). [Mountain assets, travel and outstanding scenery](M4.md#2026-12-28-instinct). [Wayfarer](M4.md#2026-12-29-wayfarer). |
+| [M5](M5.md) | [Caverns, lake and city](../engine/m5-caverns-to-city.md) | Active | Codex | [M4](M4.md), [H](../engine/h-reflected-targets.md) | Review [the burning trail](M5.md#2026-12-28-palimpsest) after [the Lake doubles](M5.md#2026-12-28-mirrorfall). [Foundry perimeter](M5.md#work-log) and [Lamplight city review](M5.md#2026-12-26-lamplight) completed locally. [City charge and fire visibility](M5.md#2026-12-28-clear-paths). [Claw warnings and Specula](M5.md#2026-12-28-five-wards). [Separate fracture and claw warnings](M5.md#2026-12-28-counterpoint). [Eight-map interactive review](M5.md#2026-12-28-instinct). [Wayfarer](M5.md#2026-12-29-wayfarer). |
+| [M6](M6.md) | [The Heart and both endings](../engine/m6-heart-and-endings.md) | Review | Codex | [M5](M5.md) | [Check recognition of the Original and the three exchanges](M6.md#2026-12-28-palimpsest). [Prism and flame exchanges](M6.md#2026-12-28-five-wards). [One prompt for the first clamp](M6.md#2026-12-28-counterpoint). [Final pages and return to menu](M6.md#2026-12-28-instinct). [Wayfarer](M6.md#2026-12-29-wayfarer). |
 | [M7](M7.md) | [Menus, Continue and restored-world travel](../engine/m7-menus-and-postgame.md) | Review | Codex | [M6](M6.md) | [Check the completed menu and revisit flow](M7.md#work-log) on a fresh launch. |
-| [M8](M8.md) | [Polish and release candidate](../engine/m8-release.md) | Waiting | — | [M7](M7.md), [J](../engine/j-host-parity.md) | Deliver a verified build and test record. [Hybrid GPU alpha check](M8.md#work-log) awaits laptop confirmation. [Campaign audio](M8.md#2026-12-26-campaign-audio) passed standalone replays. [Enchanted campaign art](M8.md#2026-12-26-enchanted-campaign-art) passed both routes and four chapter replays locally. [Wildlight](M8.md#2026-12-26-wildlight) passed both routes and standalone visual checks in all eight chapters. |
+| [M8](M8.md) | [Polish and release candidate](../engine/m8-release.md) | Waiting | — | [M7](M7.md), [J](../engine/j-host-parity.md) | Deliver a verified build and test record. [Hybrid GPU alpha check](M8.md#work-log) awaits laptop confirmation. [Campaign audio](M8.md#2026-12-26-campaign-audio) passed standalone replays. [Enchanted campaign art](M8.md#2026-12-26-enchanted-campaign-art) passed both routes and four chapter replays locally. [Wildlight](M8.md#2026-12-26-wildlight) passed both routes and standalone visual checks in all eight chapters. [Windows v2.5.0](M8.md#2026-12-29-wayfarer) passed extracted package checks. |
 
 ## How to move work forward
 

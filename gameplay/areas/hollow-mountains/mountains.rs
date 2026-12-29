@@ -37,22 +37,36 @@ fn path(x: f32, z: f32) -> f32 {
 	// Blender trail strips taper and rotate at joints. A partial footprint
 	// supports the player's feet without raising the centre of slopes.
 	let mut shoulder = VOID;
+	// At the fork the baked trail extends about 1.1 m beyond its strips
+	// over the lower lantern landing. At the summit the approach meets
+	// the first treads diagonally. Blend support only *on* existing ground.
+	let fork = (x + 19.).abs() <= 4.4 && (z + 10.8).abs() <= 4.05;
+	let stairs = (x - GATE[0]).abs() < 4.5 && z < -23.;
+	let mut approach = VOID;
 	for &[a, b, w, d, h, yaw, grade] in FLOORS {
 		let dx = x - a;
 		let dz = z - b;
-		if dx.abs() > w + d + 0.2 || dz.abs() > w + d + 0.2 {
+		let reach = w + d + if fork || stairs { 2.5 } else { 0.2 };
+		if dx.abs() > reach || dz.abs() > reach {
 			continue;
 		}
 		let (s, c) = yaw.sin_cos();
 		let v = dx * s + dz * c;
 		let u = (dx * c - dz * s).abs();
+		let floor = h + grade * v.clamp(-d, d);
 		if u <= w + 0.04 && v.abs() <= d + 0.075 {
-			highest = highest.max(h + grade * v.clamp(-d, d));
+			highest = highest.max(floor);
 		} else if u <= w + 0.20 && v.abs() <= d + 0.15 {
-			shoulder = shoulder.max(h + grade * v.clamp(-d, d));
+			shoulder = shoulder.max(floor);
+		}
+		if fork || (stairs && h >= 12.58) {
+			let gap = (u - w).max(0.).hypot((v.abs() - d).max(0.));
+			let drop = if fork { 0.035 * gap + (gap - 1.10).max(0.) * 0.82 } else { gap * 0.66 };
+			approach = approach.max(floor - drop);
 		}
 	}
-	if highest != VOID { highest } else { shoulder }
+	let ground = if highest != VOID { highest } else { shoulder };
+	if ground == VOID { VOID } else { ground.max(approach) }
 }
 pub fn surface(g: &Game<'_>, x: f32, z: f32) -> f32 {
 	if let Some(i) = bank(g, x, z) {
@@ -95,6 +109,15 @@ fn deck_blocked(g: &Game<'_>, from: [f32; 3], x: f32, z: f32, reach: f32) -> boo
 
 pub fn clear(g: &Game<'_>, from: [f32; 3], x: f32, z: f32, max: f32, walking: bool) -> bool {
 	if quarry_blocked(x,z,0.24) { return false; }
+	// Ridge04 summit torch bases. Allow escape from an existing overlap.
+	if z < -26. && x > 25. {
+		for (a, b) in [(25.79, -26.76), (30.67, -26.76), (25.96, -28.98), (30.84, -28.98)] {
+			let gap = (x - a).hypot(z - b);
+			if gap < 0.56 && gap < (from[0] - a).hypot(from[2] - b) {
+				return false;
+			}
+		}
+	}
 	if deck_blocked(g, from, x, z, max + 0.17) {
 		return false;
 	}
@@ -121,6 +144,7 @@ pub fn clear(g: &Game<'_>, from: [f32; 3], x: f32, z: f32, max: f32, walking: bo
 }
 fn reset(g: &mut Game<'_>, group: usize) {
 	set(g, "terra.settle", 0);
+	set(g, "terra.queue", 0);
 	let (a, b) = SPANS[group];
 	for i in a..b {
 		let [x, z, _, _, h] = COLUMNS[i];
@@ -156,6 +180,7 @@ fn step_span(g: &mut Game<'_>) -> bool {
 	let level = (a..b).all(|j| offset(g, j) == 0);
 	if level && group == 2 && g.get("mountain.solved") == 0 {
 		g.set("mountain.solved", 1);
+		g.set("mountain.wake", 72);
 		g.visible("mountain-detail", true);
 		g.visible("mountain-gate", false);
 		show_goat(g);
@@ -222,7 +247,6 @@ fn preview(g: &mut Game<'_>, m: &motor::Motion) {
 	let ready = g.get("mountain.attack") == 1
 		&& !hands::reading(g)
 		&& !m.sprinting
-		&& g.get("mountain.moving") == 0
 		&& g.get("mountain.solved") == 0;
 	let plane = g.get("mountain.plane");
 	let mask = g.get("mountain.aim");
@@ -259,7 +283,7 @@ fn preview(g: &mut Game<'_>, m: &motor::Motion) {
 			center = Some(center.unwrap_or(nearest).clamp(a+1,b-2));
 			// The moving trio is locked by mountain.center. Let A/D select
 			// the next trio during the animation without moving that lock.
-			if !m.sprinting && step != 0 {
+			if !m.sprinting && !g.held("city_up") && !g.held("city_down") && step != 0 {
 				let dir = if reverse { -step } else { step };
 				let prev = if manual != 0 { manual } else { center.unwrap_or(nearest) };
 				manual = (prev as i32 + dir).clamp((a+1) as i32, (b-2) as i32) as usize;
@@ -281,10 +305,48 @@ fn preview(g: &mut Game<'_>, m: &motor::Motion) {
 	set(g, "mountain.sprinting", m.sprinting as i32);
 	set(g, "mountain.heights", heights);
 	set(g, "mountain.reverse", reverse as i32);
-	let center = center.filter(|_| ready);
+	// Pack one follow-up as signed (center + 1). The selected trio may change
+	// before the lift finishes. Recheck landing, heights and footing at use.
+	let moving = g.get("mountain.moving") > 0;
+	let mut click = g.pressed("cast") as i32 - g.pressed("defend") as i32;
+	let queued = g.get("terra.queue");
+	if !ready || center.is_none() {
+		set(g, "terra.queue", 0);
+	} else if moving {
+		if click != 0 {
+			set(g, "terra.queue", click * (center.unwrap() as i32 + 1));
+		}
+	} else if queued != 0 {
+		set(g, "terra.queue", 0);
+		let next = queued.unsigned_abs() as usize - 1;
+		if click == 0 && nearby.is_some_and(|span| {
+			let (a,b) = SPANS[span];
+			next > a && next < b - 1
+		}) {
+			center = Some(next);
+			click = queued.signum();
+		}
+	}
+	// Keep first-person aiming physical. Only the render viewpoint rises;
+	// store the departing bank even after W/S leaves its interaction radius.
+	let focusing = ready && center.is_some() && m.grounded && !m.moving
+		&& !g.held("city_up") && !g.held("city_down") && bank(g, x, z).is_none();
+	let phase = g.get("terra.focus");
+	let reduced = g.held("reduce_motion");
+	let ticks = phase % 32;
+	let next = if focusing {
+		let group = nearby.unwrap() as i32;
+		let enter = if reduced { 24 } else if phase / 32 == group { (ticks+1).min(24) } else { 1 };
+		group * 32 + enter
+	} else if reduced || ticks <= 1 || hands::reading(g) {
+		0
+	} else {
+		phase - 1
+	};
+	set(g, "terra.focus", next);
+	let center = center.filter(|_| ready && !moving);
 	let standing = center.is_some_and(|i| bank(g,x,z).is_some_and(|j| j.abs_diff(i) <= 1));
 	set(g, "mountain.standing", standing as i32);
-	let click = g.pressed("cast") as i32 - g.pressed("defend") as i32;
 	let mut group = 0;
 	let mut invalid = false;
 	let mut visible = 0;
@@ -566,7 +628,7 @@ fn goat(g: &mut Game<'_>, m: &motor::Motion) {
 		}
 	}
 	let lift = if matches!(step.mode, Mode::Warn) {
-		0.13 * (phase * 2.).sin().abs()
+		0.023 * (phase * 2.).sin().abs()
 	} else {
 		0.
 	};
@@ -641,7 +703,10 @@ fn arrive(g: &mut Game<'_>) {
 		"mountain.manual",
 		"mountain.near",
 		"mountain.tick",
+		"mountain.wake",
 		"mountain.moving",
+		"terra.queue",
+		"terra.focus",
 		"mountain.preview",
 		"mountain.ghost",
 		"mountain.invalid",
@@ -854,7 +919,7 @@ pub fn step(g: &mut Game<'_>) -> Result<(), String> {
 		set(g, "mountain.safe_z", (z * 1000.) as i32);
 		set(g, "mountain.safe_y", (floor * 1000.) as i32);
 	}
-	for k in ["player.invuln", "terra.cooldown", "mountain.wheel_hint", "terra.settle"] {
+	for k in ["player.invuln", "terra.cooldown", "mountain.wheel_hint", "terra.settle", "mountain.wake"] {
 		if g.get(k) > 0 {
 			g.set(k, g.get(k) - 1);
 		}

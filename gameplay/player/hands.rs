@@ -36,13 +36,19 @@ fn target(g: &mut Game<'_>, m: &Motion) -> i32 {
 		.chain([crate::garden::DEER])
 		.enumerate()
 	{
-		let probe = if i == 6 { "combat-aim" } else { "chroma-aim" };
+		// Keep the pails close. The gate shares the full-length stream probe.
+		let probe = if i >= 3 { "combat-aim" } else { "chroma-aim" };
 		if g.exited(id, probe) {
 			mask &= !(1 << i);
 		}
 		if g.entered(id, probe) {
 			mask |= 1 << i;
 		}
+	}
+	// The restored gate hides its seals but their colliders still report
+	// overlaps. Discard stale and newly entered paint targets alike.
+	if g.get("valley_solved") == 1 {
+		mask &= !63;
 	}
 	if mask != g.get("chroma.aim") {
 		g.set("chroma.aim", mask);
@@ -148,6 +154,7 @@ pub fn update(g: &mut Game<'_>, m: &Motion) {
 		&& (g.get("chroma_unlocked") == 0
 			|| m.sprinting
 			|| (cue == 2 && g.get("chroma.sample") == 0)
+			|| (g.scene() == crate::VALLEY && g.get("chroma.aim") & 63 != 0 && hit < 0)
 			|| (!terra && cue != 1 && cue != 2 && g.get("player.mana") <= 0))
 	{
 		g.set("hud.reject", 14);
@@ -159,11 +166,12 @@ pub fn update(g: &mut Game<'_>, m: &Motion) {
 	} else if old == 8 && (g.pressed("page_left") ^ g.pressed("page_right")) {
 		let back = g.pressed("page_left");
 		let pages = if g.get("journey.complete")==1 {6} else if g.get("lumina_unlocked") == 1 { 5 } else if g.get("forest.visited") == 1 { 4 } else { 3 };
-		g.set(
-			"fps.page",
-			(g.get("fps.page") + if back { pages - 1 } else { 1 }) % pages,
-		);
-		(if back { 13 } else { 10 }, 52)
+		let page = g.get("fps.page");
+		let next = (page + if back { pages - 1 } else { 1 }) % pages;
+		g.set("fps.page", next);
+		// The illustrated final spread is full screen. Stay in the
+		// reading pose so it doesn't disappear during a 52-tick turn.
+		if page == 5 || next == 5 { (8, 0) } else { (if back { 13 } else { 10 }, 52) }
 	} else if matches!(old, 7 | 9 | 10 | 11 | 13) && left > 1 {
 		(old, left - 1)
 	} else if matches!(old, 7 | 8 | 10 | 13) {
@@ -179,7 +187,8 @@ pub fn update(g: &mut Game<'_>, m: &Motion) {
 	} else if !terra && g.scene() == crate::FOREST && hit == 0 && !m.sprinting && g.pressed("cast") {
 		crate::forgotten::paint(g);
 		(11, 42)
-	} else if g.pressed("cast")
+	} else if (g.pressed("cast")
+		|| (g.held("cast") && g.get("stream.active") == 1 && cue == 2 && g.get("chroma.sample") > 0))
 		&& !m.sprinting
 		&& g.get("chroma_unlocked") == 1
 		&& g.get("chroma.aim") & 63 != 0

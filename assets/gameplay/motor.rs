@@ -237,6 +237,53 @@ fn coast(last: i32, dx: f32, dz: f32, limit: f32) -> Option<[f32; 2]> {
 	Some([x * scale, z * scale])
 }
 
+// Give Shift room to open up on the two long switchbacks and the mine
+// bypass. Ease back to normal before the banks, guard, fork and stair.
+fn mountain_pace(x: f32, z: f32) -> f32 {
+	let quarry = (-4. - x).min((z - 28.).max((-21. - x).min(z - 22.)));
+	let mine = (x - 4.).min((z - 16.).max(x - 13.)).min(28. - z).min(z - 7.);
+	let bypass = (x + 15.).min(4. - z).min(z + 14.);
+	let t = (quarry.max(mine).max(bypass) / 4.).clamp(0., 1.);
+	1. + 0.34 * t * t * (3. - 2. * t)
+}
+
+// At the summit the bank joins the treads diagonally. Follow the open
+// side of the paired torch bases before the shoulder hits the first one.
+// No assist for a strafe, backstep, or movement away from the stair.
+fn summit_step(x: f32, z: f32, dx: f32, dz: f32) -> [f32; 2] {
+	if !(24.9..31.5).contains(&x) || !(-29.1..-23.7).contains(&z)
+		|| dz >= -0.001 || dx.abs() > -dz
+	{
+		return [dx, dz];
+	}
+	let across = x.clamp(26.61, 29.98) - x;
+	if across == 0. || dx * across < 0. {
+		return [dx, dz];
+	}
+	// A player already pressed against a torch can be outside its centre
+	// line. First skirt the circular base on its tangent. The normal
+	// mountain clear() check still owns the final displacement.
+	let (left, right, b) = if z > -26.76 {
+		(25.79, 30.67, -26.76)
+	} else {
+		(25.96, 30.84, -28.98)
+	};
+	let along = z - b;
+	let side = across.signum();
+	let radial = x - if side > 0. { left } else { right };
+	let gap = radial.hypot(along);
+	if gap < 0.65 && gap > 0. && along > 0. && radial * side < 0.45 {
+		let step = dx.hypot(dz) / gap;
+		return [along * side * step, -radial * side * step];
+	}
+	let target = (across / (along - 0.47).max(0.15)).clamp(-2., 2.);
+	if target.abs() <= (dx / dz).abs() {
+		return [dx, dz];
+	}
+	let stride = dx.hypot(dz) / target.hypot(1.);
+	[target * stride, -stride]
+}
+
 pub fn update(g: &mut Game<'_>) -> Result<Motion, String> {
 	let dt = g.step_seconds();
 	let [sx, _, sz] = g
@@ -254,12 +301,14 @@ pub fn update(g: &mut Game<'_>) -> Result<Motion, String> {
 	let forest = g.scene() == crate::FOREST;
 	let mountain = g.scene() == crate::MOUNTAINS;
 	// Consume stride deltas even while selecting so releasing A/D cannot cause a jump.
-	let selecting = mountain && !g.held("sprint") && (g.held("page_left") || g.held("page_right"))
+	// A diagonal input is locomotion. Only a stationary A/D selects a trio.
+	let selecting = mountain && !g.held("sprint") && !g.held("city_up") && !g.held("city_down")
+		&& (g.held("page_left") || g.held("page_right"))
 		&& crate::mountains::selecting(g,x,z);
 	let (dx, dz) = if reading || selecting { (0., 0.) } else { (dx, dz) };
 	let terrain = |game: &Game<'_>, x, z, foot| {
 		if lake {
-			if crate::lake_route::supported(game.get("lake.bells"), x, z) { 0.53 } else { -80. }
+			crate::lake_route::surface(game.get("lake.bells"), game.get("lake.flash"), x, z)
 		} else if chapel {
 			crate::chapel_map::ground(x,z)
 		} else if mountain {
@@ -308,6 +357,12 @@ pub fn update(g: &mut Game<'_>) -> Result<Motion, String> {
 		None
 	};
 	let [dx, dz] = glide.unwrap_or([dx * step, dz * step]);
+	let [dx, dz] = if mountain && on_floor && !jump {
+		let pace = if sprinting { mountain_pace(x, z) } else { 1. };
+		summit_step(x, z, dx * pace, dz * pace)
+	} else {
+		[dx, dz]
+	};
 	let clear = |x: f32, z: f32, foot: f32, height: f32| {
 		if lake {
 			crate::lake_route::clear(x, z) && terrain(g, x, z, foot) <= foot + STEP
@@ -333,6 +388,29 @@ pub fn update(g: &mut Game<'_>) -> Result<Motion, String> {
 	if unobstructed {
 		x += dx;
 		z += dz;
+	} else if mountain && on_floor && !jump && attempting
+		&& (-24.5..-14.).contains(&x) && (-18. ..=-6.).contains(&z)
+	{
+		// On the curved fork shoulder an axis-only rejection loses almost
+		// all forward speed. Sweep toward the intended tangent, preserving
+		// support and collisions at every accepted step.
+		let mut best = [0., 0.];
+		let mut best_dot = 0.;
+		for (s, c) in [(0.383, 0.924), (0.707, 0.707), (0.924, 0.383), (1., 0.)] {
+			for sign in [-1., 1.] {
+				let a = dx * c - sign * dz * s;
+				let b = dz * c + sign * dx * s;
+				let same = |v: f32, intent: f32| if v * intent < 0. { 0. } else { v };
+				let (a, b) = (same(a, dx), same(b, dz));
+				let dot = a * dx + b * dz;
+				if dot > best_dot && clear(x + a, z + b, foot, eye_height) {
+					best = [a, b];
+					best_dot = dot;
+				}
+			}
+		}
+		x += best[0];
+		z += best[1];
 	} else {
 		if clear(x + dx, z, foot, eye_height) {
 			x += dx;

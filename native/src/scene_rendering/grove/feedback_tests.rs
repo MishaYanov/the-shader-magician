@@ -37,6 +37,19 @@ fn draw(
 }
 
 #[test]
+fn pigment_launch_only_on_live_gate_solve() {
+    for low in [true, false] {
+        for left in 1..=30 {
+            let s = [("chroma_unlocked", 1), ("valley_solved", 1), ("valley.stroke", left)];
+            let ribbon = draw(false, &s, 0., low, false);
+            assert!(!ribbon.is_empty());
+            assert!(ribbon.len() <= if low { 124 } else { 236 });
+            assert!(draw(false, &s, 40., low, false).is_empty());
+        }
+    }
+}
+
+#[test]
 fn wrong_pigment_still_traces_the_selected_seal() {
     let state = [
         ("chroma_unlocked", 1),

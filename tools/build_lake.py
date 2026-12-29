@@ -236,6 +236,14 @@ floating=[o for o in cols['01 | Landing'].objects if o.name.startswith(('Fishing
 float_obj=bake('float',floating,(-3,.056,-2.65),start=[-4.7,.78,-1.9])
 float_obj['transform']['scale']=[1.4]*3
 
+# Keep the island pines on its rocky northwest lip, beyond the walking
+# ellipse and clear of the return path from the second bell. World XYZ.
+island_pines = {
+    'SM_Pine_Medium_2_.141': [7.77, 0.14, -10.16],
+    'SM_Pine_Medium_2_.142': [9.09, 0.18, -12.22],
+    'SM_Pine_Medium_2_.143': [11.43, 0.18, -13.56],
+}
+
 # Reuse repeated source geometry instead of merging hundreds of tree copies.
 instances={}
 for n,collection in enumerate(['01 | Landing','02 | Sanctuary','03 | Ruins','04 | East gate','05 | Basin']):
@@ -259,6 +267,8 @@ for n,collection in enumerate(['01 | Landing','02 | Sanctuary','03 | Ruins','04 
             folder='buildings' if src.name in {'Source 00','Source 23'} else 'trees' if src.name in {'Source 16','Source 17'} else 'rocks'
             e=obj(f'lake-{n}-{i}',instances[src],xyz(o.location),yaw=o.rotation_euler.z,folder=folder)
             e['name']=o.name
+            if n == 1 and o.name in island_pines:
+                e['transform']['position']=island_pines[o.name]
             e['transform']['scale']=[o.scale.x,o.scale.z,o.scale.y]
         else:misc.extend(parts_of(o))
     if misc:bake(['shore','island','ruins','gate','ridge'][n],misc)

@@ -10621,7 +10621,7 @@
     },
     {
       "key": "city-echo-0",
-      "name": "City Echo 0",
+      "name": "Afterimage 1",
       "transform": {
         "position": [
           -24.6,
@@ -10634,29 +10634,50 @@
           0
         ],
         "scale": [
-          1,
-          1,
-          1
+          1.36,
+          1.36,
+          1.36
         ]
       },
       "components": [
         {
           "id": "mesh",
-          "enabled": true,
           "schema_version": 1,
+          "enabled": true,
           "data": {
             "kind": "mesh_renderer",
-            "model_path": "models/city/echo-0.glb",
-            "asset_id": "fd3c58dd-dc31-5722-9eff-3ecae97ca939",
-            "mesh_index": 0,
-            "mesh_id": "00264e42-8514-5925-b8b5-da7bc79e3acd"
+            "asset_id": "87ce7dca-225f-4455-ab2a-44029043109a",
+            "model_path": "models/magician/MagicianNull.glb",
+            "mesh_id": "9224b674-f4c5-4203-9543-b2dcb945864d",
+            "mesh_index": 0
+          }
+        },
+        {
+          "id": "animator",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "animator",
+            "settings": {
+              "asset_id": "9c649f64-5f5e-45e7-a6a0-10923b18fb52",
+              "binding": {
+                "kind": "imported",
+                "source": {
+                  "asset_id": "87ce7dca-225f-4455-ab2a-44029043109a",
+                  "expected_sha256": "02ac2d399a9cddf884f8457de7b64536e637aee531862f847fef7d754a67d54f",
+                  "scene_index": 0,
+                  "mesh_node": 53,
+                  "skin_index": 0
+                }
+              }
+            }
           }
         }
       ]
     },
     {
       "key": "city-echo-1",
-      "name": "City Echo 1",
+      "name": "Afterimage 2",
       "transform": {
         "position": [
           25.23,
@@ -10669,22 +10690,43 @@
           0
         ],
         "scale": [
-          1,
-          1,
-          1
+          1.36,
+          1.36,
+          1.36
         ]
       },
       "components": [
         {
           "id": "mesh",
-          "enabled": true,
           "schema_version": 1,
+          "enabled": true,
           "data": {
             "kind": "mesh_renderer",
-            "model_path": "models/city/echo-1.glb",
-            "asset_id": "cf35622d-dce2-5570-a434-9ea1407c8bad",
-            "mesh_index": 0,
-            "mesh_id": "3b82e1ed-61e3-5e5f-b2aa-b05913d19844"
+            "asset_id": "87ce7dca-225f-4455-ab2a-44029043109a",
+            "model_path": "models/magician/MagicianNull.glb",
+            "mesh_id": "9224b674-f4c5-4203-9543-b2dcb945864d",
+            "mesh_index": 0
+          }
+        },
+        {
+          "id": "animator",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "animator",
+            "settings": {
+              "asset_id": "9c649f64-5f5e-45e7-a6a0-10923b18fb52",
+              "binding": {
+                "kind": "imported",
+                "source": {
+                  "asset_id": "87ce7dca-225f-4455-ab2a-44029043109a",
+                  "expected_sha256": "02ac2d399a9cddf884f8457de7b64536e637aee531862f847fef7d754a67d54f",
+                  "scene_index": 0,
+                  "mesh_node": 53,
+                  "skin_index": 0
+                }
+              }
+            }
           }
         }
       ]
@@ -12863,7 +12905,7 @@
           "schema_version": 1,
           "data": {
             "kind": "mesh_renderer",
-            "model_path": "models/landscape/eternal-city-0.glb",
+            "model_path": "models/gardens/eternal-city-0.glb",
             "asset_id": "bfb88415-f241-57ec-b8f8-6c2b3df46639",
             "mesh_index": 0,
             "mesh_id": "43e45e9c-e40c-5590-8c4c-3144d7b545e3"
@@ -15531,6 +15573,412 @@
           }
         }
       ]
+    },
+    {
+      "key": "audio-resonance-arc",
+      "name": "Cast / Pressure",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "761b6bfe-917f-54a8-8959-4bb240b34e0c"
+              },
+              "gain": 0.73,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-resonance-glass",
+      "name": "Reflection / Gather",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "4ed073c5-b8eb-559c-86e5-b4b6da7a56c6"
+              },
+              "gain": 0.64,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-resonance-rush",
+      "name": "Encounter / Rush",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "bd45a3dc-2801-5e36-9ec2-8236806865a3"
+              },
+              "gain": 0.87,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "city-print-0",
+      "name": "Footprint 1",
+      "transform": {
+        "position": [
+          0,
+          -120,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": []
+    },
+    {
+      "key": "city-print-1",
+      "name": "Footprint 2",
+      "transform": {
+        "position": [
+          0,
+          -120,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": []
+    },
+    {
+      "key": "city-print-2",
+      "name": "Footprint 3",
+      "transform": {
+        "position": [
+          0,
+          -120,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": []
+    },
+    {
+      "key": "city-print-3",
+      "name": "Footprint 4",
+      "transform": {
+        "position": [
+          0,
+          -120,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": []
+    },
+    {
+      "key": "city-print-4",
+      "name": "Footprint 5",
+      "transform": {
+        "position": [
+          0,
+          -120,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": []
+    },
+    {
+      "key": "city-print-5",
+      "name": "Footprint 6",
+      "transform": {
+        "position": [
+          0,
+          -120,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": []
+    },
+    {
+      "key": "city-print-6",
+      "name": "Footprint 7",
+      "transform": {
+        "position": [
+          0,
+          -120,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": []
+    },
+    {
+      "key": "city-print-7",
+      "name": "Footprint 8",
+      "transform": {
+        "position": [
+          0,
+          -120,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": []
+    },
+    {
+      "key": "city-print-8",
+      "name": "Footprint 9",
+      "transform": {
+        "position": [
+          0,
+          -120,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": []
+    },
+    {
+      "key": "city-print-9",
+      "name": "Footprint 10",
+      "transform": {
+        "position": [
+          0,
+          -120,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": []
+    },
+    {
+      "key": "city-print-10",
+      "name": "Footprint 11",
+      "transform": {
+        "position": [
+          0,
+          -120,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": []
+    },
+    {
+      "key": "city-print-11",
+      "name": "Footprint 12",
+      "transform": {
+        "position": [
+          0,
+          -120,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": []
+    },
+    {
+      "key": "city-mark",
+      "name": "Remembered cast",
+      "transform": {
+        "position": [
+          0,
+          -120,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": []
     }
   ],
   "default_game_camera": "city-camera",
@@ -16012,7 +16460,23 @@
       "city-lantern-tent-west": "world",
       "city-lantern-tent-east": "world",
       "city-lantern-gate-west": "world",
-      "city-lantern-gate-east": "world"
+      "city-lantern-gate-east": "world",
+      "audio-resonance-arc": "audio",
+      "audio-resonance-glass": "audio",
+      "audio-resonance-rush": "audio",
+      "city-print-0": "monsters",
+      "city-print-1": "monsters",
+      "city-print-2": "monsters",
+      "city-print-3": "monsters",
+      "city-print-4": "monsters",
+      "city-print-5": "monsters",
+      "city-print-6": "monsters",
+      "city-print-7": "monsters",
+      "city-print-8": "monsters",
+      "city-print-9": "monsters",
+      "city-print-10": "monsters",
+      "city-print-11": "monsters",
+      "city-mark": "monsters"
     },
     "folders": [
       {

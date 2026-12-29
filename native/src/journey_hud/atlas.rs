@@ -143,11 +143,11 @@ pub(super) fn spread(c: &mut ScreenCanvas, large: bool, get: impl Fn(&str) -> i3
             INK,
         );
         for (i, words) in [
-            "I REMEMBER",
-            "EVERY BRANCH",
-            "I CARVED.",
-            "EVEN THOSE",
-            "I CUT AWAY.",
+            "I CUT AWAY",
+            "A BRANCH.",
+            "FIND ITS SHAPE",
+            "ON THE STONE.",
+            "ROOT TO CROWN.",
         ]
         .iter()
         .enumerate()
@@ -163,16 +163,11 @@ pub(super) fn spread(c: &mut ScreenCanvas, large: bool, get: impl Fn(&str) -> i3
         carving(c, at(-85., 21.), 120. * s, 0, 0.);
     } else if page == 1 {
         let seen = get("forest.tracings");
-        for (i, mask) in [2, 4, 5].into_iter().enumerate() {
+        for i in 0..3 {
             let p = at((i as f32 - 1.) * 141., 8.);
             c.rect([p.x - 68. * s, p.y - 83. * s, 136. * s, 166. * s], INK);
             if seen & (1 << i) != 0 {
-                let rotation = if i == 1 {
-                    std::f32::consts::FRAC_PI_2
-                } else {
-                    0.
-                };
-                carving(c, p, 105. * s, mask, rotation);
+                tracing(c, p, 105. * s, i);
             }
         }
     } else if page == 4 {
@@ -233,6 +228,12 @@ mod tests {
             assert!(!travel_hit([640., 360.], large));
         }
     }
+}
+
+// Use the identical cuts and rotation for the crossing and its journal slot.
+pub(super) fn tracing(c: &mut ScreenCanvas, center: Vec2, scale: f32, fork: usize) {
+    let rotation = if fork == 1 { std::f32::consts::FRAC_PI_2 } else { 0. };
+    carving(c, center, scale, [2, 4, 5][fork], rotation);
 }
 
 // The stroke layout mirrors the original, rotated and cut reliefs in missing_branch.py.

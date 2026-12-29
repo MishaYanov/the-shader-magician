@@ -14,7 +14,32 @@ cases['mana']={'city.taken':2,'inventory.mana':1}
 cases['airborne']={'city.echo':0,'city.flight':3}
 cases['echo']={'city.echo':2,'city.cast':48}
 cases['ward']={'city.ward':1,'player.hp':100}
+# Same east-arcade cast. Running straight through the flanking charge
+# loses the attempt. Taking the hearth detour keeps the old target locked.
+cases["listen"] = {"city.bull": 0, "city.goalx": 9100, "city.goalz": 4130}
+cases["rush"] = {"city.deaths": 1, "city.new": 0}
+cases["commit"] = {"city.bull": 2, "city.goalx": 9100, "city.goalz": 4130,
+                   "city.z": 6470, "city.deaths": 0}
+# Both routes take one jet and one regeneration tick. A late sidestep
+# while the west Echo is still winding up saves the 15 HP bolt.
+cases["hold-line"] = {"player.hp": 66, "city.bolt": 0, "city.deaths": 0}
+cases["sidestep"] = {"player.hp": 81, "city.bolt": 0, "city.deaths": 0}
+for step, hint in (("sprint-cast", 1), ("held-cast", 2), ("far-cast", 3)):
+    cases[step] = {"city.cast_hint": hint, "city.flight": 0, "city.cast": 0,
+                   "city.target": 0 if step == "far-cast" else 1,
+                   "player.mana": 100, "city.new": 0}
+cases["fresh-cast"] = {"city.cast_hint": 0, "city.new": 1, "player.mana": 100}
+cases["east-bellows"] = {"city.bull": 3, "city.bellows": 98, "city.burn": 0,
+                         "city.x": 18980, "city.z": -2110, "city.wind": 0,
+                         "city.old": 0, "city.new": 0, "player.hp": 100}
+for step in ("bellows", "cross-bellows"):
+    cases[step] = {"city.bull": 3, "city.redirect": 0, "city.bx": 9000, "city.bz": -120,
+                   "city.new": 0, "city.old": 0, "city.deaths": 0,
+                   "city.x": 9100 if step == "bellows" else -9100}
 def trace(case):
+    if case in ("hold-line", "sidestep"):
+        dodge = hold(18, "KeyW", "ShiftLeft") if case == "sidestep" else hold(18)
+        return route("damage") + hold(26) + dodge + hold(95)
     if case=='book':return route('pickup')+hold(8,'KeyW')+hold(2,'KeyF')+hold(2,'KeyQ')+hold(3,'KeyD')
     if case in ('health','mana'):return route('pickup')+hold(42,'ShiftLeft','KeyA' if case=='health' else 'KeyD')+hold(53,'ShiftLeft','KeyW')+hold(2,'KeyF')
     if case in ('airborne','echo'):
@@ -33,7 +58,11 @@ with tempfile.TemporaryDirectory() as tmp:
     if r.returncode:raise RuntimeError(r.stderr[-1200:])
     report=json.loads(r.stdout)
     v=report["gameplay_values"]
-    keys='x z bx bz bull deaths new old rejected burn redirect solved tick offer target'.split()
+    if case in ("bellows", "cross-bellows"):
+        assert 0 < v["city.bellows"] == v["city.delay"] <= 240
+    if case == "listen":
+        assert v.get("city.search", 0) > 0
+    keys='x z bx bz bull search deaths new old rejected burn redirect solved tick offer target'.split()
     print(case,report['camera_runtime']['pose']['position'],v.get('player.hp'),{k:v.get('city.'+k) for k in keys if v.get('city.'+k)},flush=True)
     for k,n in cases[case].items():
         if v.get(k,0)!=n:fail.append((case,k,n,v.get(k)))

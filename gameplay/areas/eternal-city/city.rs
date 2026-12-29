@@ -1,11 +1,24 @@
 //! Overhead market. Runtime positions are millimetres in checkpoint-free visit state.
+#[path = "city_afterimages.rs"]
+mod afterimages;
 #[path = "city_rules.rs"]
 mod rules;
 use crate::{inventory, movement_audio};
+use engine_script_sdk::behavior::{Awareness, Blueprint, Intent, Sphere};
 use engine_script_sdk::Game;
 use rules::*;
 const HOME: Point = [0., 17.];
 const SIGN: Point = WORKS[6];
+// The bull hears further than it sees. Sight is broad at the shoulders,
+// with a blind spot behind the horns outside the immediate trampling radius.
+const BULL: Blueprint = Blueprint {
+    awareness: 7.,
+    chase: 10.,
+    near: 2.35,
+    view_cos: -0.18,
+    memory: 54,
+};
+const CAST_HEARING: f32 = 24.;
 fn set(g: &mut Game<'_>, k: &str, v: i32) {
     if g.get(k) != v {
         g.set(k, v)
@@ -42,9 +55,11 @@ pub fn init(g: &mut Game<'_>) -> Result<(), String> {
     Ok(())
 }
 fn reset(g: &mut Game<'_>) {
+    afterimages::clear_path(g);
     for k in [
-        "hover", "pending", "fiery", "old", "new", "cast", "fail", "bull", "redirect", "delay",
-        "gait", "turn",
+        "imprint", "snare", "side", "dodge", "paw", "press", "footwork",
+        "hover", "cast_hint", "cast_until", "target", "pending", "fiery", "old", "new", "cast", "fail", "bull", "redirect", "delay",
+        "gait", "turn", "search", "scent", "trailx", "trailz", "tracking", "lost", "bellows", "ring", "evicted", "change", "dial",
         "path", "tick", "jump", "echo", "wind", "cool", "bolt", "cover", "flash", "ward", "defense",
         "burn", "heal", "offer", "flight", "hit0", "hit1", "vx", "vz", "buffer",
     ] {
@@ -224,7 +239,6 @@ fn advance(g: &mut Game<'_>, locked: bool) -> (Point, bool, f32) {
         running,
         movement_audio::Surface::Pavement,
     );
-    set(g, "city.stride", (p != start) as i32);
     write(g, "", p);
     (p, running, h)
 }
@@ -232,72 +246,237 @@ fn face(g: &mut Game<'_>, a: Point, b: Point) {
     let d = dist(a, b).max(0.001);
     write(g, "dir", [(b[0] - a[0]) / d, (b[1] - a[1]) / d])
 }
+// A search is non-damaging. Only its last sight or sound is retained.
+// A sign diversion gets priority until the bull has reached a clear run-up.
+fn follow(g: &mut Game<'_>, b: Point, goal: Point, ring: bool) {
+    let cover = g.get("city.cover");
+    let path = if charge_lane(b, goal, cover) {
+        -1
+    } else if let Some(i) = investigate(b, goal, cover) {
+        i as i32
+    } else {
+        return;
+    };
+    write(g, "goal", goal);
+    set(g, "city.path", path);
+    set(g, "city.search", if ring { 540 } else { 300 });
+    set(g, "city.redirect", ring as i32);
+    set(g, "city.bull", 0);
+}
+
 fn alert(g: &mut Game<'_>, goal: Point, ring: bool) {
     let state = g.get("city.bull");
-    if state == 0 || state == 1 && ring && g.get("city.redirect") == 0 {
-        if state == 0 {
-            set(g, "city.bull", 1);
-            set(g, "city.delay", 90)
+    let b = read(g, "b");
+    if state == 3 {
+        // A new noise during recovery can change the next search, never
+        // the length of the recovery or the reward for ringing the sign.
+        if g.get("city.bellows") == 0 && g.get("city.delay") <= RECOVERY - 36
+            && (ring || dist(b, goal) < 5.)
+        {
+            write(g, "goal", goal);
+            face(g, b, goal);
+            if !ring {
+                write(g, "trail", goal);
+                set(g, "city.scent", RECOVERY + 24);
+            }
         }
+        return;
+    }
+    if state == 0 || state == 1 && ring && g.get("city.redirect") == 0 {
+        if !ring && g.get("city.redirect") != 0 {
+            return;
+        }
+        if state == 0 {
+            set(g, "city.delay", 90);
+        }
+        if !charge_lane(b, goal, g.get("city.cover")) || (!ring && dist(b, goal) > 8.5) {
+            follow(g, b, goal, ring);
+            return;
+        }
+        set(g, "city.search", 0);
+        set(g, "city.scent", 0);
+        set(g, "city.bull", 1);
         set(g, "city.redirect", ring as i32);
         write(g, "goal", goal);
-        face(g, read(g, "b"), goal)
+        face(g, b, goal);
     }
 }
-fn bull(g: &mut Game<'_>, p: Point) -> bool {
+fn sense_bull(g: &mut Game<'_>, b: Point, p: Point, cast: bool) -> bool {
+    let center = [b[0], 0., b[1]];
+    let player = [p[0], 0., p[1]];
+    let street = p[1] < 10.;
+    let inside = street && (Sphere { center, radius: BULL.chase }).contains(player);
+    let heard = cast && street && (Sphere { center, radius: CAST_HEARING }).contains(player);
+    let mut awareness = Awareness {
+        tracking: g.get("city.tracking") != 0,
+        lost: g.get("city.lost").max(0) as u32,
+    };
+    // Use the body's actual pivot, not the next waypoint. The renderer
+    // measures yaw from +X toward -Z and the SDK from +Z toward +X.
+    let yaw = if g.get("city.tick") == 1 {
+        let [x, z] = read(g, "dir");
+        x.atan2(z)
+    } else {
+        std::f32::consts::FRAC_PI_2 + g.get("city.turn") as f32 * 0.001
+    };
+    let clear = inside && bull_lane(b, p, 0.1, g.get("city.cover"));
+    let seen = BULL.visible(center, yaw, player, awareness.tracking, clear);
+    let intent = BULL.decide(&mut awareness, seen, heard, false, inside);
+    set(g, "city.tracking", awareness.tracking as i32);
+    set(g, "city.lost", awareness.lost as i32);
+    if heard {
+        // A cast fixes its origin, including during a dodge. Never feed
+        // a hidden player's subsequent movement back into the search.
+        alert(g, p, false);
+    }
+    seen && intent == Intent::Pursue
+}
+
+fn bull(g: &mut Game<'_>, p: Point, cast: bool) -> bool {
     let mut b = read(g, "b");
+    let visible = sense_bull(g, b, p, cast);
     let goal = read(g, "goal");
+    let cover = g.get("city.cover");
+    set(g, "city.paw", 0);
+    // Track a visible sidestep without changing the announced line. After
+    // recovery pursue only the last footprint, never the hidden player.
+    if visible && g.get("city.bull") != 0 && g.get("city.redirect") == 0
+        && g.get("city.bellows") == 0
+    {
+        write(g, "trail", p);
+        set(g, "city.scent", RECOVERY + 24);
+    }
     match g.get("city.bull") {
         0 => {
-            if p[1] < 10. && dist(p, b) < 7. && clear(b, p, 0.1) {
-                alert(g, p, false)
+            let searching = g.get("city.search") > 0;
+            let ring = searching && g.get("city.redirect") == 1;
+            if !searching {
+                set(g, "city.redirect", 0);
+            }
+            if visible && !ring && dist(b, p) <= 8.5 && charge_lane(b, p, cover) {
+                let target = intercept(b, p, read(g, "v"), cover, g.get("city.dodge"));
+                alert(g, target, false)
+            } else if searching && (ring || dist(b, goal) <= 8.5) && charge_lane(b, goal, cover) {
+                alert(g, goal, ring)
             } else {
-                let i = g.get("city.path") as usize;
-                let q = PATROL[i];
-                if dist(q, b) < 0.05 {
-                    set(g, "city.path", ((i + 1) % 4) as i32)
+                if visible && !ring && (!searching || dist(p, goal) > 1.4) {
+                    follow(g, b, p, false);
+                }
+                let searching = g.get("city.search") > 0;
+                let goal = read(g, "goal");
+                let mut path = g.get("city.path");
+                if !searching && path < 0 {
+                    path = rejoin(b).unwrap_or(0) as i32;
+                    set(g, "city.path", path);
+                }
+                let q = if path < 0 { goal } else { waypoint(path as usize) };
+                let d = dist(b, q);
+                let pace = if searching { 0.094 } else { 0.035 };
+                let next = mix(b, q, (pace / d.max(0.001)).min(1.));
+                if d <= 0.045 || !bull_lane(b, next, 0.65, cover) {
+                    if searching {
+                        let i = if charge_lane(b, goal, cover) {
+                            Some(-1)
+                        } else {
+                            investigate(b, goal, cover).map(|i| i as i32)
+                        };
+                        if let Some(i) = i {
+                            set(g, "city.path", i);
+                        } else {
+                            set(g, "city.search", 0);
+                            set(g, "city.redirect", 0);
+                        }
+                    } else if d <= 0.045 && (path as usize) < PATROL.len() {
+                        set(g, "city.path", (path + 1) % 4);
+                    } else if let Some(home) = rejoin(b).or_else(|| investigate(b, PATROL[0], cover)) {
+                        set(g, "city.path", home as i32);
+                    }
                 } else {
                     face(g, b, q);
-                    let next = mix(b, q, 0.035 / dist(q, b));
-                    if walkable(next, 0.55) {
-                        b = next
-                    } else if let Some(home) = rejoin(b) {
-                        set(g, "city.path", home as i32)
-                    }
+                    b = next;
                 }
             }
         }
         1 => {
-            if g.get("city.delay") == 0 {
+            // At close range, take two steps down the announced line.
+            // Leave a full brace and never steer toward a dodging player.
+            let left = g.get("city.delay");
+            let d = dist(b, goal);
+            if (48..=78).contains(&left) && g.get("city.redirect") == 0
+                && (2.45..6.).contains(&d)
+            {
+                let next = mix(b, goal, 0.055 / d);
+                if bull_lane(b, next, 0.65, cover) {
+                    b = next;
+                    set(g, "city.paw", 1);
+                }
+            }
+            if left == 0 {
                 set(g, "city.bull", 2)
             }
         }
         2 => {
             let d = dist(b, goal);
             let next = mix(b, goal, (0.15 / d.max(0.001)).min(1.));
-            let blocked = !walkable(next, 0.65)
-                || COVER
-                    .iter()
-                    .enumerate()
-                    .any(|(i, c)| g.get("city.cover") & (1 << i) != 0 && dist(next, *c) < 1.45);
+            let blocked = !bull_lane(b, next, 0.65, cover);
             if !blocked {
                 b = next
             }
-            if dist(p, b) < 1.18 && p[1] < 10. {
+            if dist(p, b) < 1.18 && p[1] < 10. && bull_lane(b, p, 0., cover) {
                 return true;
             }
             if blocked || d <= 0.15 {
+                let diverted = g.get("city.redirect") != 0;
+                let rest = rest_after_rush(diverted, blocked, b);
+                let streak = if diverted || blocked {
+                    0
+                } else {
+                    observed_dodge(b, read(g, "dir"), p, cover, g.get("city.dodge"))
+                };
+                set(g, "city.dodge", streak);
+                if streak != 0 {
+                    face(g, b, p);
+                }
                 set(g, "city.bull", 3);
-                set(g, "city.delay", 150);
+                set(g, "city.delay", rest);
+                if rest == BELLOWS {
+                    set(g, "city.bellows", rest);
+                }
                 set(g, "city.redirect", 0)
             }
         }
         _ => {
-            if g.get("city.delay") == 0 {
-                if let Some(home) = rejoin(b) {
-                    set(g, "city.path", home as i32);
+            // Catching a bolt on the horns drives the bull back along
+            // the lane it just crossed. This recoil cannot gore the mage.
+            let snare = g.get("city.snare");
+            if snare > 0 {
+                let [x, z] = read(g, "dir");
+                let speed = 0.0028 * snare as f32;
+                let next = [b[0] - x * speed, b[1] - z * speed];
+                if bull_lane(b, next, 0.65, cover) {
+                    b = next;
+                    set(g, "city.paw", -1);
                 }
-                set(g, "city.bull", 0)
+            }
+            // Look around the obstacle once the shoulders stop recoiling.
+            if g.get("city.delay") == RECOVERY - 36 && g.get("city.bellows") == 0
+                && dist(b, goal) > 1. && !bull_lane(b, goal, 0.65, cover)
+            {
+                if let Some(flank) = investigate(b, goal, cover) {
+                    face(g, b, waypoint(flank));
+                }
+            }
+            if g.get("city.delay") == 0 {
+                set(g, "city.bull", 0);
+                let trail = read(g, "trail");
+                if g.get("city.scent") > 0 && dist(b, trail) > 0.45 {
+                    follow(g, b, trail, false);
+                }
+                if g.get("city.search") == 0 {
+                    if let Some(home) = rejoin(b).or_else(|| investigate(b, PATROL[0], cover)) {
+                        set(g, "city.path", home as i32);
+                    }
+                }
             }
         }
     }
@@ -346,10 +525,10 @@ fn deflect(g: &mut Game<'_>, p: Point, q: Point) -> bool {
         false
     }
 }
-fn hazards(g: &mut Game<'_>, p: Point, h: f32, t: i32) {
+fn grates(g: &mut Game<'_>, p: Point, h: f32, t: i32) {
     let mut mask = 0;
     for (i, q) in GRATES.into_iter().enumerate() {
-        if jet(t, i) == 2 {
+        if jet(t, i, g.get("city.bellows")) == 2 {
             mask |= 1 << i;
             if (p[0] - q[0]).abs() < 1.97
                 && (p[1] - q[1]).abs() < 0.75
@@ -365,11 +544,30 @@ fn hazards(g: &mut Game<'_>, p: Point, h: f32, t: i32) {
         }
     }
     set(g, "city.burn", mask);
+}
+
+fn echoes(g: &mut Game<'_>, p: Point, h: f32, t: i32) {
     let side = g.get("city.side") as usize;
-    let src = ECHO[side];
+    set(g, "city.footwork", 0);
+    let mut src = afterimages::position(g, side);
+    // A visible cast can be used as a decoy. Keep the marked line fixed
+    // through release, even when the caster steps away behind stone.
+    if g.get("city.flight") == 12 && g.get("city.bolt") == 0
+        && g.get("city.cool") == 0 && g.get("city.imprint") == 0
+        && (g.get("city.wind") == 0 || g.get("city.wind") > AIM_LOCK)
+    {
+        for i in [side, 1 - side] {
+            if afterimages::imprint(g, i, p) {
+                return;
+            }
+        }
+    }
     if g.get("city.echo") & (1 << side) != 0 {
+        if g.get("city.imprint") != 0 { afterimages::clear_path(g); }
         set(g, "city.wind", 0);
+        set(g, "city.imprint", 0);
         set(g, "city.bolt", 0);
+        set(g, "city.press", 0);
         set(g, "city.side", 1 - side as i32);
         return;
     }
@@ -382,6 +580,16 @@ fn hazards(g: &mut Game<'_>, p: Point, h: f32, t: i32) {
             || (g.get("city.cover") & (1 << side) != 0 && dist(next, COVER[side]) < 1.25)
         {
             set(g, "city.bolt", 0)
+        } else if g.get("city.bolt") == 1 && g.get("city.bull") == 2
+            && g.get("city.redirect") == 0 && dist(next, read(g, "b")) < 1.08
+        {
+            // The null shell catches incoming fire. Never eat a returned
+            // bolt or undo a deliberate diversion to the bellows.
+            set(g, "city.bolt", 0);
+            set(g, "city.bull", 3);
+            set(g, "city.delay", RECOVERY + 60);
+            set(g, "city.dodge", 0);
+            set(g, "city.snare", 36);
         } else if g.get("city.bolt") == 1 && dist(next, p) < 0.83 && h < 1.1 {
             if deflect(g, p, src) {
                 write(g, "end", src);
@@ -397,46 +605,88 @@ fn hazards(g: &mut Game<'_>, p: Point, h: f32, t: i32) {
             set(g, "city.bolt", 0)
         }
     } else if g.get("city.wind") > 0 {
-        tick(g, "city.wind");
-        if g.get("city.wind") == 0 {
-            let rush = matches!(g.get("city.bull"), 1 | 2).then(|| (read(g, "b"), read(g, "goal")));
-            if dist(p, src) > 9. || !clear(src, p, 0.) {
+        let marked = g.get("city.imprint") == 1;
+        // Break an ordinary watcher's concentration before the ring
+        // closes. An imprinted cast already gave away its exact position.
+        if !marked && g.get("city.wind") > AIM_LOCK {
+            if !echo_sight_from(src, side, p, g.get("city.cover")) {
+                set(g, "city.wind", 0);
+                if g.get("city.press") > 0 {
+                    set(g, "city.cool", 24);
+                }
                 return;
             }
-            if !escape_lane(p, src, rush, g.get("city.cover"), t) {
-                set(g, "city.wind", 1);
+            src = afterimages::footwork(g, side, src, p, false);
+        }
+        tick(g, "city.wind");
+        tick(g, "city.trace");
+        if !marked && g.get("city.wind") == AIM_LOCK {
+            // Aim once. A last sidestep beats the shot even at point blank.
+            write(g, "end", echo_line(src, p));
+        }
+        if g.get("city.wind") == 0 {
+            let rush = matches!(g.get("city.bull"), 1 | 2).then(|| (read(g, "b"), read(g, "goal")));
+            if marked { afterimages::clear_path(g); }
+            set(g, "city.imprint", 0);
+            if !marked && !echo_sight_from(src, side, p, g.get("city.cover")) {
+                set(g, "city.cool", 24);
+                return;
+            }
+            if !escape_lane(p, src, rush, g.get("city.cover"), t, g.get("city.bellows")) {
+                // An opening after a hold needs a visible new aim phase.
+                if marked {
+                    set(g, "city.cool", 48);
+                } else {
+                    set(g, "city.wind", AIM_LOCK * 2);
+                }
                 return;
             }
             write(g, "shot", src);
-            let d = dist(p, src);
-            write(g, "end", mix(src, p, 12. / d.max(0.1)));
             set(g, "city.bolt", 1);
             set(g, "city.cool", 140)
         }
+    } else if g.get("city.press") > 0 {
+        afterimages::footwork(g, side, src, p, true);
+        if dist(afterimages::position(g, side), ECHO[side]) < 0.001 || g.get("city.cool") == 0 {
+            set(g, "city.press", 0);
+        }
     } else if g.get("city.cool") == 0 && !matches!(g.get("city.bull"), 1 | 2) {
-        if dist(p, src) < 9. && clear(src, p, 0.) {
+        // The piston blast masks footsteps in the east arcade. Existing
+        // marks, incoming shots and deliberately mirrored casts still play.
+        if side == 1 && g.get("city.bellows") > 0 {
+            set(g, "city.side", 0);
+        } else if echo_sight(side, p, g.get("city.cover")) {
             set(g, "city.wind", 66)
         } else {
             set(g, "city.side", 1 - side as i32)
         }
     }
 }
-fn cast(g: &mut Game<'_>, p: Point, ready: bool) {
+// True only for a released projectile that makes an ordinary casting sound.
+// Ringing the iron sign has its own market-wide signal.
+fn cast(g: &mut Game<'_>, p: Point, ready: bool) -> bool {
     let [x, z] = crate::city_aim::aim(g);
     let a = [x as f32 / 1000., z as f32 / 1000.];
     write(g, "aim", a);
-    let mut q = [p[0] + a[0], p[1] + a[1]];
-    let mut id = 0;
     let ignis = g.get("ignis.equipped") == 1;
-    if ignis {
-        for (i, w) in WORKS.into_iter().enumerate() {
-            if dist(w, q) < 1.9 && dist(p, w) <= 15. && clear(p, w, 0.) {
-                id = i as i32 + 1;
-                q = w;
-                break;
-            }
-        }
+    let (q, id, blocked) = cast_target(p, a, ignis);
+    let hint = if blocked != 0 {
+        blocked
+    } else if g.held("sprint") {
+        RELEASE_SHIFT
+    } else if g.held("cast") && !g.pressed("cast") && g.get("city.cast") == 0 {
+        CLICK_AGAIN
+    } else {
+        0
+    };
+    // Validate the pointer continuously, but describe only a failed click.
+    // Let a tap remain readable for 0.6 s unless the obstacle clears sooner.
+    let t = g.get("city.tick");
+    if hint != 0 && g.held("cast") {
+        set(g, "city.cast_until", t + 36);
     }
+    let show = g.held("cast") || (t < g.get("city.cast_until") && g.get("city.cast_hint") == hint);
+    set(g, "city.cast_hint", if show { hint } else { 0 });
     set(g, "city.target", id);
     place(g, "city-cursor", q, 0., g.get("fps.pose") == 0);
     let defense = Defense::held(
@@ -461,22 +711,23 @@ fn cast(g: &mut Game<'_>, p: Point, ready: bool) {
         || !defense.allows_attack()
         || !g.pressed("cast")
         || g.get("city.cast") > 0
-        || dist(p, q) > 15.
-        || !clear(p, q, 0.)
+        || hint != 0
     {
-        return;
+        return false;
     }
     if !ignis && g.get("mountain.attack") == 1 {
         for (i, c) in COVER.into_iter().enumerate() {
-            if dist(q, c) < 2.2 && dist(p, c) > 1.2 {
+            if dist(q, c) < 2.2 && dist(p, c) > 1.2
+                && (g.get("city.cover") & (1 << i) != 0 || dist(read(g, "b"), c) > 1.45)
+            {
                 set(g, "city.cover", g.get("city.cover") ^ (1 << i));
                 set(g, "city.cast", 25)
             }
         }
-        return;
+        return false;
     }
     if id == 0 && !spend(g, if ignis { 25 } else { 5 }) {
-        return;
+        return false;
     }
     set(g, "city.cast", if ignis { 60 } else { 16 });
     write(g, "from", p);
@@ -484,44 +735,70 @@ fn cast(g: &mut Game<'_>, p: Point, ready: bool) {
     set(g, "city.flight", 12);
     set(g, "city.pending", -1);
     if g.get("city.solved") == 1 {
-        return;
+        return false;
     }
     if id == 7 {
+        // Reserve the direction immediately, even for a last-tick shot.
+        // The sign itself only swings when the projectile arrives.
+        set(g, "city.pending", 7);
         alert(g, SIGN, true);
-        return;
-    }
-    if p[1] < 10. {
-        alert(g, p, false)
+        return false;
     }
     if id > 0 && !ignite(&mut [g.get("city.old"), g.get("city.new")], id) {
         set(g, "city.fail", 120);
         set(g, "city.rejected", id);
-        return;
+        return true;
     }
     set(g, "city.pending", id);
     set(g, "city.fiery", ignis as i32);
+    true
 }
 fn impact(g: &mut Game<'_>) {
     let id = g.get("city.pending");
     if id < 0 || g.get("city.solved") == 1 {
         return;
     }
+    if id == 7 {
+        set(g, "city.ring", 45);
+        return;
+    }
     let q = read(g, "to");
     let ignis = g.get("city.fiery") == 1;
     if id > 0 {
         let mut pair = [g.get("city.old"), g.get("city.new")];
+        let before = pair;
         if ignite(&mut pair, id) {
+            if pair != before {
+                set(g, "city.evicted", before[0]);
+                set(g, "city.change", 45);
+            }
             set(g, "city.old", pair[0]);
             set(g, "city.new", pair[1]);
             set(g, "city.fail", 0);
             if id == 6 {
+                afterimages::clear_path(g);
                 set(g, "city.solved", 1);
+                set(g, "city.dial", 96);
                 set(g, "chapter.end", (!crate::chapters::HEART) as i32);
                 for k in [
                     "city.bull",
+                    "city.dodge",
+                    "city.paw",
+                    "city.press",
+                    "city.footwork",
                     "city.redirect",
+                    "city.search",
+                    "city.scent",
+                    "city.trailx",
+                    "city.trailz",
+                    "city.tracking",
+                    "city.lost",
+                    "city.bellows",
+                    "city.ring",
                     "city.bolt",
                     "city.wind",
+                    "city.snare",
+                    "city.imprint",
                     "city.burn",
                     "city.cover",
                 ] {
@@ -534,12 +811,15 @@ fn impact(g: &mut Game<'_>) {
             set(g, "city.rejected", id)
         }
     } else {
-        for (i, e) in ECHO.into_iter().enumerate() {
+        for i in 0..ECHO.len() {
+            let e = afterimages::position(g, i);
             if dist(q, e) < if ignis { 2.5 } else { 1.1 } && clear(q, e, 0.) {
                 let key = if i == 0 { "city.hit0" } else { "city.hit1" };
                 set(g, key, g.get(key) + 1);
                 if ignis || g.get(key) >= 3 {
                     set(g, "city.echo", g.get("city.echo") | (1 << i))
+                } else {
+                    afterimages::interrupt(g, i);
                 }
             }
         }
@@ -559,6 +839,14 @@ fn stage(g: &mut Game<'_>, p: Point, h: f32) {
         true,
     );
     place(g, "city-shadow", p, 0., true);
+    // A replay targets the original cast. An ordinary shot commits later.
+    // The bolt itself can travel beyond this fixed warning.
+    let wind = g.get("city.wind");
+    let lock = if g.get("city.imprint") != 0 { IMPRINT_TICKS } else { AIM_LOCK };
+    let marked = !done && (1..=lock).contains(&wind);
+    if !marked || wind == lock {
+        place(g, "city-mark", p, 0., marked);
+    }
     place(g, "city-bull", b, 0., !done);
     place(g, "city-charge", b, 0., !done && g.get("city.bull") == 1);
     place(g, "city-cow", [-9., 0.], 0., done);
@@ -579,10 +867,10 @@ fn stage(g: &mut Game<'_>, p: Point, h: f32) {
     }
     let reveal = g.get("city.defense") == Defense::Textura as i32;
     for (i, q) in GRATES.into_iter().enumerate() {
-        let (phase, left) = jet_clock(t, i);
+        let (phase, left) = jet_clock(t, i, g.get("city.bellows"));
         // During cooling, only the rising sparks peek through the grate.
         // Leave the full amber warning and active flames unambiguous.
-        let warming = reveal && phase == 0 && dist(p, q) <= REVEAL_RANGE;
+        let warming = reveal && phase == 0 && left <= 168 && dist(p, q) <= REVEAL_RANGE;
         place(
             g,
             &format!("city-warning-{i}"),
@@ -598,13 +886,13 @@ fn stage(g: &mut Game<'_>, p: Point, h: f32) {
             !done && phase == 2,
         )
     }
-    for (i, q) in ECHO.into_iter().enumerate() {
-        let wind = g.get("city.wind") > 0 && g.get("city.side") == i as i32;
+    for i in 0..ECHO.len() {
+        let q = afterimages::position(g, i);
         place(
             g,
             &format!("city-echo-{i}"),
             q,
-            if wind { 0.5 } else { 0. },
+            0.,
             !done && g.get("city.echo") & (1 << i) == 0,
         );
         place(
@@ -635,11 +923,17 @@ pub fn step(g: &mut Game<'_>) -> Result<(), String> {
     if g.local_position("walker").ok_or("Missing city anchor")?[1] < -100. {
         arrive(g)
     }
+    for k in ["city.change", "city.ring", "city.bellows", "city.dial"] {
+        tick(g, k)
+    }
     if g.get("city.flight") == 1 {
         impact(g);
     }
     for k in [
         "city.delay",
+        "city.search",
+        "city.scent",
+        "city.snare",
         "city.cast",
         "city.cool",
         "city.flash",
@@ -653,13 +947,15 @@ pub fn step(g: &mut Game<'_>) -> Result<(), String> {
     set(g, "city.tick", t);
     if g.pressed("journal") {
         set(g, "fps.pose", if g.get("fps.pose") == 8 { 0 } else { 8 });
-        set(g, "fps.page", 0)
+        if g.get("journey.complete") == 0 {
+            set(g, "fps.page", 0)
+        }
     }
     let reading = g.get("fps.pose") == 8;
-    if reading {
+    if reading && !g.pressed("journal") {
         let d = g.pressed("page_right") as i32 - g.pressed("page_left") as i32;
         set(g, "fps.page", (g.get("fps.page") + d).rem_euclid(if g.get("journey.complete")==1 {6} else {4}))
-    } else if !g.held("atlas_confirm") {
+    } else if !reading && !g.held("atlas_confirm") {
         crate::hands::equip(g);
         if g.pressed("equip_ignis") && g.get("ignis_unlocked") == 1 {
             set(g, "ignis.equipped", 1);
@@ -681,16 +977,23 @@ pub fn step(g: &mut Game<'_>) -> Result<(), String> {
     if interact(g, p, ready && h < 0.1) {
         return Ok(());
     }
-    cast(g, p, ready);
+    let audible_cast = cast(g, p, ready);
     if g.get("city.solved") == 0 {
-        hazards(g, p, h, t);
-        if bull(g, p) || g.get("player.hp") <= 0 {
+        let replaying = g.get("city.imprint") != 0;
+        echoes(g, p, h, t);
+        let caught = bull(g, p, audible_cast);
+        // A sign impact changes the active grate mask on this very tick.
+        grates(g, p, h, t);
+        if caught || g.get("player.hp") <= 0 {
             set(g, "city.deaths", g.get("city.deaths") + 1);
             set(g, "player.hp", 100);
             set(g, "player.mana", 100);
             reset(g);
             stage(g, HOME, 0.);
             return Ok(());
+        }
+        if !replaying {
+            afterimages::record(g, p, t);
         }
     }
     if t % 12 == 0 && g.get("player.mana") < 100 {

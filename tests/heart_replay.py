@@ -12,12 +12,12 @@ from sanctuary import hold
 def route():
     actions = hold(10)
 
-    def tap(tick, key):
+    def tap(tick, *keys):
         rest = tick - sum(a.get("count", 0) for a in actions)
         assert rest >= 0
         if rest:
             actions.extend(hold(rest))
-        actions.extend(hold(2, key))
+        actions.extend(hold(2, *keys))
 
     tap(10, "KeyF")
     # Take the safe route, never firing on the stairs.
@@ -27,20 +27,26 @@ def route():
     actions += hold(landing + 1 - sum(a.get("count", 0) for a in actions))
     actions += hold(120, "KeyW")
     duet = landing + 120
-    # Lead each obstacle by 400 ms. Release between all six handoffs.
-    for first, second, handoff in [
-        ("Space", "KeyC", 10),
-        ("KeyC", "Space", 20),
-        ("Space", "KeyC", 30),
-        ("KeyC", "Space", 40),
-        ("Space", "KeyC", 50),
+    # Null handles the obstacles, the upper magician starts each spell,
+    # then let the prism draw our bridge and remove only the dark film.
+    for tick, *keys in [
+        (3 * 60 - 24, "Space"),
+        (6 * 60 - 24, "KeyC"),
+        (10 * 60 - 24, "Space"),
+        (13 * 60 - 24, "KeyC"),
+        (15 * 60 + 30, "KeyW"),
+        (17 * 60 + 30, "MouseRight"),
+        (24 * 60 + 30 - 24, "KeyC"),
+        (28 * 60 + 30 - 24, "Space"),
+        (32 * 60 + 30, "KeyS"),
+        (34 * 60 + 30, "MouseLeft"),
+        (39 * 60 - 24, "Space"),
+        (42 * 60 - 24, "KeyC"),
+        (45 * 60, "KeyW"),
+        (46 * 60 + 30, "MouseLeft"),
     ]:
-        tap(duet + (handoff - 7) * 60 - 24, first)
-        tap(duet + (handoff - 4) * 60 - 24, second)
-        tap(duet + handoff * 60 + 30, "MouseLeft")
-    tap(duet + 54 * 60 - 24, "Space")
-    reunion = duet + 60 * 60
-    tap(reunion, "MouseLeft")
+        tap(duet + tick, *keys)
+    reunion = duet + 48 * 60
 
     # Wait for 3 s of reunion and 7 s at the tree. First miss deliberately,
     # return the aim to centre, then apply a mixed green to the flower.

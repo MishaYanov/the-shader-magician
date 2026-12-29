@@ -130,6 +130,9 @@ pub(super) fn cast(
     }
     let mana = f.get("player.mana");
     let color = hue(f.state);
+    if map == 0 {
+        super::super::grove::paint(f, p);
+    }
     let low = mana < 20;
     let free =
         matches!(pose, 11 | 16..=18 | 20 | 21) || (pose == 15 && f.get("mountain.moving") > 0);

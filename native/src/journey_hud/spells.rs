@@ -29,6 +29,7 @@ impl Wheel {
         if get("caverns.active") == 1 || get("chroma_unlocked") != 1
             || get("player.hp") <= 0
             || matches!(get("fps.pose"), 7..=10 | 13)
+            || get("lake.intro") > 0
             || get("forest.intro") > 0
             || get("mountain.intro") > 0
             || get("chapel.intro") > 0
@@ -369,6 +370,7 @@ mod tests {
         for (key, v) in [
             ("chroma_unlocked", 0),
             ("player.hp", 0),
+            ("lake.intro", 450),
             ("forest.intro", 300),
             ("mountain.intro", 30),
             ("fps.pose", 8),

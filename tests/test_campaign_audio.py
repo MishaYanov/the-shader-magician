@@ -8,6 +8,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import struct
+import wave
 
 
 # Keep the expected recordings independent of the asset generator. A clip in
@@ -39,6 +40,12 @@ def check_clip(root, record):
 
 def check_project(project, allow_drafts):
     root = project.resolve() / "assets"
+    score = json.loads((root / "audio/soundtrack.json").read_bytes())
+    assert score == {"schema_version": 1, "music": "audio/first-light.wav"}
+    with wave.open(str(root / score["music"]), "rb") as song:
+        assert (song.getframerate(), song.getsampwidth(), song.getnchannels()) == (16000, 2, 1)
+        assert 45 * 16000 <= song.getnframes() < 1024 * 1024
+        assert any(song.readframes(song.getnframes()))
     entries = json.loads((root / "asset-catalog.json").read_bytes())["assets"]
     catalog = {a["id"]: a for a in entries if a["kind"] == "audio_clip"}
     manifest = json.loads((project / "project.json").read_bytes())
@@ -49,7 +56,7 @@ def check_project(project, allow_drafts):
         found = set()
         for entity in json.loads(path.read_bytes())["entities"]:
             key = entity["key"]
-            if not key.startswith(("audio-ah-", "audio-local-")):
+            if not key.startswith(("audio-ah-", "audio-local-", "audio-resonance-")):
                 continue
             assert key not in found, (name, key)
             found.add(key)
@@ -60,7 +67,7 @@ def check_project(project, allow_drafts):
             assert source["enabled"] and settings["gain"] > 0, (name, key)
             assert settings["playback"] == "on_event", (name, key)
             record = catalog[settings["clip"]["asset"]]
-            assert Path(record["path"]).stem == key, (name, key, record["path"])
+            assert Path(record["path"]).stem == key.removeprefix("audio-resonance-"), (name, key, record["path"])
             if key in checked:
                 assert checked[key] == record["id"], (name, key)
             else:
@@ -69,7 +76,14 @@ def check_project(project, allow_drafts):
         if name in REQUIRED:
             chapters.add(name)
             required = REQUIRED[name].split() + ["30002843", "30014971", "14619571", "14619571-back"]
-            missing = {"audio-ah-" + n for n in required} - found
+            extra = {"audio-resonance-arc"}
+            if name == "forgotten-forest":
+                extra.add("audio-resonance-whistle")
+            if name in {"mirror-lake", "eternal-city", "heart-of-creation"}:
+                extra.add("audio-resonance-glass")
+            if name in {"crystal-caverns", "mirror-lake", "eternal-city", "heart-of-creation"}:
+                extra.add("audio-resonance-rush")
+            missing = ({"audio-ah-" + n for n in required} | extra) - found
             assert not missing, (name, sorted(missing))
 
     assert chapters == set(REQUIRED), set(REQUIRED) - chapters

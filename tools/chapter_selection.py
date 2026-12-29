@@ -94,7 +94,17 @@ class BuildPlan:
         self.catalog = json.loads((self.root / "asset-catalog.json").read_bytes())
         self._resolve_assets()
 
+    def _verify_mountain_art(self, assets, catalog):
+        # Only versioned projects have scene entities. Reference-only
+        # selection manifests carry a single model path instead.
+        if "mountains" in self.selected and "schema_version" in self.project:
+            from mountain_export import SCENE, check
+            root = assets.resolve(strict=True)
+            scene = json.loads(resolve(root, SCENE).read_bytes())
+            check(scene, catalog["assets"], lambda path: resolve(root, path).read_bytes())
+
     def _resolve_assets(self):
+        self._verify_mountain_art(self.root, self.catalog)
         entries = {a["id"]: a for a in self.catalog["assets"]}
         ids = set()
         for scene in self.project["scenes"]:
@@ -137,16 +147,38 @@ class BuildPlan:
         """Write a disposable input tree. Never edit or link source files."""
         assets = folder / "assets"
         assets.mkdir()
-        for path in sorted(self.paths | {s["asset_path"] for s in self.project["scenes"]}):
+        scenes = {s["asset_path"] for s in self.project["scenes"]}
+        for path in sorted(self.paths | scenes):
             target = assets / path
             target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(resolve(self.root, path), target)
+            source = resolve(self.root, path)
+            if path in scenes:
+                # Keep editor JSON readable. Omit indentation only in the
+                # temporary compiler input, preserving IDs, numbers and order.
+                raw = json.loads(source.read_bytes())
+                target.write_bytes(json.dumps(raw, ensure_ascii=False,
+                                              allow_nan=False, separators=(",", ":")).encode())
+            else:
+                shutil.copyfile(source, target)
+        # The project audio manifest is a player resource outside the scene
+        # clip catalog. Include both pieces in chapter-only exports too.
+        score = self.root / "audio/soundtrack.json"
+        if score.is_file():
+            music = json.loads(score.read_bytes())["music"]
+            for path in ("audio/soundtrack.json", music):
+                target = assets / path
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(resolve(self.root, path), target)
         shutil.copytree(self.root / "gameplay", assets / "gameplay")
         constants = [f"pub const {name.upper()}: bool = {str(name in self.selected).lower()};"
                      for name in CHAPTERS]
         constants.append(f"pub const START: u8 = {list(CHAPTERS).index(self.start)};")
         (assets / "gameplay/chapters.rs").write_text("\n".join(constants) + "\n", encoding="utf8")
-        (assets / "asset-catalog.json").write_bytes(encode(self.catalog))
+        from compact_scenery import compact_scenery
+        from copy import deepcopy
+        catalog = deepcopy(self.catalog)
+        compact_scenery(assets, catalog)
+        (assets / "asset-catalog.json").write_bytes(encode(catalog))
         (assets / "journey.json").write_bytes(encode(self.config))
         manifest = folder / "project.json"
         manifest.write_bytes(encode(self.project))
@@ -162,6 +194,7 @@ class BuildPlan:
         if files != set(scenes(project).values()):
             raise ValueError("Unexpected packaged scene files")
         catalog = json.loads((assets / "asset-catalog.json").read_bytes())
+        self._verify_mountain_art(assets, catalog)
         extra = {a["path"] for a in catalog["assets"]} - self.paths
         if extra:
             raise ValueError(f"Unexpected assets in package: {sorted(extra)}")

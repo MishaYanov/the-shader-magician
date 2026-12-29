@@ -58,29 +58,13 @@ def fresh(name):
 
 
 def bundles(name, bake):
-    src=fresh(name)
-    bake(src)
-    batches=defaultdict(list)
-    for triangle in src.tris:
-        xyz=triangle[1:]
-        x,_,z=[sum(a)/3 for a in zip(*xyz)]
-        if name == 'colorless-valley':
-            # The existing Chroma sensors resolve concentric groups of plants.
-            tag=next(t for t in (5,9,14,20,27,34,39) if min(39,hypot(x,z))<=t)
-        elif name=='crystal-caverns':
-            tag=max(0,int(x//54))
-        elif name=='heart-of-creation':
-            tag=int(x>100)
-        elif name in ('forgotten-forest','chapel-of-light'):
-            tag=int((z+60)//30)
-        else:
-            tag=0
-        batches[tag].append(triangle)
-    for tag,tris in sorted(batches.items()):
-        m=fresh(f'{name}-{tag}')
-        m.tris=tris
-        m.materials=src.materials
-        yield m,tag
+    if name == 'hollow-mountains':
+        yield bake(None), 0
+        return
+    from pack_banks import Plots
+    plots = Plots(name)
+    bake(plots)
+    yield from plots.batches()
 
 
 def chroma(scene, key, tag):
@@ -108,17 +92,24 @@ def chroma(scene, key, tag):
 
 def register(catalog,m,scene,tag):
     raw,count,digest,n=m.encode()
-    path=PREFIX+m.name+'.glb'
+    path='models/gardens/'+m.name+'.glb'
+    if m.name == 'hollow-mountains-0':
+        # Keep the private, textured pack geometry out of the public GLB tree.
+        path='models/hollow-mountains/Understory.glb'
     out=STAGE/path
     out.parent.mkdir(exist_ok=True,parents=True)
     out.write_bytes(raw)
     old=catalog.get(path)
     key='bank-'+m.name
-    model_id=str(uuid5(NAMESPACE,path))
+    prior=path
+    if not old:
+        prior=PREFIX+m.name+'.glb'
+        old=catalog.pop(prior,None)
+    model_id=str(uuid5(NAMESPACE,PREFIX+m.name+'.glb'))
     mesh_id=str(uuid5(NAMESPACE,m.name))
     if old:
         assert old['id']==model_id and old['meshes'][0]['identity']['id']==mesh_id
-        assert sha256((ROOT/path).read_bytes()).hexdigest()==old['fingerprint']
+        assert sha256((ROOT/prior).read_bytes()).hexdigest()==old['fingerprint']
     fingerprint=sha256(raw).hexdigest()
     revision=old['revision']+int(fingerprint!=old['fingerprint']) if old else 1
     catalog[path]=dict(id=model_id,path=path,kind='model',revision=revision,

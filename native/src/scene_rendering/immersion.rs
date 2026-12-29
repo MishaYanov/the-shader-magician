@@ -151,6 +151,7 @@ impl Feel {
         }
         if map == 6 {
             self.ignition.update(v, t, reset);
+            self.ignition.remember([point(scene, "city-echo-0"), point(scene, "city-echo-1")]);
         }
         let dt = (t - self.last).clamp(0., 0.075);
         let step = eye - self.eye;
@@ -243,10 +244,11 @@ impl Feel {
     pub(super) fn draw<'a>(
         &'a mut self,
         scene: &'a Scene,
-        objects: &mut [renderer::vulkan::RenderObject<'a>],
+        objects: &mut Vec<renderer::vulkan::RenderObject<'a>>,
         f: &mut Frame,
         hit: Option<Contact>,
         lights: &mut Vec<renderer::vulkan::Light>,
+        bank_view: Mat4,
     ) {
         if self.generation.is_none() {
             return;
@@ -264,7 +266,7 @@ impl Feel {
             };
             let (crystal, grip, book) = self
                 .body
-                .hands(scene, objects, f.state, f.reduced, f.eye, depth);
+                .hands(scene, objects, f.state, f.reduced, f.eye, depth, bank_view);
             // Protect blocks and confirmed hits before spending the remaining
             // particle allowance on staff ornament and background motion.
             protection::draw(scene, f, self.chapter, crystal, book, lights);

@@ -77,17 +77,15 @@ impl Library {
         };
         let get = |k: &str| state.get(k).copied().unwrap_or_default();
         let clear = get(solved) != 0 || get(&format!("{species}.dead")) != 0;
-        if clear && self.scene != MOUNTAINS {
+        if clear {
             return;
         }
-        let hp = if clear {
-            0
-        } else if max == 0 {
+        let hp = if max == 0 {
             1
         } else {
             get(&format!("{species}.hp")).clamp(0, max)
         };
-        if hp == 0 && self.scene != MOUNTAINS {
+        if hp == 0 {
             return;
         }
         let Some(source) = scene
@@ -96,11 +94,7 @@ impl Library {
         else {
             return;
         };
-        let skin = if hp == 0 {
-            source.model()
-        } else {
-            &self.variants[((hp - 1) / 10) as usize]
-        };
+        let skin = &self.variants[((hp - 1) / 10) as usize];
         let strength = hp as f32 / max.max(1) as f32;
         let pulse = 1. + 0.14 * strength * (time * 3.14).sin();
         for obj in objects {
@@ -112,44 +106,11 @@ impl Library {
             else {
                 continue;
             };
-            let horns = self.scene == MOUNTAINS && i == 1;
-            if hp == 0 && !horns {
-                continue;
-            }
             let Some(part) = skin.parts().get(i) else {
                 continue;
             };
             let mut constants = *obj.transform();
-            if horns {
-                // The source horn pair was exported about a second pivot. Move its
-                // measured base midpoint onto the skull in the posed neck frame.
-                use glam::{Mat4, Vec3};
-                let bind = Mat4::from_rotation_y(70_f32.to_radians());
-                let roots = Vec3::new(0.449, 1.56, 0.518);
-                let skull = Vec3::new(0., 1.49, 0.43);
-                let correction = Mat4::from_translation(skull)
-                    * Mat4::from_rotation_y(-20_f32.to_radians())
-                    * Mat4::from_translation(-roots);
-                let neck = source
-                    .model()
-                    .animation_asset()
-                    .and_then(|a| {
-                        a.skin
-                            .joints
-                            .iter()
-                            .position(|&j| a.nodes[j as usize].name.as_deref() == Some("Neck"))
-                    })
-                    .and_then(|index| obj.skin_palette()?.get(index))
-                    .map(Mat4::from_cols_array)
-                    .unwrap_or(Mat4::IDENTITY)
-                    * bind;
-                constants.model =
-                    (Mat4::from_cols_array(&constants.model) * neck * correction * neck.inverse())
-                        .to_cols_array();
-            }
-            if hp > 0 {
-                constants.base_color_factor = [1.; 4];
-            }
+            constants.base_color_factor = [1.; 4];
             let mut replacement = RenderObject::new(part.mesh(), part.material(), constants)
                 .with_tint([pulse, pulse, pulse * (1. + 0.22 * strength), 1.]);
             if let Some(palette) = obj.skin_palette() {

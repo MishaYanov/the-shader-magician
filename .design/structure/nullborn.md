@@ -41,14 +41,14 @@ The first encounter comes after the player finds Chroma. A hostile deer-shaped N
 
 **Mirror Lake introduces hostile fragments of Null that fire magic the player can reflect with Specula.** Nothing alive is trapped inside them. They leave no corpse, have no Lumina target, drop no loot and never enter the [ending check](finale.md#working-ending-check).
 
-**Working name · Echoes.** A broken ring of dark mirror shards hangs above an empty sleeve and three long fingers. There is a hole through the middle where a face should be. Through it the player can see the lake. Use the same shape for a [ranged attacker at the lake](areas/06-mirror-lake.md#one-reflection-too-many) and a [possible rushing variant on the stairs](areas/08-heart-of-creation.md#the-three-lane-ascent).
+**Echoes at Mirror Lake.** The water copies the magician's robe, staff, Grimoire and gait. The first difference is one footfall. See [the crossing](areas/06-mirror-lake.md#one-reflection-too-many).
 
-- **Watch.** Float between two points over the water. When the magician raises the staff, the hand makes the same gesture a beat late. Keep the creature's origin a secret until the mirror reveal.
-- **Aim.** Stop moving. The fingers close and the fragments form a circle. A dark bolt with a bright rim gathers in the opening. The silhouette should communicate the warning without sound or color.
-- **Fire.** Open the hand and launch one straight bolt at the player's last position. Keep the ring open and stationary long enough for the bolt to travel out and back.
-- **Recover.** A bolt returned through the ring collapses the whole creature inward. On a miss the fragments separate and drift to the next position. Stop attacking when the player leaves the crossing or reaches a bell aiming spot.
+- **Watch.** The image steps away, turns toward the magician and rises in dark glass edged with silver.
+- **Aim.** The caster lifts its staff. A widening ring gathers at the crystal. A white cross marks the instant the aim locks, so the warning works without color or sound.
+- **Fire.** The shot leaves the crystal. A player can step aside or face the sender with Specula. At the far crossing the twin can take over an early charge once.
+- **Recover.** One accurate return or enough sustained Chroma breaks the glass. A miss leaves the caster in place. The pillar shelters the player at the island.
 
-Use the [balance proposal](balance.md#pure-null-encounters) for values. The same attack, wait and collapse motions can serve both encounters. The stair variant flies at the player in place of firing a bolt.
+**The same magician in three states.** The lake borrows his movement. The [City Afterimages](areas/07-eternal-city.md#afterimages) remember the casting spot. The [Fragments](areas/08-heart-of-creation.md#fragments) each keep one spell. At the mirror [the Original](areas/08-heart-of-creation.md#the-original) has all seven and offers a hand. The last figure is a partner. See [encounter timing](balance.md#pure-null-encounters).
 
 ## Cavern pursuers
 
@@ -95,4 +95,4 @@ Give ordinary Nullborn one simple routine. Keep these reactions local to the enc
 
 Let the deer graze near the woodland road, the horse trot alongside, the goat watch from a rock and the bull rest beside the fountain. Reuse a small reaction when painted. Disable damage to restored animals and prevent them blocking the path.
 
-Use stationary Echoes in the city and rushing ones on the stairs. When attacks overlap, delay an incoming shot if it would close the only escape. Keep flame timing predictable. Test peaceful and fighting routes, recovery from one hit and return access to each fallen animal.
+Afterimages and Fragments disappear on clearance. When attacks overlap, delay an incoming shot if it would close the only escape. Keep flame timing predictable. Test peaceful and fighting routes, recovery from one hit and return access to each fallen animal.

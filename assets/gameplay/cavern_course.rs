@@ -1,4 +1,6 @@
 // Generated from the same intervals as the Blender bake by tools/cavern_course.py.
+pub const HOURGLASS:f32=14.85;
+pub const WAKE:f32=26.;
 pub const DROP:f32=278.;
 pub const SPANS:[(f32,f32,bool);16]=[
     (10.0, 14.0, false),
@@ -7,8 +9,8 @@ pub const SPANS:[(f32,f32,bool);16]=[
     (49.0, 58.0, true),
     (66.0, 75.0, false),
     (80.0, 90.0, true),
-    (108.0, 118.0, false),
-    (123.0, 132.0, true),
+    (108.0, 118.0, true),
+    (123.0, 132.0, false),
     (139.0, 149.0, false),
     (154.0, 163.0, true),
     (170.0, 181.0, false),
@@ -24,7 +26,7 @@ pub const WALLS:[(f32,bool);15]=[
     (32.0, false),
     (77.0, false),
     (95.0, false),
-    (121.0, false),
+    (121.0, true),
     (137.0, true),
     (152.0, false),
     (166.0, true),

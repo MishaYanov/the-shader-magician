@@ -12,7 +12,15 @@ fn encode([x, y]: [f32; 2]) -> usize {
     let dz = 6. + distance * (4. * down - 1.) / 17_f32.sqrt();
     let ix = (dx.round() + 15.).clamp(0., 30.) as usize;
     let iz = ((dz / 0.8).round() + 15.).clamp(0., 30.) as usize;
-    ix | (iz << 5)
+    // Codes 0..30 are ordinary paving. Reserve the final column and
+    // row for overflow so far horizontal clicks cannot become 15 m shots.
+    if dx.round() > 15. {
+        31 | (iz << 5)
+    } else if dx.round() < -15. {
+        iz | (31 << 5)
+    } else {
+        ix | (iz << 5)
+    }
 }
 
 // The profile allows 24 actions. The closed book and idle wheel lend their
@@ -98,6 +106,8 @@ fn cursor_matches_paving() {
     assert_eq!(encode([913.7, 360.]), 25 | (15 << 5));
     assert_eq!(encode([640., 166.]), 15 | (5 << 5));
     assert_eq!(encode([640., 590.]), 15 | (25 << 5));
+    assert_eq!(encode([1200., 360.]), 31 | (15 << 5));
+    assert_eq!(encode([80., 360.]), 15 | (31 << 5));
 }
 
 #[test]

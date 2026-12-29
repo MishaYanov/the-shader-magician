@@ -201,7 +201,7 @@ for o in gather('Geode')+gather('Basalt')+gather('Minerals'):
     o.data.user_remap(d)
     seen.add(d)
 bpy.context.view_layer.update()
-from cavern_course import extend, OFFSET
+from cavern_course import extend, HOURGLASS, OFFSET
 extend(gather,center)
 for label,key in [('Basalt','land'),('Geode','geode'),('Minerals','ore'),('Shift','prism'),('Stillwater','exit')]:
     bucket(key,gather(label))
@@ -209,8 +209,14 @@ def split(parts,pred):
     return [o for o in parts if pred(center(o))],[o for o in parts if not pred(center(o))]
 sand,shop=split(gather('Sanctum'),lambda v:v[0]>23 and v[1]>.78)
 stone,room=split(shop,lambda v:3<v[0]<5 and v[1]>1.25)
+# Keep the Last Grain pedestal on the first neutral landing. The
+# removable hourglass retains its original local mesh and pivot.
+for o in room:
+    if center(o)[0]>23:
+        o.location.x+=HOURGLASS-25.3
+bpy.context.view_layer.update()
 bake('studio',room)
-bake('sand',sand,(25.3,1,0))
+obj('cavern-sand',glb('sand',sand,(25.3,1,0)),[HOURGLASS,1,0])
 bake('stone',stone,(3.8,1.85,0))
 bake('giant',gather('Chase 1'),(27,0,0),True,'monsters')
 bake('climber',gather('Chase 2'),(68,4,0),True,'monsters')

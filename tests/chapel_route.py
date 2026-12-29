@@ -61,12 +61,24 @@ def route(case):
     if case == "far":
         cast(1)
         return actions
-    if case == "fade":
+    if case in ("fade", "east", "wait", "retry", "retry_solve", "chisel"):
         walk(1.4, 5.4)
-        for a,b,i in [(1.4,-7,2),(1.4,-14,6),(1.4,-23,9),(-1.2,-30,10),(-1.2,-40,13),(0,-49,15)]:
+        central = [(1.4,-7,2),(1.4,-14,6),(1.4,-23,9),(-1.2,-30,10),(-1.2,-40,13),(0,-49,15)]
+        east = [(10,-4,3),(11,-11,4),(14,-18,7),(14,-28,11),(12,-40,14),(0,-49,15)]
+        for a,b,i in east if case == "east" else central:
             walk(a,b)
             cast(i)
-        return actions
+        if case == "chisel":
+            walk(0,-53.8)
+            return actions + hold(2,"KeyF") + hold(5)
+        if case in ("wait", "retry_solve"):
+            actions += hold(135)
+        if case not in ("retry", "retry_solve"):
+            return actions
+        actions += hold(2,"KeyF") + hold(8)
+        x, z = 0., 2.
+        if case == "retry":
+            return actions
     for a,b,i in [(-10,-5,1),(-10,-16,5),(-14,-27,8),(-12,-37,12),(-2,-49,15)]:
         walk(a,b)
         cast(i)
@@ -77,6 +89,8 @@ def route(case):
     walk(0,-53.8)
     actions += hold(2,"KeyF") + hold(5)
     walk(0,-57)
+    if case=="exit":
+        actions += hold(50,"KeyW") + hold(40)
     if case=="atlas":
         actions += hold(2,"KeyQ") + hold(52)
         for _ in range(2):
@@ -104,6 +118,12 @@ def play(engine, pkg, tmp, case):
     x,y,z = report["camera_runtime"]["pose"]["position"]
     print(case,(x,y,z),{k:v for k,v in values.items() if v and k.startswith(
           ("chapel","lumina","hud","player"))},flush=True)
+    if case=="exit":
+        caverns = next(s["id"] for s in data["scenes"] if s["asset_path"]=="scenes/crystal-caverns.json")
+        assert report["play_scene_id"] == caverns
+        assert values["chapel.solved"] == values["chapel.chisel"] == 1
+        assert not any(values.get("chapel." + k) for k in ("active", "trace", "retry", "aisle"))
+        return
     if case=="atlas":
         valley = next(s["id"] for s in data["scenes"] if s["asset_path"]=="scenes/colorless-valley.json")
         assert report["play_scene_id"]==valley, (report["play_scene_id"],values.get("fps.page"),values.get("atlas.target"))
@@ -112,18 +132,29 @@ def play(engine, pkg, tmp, case):
     assert report["play_scene_id"] == data["startup_scene_id"]
     assert values["lumina_unlocked"] == values["lumina.equipped"] == 1
     assert values["player.mana"] == 100
-    rod,rays = {"solve":(15,1),"first":(1,5),"switch":(1,5)}.get(case,(0,6))
+    solved = case in ("solve", "retry_solve")
+    rod,rays = (15,1) if solved else ((1,5) if case in ("first","switch") else (0,6))
     assert values.get("chapel.rod",0)==rod and values["chapel.rays"]==rays
-    assert values.get("chapel.solved",0)==int(case=="solve")
-    if case=="solve":
+    assert values.get("chapel.solved",0)==int(solved)
+    if solved:
         assert z < -56 and not values.get("chapel.dawn") and values["chapel.chisel"]==1
-    elif case=="fade":
+        assert not any(values.get("chapel." + k) for k in ("retry","trace","aisle"))
+    elif case in ("fade", "east"):
         assert z < -47 and values["chapel.fade"]>0
+        assert values["chapel.trace"] == 111 and values["chapel.offer"] == 3
+        assert values["chapel.path"] == (0x347BEF if case == "east" else 0x269ADF)
+    elif case == "wait":
+        assert z < -47 and not values.get("chapel.trace") and values["chapel.offer"] == 3
+    elif case == "retry":
+        assert abs(x) < .05 and abs(z-2.) < .05 and not values.get("chapel.retry")
+        assert values["chapel.trace"] > 0
+    elif case == "chisel":
+        assert z < -53 and values["chapel.chisel"] == 1 and values["chapel.retry"] == 1
     elif case in ("invalid","far"):
         assert values["chapel.reject"]>0 and values["chapel.aim"]==(2 if case=="invalid" else 3)
 
 
 if __name__=="__main__":
-    for case in sys.argv[3:] or ("pickup","invalid","far","first","switch","fade","solve"):
+    for case in sys.argv[3:] or ("pickup","invalid","far","first","switch","fade","east","wait","retry","chisel","retry_solve","solve"):
         with tempfile.TemporaryDirectory() as tmp:
             play(sys.argv[1], Path(sys.argv[2]).resolve(), tmp, case)

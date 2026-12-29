@@ -72,36 +72,22 @@ def _ground(doc, views):
 def _blades(points, height):
     rnd = Random(40409)
     pos, normals, uv, indices = [], [], [], []
-    # The source has four triangles per clump. Keep each original foot and
-    # add short secondary shoots to three of them, with a shared wind lean.
-    for start in range(0, len(points), 12):
-        wind = rnd.random()*tau
-        scale = rnd.uniform(.82, 1.11)
-        for j in range(7):
-            i = start + 3*(j % 4)
-            (x0, y0, z0), (x1, _, z1), (_, y2, _) = points[i:i+3]
-            angle = wind + j*2.4 + rnd.uniform(-.34, .34)
-            dx, dz = cos(angle), sin(angle)
-            x, z = (x0+x1)*.5, (z0+z1)*.5
-            h = (.059 + .48*(y2-y0))*scale
-            if j >= 4:
-                x, z = x+.023*dx, z+.023*dz
-                h *= rnd.uniform(.52, .78)
-            y = height(x, z)
-            lean = rnd.uniform(.24, .68)
-            tx, tz = dx*lean+.21*cos(wind), dz*lean+.21*sin(wind)
-            width = rnd.uniform(.012, .019) * (.78 if j >= 4 else 1.)
-            first = len(pos)
-            # A broad foot, a curved shoulder, then a swept point. Roll the
-            # normal up along the blade for shaded roots and lighter tips.
-            for rise, bend, radius, lift in ((-.026/h, 0, 1, .18), (.62, .28, .76, .56), (1, 1, 0, .89)):
-                for side in ((-1, 1) if radius else (0,)):
-                    span = side*radius*width
-                    pos.append((x+tx*h*bend-dz*span, y+rise*h, z+tz*h*bend+dx*span))
-                    d = (1-lift*lift)**.5
-                    normals.append((-dx*d, lift, -dz*d))
-                    uv.append(((1+side)*.5, 1-max(0, rise)))
-            indices.extend((first+k,) for k in (0, 1, 2, 2, 1, 3, 2, 3, 4))
+    from mountain_botany import source
+    vertices, faces, *_ = source("grass")
+    # One complete clump at each surveyed foot of the old four-blade mesh.
+    for start in range(0,len(points),12):
+        a,b,c = points[start:start+3]
+        x,z = (a[0]+b[0])*.5, (a[2]+b[2])*.5
+        y = height(x,z)-.019
+        size = rnd.uniform(.78,1.16)
+        angle = rnd.random()*tau
+        co,si = cos(angle),sin(angle)
+        base = len(pos)
+        for (u,h,v),(i,j,k),tex in vertices:
+            pos.append((x+size*(co*u-si*v),y+h*size,z+size*(si*u+co*v)))
+            normals.append((co*i-si*k,j,si*i+co*k))
+            uv.append(tex)
+        indices.extend((base+i,) for i in faces)
     return pos, normals, uv, indices
 
 
@@ -118,9 +104,12 @@ def refine(original_glb_bytes):
     if len(points) != 12840 or any(i != j for i, (j,) in enumerate(_rows(doc, views, sage['indices']))):
         raise ValueError('Expected the original four-blade chapel tufts')
     result = _blades(points, _ground(doc, views))
-    assert len(result[-1]) - len(points) < 20000*3
-    # Keep the Sage slot and lower its albedo to meet the shaded meadow.
-    doc['materials'][sage['material']]['pbrMetallicRoughness']['baseColorFactor'] = [.113, .222, .095, 1.]
+    from mountain_masonry import texture
+    from mountain_botany import grass_texture
+    mat = doc['materials'][sage['material']]
+    mat.update(alphaMode="MASK", doubleSided=True, alphaCutoff=.4)
+    mat['pbrMetallicRoughness'].update(baseColorFactor=[.25,.38,.14,1.],
+        baseColorTexture=texture(doc,views,"T_Alpha_grass_opacity",grass_texture()))
     keys = attrs['POSITION'], attrs['NORMAL'], attrs['TEXCOORD_0'], sage['indices']
     for index, rows in zip(keys, result, strict=True):
         acc = doc['accessors'][index]

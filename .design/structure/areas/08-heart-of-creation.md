@@ -12,22 +12,28 @@ The tower opens the path out of the Eternal City. After loading, arrive at the f
 
 **Target · 24 seconds.** After the [last chance to revisit earlier levels](../finale.md#working-ending-check), press F at the first step to begin an automatic first-person run. Keep the dark mirror centered above three parallel flights of stairs. The magician has all seven earlier shaders. Aeternum still belongs to the reunion.
 
+### Fragments
+
+The mirror casts the magician back down the steps one spell at a time. Each figure has the familiar hat, robe, staff and book. The edges pull apart as it arrives. The body stops uphill. Its spell reaches the marked stair. In a pair, the one nearest the magician at release dives first. The other hangs back. Neither follows a late dodge.
+
+Read the seven waves by the staff and gesture. Chroma comes down the center, Textura holds the left, Terra splits the middle, Lumina lights two lanes, Velora drops on the outsides, Specula cuts back across the right pair and Ignis closes both outside lanes. The space between two adjacent live spells is dangerous. A narrow stone or air strike can be grazed from an open lane.
+
 | Time | What the player sees and does |
 | --- | --- |
-| 0–6 s | Start in the middle. A familiar [Echo](../nullborn.md#pure-null-creatures) dives down the center. One click of Ignis breaks it apart. Leave both outer lanes open. |
-| 6–16 s | A missing section forces a sideways leap. Land with a second Echo ahead. Alternate broken steps and single attackers so the player can learn to jump and shoot in rhythm. |
-| 16–24 s | Send pairs of Echoes down adjacent lanes. Keep a reachable route around every pair. Let the player blast straight through a line of attackers or weave past. End with clear steps up to the glass. |
+| 0–6 s | Start in the middle. A [Fragment](../nullborn.md#pure-null-creatures) dives down the center. One click of Ignis breaks it apart. Leave both outer lanes open. |
+| 6–16 s | A missing section forces a sideways leap. Land with a second Fragment ahead. Alternate broken steps and single attackers so the player can learn to jump and shoot in rhythm. |
+| 16–24 s | Send pairs of Fragments down adjacent lanes. Keep a reachable route around every pair. Let the player blast straight through a line of attackers or weave past. End with clear steps up to the glass. |
 
-**Controls to try.** Tap A or D to leap one lane. LMB fires Ignis straight up the current lane. On a leap, aim down the landing lane immediately. Use [scripted running](../controls.md#dark-mirror-camera) so casting stays available without Shift. Keep the horizon steady and show the next landing over the stair lip. Store the equipped pair on entry and restore it on the landing at the top. Use the [stair timing proposal](../balance.md#pure-null-encounters) to test the waves.
+**Controls.** Tap A or D to leap one lane. LMB fires Ignis straight up the current lane. On a leap, aim down the landing lane immediately. Use [scripted running](../controls.md#dark-mirror-camera) so casting stays available without Shift. Keep the horizon steady and show the next landing over the stair lip. Store the equipped pair on entry and restore it on the landing at the top. Use the [stair timing proposal](../balance.md#pure-null-encounters) to test the waves.
 
-**Example route to test.** The three marks show left, middle and right as seen by the player. E is a rushing Echo, X is a missing section and a dot is open. The times mark when each obstacle reaches the player. Reveal the row at least 1.5 seconds earlier.
+**Example route to test.** The three marks show left, middle and right as seen by the player. E is a committed Fragment spell, X is a missing section and a dot is open. The times mark when each obstacle reaches the player. Reveal the row two seconds earlier.
 
 | Time in seconds | 3 | 7 | 9 | 11 | 13 | 16 | 18 | 20 | 22 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Stairs | `.E.` | `.X.` | `E..` | `.EX` | `X..` | `EE.` | `E.E` | `.EE` | `E.E` |
 | No shots | Left | Left | Middle | Left | Middle | Right | Middle | Left | Middle |
 
-From the middle lane, the player can also shoot the first Echo, jump left at the missing step, shoot the Echo there and move back to the middle before the next broken section. Keep the last two seconds clear for the mirror.
+From the middle lane, the player can also shoot the first Fragment, jump left at the missing step, shoot the Fragment there and move back to the middle before the next broken section. Keep the last two seconds clear for the mirror.
 
 **At the top.** End the lane controls on a safe landing. One last silhouette raises its hand when the player raises theirs. There is no ring and no projectile. Take one step back and the figure takes one more step forward. Let the player approach the mirror to start the existing side view. The reflection cannot be harmed. The scene also works if the player never fired a shot.
 
@@ -36,6 +42,24 @@ From the middle lane, the player can also shoot the first Echo, jump left at the
 *Designer spoilers below. See [the split](../story.md#the-split) for the two magicians' shared history.*
 
 ## Parallel paths
+
+### The Original
+
+The last figure makes no attack. Step toward it. The cold tint and ember light leave the robe, the Grimoire keeps its color and an open palm answers yours. In profile the fully restored magician leads on the upper track. You still control gray Null below. The upper staff shows the shader in use. Watch the shoulder turn before the stroke.
+
+The playable sequence lasts 48 seconds. Chroma and Textura teach the shared rhythm, then the two bodies need different moves. Space clears spikes and gaps. C slides under an arch. At each exchange time slows to one quarter for a 1.5 second window. Give each stroke a fresh LMB press.
+
+| Beat | What to read | The answer |
+| --- | --- | --- |
+| 17 s | Terra forces a prism against its clamp. | Erase the clamp. Specula returns solid footing. |
+| 34 s | Velora lifts the Original clear and Lumina reveals a film. | Strip the film so Ignis can cross. |
+| 46 s | The staff is lowered. Both runners turn in. | Meet the open hand. |
+
+A missed exchange repeats its approach. An arch hit costs a little ground. A fall restarts at the stairs. The two paths meet in one shared stride. The ending still belongs to the animals the player left alive.
+
+### Earlier staging studies
+
+The wheel sketches and longer scores below document the initial concept. The [current score](../../../gameplay/areas/heart-of-creation/duet_score.rs) and [stair chart](../../../gameplay/areas/heart-of-creation/fragment_score.rs) govern the playable timing.
 
 [Early framing reference](08-heart-of-creation.png) · Use the two paths and the arch placement. The slide below supersedes the earlier pose and input caption.
 
@@ -51,6 +75,8 @@ Open wide enough to read both wheels. Then frame their lower arcs in profile, wi
 
 ## Working obstacle sequence
 
+*Earlier timing study. See [the Original](#the-original) for the current version.*
+
 Target two to three minutes for a successful mirror run. Use the same character rig and a scripted partner. After synchronization and divergence, enter opposition. Erasing the original's bridge makes him rebuild it. Players must recognize their ability and erase what blocks him instead.
 
 Show all seven earlier shaders within these phases. Chroma paints the shared mark, Textura reveals a hidden obstruction, Terra raises the prism, Lumina lights the route, Velora glides across crystal, Specula turns the light and Ignis opens the passage. These are suggested beats, timed to the partner's gestures. Keep the player's actions to jump, slide, contextual erasure and the shared reach.
@@ -64,6 +90,8 @@ This slowdown gives the player time to react. The world's environmental motion r
 See the [mirror sequence](../third-person-views.md#the-mirror-sequence) for a proposed input and animation pass. Keep Null on the lower path through the reveal. Test a single contextual action for clearing the two obstacles and a final, simultaneous reach for the Heart.
 
 ## Encounter score for review
+
+*Earlier wheel study. See [the Original](#the-original) for the playable tracks.*
 
 Use the existing [24-second ascent](#the-three-lane-ascent) and a **two-minute mirror run** on a clean attempt. These timings are tuning targets in real seconds, including the slowdowns. The puzzle is deciding **what to leave intact**. From the stairs onward the player sees the same outstretched hand three times. At the landing it seems threatening. At the bridge it rebuilds what Null took. At the Heart it waits for the player.
 

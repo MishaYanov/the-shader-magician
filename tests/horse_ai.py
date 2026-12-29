@@ -25,7 +25,12 @@ def route(case):
         x += math.sin(yaw)*ticks*3.2/60
         z -= math.cos(yaw)*ticks*3.2/60
     actions += turn(-yaw) + hold(8)
+    # Move right just before the last half-second, then break left.
+    # The horse must aim ahead but finish on the line it showed.
+    lead = hold(70) + hold(11, "KeyD")
     variants = {
+        "lead": lead,
+        "feint": lead + hold(28, "KeyA", "ShiftLeft") + hold(44),
         "chase_radius": [],
         "approach": hold(4),
         "warn": hold(78),
@@ -47,7 +52,20 @@ def check(case, report):
     x, y, z = report["camera_runtime"]["pose"]["position"]
     print(case, round(x,2), round(z,2), {k:n for k,n in v.items()
                                         if k.startswith(("horse.","player."))}, flush=True)
-    if case == "chase_radius":
+    if case in ("lead", "feint"):
+        assert v["horse.hp"] == 40 and v["player.hp"] == 100
+        # The horse leads by 0.31 s, about a metre at walking speed.
+        # From this crossing that is an 18 degree turn along a 6 m rush.
+        # The feint after the last hoof plant must leave that line intact.
+        assert -21790 < v["horse.ai.target_x"] < -21490
+        assert 290 < v["horse.ai.yaw"] < 340
+        if case == "lead":
+            assert v["horse.ai.mode"] == 4 and v["horse.ai.timer"] == 30
+            assert -23.4 < x < -23.1
+        else:
+            assert x < -23.8 and v["horse.ai.mode"] == 6
+            assert not v.get("horse.hit")
+    elif case == "chase_radius":
         assert v["horse.ai.contacts"] == v["horse.ai.sense"] == 2
         assert not v.get("horse.ai.aggro") and v["player.hp"] == 100
     elif case == "approach":
@@ -85,7 +103,7 @@ def main(engine, package, scratch, *cases):
     with tempfile.TemporaryDirectory(dir=scratch) as tmp:
         local = Path(tmp) / "project.json"
         local.write_text(json.dumps(manifest), encoding="utf8")
-        for name in cases or ("chase_radius","approach","warn","commit","jump","hit","armor","stream","lethal","retreat","death"):
+        for name in cases or ("chase_radius","approach","warn","commit","lead","feint","jump","hit","armor","stream","lethal","retreat","death"):
             actions = [dict(type="command",command=dict(type="start_play"))] + route(name)
             replay = Path(tmp) / "replay.json"
             replay.write_text(json.dumps(dict(schema_version=5, actions=actions)), encoding="utf8")

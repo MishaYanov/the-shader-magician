@@ -33,11 +33,11 @@ pub(in crate::scene_rendering) fn light(f: &Frame<'_>, lights: &mut Vec<Light>) 
     let t = f.get("heart.ms") as f32 * 0.001;
     if phase == 3 {
         let travel = f.get("heart.travel") as f32 * 0.001;
-        let merge = ease((t - 54.) / 5.);
+        let merge = ease((t - 42.) / 4.);
         let upper = Vec3::from_array(runner(t, travel, true));
         let lower = Vec3::from_array(runner(t, travel, false));
         let color = SPELLS[(f.get("heart.shader").clamp(1, 7) - 1) as usize];
-        let done = f.get("heart.done").clamp(1, 6) as usize;
+        let done = f.get("heart.done").clamp(1, 3) as usize;
         let success = f.get("heart.success") as f32;
         // The returning wave hits both paths 350 ms after the accepted input.
         let pulse = if f.reduced {
@@ -51,7 +51,7 @@ pub(in crate::scene_rendering) fn light(f: &Frame<'_>, lights: &mut Vec<Light>) 
                 lights,
                 (origin + Vec3::new(0.69, 1.23, 0.85)).into(),
                 mix(base, heart, pulse.max(merge)),
-                1.6 + 2.5 * pulse,
+                (0.72 + 1.15 * pulse) * (1. - 0.88 * merge),
                 4.9,
             );
         }
@@ -60,7 +60,7 @@ pub(in crate::scene_rendering) fn light(f: &Frame<'_>, lights: &mut Vec<Light>) 
                 lights,
                 [200. + side * 2.7, 2.75 - 1.4 * merge, 0.],
                 heart,
-                11. * pulse + 2. * merge,
+                6. * pulse * (1. - 0.72 * merge) + 0.35 * merge,
                 7.6,
             );
         }
@@ -68,7 +68,7 @@ pub(in crate::scene_rendering) fn light(f: &Frame<'_>, lights: &mut Vec<Light>) 
             lights,
             [200., 2.75 - 1.4 * merge, 0.7],
             mix(ICE, heart, pulse.max(merge)),
-            3. + 8. * merge,
+            1.8 - 1.66 * merge,
             5.2,
         );
     } else if phase == 2 {
@@ -79,7 +79,13 @@ pub(in crate::scene_rendering) fn light(f: &Frame<'_>, lights: &mut Vec<Light>) 
         let z = -74. + approach as f32 / 36. + extra;
         pool(lights, [-1.78, 18.7, z + 1.15], ICE, 2.6 + lift * 2., 4.1);
         pool(lights, [0.78, 17.7, z - 1.23], NULL, 5. + lift * 2.1, 4.3);
-        pool(lights, [1.49, 17.1, -68.6], mix(ICE, DAWN, lift), 2.4 + lift * 4., 5.8);
+        pool(
+            lights,
+            [1.49, 17.1, -68.6],
+            mix(ICE, DAWN, lift),
+            2.4 + lift * 4.,
+            5.8,
+        );
     } else if phase == 4 {
         let release = if phase == 4 {
             ease(f.get("heart.cut") as f32 / 90.)

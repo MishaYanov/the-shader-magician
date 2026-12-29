@@ -290,10 +290,10 @@ geom('gate',[o for o in district[17] if not o.name.startswith(('Flame','Cinder',
 geom('book',[o for o in district[17] if o.name.startswith('SM_Book')],(-1.02,0,15.12))
 geom('ignis',[o for o in district[17] if o.name.startswith(('Flame','Cinder','Heart'))],(0,0,15.33))
 geom('market',[o for o in district[18] if not o.name.startswith(('echo','HealthPotion','ManaPotion'))])
-for prefix,key in [('echo.001','echo-0'),('echo.002','echo-1'),('HealthPotion','health'),('ManaPotion','mana')]:
+for prefix,key in [('HealthPotion','health'),('ManaPotion','mana')]:
     src=next(o for o in district[18] if o.name.startswith(prefix))
     x,_,z=xyz(src.location)
-    geom(key,[src],(x,0,z),folder='monsters' if 'echo' in key else 'world')
+    geom(key,[src],(x,0,z),folder='world')
 
 bull=[o for o in district[19] if not o.name.startswith('Charge warning') and o.type=='MESH']
 pivot=(-9.87,0,-.26)
@@ -313,6 +313,12 @@ geom('cow',calm,pivot,off,'monsters')
 # Use the same animated skin and baseline animator as the Caverns.
 hero=next(e for e in json.loads((root/'scenes/crystal-caverns.json').read_bytes())['entities'] if e['key']=='cavern-hero')
 obj('city-mage',None,[0,0,17],scale=1.28,folder='player')['components']=hero['components']
+for i,pos in enumerate([(-24.6,0,-6.2),(25.23,0,3.68)]):
+    obj(f'city-echo-{i}',None,pos,scale=1.36,folder='monsters').update(name=f'Afterimage {i+1}',components=hero['components'])
+for i in range(12):
+    obj(f'city-print-{i}',None,[0,-120,0],folder='monsters')['name']=f'Footprint {i+1}'
+
+obj('city-mark',None,[0,-120,0],folder='monsters')['name']='Remembered cast'
 
 # Fill all six inactive firepits with the same dark logs.
 geom('hearths',[o for o in district[4] if not o.name.startswith(('Flame','Heart','Cinder'))])

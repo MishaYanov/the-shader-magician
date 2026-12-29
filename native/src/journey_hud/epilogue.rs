@@ -206,12 +206,14 @@ fn blossom(c: &mut ScreenCanvas, p: Vec2, r: f32, rgb: i32, bitten: bool) {
 
 // Local coordinates use the middle of the body as origin. All four feet
 // stay planted until that animal's turn to move.
-fn animal(c: &mut ScreenCanvas, species: usize, p: Vec2, k: f32, walk: f32, stamp: f32, bite: f32) {
+fn animal(c: &mut ScreenCanvas, species: usize, p: Vec2, k: f32, still: bool) {
+    let (walk, stamp, bite) = (0.0_f32, 0.0_f32, 0.0_f32);
     let body = [
         [0.47, 0.141, 0.043],
         [0.134, 0.052, 0.043],
         [0.83, 0.71, 0.49],
     ][species];
+    let body = if still { [0.25, 0.23, 0.20] } else { body };
     let a = |x, y| p + v(x, y) * k;
     let dark = shade(body, 0.51);
     let hip = if species == 2 { 34. } else { 41. };
@@ -298,88 +300,70 @@ fn animal(c: &mut ScreenCanvas, species: usize, p: Vec2, k: f32, walk: f32, stam
     oval(c, h(7., -5.), 1.4 * k, 1.4 * k, WHITE);
 }
 
+// The camera, animals, oak and water remain live in the Heart scene.
+// Only the flower in the foreground and its pigment controls sit on glass.
 fn canvas(c: &mut ScreenCanvas, mask: i32, rgb: i32, t: f32) {
-    landscape(c, t);
-    let live_deer = mask & 1 == 0;
-    let poses = [
-        (532., 422., 1., 2.9, 218.),
-        (305., 357., 0.91, 4.1, 239.),
-        (897., 458., 0.79, 6.3, 201.),
-    ];
-    for i in [1, 0, 2] {
-        let (x, y, k, start, speed) = poses[i];
-        let alive = mask & (1 << i) == 0;
-        let distance = if alive {
-            (t - start).max(0.) * speed
-        } else {
-            0.
-        };
-        if x + distance > 1360. {
-            continue;
-        }
-        let walk = distance / 16.;
-        let p = v(
-            x + distance
-                - if alive {
-                    (t * 0.31).sin() * (1. - k) * 74.
-                } else {
-                    0.
-                },
-            y - walk.sin().abs() * 4.,
-        );
-        let stamp = if alive && i == 0 && (0.4..1.6).contains(&t) {
-            ((t - 0.4) * TAU / 1.2).sin().abs()
-        } else {
-            0.
-        };
-        let bite = if alive && i == 0 {
-            ((t - 1.6) * PI / 1.2).clamp(0., PI).sin()
-        } else {
-            0.
-        };
-        oval(c, v(p.x, y + 69. * k), 57. * k, 5. * k, PINE);
-        animal(c, i, p, k, walk, stamp, bite);
-    }
-    for i in 0..145 {
-        let x = 24. + (i * 251 % 1230) as f32 - 26. * (t * 0.31).sin();
-        let y = 493. + (i * 67 % 68) as f32;
-        let tip = v(x + 6. * (t * 2. + x).sin(), y - 8. - (i % 13) as f32);
-        triangle(
-            c,
-            v(x - 3., y),
-            tip,
-            v(x + 4., y),
-            if i % 2 == 0 { PINE } else { [0.4, 0.53, 0.105] },
-        );
-        if i % 8 == 0 {
-            oval(c, tip, 3., 3., GOLD);
+    // A lost animal stays on the page as ink while the survivors leave.
+    for (i,(x,y,k)) in [(432.,419.,1.12),(232.,380.,1.04),(969.,401.,0.82)].into_iter().enumerate() {
+        if mask & (1 << i) != 0 {
+            oval(c, v(x, y + 66.*k), 61.*k, 4.*k, shade(PINE,0.68));
+            animal(c, i, v(x,y), k, true);
         }
     }
-    let flower = v(640. + 7. * (t * 2.7).sin(), 440.);
-    path(c, &[v(639., 534.), v(629., 489.), flower], 6., PINE);
-    triangle(c, v(630., 497.), v(580., 472.), v(592., 497.), PINE);
-    triangle(c, v(630., 511.), v(686., 475.), v(667., 505.), PINE);
-    blossom(c, flower, 39., rgb, t > 2.14 && live_deer);
-    if t > 0. && t < 1. {
-        for i in 0..22 {
-            let ray = Vec2::from_angle(i as f32 * TAU / 22.);
-            let p = flower + ray * (36. + t.sqrt() * (55. + (i % 3) as f32 * 21.));
-            line(
-                c,
-                p,
-                p + ray * (1. - t) * 18.,
-                3.,
-                if i % 2 == 0 { color(rgb) } else { WHITE },
-            );
+    let open = (t * 1.45).min(1.);
+    let sway = (t * 2.7).sin();
+    let deer = mask & 1 == 0;
+    let bend = if deer { ((t - 1.68) / 0.48).clamp(0.,1.) * (1. - ((t - 2.18) / 0.36).clamp(0.,1.)) } else { 0. };
+    let flower = v(640. + 6. * sway - 80. * bend, 440. - 5. * open + bend * 26.);
+    if deer && (2.15..3.45).contains(&t) {
+        let u = (t-2.15)/1.30;
+        let p = v(536. + 53.*u + 11.*(u*11.).sin(), 445. - 30.*u + 178.*u*u);
+        oval(c,p,10.,4. + 3.*(10.*u).cos(),color(rgb));
+    }
+    for (a,b) in [(v(625.,615.),v(635.,512.)), (v(635.,512.),flower)] {
+        line(c, a, b, 8., PINE);
+        line(c, a+v(2.,0.), b+v(2.,0.), 2., [0.51,0.68,0.19]);
+    }
+    for side in [-1.,1.] {
+        let root=v(633.,520. + 18.*side);
+        let tip=root+v(side*72.,-52.+sway*3.);
+        let mid=(root+tip)*0.5;
+        triangle(c,root,tip,mid+v(0.,19.),PINE);
+        triangle(c,root,tip,mid-v(0.,14.),[0.22,0.49,0.16]);
+        line(c,root,tip,1.6,[0.72,0.81,0.21]);
+    }
+    let tint=if rgb==0 {WHITE} else {color(rgb)};
+    let bloom=1. + 0.14*open + 0.18*(open*PI).sin();
+    for row in 0..2 {
+        for petal in 0..9 {
+            if deer && t >= 2.15 && row == 0 && (petal == 4 || petal == 5) { continue; }
+            let a=TAU*(petal as f32 + 0.5*row as f32)/9. + 0.08*sway + open*0.32;
+            let d=Vec2::from_angle(a)*(37.-row as f32*11.)*bloom;
+            let mut prior=flower;
+            for step in 1..=8 {
+                let angle=TAU*step as f32/8.;
+                let p=flower + d*(0.54-0.45*angle.cos()) + d.perp()*0.28*angle.sin();
+                let tone=0.60 + 0.19*row as f32 + 0.18*(angle-1.3).sin();
+                triangle(c, flower+d*0.49, prior, p, shade(tint, tone));
+                prior=p;
+            }
         }
     }
-    for (x, y, w, h) in [
-        (0., 0., 1280., 67.),
-        (0., 556., 1280., 164.),
-        (0., 0., 48., 720.),
-        (1232., 0., 48., 720.),
-    ] {
-        c.rect([x, y, w, h], INK);
+    oval(c,flower,8.,8.,GOLD);
+    oval(c,flower,4.,4.,PAPER);
+    if t > 0. && t < 1.6 {
+        for i in 0..27 {
+            let a=i as f32*2.39996;
+            let ray=Vec2::from_angle(a);
+            let p=flower+ray*(35.+t.sqrt()*(49.+(i%6) as f32*21.))-v(0.,33.*t*t);
+            let r=(1.6-t)*2.2;
+            oval(c,p,r,r,if i%3==0 {PAPER} else {tint});
+        }
+    }
+    c.rect([0.,0.,1280.,58.],INK);
+    c.rect([0.,570.,1280.,150.],INK);
+    if mask!=0 && t>4. {
+        text(c,v(640.,32.),"SOME OF THE PAINT STAYED STILL.",PAPER,1.);
     }
     frame(c);
 }
@@ -389,7 +373,8 @@ fn controls(c: &mut ScreenCanvas, s: f32, get: impl Fn(&str) -> i32) {
     let pigment = if pigment == 0 { 0xff9e09 } else { pigment };
     let rgb = color(pigment);
     let aim = get("painting.aim");
-    let center = v(640., 440. - aim as f32 * 6.);
+    let loaded = get("painting.loaded") != 0;
+    let center = if loaded { v(640., 440. - aim as f32 * 6.) } else { v(752., 598.) };
     for i in 0..4 {
         let d = Vec2::from_angle(i as f32 * PI / 2.);
         line(c, center + d * 43., center + d * 56., 8., INK);
@@ -425,7 +410,8 @@ fn controls(c: &mut ScreenCanvas, s: f32, get: impl Fn(&str) -> i32) {
     text(
         c,
         v(640., 664.),
-        "A / D   PIGMENT     RMB   MIX     W / S   AIM     LMB   PAINT",
+        if loaded { "W / S   AIM     LMB   PAINT     A / D   CHANGE PIGMENT" }
+        else { "A / D   PIGMENT     RMB   MIX     LMB   SAMPLE" },
         WHITE,
         s,
     );
@@ -538,12 +524,11 @@ fn final_page(
             ),
         }
     }
-    let mut x = 640. - 94. * (3 - mask.count_ones()) as f32;
+    let mut x = 640. - 94. * 3.;
     for i in 0..3 {
-        if mask & (1 << i) == 0 {
-            animal(c, i, v(x, 427.), [0.78, 0.9, 0.66][i], 0., 0., 0.);
-            x += 188.;
-        }
+        let still = mask & (1 << i) != 0;
+        animal(c, i, v(x, 427.), [0.78, 0.9, 0.66][i], still);
+        x += 188.;
     }
     blossom(c, v(x, 422.), 49., rgb, false);
     let caption = if mask == 0 {
@@ -558,7 +543,7 @@ fn final_page(
         if journal {
             "A / D   TURN PAGE     Q   CLOSE"
         } else {
-            "F   RETURN TO MENU"
+            "A / D   TURN PAGE       1 OF 3       F   RETURN TO MENU"
         },
         GOLD,
         s,
@@ -582,7 +567,28 @@ pub(super) fn draw(c: &mut ScreenCanvas, large: bool, get: impl Fn(&str) -> i32)
         } else {
             text(c, v(640., 636.), "E   SKIP", PAPER, s);
         }
-    } else {
+    } else if phase == 8 && get("painting.page") == 1 {
+        canvas(c, mask, rgb, 0.);
+        text(c, v(640., 32.), "THE LAST FLOWER", PAPER, 1.3*s);
+        text(c, v(640., 623.), "A / D   TURN PAGE       2 OF 3       F   RETURN TO MENU", GOLD, s);
+    } else if phase == 8 && get("painting.page") == 2 {
+        c.rect([286., 54., 708., 606.], INK);
+        c.rect([302., 71., 676., 2.], GOLD);
+        c.rect([302., 640., 676., 2.], GOLD);
+        text(c,v(640.,122.),"WHAT CAME BACK",PAPER,1.45*s);
+        for (i,(spell,gift)) in [
+            ("CHROMA","COLOR"),("TEXTURA","DETAIL"),("TERRA","FORM"),("LUMINA","LIGHT"),
+            ("VELORA","TRANSLUCENCY"),("SPECULA","REFLECTION"),("IGNIS","FIRE"),("AETERNUM","TIME"),
+        ].into_iter().enumerate() {
+            let y=191. + i as f32*48.;
+            text(c,v(479.,y),spell,WHITE,s);
+            let p=v(640.,y);
+            let r=if i==7 {8.} else {4.};
+            oval(c,p,r,r,if i==7 {color(rgb)} else {GOLD});
+            text(c,v(794.,y),gift,PAPER,s);
+        }
+        text(c,v(640.,602.),"A / D   TURN PAGE    3 OF 3    F   MENU",GOLD,s);
+    } else if phase != 9 {
         final_page(
             c,
             s,

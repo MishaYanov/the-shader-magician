@@ -2,6 +2,21 @@ use super::*;
 use glam::camera::rh::{proj::directx::perspective, view::look_at_mat4};
 
 #[test]
+fn scatter_belongs_to_the_last_visible_copy_even_when_the_arcade_is_far_away() {
+    let mut ignition = Ignition::default();
+    let mut state = Values::from([("city.tick".into(), 322)]);
+    ignition.update(&state, 1., true);
+    let foot = Vec3::new(1.85, 0., -0.44);
+    ignition.remember([None, Some(foot)]);
+    state.insert("city.echo".into(), 2);
+    ignition.update(&state, 1.1, false);
+    ignition.remember([None, None]);
+    assert_eq!(ignition.scattered, Some((322, foot)));
+    ignition.update(&state, 0., true);
+    assert!(ignition.scattered.is_none());
+}
+
+#[test]
 fn only_a_new_accepted_workshop_launches_a_trail() {
     let mut ignition = Ignition::default();
     let mut v = Values::from([("city.new".into(), 1)]);

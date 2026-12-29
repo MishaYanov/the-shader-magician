@@ -46,24 +46,28 @@ def route(case):
     # Cross the solid blue wall in Velora. Release before the striped floor,
     # walk across and through the violet wall, then change mode on basalt.
     pickup = events.copy()
-    events += hold(44, right, shift) + hold(175, right)
+    events += hold(44, right, shift)
+    if case == "sandglass":
+        # Stop on the first basalt landing. A long look at the hourglass
+        # and a delayed pickup must both be safe before the purple wall.
+        return events + hold(113, right) + hold(180) + hold(2, "KeyF") + hold(180)
+    events += hold(175, right)
     if case in ("hover", "journal"):
         events += hold(31, right, shift) + hold(20, shift)
         if case == "journal":
             # Releasing Shift to read or closing Q must not drop the magician.
             events += hold(2, "KeyQ") + hold(58) + hold(2, "KeyQ") + hold(58)
         return events
-    if case == "sandglass":
-        return events + hold(62, right, shift) + hold(2, right, shift, "KeyF") + hold(4, shift)
     if case == "capture":
         return events + hold(90, right, shift) + hold(210)
     # Key changes in 60 Hz ticks after the pickup. Coordinates come from
     # the side view: 26 wakes the giant, 99 the climber, 191 the tunneler.
     events = pickup
-    switches = [(26,61),(217,285),(346,389),(610,720),(1036,1246),
-                (1599,1709),(2043,2153),(2525,2752),(3067,3185),
-                (3544,3643),(3770,3895)]
-    jumps = [753,1288,1732,2608,3199,3501]
+    # Stay in Velora over the first climber ridge and diamond bridge.
+    # Walk through both violet gates, clearing the second ridge on foot.
+    switches = [(26,61),(217,285),(371,402),(654,749),(1078,1431),
+                (2038,2145),(2525,2752),(3067,3185),(3544,3643),(3770,3895)]
+    jumps = [787,1293,1725,2608,3199,3501]
     end = 2590 if case == "late" else 3895
     cuts = {0,end}
     for t in switches + [(t,t+4) for t in jumps]:
@@ -142,7 +146,8 @@ def play(engine, pkg, tmp, case):
         assert 19000 <= values["cav.chimex"] < 19125 and values.get("cav.chimey", 0) >= 0
         assert values["cav.tick"] - values["cav.chime"] >= 20
     elif case == "sandglass":
-        assert values.get("caverns.hourglass") == 1
+        assert 14000 < x < 15660 and not values.get("cav.phase")
+        assert values.get("caverns.hourglass") == 1 and not values.get("cav.offer")
     elif case == "stairs":
         assert x < 278000 and abs(y) < 50 and not values.get("cav.phase")
     elif case in ("capture","late"):

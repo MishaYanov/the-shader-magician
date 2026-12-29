@@ -25,14 +25,17 @@ fn ward(f: &mut Frame, lights: &mut Vec<Light>) {
     } else {
         (f.get("ward.age") as f32 / 16.).clamp(0., 1.).max(hit)
     };
-    let radius = 0.91 - 0.14 * pulse + 0.06 * (1. - open);
+    // Keep only a quiet fringe after the ward opens. A block restores
+    // the bright facets even when motion is reduced.
+    let fringe = if hit > 0. { 1. } else { 0.26 + 0.4 * (1. - open) };
+    let radius = 0.98 - 0.21 * pulse + 0.06 * (1. - open);
     let t = if f.reduced { 0. } else { f.t };
     spells::light(
         lights,
         f.eye,
         f.eye + ray(0., 0.) * 0.9,
         JADE,
-        0.32 + pulse * 1.65,
+        0.32 * fringe + pulse * 1.65,
         2.5,
     );
     // Keep both edges visible while countercasting. Never let the first
@@ -42,17 +45,17 @@ fn ward(f: &mut Frame, lights: &mut Vec<Light>) {
         for k in 0..count {
             let y = k as f32 / (count - 1) as f32 * 2. - 1.;
             let weave = 0.045 * (y * 8. - t * 2.7).cos();
-            let x = side * (radius - 0.22 * y * y + weave);
+            let x = side * (radius - 0.11 * y * y + weave);
             let p = f.eye + ray(x, y) * 1.08;
             f.glow(
                 p,
-                if f.low { 0.47 } else { 0.36 },
+                if f.low { 0.34 } else { 0.27 },
                 JADE,
-                (0.32 + 0.095 * (5. * y - t * 3.).cos() + pulse * 0.24) * open,
+                (0.32 + 0.095 * (5. * y - t * 3.).cos() + pulse * 0.24) * open * fringe,
             );
             if k % 3 == 1 {
                 let q = f.eye + ray(x - side * (0.10 + 2. * weave), y) * 1.08;
-                f.glow(q, 0.084, [0.59, 1., 0.9], 0.88 * open);
+                f.glow(q, 0.084, [0.59, 1., 0.9], 0.88 * open * fringe);
             }
         }
     }

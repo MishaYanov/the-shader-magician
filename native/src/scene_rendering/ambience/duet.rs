@@ -8,15 +8,15 @@ use std::f32::consts::PI;
 type Tint = [f32; 3];
 const PEARL: Tint = [1., 0.94, 0.78];
 const NULL: Tint = [0.57, 0.21, 1.];
-const CHROMA: Tint = [1., 0.14, 0.46];
-const TEXTURA: Tint = [0.12, 1., 0.46];
-const TERRA: Tint = [1., 0.39, 0.065];
-const LUMINA: Tint = [1., 0.82, 0.1];
-const VELORA: Tint = [0.22, 0.86, 1.];
-const SPECULA: Tint = [0.68, 0.32, 1.];
-const IGNIS: Tint = [1., 0.105, 0.018];
-pub(super) const SPELLS: [Tint; 7] = [CHROMA, TEXTURA, TERRA, LUMINA, VELORA, SPECULA, IGNIS];
-pub(super) const HANDOFFS: [Tint; 6] = [TEXTURA, TERRA, LUMINA, SPECULA, IGNIS, PEARL];
+pub(super) use crate::scene_rendering::heart::SPELLS;
+const CHROMA: Tint = SPELLS[0];
+const TEXTURA: Tint = SPELLS[1];
+const TERRA: Tint = SPELLS[2];
+const LUMINA: Tint = SPELLS[3];
+const VELORA: Tint = SPELLS[4];
+const SPECULA: Tint = SPELLS[5];
+const IGNIS: Tint = SPELLS[6];
+pub(super) const HANDOFFS: [Tint; 3] = [TERRA, IGNIS, PEARL];
 
 pub(super) fn append(f: &mut Frame<'_>) {
     let limit = f.limit;
@@ -29,14 +29,15 @@ pub(super) fn append(f: &mut Frame<'_>) {
                 let n = if f.low { 17 } else { 41 };
                 for upper in [false, true] {
                     let foot = Vec3::from_array(runner(t, t, upper));
-                    let hue = if upper { CHROMA } else { NULL };
+                    let hue = if upper { PEARL } else { NULL };
                     let side = if upper { 1. } else { -1. };
                     for i in 0..n {
                         let lag = i as f32 / n as f32;
                         let u = ease((age - lag * 0.51) / 0.46);
                         let bend = Vec3::new(side * 0.92, 1.43 * side, -0.5) * (PI * u).sin();
                         let p = Vec3::new(200. + 0.48 * side, 2.75, 0.)
-                            .lerp(foot + Vec3::new(-0.38, 1.2, -0.33), u) + bend;
+                            .lerp(foot + Vec3::new(-0.38, 1.2, -0.33), u)
+                            + bend;
                         if age >= lag * 0.51 && u < 1. {
                             f.glow(p, 0.83, mix(VELORA, hue, u), 0.77 * (1. - lag));
                         }
@@ -63,25 +64,18 @@ fn corona(f: &mut Frame<'_>) {
         return;
     }
     let t = f.get("heart.ms") as f32 * 0.001;
-    let strength = ease(t / 1.5) * ease((55. - t) / 2.);
+    let strength = ease(t / 1.5) * ease((42. - t) / 2.);
     if strength <= 0. {
         return;
     }
-    let done = f.get("heart.done");
     let sun = Vec3::new(188.90, 8.35, -19.78);
     let active = SPELLS[(f.get("heart.shader").clamp(1, 7) - 1) as usize];
     let contact = f.get("heart.success") as f32 / 1100.;
     let impact = ease((1. - contact) * 3.) * ease(contact * 1.5);
     let colors = [CHROMA, TEXTURA, TERRA, VELORA, LUMINA, SPECULA, IGNIS];
-    let gates = [0, 1, 2, 2, 3, 4, 5];
+    let arrival = [0., 7., 14., 23., 28., 19., 31.];
     for (i, color) in colors.into_iter().enumerate() {
-        let entered = match i {
-            0 => 1.,
-            3 => ease(t - 23.5),
-            _ if done == gates[i] => ease((1. - contact) * 2.),
-            _ if done > gates[i] => 1.,
-            _ => 0.,
-        };
+        let entered = ease(t - arrival[i]);
         if entered == 0. {
             continue;
         }
@@ -132,15 +126,15 @@ fn corona(f: &mut Frame<'_>) {
 fn exchange(f: &mut Frame<'_>) {
     let t = f.get("heart.ms") as f32 * 0.001;
     let travel = f.get("heart.travel") as f32 * 0.001;
-    let merge = ease((t - 55.) / 4.);
+    let merge = ease((t - 42.) / 4.);
     let heart = Vec3::new(200., 2.75 - 1.4 * merge, 0.);
     let lower = Vec3::from_array(runner(t, travel, false));
     let upper = Vec3::from_array(runner(t, travel, true));
     let done = f.get("heart.done") as usize;
     let success = f.get("heart.success");
-    let Some(&beat) = BEATS.get(done) else { return };
+    let beat = BEATS[done.min(2)];
     let charge = ease((t - beat + 1.72) / 1.72);
-    let tint = HANDOFFS[done];
+    let tint = HANDOFFS[done.min(2)];
     let partner = SPELLS[(f.get("heart.shader").clamp(1, 7) - 1) as usize];
     if let Some(age) = crossing_age(t) {
         crossing(f, lower, upper, partner, age);
@@ -170,7 +164,8 @@ fn exchange(f: &mut Frame<'_>) {
             let u = (1100 - success) as f32 / 350.;
             let hand =
                 lower + Vec3::new(0.65, 1.4 + f.get("heart.lower").max(0) as f32 * 0.001, 0.);
-            let other = upper + Vec3::new(0.91, 1.63 + f.get("heart.upper").max(0) as f32 * 0.001, 0.);
+            let other =
+                upper + Vec3::new(0.91, 1.63 + f.get("heart.upper").max(0) as f32 * 0.001, 0.);
             // The original returns the partner color from the far side. Both
             // strands make contact exactly when the timed obstruction clears.
             let count = if f.low { 11 } else { 24 };
@@ -213,7 +208,7 @@ fn exchange(f: &mut Frame<'_>) {
         } else {
             release(f, heart, done, color, 1. - success as f32 / 750.);
         }
-    } else if t >= 53. {
+    } else if t >= 41. {
         gather(f, heart, t, charge);
     } else if charge > 0. {
         // A little reflected light behind the actual target. Leave the fracture,
@@ -238,7 +233,7 @@ fn exchange(f: &mut Frame<'_>) {
             }
         }
     }
-    if f.reduced || t >= 55. {
+    if f.reduced || t >= 42. {
         return;
     }
     let shader = f.get("heart.shader");
@@ -288,7 +283,12 @@ fn crossing(f: &mut Frame<'_>, lower: Vec3, upper: Vec3, color: Tint, age: f32) 
                 + Vec3::Y * (0.43 * sign * (angle * 2.).sin());
             let point = p.lerp(middle, u) + curve;
             let strength = (1. - lag) * power;
-            f.glow(point, 0.43 + strength * 0.4, mix(hue, PEARL, 0.64 * u), 0.76 * strength);
+            f.glow(
+                point,
+                0.43 + strength * 0.4,
+                mix(hue, PEARL, 0.64 * u),
+                0.76 * strength,
+            );
             if k % 4 == 0 {
                 f.mote(point, 0.07, PEARL, strength);
             }
@@ -362,17 +362,8 @@ fn release(f: &mut Frame<'_>, center: Vec3, done: usize, color: Tint, u: f32) {
             let x = (1. - (1. - t).powi(3)) * side;
             let bow = (PI * t).sin();
             let (offset, hue) = match done {
-                // The binding unravels into green curling tendrils.
-                1 => (
-                    Vec3::new(
-                        x * (3.4 + tier * 1.27),
-                        bow * ((t * 10. + tier * 2.1).sin() * 0.7 + 0.64 - tier * 0.65),
-                        -t,
-                    ),
-                    LUMINA,
-                ),
                 // Three steps run up each side of the rising causeway.
-                2 => (
+                1 => (
                     Vec3::new(
                         x * (1.6 + tier * 0.64),
                         -2.52 * ease(t * 6.) + (1.47 + tier * 0.51) * ease((t - 0.15) / 0.65),
@@ -380,7 +371,7 @@ fn release(f: &mut Frame<'_>, center: Vec3, done: usize, color: Tint, u: f32) {
                     ),
                     VELORA,
                 ),
-                // Lumina opens a golden fan.
+                // The finished flower opens a golden fan.
                 3 => (
                     Vec3::new(
                         x * (1.4 + tier * 1.91),
@@ -388,15 +379,6 @@ fn release(f: &mut Frame<'_>, center: Vec3, done: usize, color: Tint, u: f32) {
                         -2.2 * t,
                     ),
                     PEARL,
-                ),
-                // The reflected bolt splits once and changes direction.
-                4 => (
-                    Vec3::new(
-                        x * (4.15 + tier * 0.87),
-                        side * (1.9 - 0.63 * tier) * (1. - (t * 3.8 - 1.).abs()),
-                        -1.45 * bow,
-                    ),
-                    VELORA,
                 ),
                 // Ignis leaves the barrier as falling cinders.
                 _ => (
@@ -426,13 +408,13 @@ fn release(f: &mut Frame<'_>, center: Vec3, done: usize, color: Tint, u: f32) {
 // As the walkways draw together, seven trails arrive from the two horizons.
 // Leave an open space at the heart for the reach cue and the bare hands.
 fn gather(f: &mut Frame<'_>, center: Vec3, t: f32, ready: f32) {
-    let arrival = ease((t - 53.) / 3.8);
+    let arrival = ease((t - 41.) / 3.8);
     let halo = center - Vec3::Z * 0.6;
     f.glow(halo, 2.39, PEARL, arrival * (0.28 + 0.27 * ready));
     if f.reduced {
         return;
     }
-    let n = match (f.low, t < 55.) {
+    let n = match (f.low, t < 42.) {
         (true, true) => 7,
         (true, false) => 9,
         (false, true) => 16,
@@ -442,7 +424,7 @@ fn gather(f: &mut Frame<'_>, center: Vec3, t: f32, ready: f32) {
         let offset = j as f32 * 0.13;
         let side = if j % 2 == 0 { 1. } else { -1. };
         let branch = (j / 2) as f32;
-        let drift = (t - 53. - offset).max(0.);
+        let drift = (t - 41. - offset).max(0.);
         let power = ease(drift * 0.83);
         for i in 0..n {
             let q = (i as f32 / n as f32 + drift * 0.34).fract();
@@ -557,7 +539,7 @@ mod tests {
         for low in [false, true] {
             for reduced in [false, true] {
                 for (i, beat) in BEATS.into_iter().enumerate() {
-                    let eye = if i == 5 {
+                    let eye = if i == 2 {
                         Vec3::new(0., 17.6, -65.5)
                     } else {
                         Vec3::new(200., 4.55, 11.45)
@@ -566,7 +548,7 @@ mod tests {
                         * Mat4::look_at_rh(eye, eye - Vec3::Z, Vec3::Y);
                     for age in [0, 210, 350, 580, 960, 1760, 2600] {
                         let state = BTreeMap::from([
-                            ("heart.phase".into(), if i == 5 { 4 } else { 3 }),
+                            ("heart.phase".into(), if i == 2 { 4 } else { 3 }),
                             ("heart.ms".into(), (beat * 1000.) as i32 + age),
                             ("heart.cut".into(), age * 60 / 1000),
                             ("heart.done".into(), i as i32 + 1),
@@ -586,7 +568,7 @@ mod tests {
                         };
                         append(&mut f);
                         assert_eq!(f.limit, 512);
-                        if age <= 960 || i == 5 {
+                        if age <= 960 || i == 2 {
                             assert!(!out.is_empty());
                         }
                         assert!(

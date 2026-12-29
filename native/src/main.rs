@@ -325,8 +325,20 @@ impl GameApp {
         let effects = mix.category_percent(bridge::feedback_audio::FeedbackBus::Mechanisms);
         self.project_sound.glide(if hovering { (u16::from(total)*u16::from(effects)/100) as u8 } else {0});
         if self.project_sound.has_soundtrack() {
+            // Leave the palms meeting, the reunion and the first tick
+            // exposed. Resume once the first bird has answered at the oak.
+            let reunion = self.editor.play_progress::<engine_gameplay_catalog::project_gameplay::Progress>()
+                .is_some_and(|p| {
+                    let v = p.values();
+                    match v.get("heart.phase") {
+                        Some(3) => v.get("heart.done") == Some(&3),
+                        Some(4) => true,
+                        Some(5) => v.get("heart.cut").copied().unwrap_or_default() < 87,
+                        _ => false,
+                    }
+                });
             self.project_sound.update(
-                self.editor.is_playing(),
+                self.editor.is_playing() && !reunion,
                 active_window && !self.flow.paused(),
                 total,
                 self.scene_audio.authored_music(),
@@ -891,6 +903,14 @@ impl GameApp {
         let Some(owner) = &self.game_camera_capture else {
             return;
         };
+        // The renderer is showing the Lake shot. Keep the player's underlying
+        // look direction, including on an early skip, without dropping capture.
+        if self.editor.play_progress::<engine_gameplay_catalog::project_gameplay::Progress>()
+            .is_some_and(|p| p.values().get("lake.active") == Some(&1)
+                && p.values().get("lake.intro").copied().unwrap_or(0) > 0)
+        {
+            return;
+        }
         let Ok(intent) = intent else { return };
         match self.editor.submit_camera_input(owner, intent) {
             Ok(()) => {

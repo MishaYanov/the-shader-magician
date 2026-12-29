@@ -20,6 +20,13 @@ def routes():
     mountain = mountain_route.route("solve", stop_at_bridge=True)
     yield "mountains", mountain + hold(72), {"mountain.solved": 1}
     for name, actions, expected in movement_combat.routes():
+        if name == "city":
+            actions += hold(136)  # Follow the relighting from the tower to the iron sign.
+        if name == "heart":
+            # Turn the final page both ways and return to the original spread.
+            for key in ("KeyD", "KeyD", "KeyA", "KeyA"):
+                actions += hold(3, key) + hold(84)
+            expected["painting.page"] = 0
         if name in ("chapel", "caverns", "city", "heart"):
             yield name, actions, expected
     lake = lake_replay.route("precise")

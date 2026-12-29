@@ -1,4 +1,4 @@
-use crate::cavern_course::DROP;
+use crate::cavern_course::{DROP, HOURGLASS, WAKE};
 // Fixed-step side-on chapter. The script owns collision, input and pursuit;
 // the presentation rig can crossfade freely without changing a landing.
 use crate::{
@@ -114,7 +114,7 @@ fn stage(g: &mut Game<'_>, m: &Motion, snap: bool) {
         if g.get("caverns.hourglass") == 1 {
             PARK
         } else {
-            [25.3, 1., 0.]
+            [HOURGLASS, 1., 0.]
         },
     );
     // Lead changes over time, independent of the collision mode. Anticipate the
@@ -137,6 +137,10 @@ fn stage(g: &mut Game<'_>, m: &Motion, snap: bool) {
     };
     // Filter velocity before shifting the frame. The camera then eases in and
     // out even on a hard collision, a reversal or a sudden release of Shift.
+    // Collision changes on the input edge. The crystalline faces follow
+    // independently of the hovering pose, including during a jump.
+    let polarity = smooth(val(g, "cav.polarity"), if m.hovering {1.} else {0.}, 24.);
+    put(g, "cav.polarity", polarity);
     let aim = smooth(val(g, "cav.aim"), target, 13.);
     put(g, "cav.aim", aim);
     let lead = smooth(
@@ -154,9 +158,38 @@ fn stage(g: &mut Game<'_>, m: &Motion, snap: bool) {
     };
     let cy = smooth(val(g, "cav.cy"), base + relief, 6.);
     put(g, "cav.cy", cy);
-    pos(g, CAMERA, [x + lead, cy + 1.91, 23.]);
-    pos(g, "walker", [x, m.y + 1., 0.]);
     let fade = ease(g.get("cav.restore") as f32 / 90.);
+    // Widen as the shelf comes into view. Keep the disappearing hunters
+    // and the route they leave together, even when D is still held.
+    let wide = ease((x - DROP) / 12.) * if m.solved { fade } else { bob };
+    let follow_up = m.return_hook();
+    let delay = m.strike;
+    // Ease the lens out with the filtered lead. Preserve the fixed framing
+    // before the first chase and during the full upper-to-lower shelf shot.
+    let run = if m.phase > 0 {
+        bob * ease((x - WAKE) / 7.) * (1. - drop)
+    } else { 0. };
+    let lens = 23. + 5. * wide + run * (2.45 * ease((lead - 1.4) / 1.1) - 1.55);
+    // A single short impulse on impact, with a second beat for the hook.
+    // Neither velocity nor floor contact participates in this displacement.
+    let hit = |remaining: f32| {
+        let age = (-remaining / 0.24).clamp(0., 1.);
+        (age * 7.9).sin() * (1. - age) * (1. - age)
+    };
+    let kick = match m.threat {
+        2 => -hit(delay),
+        3 => hit(delay),
+        _ => 0.,
+    };
+    // On the paired landing a full sprint would leave the returning claw
+    // off the left edge. Ease the orthographic view back over the approach,
+    // then recover the lead across the bridge before the next jump.
+    // Distance keeps the camera still when the player stops at the gate.
+    let hook_frame = if m.phase == 3 {
+        3.7 * bob * ease((x - 225.) / 10.) * ease((243. - x) / 8.)
+    } else { 0. };
+    pos(g, CAMERA, [x + lead - hook_frame - 5. * wide, cy + 1.91 + run * 0.13 * kick, lens]);
+    pos(g, "walker", [x, m.y + 1., 0.]);
     pos(
         g,
         "cavern-drop",
@@ -181,20 +214,58 @@ fn stage(g: &mut Game<'_>, m: &Motion, snap: bool) {
             },
         )
     }
-    let weight = ease(1. - m.strike.abs() / 0.34);
-    let behind = (x - 3.8).min(DROP - 5.);
+    let release = -crate::cavern_motion::STRIKE_HOLD;
+    // Let the tunneler sink below the floor during the claw windup.
+    // Its retreat is cosmetic. All active cues now follow the claw.
+    let breach_time = if follow_up {
+        delay - crate::cavern_motion::HOOK_WARNING + release
+    } else {
+        delay
+    };
+    let weight = ease(1. - breach_time.max(release - breach_time) / 0.34);
+    let behind = (x - 3.8).min(DROP + 8.);
+    let dissolve = 1. - fade;
+    // The giant cannot chase onto this shelf. Beyond the lip only the
+    // rock silhouette advances, sliding into the emerging stair.
+    let slide = ease((x - DROP) / 12.);
+    let giant = m.giant + (DROP + 2. - m.giant) * slide;
     pos(
         g,
         "cavern-giant",
         if m.phase > 0 {
-            [m.giant, 0.19 * bob * (t * 6.).sin().abs().powf(0.65), 0.]
+            [giant, -1.25 * slide, -0.85 * slide]
+        } else if !m.solved && x > WAKE - 5. {
+            // The guardian stirs behind the practice bridge before the
+            // red seam. Backing off is safe until the seam is crossed.
+            let rise = ease((x - (WAKE - 5.)) / 5.);
+            [m.giant, -5.5 * (1. - rise), -2. * (1. - rise)]
+        } else if fade > 0. {
+            [DROP + 2. + 2.1 * dissolve, -1.25 - 3.4 * dissolve, -0.85]
         } else {
             PARK
         },
     );
+    let hook = ease(1. - delay.max(release - delay) / 0.29);
+    // Enter from above on the first mark. Pull the talons up a beat before
+    // every plunge, then let the silhouette clear the floor after contact.
+    let entrance = if m.threat == 2 && m.climber < 104. {
+        6.7 * ease((delay - 0.89) / 0.43)
+    } else { 0. };
+    let windup = if follow_up {
+        ease((crate::cavern_motion::HOOK_WARNING - delay) / 0.18)
+    } else { 1. };
+    let recoil = windup * ease((0.65 - delay) / 0.3) * ease(delay / 0.33);
+    let recovery = if follow_up {
+        ease((-delay - 0.18) / 0.25)
+    } else {
+        ease((-delay - 0.29) / 0.34)
+    };
     let marked = m.threat == 2;
-    let cx = if marked { m.climber } else { behind };
-    let cx = smooth(val(g, "cav.cx"), cx, if marked { 13. } else { 3.8 });
+    let cx = if marked {
+        m.climber + (behind - m.climber) * recovery
+    } else { behind };
+    let follow = smooth(val(g, "cav.cx"), cx, if marked { 13. } else { 3.8 });
+    let cx = follow + (cx - follow) * if marked { hook } else { 0. };
     put(g, "cav.cx", cx);
     pos(
         g,
@@ -202,52 +273,62 @@ fn stage(g: &mut Game<'_>, m: &Motion, snap: bool) {
         if m.phase >= 2 {
             [
                 cx,
-                4.2 + 0.21 * bob * (3. * t).sin()
+                4.2 + 0.21 * bob * (3. * t).sin() + entrance
+                    + if marked { bob * 0.84 * recoil } else { 0. }
                     - if marked {
-                        0.65 * ease((1.05 - m.strike) / 0.46) * ease((m.strike + 0.6) / 0.3)
-                            + 2.5 * weight
+                        0.65 * windup * ease((1.05 - delay) / 0.46) * ease((delay + 0.6) / 0.3)
+                            * (1. - recovery) + 2.5 * hook
                     } else {
                         0.
                     },
-                0.,
+                -slide,
             ]
+        } else if fade > 0. {
+            [DROP + 8. + 3. * dissolve, 4.2 - 5.1 * dissolve, -1. - dissolve]
         } else {
             PARK
         },
     );
     let breach = m.threat == 3;
-    let wx = if breach {
-        m.tunneler
-    } else {
-        (x - 2.9).min(DROP - 3.)
-    };
+    // The tunneler used to teleport from follow to its footprint and
+    // back. Dive below the basalt first, then break through behind the
+    // playable lane. The glowing teeth remain low enough to jump over.
+    let tail = (x - 2.9).min(DROP + 9.);
+    let dive = if breach || follow_up {
+        ease((0.95 - breach_time) / 0.44) * ease((breach_time + 0.65) / 0.38)
+    } else { 0. };
+    let wx = tail + (m.tunneler - tail) * dive;
+    let swim = -2.24 - 2.37 * slide + 0.27 * bob * (t * 4.).sin();
+    let emerge = if breach && m.tunneler < 194. {
+        3.6 * ease((m.strike - 0.59) / 0.36)
+    } else { 0. };
     pos(
         g,
         "cavern-worm",
         if m.phase >= 3 {
             [
                 wx,
-                if breach {
-                    -3.1 + 3.7 * weight
-                } else {
-                    -1.96 + 0.4 * bob * (t * 4.).sin()
-                },
-                0.,
+                swim + (-3.12 - swim + 2.80 * weight) * dive - emerge,
+                -1.72 * slide - 1.45 * dive,
             ]
+        } else if fade > 0. {
+            [DROP + 9. + 8. * dissolve, -4.61 + 1.58 * dissolve, -1.72 - 2.4 * dissolve]
         } else {
             PARK
         },
     );
-    let point = if marked { m.climber } else { m.tunneler };
+    let point = if breach { m.tunneler } else { m.climber };
+    set(g, "cav.paired", follow_up as i32);
+    put(g, "cav.hook", if marked {delay} else {0.});
     pos(
         g,
         "cavern-crack",
-        if breach { [point, 0., 0.] } else { PARK },
+        if breach && delay >= release { [point, 0., 0.] } else { PARK },
     );
     pos(
         g,
         "cavern-mark",
-        if m.threat != 0 {
+        if m.threat != 0 && delay >= release {
             [point, 0.6, 1.]
         } else {
             PARK
@@ -255,7 +336,7 @@ fn stage(g: &mut Game<'_>, m: &Motion, snap: bool) {
     );
     let prompt = if !m.velora && (x - 3.8).abs() <= 1.9 {
         1
-    } else if (x - 25.3).abs() < 1.45 && g.get("caverns.hourglass") == 0 {
+    } else if (x - HOURGLASS).abs() < 1.45 && m.grounded && m.y >= 0. && g.get("caverns.hourglass") == 0 {
         2
     } else {
         0
@@ -333,19 +414,21 @@ pub fn step(g: &mut Game<'_>) -> Result<(), String> {
     if g.pressed("journal") {
         let opening = g.get("fps.pose") != 8;
         set(g, "fps.pose", if opening { 8 } else { 0 });
-        set(g, "fps.page", 0);
+        if g.get("journey.complete") == 0 {
+            set(g, "fps.page", 0);
+        }
         set(g, "cav.lock", 1)
     }
     let reading = g.get("fps.pose") == 8;
-    if reading {
+    if reading && !g.pressed("journal") {
         let d = g.pressed("page_right") as i32 - g.pressed("page_left") as i32;
         let page = (g.get("fps.page") + d).rem_euclid(if g.get("journey.complete")==1 {6} else {4});
         set(g, "fps.page", page);
-    } else if g.pressed("page_left")
+    } else if !g.pressed("journal") && (g.pressed("page_left")
         || g.pressed("page_right")
         || g.pressed("jump")
         || g.pressed("sprint")
-        || g.pressed("crouch")
+        || g.pressed("crouch"))
     {
         set(g, "cav.lock", 0)
     }

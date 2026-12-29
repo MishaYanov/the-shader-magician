@@ -6602,7 +6602,7 @@
               "interaction": {
                 "sensor": true,
                 "layers": 2048,
-                "mask": 1024
+                "mask": 5120
               }
             }
           }
@@ -6731,7 +6731,7 @@
               "interaction": {
                 "sensor": true,
                 "layers": 2048,
-                "mask": 1024
+                "mask": 5120
               }
             }
           }
@@ -6860,7 +6860,7 @@
               "interaction": {
                 "sensor": true,
                 "layers": 2048,
-                "mask": 1024
+                "mask": 5120
               }
             }
           }
@@ -167875,7 +167875,7 @@
               "interaction": {
                 "sensor": false,
                 "layers": 4096,
-                "mask": 8192
+                "mask": 10240
               }
             }
           }
@@ -196642,7 +196642,7 @@
           "schema_version": 1,
           "data": {
             "kind": "mesh_renderer",
-            "model_path": "models/landscape/colorless-valley-5.glb",
+            "model_path": "models/gardens/colorless-valley-5.glb",
             "asset_id": "ca46ec5e-85bc-53a3-825a-fb12a8ab49f6",
             "mesh_index": 0,
             "mesh_id": "4ef93bdc-7dc7-500e-817b-e304f8b4dcbb"
@@ -196787,7 +196787,7 @@
           "schema_version": 1,
           "data": {
             "kind": "mesh_renderer",
-            "model_path": "models/landscape/colorless-valley-9.glb",
+            "model_path": "models/gardens/colorless-valley-9.glb",
             "asset_id": "b9dbc770-bdcf-5e00-ac77-33c4b2d3c449",
             "mesh_index": 0,
             "mesh_id": "6486aed4-3cf4-5ae8-9ff2-71b1ccff0556"
@@ -196932,7 +196932,7 @@
           "schema_version": 1,
           "data": {
             "kind": "mesh_renderer",
-            "model_path": "models/landscape/colorless-valley-14.glb",
+            "model_path": "models/gardens/colorless-valley-14.glb",
             "asset_id": "15fab46f-4a56-5781-ae14-4c4204976ca3",
             "mesh_index": 0,
             "mesh_id": "f30010ec-61f0-5f7b-a330-b8cbb47404e1"
@@ -197027,7 +197027,7 @@
           "schema_version": 1,
           "data": {
             "kind": "mesh_renderer",
-            "model_path": "models/landscape/colorless-valley-20.glb",
+            "model_path": "models/gardens/colorless-valley-20.glb",
             "asset_id": "98270d61-4531-5541-8786-a119dd6bcbe9",
             "mesh_index": 0,
             "mesh_id": "518abf5f-78bd-5867-8a0a-c6d5d354f6bc"
@@ -197122,7 +197122,7 @@
           "schema_version": 1,
           "data": {
             "kind": "mesh_renderer",
-            "model_path": "models/landscape/colorless-valley-27.glb",
+            "model_path": "models/gardens/colorless-valley-27.glb",
             "asset_id": "751c93e5-5f5e-53a5-afc8-de4c315248a3",
             "mesh_index": 0,
             "mesh_id": "5f99177c-78f7-52e8-80f0-f2c9a1041b48"
@@ -197217,7 +197217,7 @@
           "schema_version": 1,
           "data": {
             "kind": "mesh_renderer",
-            "model_path": "models/landscape/colorless-valley-34.glb",
+            "model_path": "models/gardens/colorless-valley-34.glb",
             "asset_id": "d6fcee6c-c42c-5e90-aa42-e48b35f85d75",
             "mesh_index": 0,
             "mesh_id": "e149d1fa-b7a9-5ec9-85a3-6f69d4dafd44"
@@ -197312,7 +197312,7 @@
           "schema_version": 1,
           "data": {
             "kind": "mesh_renderer",
-            "model_path": "models/landscape/colorless-valley-39.glb",
+            "model_path": "models/gardens/colorless-valley-39.glb",
             "asset_id": "d26c1721-bd00-53a2-a9cb-4476bd003b7e",
             "mesh_index": 0,
             "mesh_id": "e0fa837b-0d61-55fa-a22a-bf5cacd327df"
@@ -197375,6 +197375,46 @@
                   }
                 ]
               }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-resonance-arc",
+      "name": "Cast / Pressure",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "761b6bfe-917f-54a8-8959-4bb240b34e0c"
+              },
+              "gain": 0.73,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
             }
           }
         }
@@ -200406,7 +200446,8 @@
       "bank-colorless-valley-20": "world",
       "bank-colorless-valley-27": "world",
       "bank-colorless-valley-34": "world",
-      "bank-colorless-valley-39": "world"
+      "bank-colorless-valley-39": "world",
+      "audio-resonance-arc": "audio"
     },
     "folders": [
       {

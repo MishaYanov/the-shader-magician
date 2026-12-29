@@ -41,6 +41,30 @@ fn catch_up_preserves_fractional_time_and_respects_project_limit() {
     }
 }
 
+// The flower is saved before the final pages. F on a page asks for the
+// title via heart.phase, independent of the generic gameplay completion flag.
+#[derive(Debug, PartialEq, Eq)]
+enum Finish {
+    Hold,
+    ReturnToMenu,
+}
+
+fn player_finish(completed: bool, ending_requested: bool) -> Option<Finish> {
+    if ending_requested {
+        Some(Finish::ReturnToMenu)
+    } else {
+        completed.then_some(Finish::Hold)
+    }
+}
+
+#[test]
+fn epilogue_returns_without_generic_completion() {
+    assert_eq!(player_finish(false, false), None);
+    assert_eq!(player_finish(false, true), Some(Finish::ReturnToMenu));
+    assert_eq!(player_finish(true, true), Some(Finish::ReturnToMenu));
+    assert_eq!(player_finish(true, false), Some(Finish::Hold));
+}
+
 impl GameApp {
     pub(super) fn update_player(&mut self, delta_seconds: f32) {
         if self.flow.modal() {
@@ -82,13 +106,16 @@ impl GameApp {
             self.clock.reset();
             return;
         }
-        if completed
+        let ending_requested = self.flow.enabled() && self.ending_finished();
+        if let Some(finish) = player_finish(completed, ending_requested)
             && self.editor.pending_scene_transition().is_none()
             && self.failed_scene_transition.is_none()
         {
             self.expedition_checkpoint();
             self.save_project_checkpoint();
-            if self.ending_finished(){self.journey_action(flow::Action::Return);}
+            if finish == Finish::ReturnToMenu {
+                self.journey_action(flow::Action::Return);
+            }
             return;
         }
         if !self.flow.enabled()

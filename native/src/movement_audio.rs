@@ -2,6 +2,7 @@
 use crate::campaign_audio::Campaign;
 use engine_core::{
     SceneData,
+    components::AudioSourceSpatial,
     gameplay_events::Signal,
     scene_audio::{AudioOnsetCause, SceneAudioVoice},
 };
@@ -38,7 +39,12 @@ pub(super) struct CityAudio {
     ignis: bool,
     cast: i32,
     bull: i32,
-    redirect: bool,
+    search: i32,
+    delay: i32,
+    snare: i32,
+    ring: i32,
+    bellows: i32,
+    dial: i32,
     furnace: i32,
     solved: bool,
 }
@@ -49,30 +55,56 @@ impl CityAudio {
             ignis: value("ignis_unlocked") == 1,
             cast: value("city.cast"),
             bull: value("city.bull"),
-            redirect: value("city.redirect") == 1,
+            search: value("city.search"),
+            delay: value("city.delay"),
+            snare: value("city.snare"),
+            ring: value("city.ring"),
+            bellows: value("city.bellows"),
+            dial: value("city.dial"),
             furnace: value("city.new"),
             solved: value("city.solved") == 1,
         })
     }
 
-    fn cues(self, before: Self) -> [Option<(&'static str, f32)>; 6] {
-        let bell = if self.solved && !before.solved {
-            Some(("audio-dawn", 1.))
+    fn cues(self, before: Self) -> [Option<(&'static str, f32)>; 7] {
+        let bell = if self.solved {
+            (self.dial > before.dial).then_some(("audio-dawn", 0.83))
         } else if self.ignis && !before.ignis {
             Some(("audio-lumina", 1.))
         } else if self.furnace > 0 && self.furnace != before.furnace {
-            Some(("audio-lumina", 0.68))
+            Some(("audio-lumina", 0.48))
         } else {
             None
         };
-        [
+        // The first three slots belong to the scene. All following cues
+        // follow the moving bull and go quiet as soon as it is restored.
+        let mut cues = [
             bell,
             (self.cast > before.cast && self.cast > 25).then_some(("audio-ah-14582001", 0.8)),
-            (self.redirect && !before.redirect).then_some(("audio-ah-14662633", 0.95)),
+            // Reserving the bull's destination happens before impact.
+            (self.ring > before.ring).then_some(("audio-ah-14662633", 0.83)),
             (self.bull == 1 && before.bull != 1).then_some(("audio-ah-14683816", 1.)),
-            (self.bull == 2 && before.bull != 2).then_some(("audio-local-53", 0.85)),
-            (self.bull == 3 && before.bull == 2).then_some(("audio-ah-14513833", 0.9)),
-        ]
+            (self.bull == 2 && before.bull != 2).then_some(("audio-resonance-rush", 0.89)),
+            // The bellows vent air instead of the regular stone strike.
+            if self.bellows > before.bellows {
+                Some(("audio-ah-14507004", 0.74))
+            } else {
+                (self.bull == 3 && before.bull == 2 && self.snare <= before.snare)
+                    .then_some(("audio-ah-14513833", 0.75))
+            },
+            // A tentative hoof when the bull starts looking for a caster,
+            // then one heavy plant in the last half-second before the rush.
+            if self.bull == 0 && self.search > 0 && before.search == 0 {
+                Some(("audio-local-52", 0.51))
+            } else {
+                (self.bull == 1 && before.bull == 1 && before.delay > 30 && self.delay <= 30)
+                    .then_some(("audio-local-53", 0.84))
+            },
+        ];
+        if self.solved {
+            cues[3..].fill(None);
+        }
+        cues
     }
 }
 
@@ -99,29 +131,84 @@ impl Hooves {
             })
     }
 
+    // Attack phases are explicit gameplay decisions. Never infer a stamp
+    // from time spent chasing, or make a blocked creature gallop in place.
     fn cue(self, previous: Option<Self>) -> Option<(&'static str, f32)> {
         let before = previous
             .filter(|p| p.species == self.species)
             .unwrap_or_default();
+        let plant = if self.species == 0 { 38 } else { 30 };
+        let plant_now = self.timer <= plant && (before.mode != 4 || before.timer > plant);
         match (self.species, self.mode) {
+            (2, 4) if plant_now => Some(("audio-ah-14619712", 1.)),
+            (_, 4) if plant_now => Some(("audio-ah-14683903", 1.)),
             (0, 4) if before.mode != 4 => Some(("audio-ah-14683903", 0.74)),
             (1, 4) if before.mode != 4 => Some(("audio-ah-14558218", 0.85)),
             (2, 4) if before.mode != 4 => Some(("audio-ah-14661962", 0.72)),
-            (2, 4) if before.timer > 30 && self.timer <= 30 => Some(("audio-ah-14619712", 1.)),
-            (_, 4) if before.timer > 30 && self.timer <= 30 => Some(("audio-ah-14683903", 1.)),
-            (0 | 1, 5) if before.mode != 5 => Some(("audio-ah-58005895", 0.82)),
-            (2, 5) if before.mode != 5 || self.timer / 8 != before.timer / 8 => {
-                Some(("audio-foot-rock-1", 0.85))
-            }
+            (0, 5) if before.mode != 5 => Some(("audio-ah-58005895", 0.69)),
+            (1, 5) if before.mode != 5 => Some(("audio-ah-58005895", 0.92)),
+            (2, 5) if before.mode != 5 => Some(("audio-foot-rock-1", 0.94)),
             (2, 6) if before.mode == 5 => Some(("audio-foot-rock-2", 1.)),
             (_, 6) if before.mode == 5 => Some(("audio-local-50", 0.84)),
-            (1, 1 | 3 | 8)
-                if before.mode == self.mode && self.stride / 950 != before.stride / 950 =>
-            {
-                Some(("audio-ah-14683903", 0.30))
-            }
             _ => None,
         }
+    }
+}
+
+// A single animal guards each path. Timers belong to this scene generation,
+// so a reload, cure or change of area cannot play an old cue on a new actor.
+#[derive(Default)]
+struct AnimalTrack {
+    previous: Option<Hooves>,
+    notice_due: u64,
+    step_due: u64,
+}
+
+impl AnimalTrack {
+    fn step(&mut self, current: Option<Hooves>, tick: u64) -> Option<(&'static str, f32)> {
+        let previous = std::mem::replace(&mut self.previous, current);
+        let now = current?;
+        let prior = previous.filter(|p| p.species == now.species);
+        if let Some(cue) = now.cue(prior) {
+            self.step_due = tick + 12;
+            return Some(cue);
+        }
+        let was_alert = prior.is_some_and(|p| matches!(p.mode, 2..=6 | 9 | 10));
+        if tick >= self.notice_due && !was_alert && matches!(now.mode, 2 | 3 | 10) {
+            self.notice_due = tick + 100;
+            self.step_due = tick + 17;
+            // A rustle, a single hoof and a loose stone precede the distinct
+            // double stamp, head toss and warning bleat. Keep the lock louder.
+            return Some(match now.species {
+                0 => ("audio-local-56", 0.83),
+                1 => ("audio-ah-14683903", 0.52),
+                _ => ("audio-foot-rock-0", 0.74),
+            });
+        }
+        let before = prior?;
+        if now.mode != before.mode || tick < self.step_due {
+            return None;
+        }
+        let loud = now.mode == 3 || (now.mode == 5 && now.species == 2);
+        let gain = if loud {
+            0.49
+        } else if matches!(now.mode, 1 | 2 | 7 | 8) {
+            0.25
+        } else {
+            return None;
+        };
+        // Committed stride wraps at 120 metres. Gate distance crossings by
+        // tick as well, so dropped frames never replay a backlog of steps.
+        let length = [800, 1000, 600][now.species];
+        if now.stride / length == before.stride / length {
+            return None;
+        }
+        self.step_due = tick + if loud { 11 } else { 20 };
+        Some(if now.species == 2 {
+            ("audio-foot-rock-1", gain * 1.22)
+        } else {
+            ("audio-ah-14683903", gain)
+        })
     }
 }
 
@@ -129,7 +216,7 @@ impl Hooves {
 pub(super) struct MovementAudio {
     owner: Option<SceneAudioOwner>,
     last: i32,
-    hooves: Option<Hooves>,
+    animals: AnimalTrack,
     rays: Option<i32>,
     lake: Option<LakeAudio>,
     city: Option<CityAudio>,
@@ -180,7 +267,10 @@ impl MovementAudio {
         let campaign = Campaign::read(&value);
         if self.owner.as_ref() != Some(owner) {
             self.owner = Some(owner.clone());
-            self.hooves = hooves;
+            self.animals = AnimalTrack {
+                previous: hooves,
+                ..Default::default()
+            };
             self.rays = rays;
             self.lake = lake;
             self.city = city;
@@ -191,27 +281,35 @@ impl MovementAudio {
             return Vec::new();
         }
         let mut result = Vec::with_capacity(5);
+        if let Some(cue) = self.animals.step(hooves, tick)
+            && let Some(actor) = hooves
+            && let Some(sound) = animal_onset(scene, actor.species, cue, tick)
+        {
+            result.push(sound);
+        }
+        if let (Some(before), Some(now)) = (self.city, city) {
+            for (slot, cue) in now.cues(before).into_iter().enumerate() {
+                let Some((key, gain)) = cue else { continue };
+                let sound = if slot < 3 {
+                    onset(scene, key, gain, tick)
+                } else {
+                    animal_onset(scene, 3, (key, gain), tick)
+                };
+                result.extend(sound);
+            }
+        }
+        self.city = city;
         let mut play = |key, gain| {
             if let Some(sound) = onset(scene, key, gain, tick) {
                 result.push(sound);
             }
         };
-        if let Some((key, gain)) = hooves.and_then(|h| h.cue(self.hooves)) {
-            play(key, gain);
-        }
-        self.hooves = hooves;
         if let (Some(before), Some(now)) = (self.lake, lake) {
             for (key, gain) in now.cues(before).into_iter().flatten() {
                 play(key, gain);
             }
         }
         self.lake = lake;
-        if let (Some(before), Some(now)) = (self.city, city) {
-            for (key, gain) in now.cues(before).into_iter().flatten() {
-                play(key, gain);
-            }
-        }
-        self.city = city;
         campaign.events(&self.campaign, |key, gain| {
             // If the awakening already started the river, let it run through
             // the cut into the painting without doubling the same clip.
@@ -278,6 +376,30 @@ impl MovementAudio {
     }
 }
 
+// Only this voice follows the animal. The original component still owns
+// the clip and bus. Player footsteps and similar sounds keep their own mix.
+fn animal_onset(
+    scene: &SceneData,
+    species: usize,
+    (key, gain): (&str, f32),
+    tick: u64,
+) -> Option<CommittedAudioOnset> {
+    let mut event = onset(scene, key, gain, tick)?;
+    let (actor, near, far) = match species {
+        0 => ("1157fcff-355f-5dc2-98d9-b43c23e7b758", 3.2, 12.),
+        1 => ("forest-horse", 4., 15.),
+        2 => ("mountain-goat", 3., 13.),
+        // The top-down camera sits 24 m above and 6 m behind the mage.
+        3 => ("city-bull", 25., 34.),
+        _ => return Some(event),
+    };
+    if let Some(entity) = scene.entities.iter().find(|e| e.key.as_str() == actor) {
+        event.voice.entity = entity.key.clone();
+        event.voice.spatial = AudioSourceSpatial::Spatial { near, far };
+    }
+    Some(event)
+}
+
 fn onset(scene: &SceneData, key: &str, gain: f32, tick: u64) -> Option<CommittedAudioOnset> {
     let entity = scene
         .entities
@@ -310,19 +432,178 @@ fn onset(scene: &SceneData, key: &str, gain: f32, tick: u64) -> Option<Committed
 
 #[cfg(test)]
 mod tests {
-    use super::{CityAudio, Hooves, LakeAudio};
+    use super::{AnimalTrack, CityAudio, Hooves, LakeAudio};
     #[test]
     fn lock_crossing_survives_skipped_render_ticks() {
-        let early = Hooves {
-            species: 0,
-            mode: 4,
-            timer: 32,
-            stride: 0,
+        for (species, plant) in [(0, 38), (1, 30), (2, 30)] {
+            let early = Hooves {
+                species,
+                mode: 4,
+                timer: plant + 2,
+                stride: 0,
+            };
+            let lock = Hooves {
+                timer: plant - 1,
+                ..early
+            };
+            assert_ne!(early.cue(None), lock.cue(Some(early)));
+            assert!(lock.cue(Some(early)).is_some(), "missed lock for {species}");
+            assert!(lock.cue(Some(lock)).is_none());
+        }
+    }
+
+    #[test]
+    fn warnings_follow_the_animal_without_moving_shared_sources() {
+        use super::{AudioSourceSpatial, MovementAudio, SceneAudioOwner, onset};
+        let assets = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../assets/scenes");
+        for (area, actor, mode, key) in [
+            (
+                "colorless-valley",
+                "1157fcff-355f-5dc2-98d9-b43c23e7b758",
+                "deer.ai.mode",
+                "audio-ah-14683903",
+            ),
+            (
+                "forgotten-forest",
+                "forest-horse",
+                "horse.ai.mode",
+                "audio-ah-14558218",
+            ),
+            (
+                "hollow-mountains",
+                "mountain-goat",
+                "goat.ai.mode",
+                "audio-ah-14661962",
+            ),
+            (
+                "eternal-city",
+                "city-bull",
+                "city.bull",
+                "audio-ah-14683816",
+            ),
+        ] {
+            let file = std::fs::read_to_string(assets.join(format!("{area}.json"))).unwrap();
+            let scene = engine_core::scene_data::parse_json(&file).unwrap().data;
+            let owner = SceneAudioOwner {
+                run_id: "animal-audio".into(),
+                scene_generation: 1,
+            };
+            let mut audio = MovementAudio::default();
+            let mut consume = |warning: bool, tick| {
+                audio.consume(
+                    &owner,
+                    &scene,
+                    |field| {
+                        let species = mode.split('.').next().unwrap();
+                        match field {
+                            "city.active" => i32::from(species == "city"),
+                            _ if field == mode && warning => {
+                                if species == "city" {
+                                    1
+                                } else {
+                                    4
+                                }
+                            }
+                            _ if field.starts_with(species) && field.ends_with(".ai.enabled") => 1,
+                            _ if field.starts_with(species) && field.ends_with(".ai.sense") => 3,
+                            _ if field.starts_with(species) && field.ends_with(".ai.timer") => 60,
+                            _ => 0,
+                        }
+                    },
+                    area,
+                    None,
+                    false,
+                    tick,
+                )
+            };
+            assert!(consume(false, 1).is_empty());
+            let events = consume(true, 2);
+            let source = onset(&scene, key, 1., 2).unwrap().voice;
+            let cue = events
+                .iter()
+                .find(|e| e.voice.component == source.component)
+                .unwrap();
+            assert_eq!(cue.voice.entity.as_str(), actor);
+            assert_eq!(cue.voice.clip, source.clip);
+            assert!(matches!(
+                cue.voice.spatial,
+                AudioSourceSpatial::Spatial { .. }
+            ));
+            assert!(matches!(source.spatial, AudioSourceSpatial::TwoD));
+            assert!(consume(true, 3).is_empty());
+        }
+    }
+
+    #[test]
+    fn alert_and_approach_respond_to_actual_motion_and_do_not_chatter() {
+        for (species, notice, tread) in [
+            (0, "audio-local-56", "audio-ah-14683903"),
+            (1, "audio-ah-14683903", "audio-ah-14683903"),
+            (2, "audio-foot-rock-0", "audio-foot-rock-1"),
+        ] {
+            let mut tracker = AnimalTrack::default();
+            let patrol = Hooves {
+                species,
+                mode: 1,
+                timer: 0,
+                stride: 920,
+            };
+            let alert = Hooves { mode: 2, ..patrol };
+            let chasing = Hooves { mode: 3, ..alert };
+            assert_eq!(tracker.step(Some(patrol), 4), None);
+            assert_eq!(tracker.step(Some(alert), 18).unwrap().0, notice);
+            assert_eq!(tracker.step(Some(chasing), 19), None);
+            assert_eq!(tracker.step(Some(chasing), 49), None);
+            let advanced = Hooves {
+                stride: 2010,
+                ..chasing
+            };
+            assert_eq!(tracker.step(Some(advanced), 58).unwrap().0, tread);
+            assert_eq!(tracker.step(Some(advanced), 70), None);
+            assert_eq!(tracker.step(None, 71), None);
+            assert_eq!(tracker.step(Some(alert), 72), None);
+            // A real windup must cut through the contact cooldown.
+            let warn = Hooves {
+                mode: 4,
+                timer: 60,
+                ..alert
+            };
+            assert!(tracker.step(Some(warn), 73).is_some());
+            assert_eq!(tracker.step(Some(warn), 74), None);
+            assert_eq!(tracker.step(None, 80), None);
+        }
+    }
+
+    #[test]
+    fn bull_telegraphs_before_launch_and_its_snare_is_not_a_wall_impact() {
+        let start = CityAudio::default();
+        let listening = CityAudio {
+            search: 175,
+            ..start
         };
-        let lock = Hooves { timer: 29, ..early };
-        assert_ne!(early.cue(None), lock.cue(Some(early)));
-        assert!(lock.cue(Some(early)).is_some());
-        assert!(lock.cue(Some(lock)).is_none());
+        let early = CityAudio {
+            bull: 1,
+            delay: 90,
+            ..start
+        };
+        let paw = CityAudio { delay: 28, ..early };
+        let rush = CityAudio { bull: 2, ..start };
+        let snared = CityAudio {
+            bull: 3,
+            snare: 27,
+            ..start
+        };
+        assert!(listening.cues(start)[6].is_some());
+        assert!(early.cues(listening)[3].is_some());
+        assert!(paw.cues(early)[6].is_some());
+        assert!(paw.cues(paw).iter().all(Option::is_none));
+        assert!(rush.cues(paw)[4].is_some());
+        assert!(snared.cues(rush)[5].is_none());
+        let solved = CityAudio {
+            solved: true,
+            ..early
+        };
+        assert!(solved.cues(start).iter().all(Option::is_none));
     }
 
     #[test]
@@ -341,20 +622,36 @@ mod tests {
         let charge = CityAudio {
             cast: 45,
             bull: 2,
-            redirect: true,
+            ring: 45,
             ..cast
         };
+        assert!(cast.cues(start)[2].is_none());
         let cues = charge.cues(cast);
         assert!(cues[1].is_none() && cues[2].is_some() && cues[4].is_some() && cues[5].is_none());
-        assert_eq!(charge.cues(charge), [None; 6]);
-        assert_eq!(start.cues(charge), [None; 6]);
+        assert_eq!(charge.cues(charge), [None; 7]);
+        assert_eq!(start.cues(charge), [None; 7]);
+        let crash = CityAudio { bull: 3, ..charge };
+        let bellows = CityAudio {
+            bellows: 240,
+            ..crash
+        };
+        assert_eq!(crash.cues(charge)[5].unwrap().0, "audio-ah-14513833");
+        assert_eq!(bellows.cues(charge)[5].unwrap().0, "audio-ah-14507004");
+        assert_eq!(bellows.cues(bellows), [None; 7]);
         let solved = CityAudio {
             ignis: true,
             solved: true,
+            dial: 96,
             ..start
         };
         assert_eq!(solved.cues(charge)[0].unwrap().0, "audio-dawn");
-        assert_eq!(solved.cues(solved), [None; 6]);
+        assert_eq!(solved.cues(solved), [None; 7]);
+        let revisit = CityAudio {
+            dial: 0,
+            furnace: 6,
+            ..solved
+        };
+        assert_eq!(revisit.cues(start), [None; 7]);
     }
 
     #[test]

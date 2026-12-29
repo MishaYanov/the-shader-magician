@@ -117,7 +117,8 @@ fn sanctuary_gap_accepts_six_late_ticks_only() {
 #[test]
 fn early_press_preserves_the_landing_contact_then_launches_once() {
     for ahead in [1, 7, 8] {
-        let mut g = Game { map: LAKE, eye: [-1., 2.17, 0.], ..Default::default() };
+        // Start on the flat board before the lip slopes down toward the water.
+        let mut g = Game { map: LAKE, eye: [-1.25, 2.17, 0.], ..Default::default() };
         for t in 1..=38 {
             g.step(0., 0., t == 1 || t == 39 - ahead);
         }

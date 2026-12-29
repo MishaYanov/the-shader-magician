@@ -1048,8 +1048,8 @@
       "name": "Chapel Gulls",
       "transform": {
         "position": [
-          0.0,
-          0.0,
+          -1.98,
+          0.47,
           0.0
         ],
         "rotation": [
@@ -21266,7 +21266,7 @@
           "schema_version": 1,
           "data": {
             "kind": "mesh_renderer",
-            "model_path": "models/landscape/chapel-of-light-0.glb",
+            "model_path": "models/gardens/chapel-of-light-0.glb",
             "asset_id": "66840d63-4214-5787-b439-55f9e38d7d58",
             "mesh_index": 0,
             "mesh_id": "3a90d940-dd93-53ce-b3ce-52922d5ab144"
@@ -21301,7 +21301,7 @@
           "schema_version": 1,
           "data": {
             "kind": "mesh_renderer",
-            "model_path": "models/landscape/chapel-of-light-1.glb",
+            "model_path": "models/gardens/chapel-of-light-1.glb",
             "asset_id": "561b6bdf-f94d-5682-a1cf-13581998adee",
             "mesh_index": 0,
             "mesh_id": "f339dce3-e2d7-5579-999f-e5ab1beae6f9"
@@ -21336,10 +21336,50 @@
           "schema_version": 1,
           "data": {
             "kind": "mesh_renderer",
-            "model_path": "models/landscape/chapel-of-light-2.glb",
+            "model_path": "models/gardens/chapel-of-light-2.glb",
             "asset_id": "d4d64b69-cbf9-5e46-a66e-4098903d3910",
             "mesh_index": 0,
             "mesh_id": "cc86cb34-4c5d-5de0-ad11-3ccf4787ce50"
+          }
+        }
+      ]
+    },
+    {
+      "key": "audio-resonance-arc",
+      "name": "Cast / Pressure",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "components": [
+        {
+          "id": "source",
+          "schema_version": 1,
+          "enabled": true,
+          "data": {
+            "kind": "audio_source",
+            "settings": {
+              "clip": {
+                "asset": "761b6bfe-917f-54a8-8959-4bb240b34e0c"
+              },
+              "gain": 0.73,
+              "loop": false,
+              "playback": "on_event",
+              "bus": "effects"
+            }
           }
         }
       ]
@@ -21945,7 +21985,8 @@
       "audio-ah-14648400": "audio",
       "bank-chapel-of-light-0": "world",
       "bank-chapel-of-light-1": "world",
-      "bank-chapel-of-light-2": "world"
+      "bank-chapel-of-light-2": "world",
+      "audio-resonance-arc": "audio"
     },
     "folders": [
       {

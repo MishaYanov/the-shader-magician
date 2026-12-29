@@ -14,6 +14,41 @@ from atmosphere import MASKS
 
 
 class CampaignArt(unittest.TestCase):
+    def test_staged_scenery_preserves_every_triangle(self):
+        from compact_scenery import compact
+        from city_clockwork import unpack
+        from city_lamplight import geometry
+
+        for name in ("heart/city.glb", "lake/shore.glb"):
+            with self.subTest(name=name):
+                raw = (ROOT / "assets/models" / name).read_bytes()
+                staged = compact(raw)
+                self.assertLessEqual(len(staged), len(raw))
+                self.assertEqual(compact(staged), staged)
+                original, first = unpack(raw)
+                packed, second = unpack(staged)
+                self.assertEqual(original["meshes"], packed["meshes"])
+                for mesh in original["meshes"]:
+                    self.assertEqual(geometry(original, first, mesh),
+                                     geometry(packed, second, mesh))
+
+    def test_export_shares_images_without_changing_any_view(self):
+        from compact_scenery import share_images
+        from city_clockwork import unpack
+        raw = (ROOT / 'assets/models/stillwind/Cottage.glb').read_bytes()
+        staged = share_images(raw)
+        self.assertLess(len(staged),len(raw))
+        self.assertEqual(share_images(staged),staged)
+        def content(raw):
+            doc, data = unpack(raw)
+            doc["buffers"][0].pop("byteLength")
+            buffers = []
+            for v in doc["bufferViews"]:
+                at = v.pop("byteOffset",0)
+                buffers.append(data[at:at+v["byteLength"]])
+            return doc, buffers
+        self.assertEqual(content(raw),content(staged))
+
     def test_particle_masks_in_every_chapter(self):
         for name, (region, _) in CHAPTERS.items():
             with self.subTest(chapter=name):

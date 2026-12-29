@@ -4,7 +4,7 @@ A short, low-poly first-person puzzle adventure. A magician wakes in a world dra
 
 ![First-person art study of the magician's staff and floating Grimoire](authoring/magician/v2.5/fps/Reference-flat.jpg)
 
-## Current build - v0.2.0
+## Current build - v2.5.0 · Wayfarer
 
 The Windows campaign now spans eight regions, two endings and a playable epilogue.
 
@@ -19,11 +19,13 @@ The Windows campaign now spans eight regions, two endings and a playable epilogu
 | Eternal City | Ignis | Dodge the bull and ignite the foundry in a top-down encounter. |
 | Heart of Creation | Aeternum | Climb the stairs and synchronize two parallel runners. |
 
-The design also includes animal preservation, a physical Grimoire, checkpoint-based progression and a world that gradually comes alive. The current playtest uses footsteps and staff contact sounds, with background music on hold.
+Wayfarer revises animal encounters, replaces scenery across the campaign and adds a soundtrack and chapter-specific sound effects. Each restored region changes the world. The fate of the animals affects the ending.
 
 ### Play the game
 
-[Download the Windows x64 ZIP](https://github.com/MishaYanov/the-shader-magician/releases/download/v0.2.0/The-Shader-Magician-0.2.0-Windows-x64.zip) | [Release notes and checksum](https://github.com/MishaYanov/the-shader-magician/releases/tag/v0.2.0)
+[Download the Windows x64 ZIP](https://github.com/MishaYanov/the-shader-magician/releases/download/v2.5.0/The-Shader-Magician-2.5.0-Windows-x64.zip) | [Release notes and checksum](https://github.com/MishaYanov/the-shader-magician/releases/tag/v2.5.0)
+
+Wayfarer uses a separate save slot from v0.2.0. It shares progress with the local Wayfarer playtest.
 
 Extract the ZIP, keep its files together and run `game.exe`. The packaged game requires Windows x64 and a graphics driver supporting Vulkan 1.3. The source checkout and engine editor are used for development.
 
@@ -40,6 +42,9 @@ Extract the ZIP, keep its files together and run `game.exe`. The packaged game r
 | A / D at an unfinished Terra crossing | Select the previous / next group of three stones |
 | Left / right click with Terra at the bank | Raise / lower the selected group one step |
 | 1 / 2 | Health / mana potion |
+| W / S in the final duel | Upper magician's spells |
+| Left / right mouse button in the final duel | Lower magician's spells |
+| Space / C in the final duel | Jump / slide with the lower magician |
 | Esc | Pause menu |
 
 ## Engine and development

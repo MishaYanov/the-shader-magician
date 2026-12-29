@@ -9,17 +9,61 @@ const ROSE: [f32; 3] = [1., 0.085, 0.28];
 const VIOLET: [f32; 3] = [0.45, 0.15, 1.];
 const AMBER: [f32; 3] = [1., 0.43, 0.075];
 
-// Sparse rows from run::ROWS, preserving the original indices for heart.kills.
-// Bits from low to high correspond to the left, middle and right stairs.
-pub(crate) const ASCENT_ECHOES: [(usize, f32, i32, [f32; 3]); 7] = [
-    (0, 3., 2, [0.06, 0.84, 1.]),
-    (2, 9., 1, [0.68, 0.24, 1.]),
-    (3, 11., 2, [1., 0.27, 0.038]),
-    (5, 16., 3, [0.06, 0.84, 1.]),
-    (6, 18., 5, [1., 0.27, 0.038]),
-    (7, 20., 6, [0.68, 0.24, 1.]),
-    (8, 22., 5, [1., 0.56, 0.12]),
+#[path = "../../../../gameplay/areas/heart-of-creation/fragment_score.rs"]
+pub(crate) mod score;
+mod spells;
+
+// Slot order follows the authored anchors. Preserve row bits for the audio,
+// bolt and contact consumers, including the empty rows with missing steps.
+pub(crate) const FRAGMENT_COLORS: [[f32; 3]; 7] = [
+    [1., 0.10, 0.24], // Chroma
+    [0.15, 1., 0.62], // Textura
+    [1., 0.49, 0.13], // Terra
+    [1., 0.91, 0.43], // Lumina
+    [0.20, 0.66, 1.], // Velora
+    [0.71, 0.87, 1.], // Specula
+    [1., 0.15, 0.028], // Ignis
 ];
+
+pub(crate) const ASCENT_ECHOES: [(usize, f32, i32, [f32; 3]); 7] = {
+    let mut out = [(0, 0., 0, [0.; 3]); 7];
+    let mut spell = 0;
+    while spell < score::WAVES.len() {
+        let row = score::WAVES[spell];
+        let (ms, pattern) = score::ROWS[row];
+        let mut mask = 0;
+        let mut lane = 0;
+        while lane < 3 {
+            if pattern.as_bytes()[lane] == b'E' {
+                mask |= 1 << lane;
+            }
+            lane += 1;
+        }
+        out[spell] = (row, ms as f32 * 0.001, mask, FRAGMENT_COLORS[spell]);
+        spell += 1;
+    }
+    out
+};
+
+pub(crate) const FRAGMENTS: [(i32, usize); 11] = {
+    let mut actors = [(0, 0); 11];
+    let mut slot = 0;
+    let mut spell = 0;
+    while spell < ASCENT_ECHOES.len() {
+        let (row, _, lanes, _) = ASCENT_ECHOES[spell];
+        let mut lane = 0;
+        while lane < 3 {
+            if lanes & (1 << lane) != 0 {
+                actors[slot] = (score::ROWS[row].0, spell);
+                slot += 1;
+            }
+            lane += 1;
+        }
+        spell += 1;
+    }
+    assert!(slot == actors.len());
+    actors
+};
 
 pub(super) fn append(f: &mut Frame<'_>) {
     let phase = f.get("heart.phase");
@@ -37,7 +81,8 @@ pub(super) fn append(f: &mut Frame<'_>) {
 
     // Preserve the projectile cue with reduced motion. The portal stays dark
     // at the foot, and the last safe steps let the reflection take the stage.
-    ignis(f);
+    spells::ignis(f);
+    spells::incoming(f);
     if !f.reduced && t < 23.6 {
         let pressure =
             0.32 * ease((t - 5.) / 3.) + 0.43 * ease((t - 13.) / 3.) + 0.25 * ease((t - 18.) / 3.);
@@ -74,7 +119,8 @@ fn threshold(f: &mut Frame<'_>) {
     let tone = mix(VIOLET, ICE, 0.31 + 0.63 * greeting);
     let back = figure + Vec3::new(0., 1.19, -0.58);
     f.glow(back, 3.16, tone, 0.53 + 0.28 * greeting);
-    f.glow(figure + Vec3::Y * 0.09, 1.91, ICE, 0.43 + 0.28 * step);
+    // Place the wake behind both boots, including the trailing foot in a long stride.
+    f.glow(figure + Vec3::new(0., 0.18, -0.76), 1.43, ICE, 0.25 + 0.16 * step);
     if f.reduced {
         return;
     }
@@ -83,8 +129,8 @@ fn threshold(f: &mut Frame<'_>) {
     for i in 0..if f.low { 6 } else { 14 } {
         let a = i as f32 * 2.4;
         let p = figure + Vec3::new(foot * 0.16 + beat * a.cos() * 0.61,
-            0.07 + 0.17 * (beat * TAU * 0.5).sin(), -beat * (0.45 + a.sin() * 0.37));
-        f.glow(p, 0.31, ICE, step * (1. - beat));
+            0.07 + 0.17 * (beat * TAU * 0.5).sin(), -0.65 - beat * (0.45 + a.sin() * 0.37));
+        f.glow(p, 0.31, ICE, 0.20 * step * (1. - beat));
     }
     let n = if f.low { 14 } else { 31 };
     for side in [-1., 1.] {
@@ -117,7 +163,7 @@ fn threshold(f: &mut Frame<'_>) {
 }
 
 // Seven curved seams behind the bezel follow the cut stones of heart_ascent.
-// As the Echoes arrive in pairs the centre contracts and the seams turn crimson.
+// As the Fragments arrive in pairs the centre contracts and the seams turn crimson.
 // Fade the inner ends before the reflected magician appears at 20 seconds.
 fn mirror(f: &mut Frame<'_>, t: f32, pressure: f32, charge: f32, strength: f32) {
     let n = if f.low { 5 } else { 10 };
@@ -185,7 +231,7 @@ fn rails(f: &mut Frame<'_>, t: f32, pressure: f32, strength: f32) {
     }
 }
 
-// A live Echo grazing the next lane kicks up a fan of splinters at the
+// A live Fragment grazing the next lane kicks up a fan of splinters at the
 // contact step. Keep them on its side of the seam and off the walking surface.
 fn flyby(f: &mut Frame<'_>, contact: f32, left: f32, live: i32, color: [f32; 3]) {
     let age = (0.74 - left) / 0.9;
@@ -207,36 +253,6 @@ fn flyby(f: &mut Frame<'_>, contact: f32, left: f32, live: i32, color: [f32; 3])
     }
 }
 
-fn ignis(f: &mut Frame<'_>) {
-    let remaining = f.get("heart.shot");
-    if !(1..=300).contains(&remaining) {
-        return;
-    }
-    // Same lane lock and 300 ms travel as the authored fire mesh. A shot
-    // during a sidestep belongs to the destination lane immediately.
-    let age = 1. - remaining as f32 / 300.;
-    let d = 1. + age * 5.4;
-    let head = Vec3::new(
-        (f.get("heart.lane") as f32 - 1.) * 3.25,
-        f.eye.y + f.get("heart.stumble") as f32 * 0.0004 + d * 0.25 - 0.24,
-        f.eye.z - d,
-    );
-    let gain = ease((1. - age) * 3.);
-    f.glow(head, 0.86 + 0.92 * age, AMBER, gain * 0.63);
-    if f.reduced {
-        return;
-    }
-    let n = if f.low { 6 } else { 14 };
-    for i in 0..n {
-        let u = (i as f32 + 0.5) / n as f32;
-        let (s, c) = (i as f32 * 2.4 + age * 1.85).sin_cos();
-        let radius = 0.13 + u * age * 0.29;
-        let tail = age * u * 2.6;
-        let p = head + Vec3::new(c * radius, s * radius - tail * 0.25, tail);
-        f.glow(p, 0.19 - 0.09 * u, mix(AMBER, ROSE, u), gain * (1. - u));
-    }
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -252,7 +268,7 @@ mod tests {
             let state = BTreeMap::from([
                 ("heart.phase".into(), phase),
                 ("heart.ms".into(), 15600),
-                ("heart.lane".into(), 1),
+                ("heart.firelane".into(), 1),
                 ("heart.shot".into(), shot),
                 ("heart.kills".into(), kills),
             ]);
@@ -284,9 +300,12 @@ mod tests {
         let full = sample(1, false, false, 150, 0);
         let low = sample(1, true, false, 150, 0);
         assert!(low > 0 && low < full && low <= 95 && full <= 210);
-        assert_eq!(sample(1, false, true, 0, 0), 0);
-        assert_eq!(sample(1, false, true, 150, 0), 1);
-        // Row five's left Echo passes the centre lane. Destroying it cancels the wake.
-        assert!(sample(1, false, false, 0, 1 << 15) < sample(1, false, false, 0, 0));
+        // Reduced motion retains the caster and projectile cues with no
+        // spinning trails. Killing one lane removes only its warning.
+        let both = sample(1, false, true, 0, 0);
+        let one = sample(1, false, true, 0, 1 << 15);
+        assert!(one > 0 && one < both && both < full);
+        assert_eq!(sample(1, false, true, 0, 3 << 15), 0);
+        assert_eq!(sample(1, false, true, 150, 0), both + 1);
     }
 }

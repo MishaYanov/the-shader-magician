@@ -333,8 +333,6 @@ for key,model in [('mountain-hp','HealthPotion'),('mountain-mana','ManaPotion')]
 probe=obj('mountain-aim',None,[0,0,-22],parent=camera,interactive=True)
 box(probe,[.03,.03,21.99],layer=16384)
 probe['components'][0]['data']['collider'].update(kind='oriented_box')
-from suspended_gravel import populate
-populate(sc, catalog, columns)
 for path,data in [(stage/'catalog.json',assets),(stage/'objects.json',objects),(root/'scenes/hollow-mountains.json',sc)]:
     path.write_text(json.dumps(data,indent=2,ensure_ascii=False)+'\n',encoding='utf8',newline='\n')
 print(len(entities),'objects,',len(assets),'models',objects)
